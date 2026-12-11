@@ -202,3 +202,19 @@ def trace_transition_alignment(progression_a, progression_b, matrices):
         "score": final_scores[max(final_scores, key=final_scores.get)],
         "alignment": alignment,
     }
+
+
+def normalise_transition_alignment_score(
+    raw_score: float,
+    progression_a: dict,
+    progression_b: dict,
+) -> float:
+    length_a = len(progression_a["progression"])
+    length_b = len(progression_b["progression"])
+
+    longest_length = max(length_a, length_b)
+
+    if longest_length == 0:
+        return 1.0
+
+    return max(0.0, min(1.0, raw_score / longest_length))

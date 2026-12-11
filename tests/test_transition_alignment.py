@@ -5,6 +5,7 @@ from jazz_recogniser.harmony.chord import (
 )
 from jazz_recogniser.matching.transition_alignment import (
     build_transition_alignment_matrices,
+    normalise_transition_alignment_score,
     trace_transition_alignment,
 )
 
@@ -169,3 +170,103 @@ def test_trace_empty_progressions():
 
     assert result["score"] == 0.0
     assert result["alignment"] == []
+
+import pytest
+
+
+def test_trace_score_matches_reconstructed_alignment():
+    progression_a = make_progression(["Cm7", "F7", "Bbmaj7"])
+    progression_b = make_progression(["Dm7", "G7", "Cmaj7", "Fmaj7"])
+
+    matrices = build_transition_alignment_matrices(
+        progression_a, progression_b,
+    )
+    result = trace_transition_alignment(
+        progression_a, progression_b, matrices,
+    )
+
+    reconstructed_score = sum(
+        item["similarity"]
+        for item in result["alignment"]
+        if item["type"] == "match"
+    ) - 0.4 * sum(
+        item["type"] in ("skip_a", "skip_b")
+        for item in result["alignment"]
+    )
+
+    assert result["score"] == pytest.approx(reconstructed_score)
+
+def test_trace_alignment_with_gap_in_middle():
+    progression_a = make_progression([
+        "Cm7",
+        "F7",
+        "Bbmaj7",
+        "Ebmaj7",
+    ])
+
+    progression_b = make_progression([
+        "Dm7",
+        "G7",
+        "Ab7",       # Extra chord
+        "Cmaj7",
+        "Fmaj7",
+    ])
+
+    matrices = build_transition_alignment_matrices(
+        progression_a, progression_b,
+    )
+
+    result = trace_transition_alignment(
+        progression_a, progression_b, matrices,
+    )
+
+    alignment = result["alignment"]
+
+    assert sum(
+        item["type"] == "match"
+        for item in alignment
+    ) == 4
+
+    assert sum(
+        item["type"] == "skip_b"
+        for item in alignment
+    ) == 1
+
+    assert [item["type"] for item in alignment] == [
+        "match",
+        "match",
+        "skip_b",
+        "match",
+        "match",
+    ]
+
+def test_normalised_score_for_perfect_alignment():
+    progression = make_progression(["Cm7", "F7", "Bbmaj7"])
+
+    score = normalise_transition_alignment_score(
+        3.0, progression, progression,
+    )
+
+    assert score == 1.0
+
+
+def test_normalised_score_penalises_extra_chords():
+    progression_a = make_progression(["Cm7", "F7"])
+    progression_b = make_progression(["Dm7", "G7", "Ab7"])
+
+    score = normalise_transition_alignment_score(
+        1.6, progression_a, progression_b,
+    )
+
+    assert abs(score - (1.6 / 3)) < 1e-9
+
+
+def test_normalised_score_never_goes_below_zero():
+    progression_a = make_progression(["Cm7"])
+    progression_b = make_progression(["F#maj7"])
+
+    score = normalise_transition_alignment_score(
+        -0.4, progression_a, progression_b,
+    )
+
+    assert score == 0.0
