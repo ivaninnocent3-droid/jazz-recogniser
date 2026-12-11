@@ -5,6 +5,7 @@ from jazz_recogniser.harmony.chord import parse_chord_symbol
 from jazz_recogniser.harmony.roman_numerals import (
     build_roman_numeral,
     build_scale_pitch_classes,
+    chord_is_diatonic,
     interpret_chord_in_key,
     interpret_chord_in_minor_key,
 )
@@ -186,3 +187,38 @@ def test_chord_with_no_valid_interpretation_in_a_minor():
     interpretations = interpret_chord_in_minor_key(chord, "A")
 
     assert interpretations == ()
+
+
+# --------------------------------------------------
+# Altered chord compatibility
+# --------------------------------------------------
+
+@pytest.mark.parametrize(
+    "symbol",
+    [
+        "C7b9",
+        "C7#11",
+        "C7b13",
+    ],
+)
+def test_altered_dominant_is_not_diatonic_in_f_major(symbol):
+    chord = parse_chord_symbol(symbol)
+
+    # C7 without alterations is diatonic in F major.
+    scale = build_scale_pitch_classes(
+        "F",
+        (0, 2, 4, 5, 7, 9, 11),
+    )
+
+    assert not chord_is_diatonic(chord, scale)
+
+
+def test_unaltered_dominant_is_diatonic_in_f_major():
+    chord = parse_chord_symbol("C7")
+
+    scale = build_scale_pitch_classes(
+        "F",
+        (0, 2, 4, 5, 7, 9, 11),
+    )
+
+    assert chord_is_diatonic(chord, scale)

@@ -1,5 +1,5 @@
 from jazz_recogniser.harmony.pitch import note_to_pitch_class
-from jazz_recogniser.harmony.chord import Chord
+from jazz_recogniser.harmony.chord import Chord, chord_to_pitch_classes
 from dataclasses import dataclass
 
 @dataclass(frozen=True)
@@ -210,24 +210,16 @@ def interpret_chord_in_scale(
 
     return degree, numeral
 
+
 def chord_is_diatonic(
     chord: Chord,
     scale_pitch_classes: tuple[int, ...],
 ) -> bool:
     """Check whether every note in a chord belongs to a scale."""
-    from jazz_recogniser.harmony.chord_qualities import CHORD_INTERVALS
-
-    chord_intervals = CHORD_INTERVALS.get(chord.quality)
-
-    if chord_intervals is None:
-        return False
-
-    chord_pitch_classes = {
-        (chord.root_pitch_class + interval) % 12
-        for interval in chord_intervals
-    }
+    chord_pitch_classes = set(chord_to_pitch_classes(chord))
 
     return chord_pitch_classes.issubset(set(scale_pitch_classes))
+
 
 ROMAN_NUMERALS = {
     1: "I",
