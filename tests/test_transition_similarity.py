@@ -85,3 +85,27 @@ def test_negative_weights_are_rejected():
         pass
     else:
         raise AssertionError("Expected ValueError")
+
+def test_print_transition_weighting_experiment():
+    transition_a = (make_chord("Cm7"), make_chord("F7"))
+    transition_b = (make_chord("Dm7"), make_chord("A7"))
+
+    for chord_weight, root_weight in [
+        (1.0, 0.0),
+        (0.75, 0.25),
+        (0.5, 0.5),
+        (0.25, 0.75),
+        (0.0, 1.0),
+    ]:
+        score = transition_similarity(
+            transition_a,
+            transition_b,
+            chord_weight=chord_weight,
+            root_weight=root_weight,
+        )
+
+        print(
+            f"Chord weight: {chord_weight:.2f}, "
+            f"Root weight: {root_weight:.2f}, "
+            f"Score: {score:.3f}"
+        )
