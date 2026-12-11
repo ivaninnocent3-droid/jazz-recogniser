@@ -81,3 +81,41 @@ def parse_chord_symbol(symbol: str) -> Chord:
         quality=quality,
         alterations=tuple(alterations),
     )
+
+
+ALTERATION_INTERVALS = {
+    "b5": 6,
+    "#5": 8,
+    "b9": 13,
+    "#9": 15,
+    "#11": 18,
+    "b13": 20,
+}
+
+
+def chord_to_pitch_classes(chord: Chord) -> tuple[int, ...]:
+    intervals = list(CHORD_INTERVALS[chord.quality])
+
+    for alteration in chord.alterations:
+        if alteration not in ALTERATION_INTERVALS:
+            raise ValueError(f"Unsupported alteration: {alteration}")
+
+        interval = ALTERATION_INTERVALS[alteration]
+
+        # Altered fifths replace the perfect fifth.
+        if alteration in ("b5", "#5"):
+            fifth_index = intervals.index(7)
+            intervals[fifth_index] = interval
+        else:
+            intervals.append(interval)
+
+    # Convert intervals into pitch classes, avoiding duplicate notes.
+    pitch_classes = []
+
+    for interval in intervals:
+        pitch_class = (chord.root_pitch_class + interval) % 12
+
+        if pitch_class not in pitch_classes:
+            pitch_classes.append(pitch_class)
+
+    return tuple(pitch_classes)
