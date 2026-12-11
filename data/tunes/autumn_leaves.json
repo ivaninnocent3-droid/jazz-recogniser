@@ -1,0 +1,85 @@
+
+{
+  "tune_id": "autumn_leaves",
+  "title": "Autumn Leaves",
+  "composer": "Joseph Kosma",
+  "charts": [
+    {
+      "chart_id": "autumn_leaves_g_minor",
+      "title": "G minor - iReal Pro chart",
+      "key": "G minor",
+      "time_signature": [4, 4],
+      "sections": [
+        {
+          "section_id": "A1",
+          "label": "A",
+          "bars": [
+            {"bar_number": 1, "chords": [{"beat": 1, "duration": 4, "symbol": "Cm7"}]},
+            {"bar_number": 2, "chords": [{"beat": 1, "duration": 4, "symbol": "F7"}]},
+            {"bar_number": 3, "chords": [{"beat": 1, "duration": 4, "symbol": "Bbmaj7"}]},
+            {"bar_number": 4, "chords": [{"beat": 1, "duration": 4, "symbol": "Ebmaj7"}]},
+            {"bar_number": 5, "chords": [{"beat": 1, "duration": 4, "symbol": "Am7b5"}]},
+            {"bar_number": 6, "chords": [{"beat": 1, "duration": 4, "symbol": "D7b13"}]},
+            {"bar_number": 7, "chords": [{"beat": 1, "duration": 4, "symbol": "Gm6"}]},
+            {"bar_number": 8, "chords": [{"beat": 1, "duration": 4, "symbol": "Gm6"}]}
+          ]
+        },
+        {
+          "section_id": "A2",
+          "label": "A",
+          "bars": [
+            {"bar_number": 9, "chords": [{"beat": 1, "duration": 4, "symbol": "Cm7"}]},
+            {"bar_number": 10, "chords": [{"beat": 1, "duration": 4, "symbol": "F7"}]},
+            {"bar_number": 11, "chords": [{"beat": 1, "duration": 4, "symbol": "Bbmaj7"}]},
+            {"bar_number": 12, "chords": [{"beat": 1, "duration": 4, "symbol": "Ebmaj7"}]},
+            {"bar_number": 13, "chords": [{"beat": 1, "duration": 4, "symbol": "Am7b5"}]},
+            {"bar_number": 14, "chords": [{"beat": 1, "duration": 4, "symbol": "D7b13"}]},
+            {"bar_number": 15, "chords": [{"beat": 1, "duration": 4, "symbol": "Gm6"}]},
+            {"bar_number": 16, "chords": [{"beat": 1, "duration": 4, "symbol": "Gm6"}]}
+          ]
+        },
+        {
+          "section_id": "B",
+          "label": "B",
+          "bars": [
+            {"bar_number": 17, "chords": [{"beat": 1, "duration": 4, "symbol": "Am7b5"}]},
+            {"bar_number": 18, "chords": [{"beat": 1, "duration": 4, "symbol": "D7b13"}]},
+            {"bar_number": 19, "chords": [{"beat": 1, "duration": 4, "symbol": "Gm6"}]},
+            {"bar_number": 20, "chords": [{"beat": 1, "duration": 4, "symbol": "Gm6"}]},
+            {"bar_number": 21, "chords": [{"beat": 1, "duration": 4, "symbol": "Cm7"}]},
+            {"bar_number": 22, "chords": [{"beat": 1, "duration": 4, "symbol": "F7"}]},
+            {"bar_number": 23, "chords": [{"beat": 1, "duration": 4, "symbol": "Bbmaj7"}]},
+            {"bar_number": 24, "chords": [{"beat": 1, "duration": 4, "symbol": "Ebmaj7"}]}
+          ]
+        },
+        {
+          "section_id": "C",
+          "label": "C",
+          "bars": [
+            {"bar_number": 25, "chords": [{"beat": 1, "duration": 4, "symbol": "Am7b5"}]},
+            {"bar_number": 26, "chords": [{"beat": 1, "duration": 4, "symbol": "D7b13"}]},
+            {"bar_number": 27, "chords": [
+              {"beat": 1, "duration": 2, "symbol": "Gm7"},
+              {"beat": 3, "duration": 2, "symbol": "Gb7"}
+            ]},
+            {"bar_number": 28, "chords": [
+              {"beat": 1, "duration": 2, "symbol": "Fm7"},
+              {"beat": 3, "duration": 2, "symbol": "E7"}
+            ]},
+            {"bar_number": 29, "chords": [{"beat": 1, "duration": 4, "symbol": "Am7b5"}]},
+            {"bar_number": 30, "chords": [{"beat": 1, "duration": 4, "symbol": "D7b13"}]},
+            {"bar_number": 31, "chords": [{"beat": 1, "duration": 4, "symbol": "Gm6"}]},
+            {"bar_number": 32, "chords": [{"beat": 1, "duration": 4, "symbol": "Gm6"}]}
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "ireal_pro",
+          "reference": "Jazz 1460 playlist, via Jazz Changes",
+          "notes": "Community chart. Chord changes and voicings should be verified against recordings."
+        }
+      ]
+    }
+  ]
+}
