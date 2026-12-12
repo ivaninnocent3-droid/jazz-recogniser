@@ -475,6 +475,35 @@ def score_harmony_events(
         else None
     )
 
+
+def score_tonal_region(
+    events: tuple[HarmonicEvent, ...],
+    candidate_keys: tuple[CandidateKey, ...],
+) -> tuple[KeyHypothesis, ...]:
+    """Rank candidate keys by their compatibility with a tonal region."""
+
+    hypotheses = []
+
+    for candidate_key in candidate_keys:
+        score = score_harmony_events(events, candidate_key)
+
+        if score is not None:
+            hypotheses.append(
+                KeyHypothesis(
+                    key=candidate_key,
+                    score=score,
+                )
+            )
+
+    return tuple(
+        sorted(
+            hypotheses,
+            key=lambda hypothesis: hypothesis.score,
+            reverse=True,
+        )
+    )
+
+
 def score_preceding_harmony(
     events: tuple[HarmonicEvent, ...],
     surrounding_key: CandidateKey,

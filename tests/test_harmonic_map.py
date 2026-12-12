@@ -4,6 +4,8 @@ from jazz_recogniser.harmony.harmonic_map import analyse_harmonic_events
 from jazz_recogniser.harmony.key_analysis import CandidateKey
 from jazz_recogniser.harmony.progression import extract_chord_progression
 from jazz_recogniser.harmony.harmonic_map import detect_tonicisations
+from jazz_recogniser.harmony.harmonic_map import score_tonal_region
+
 
 import pytest
 
@@ -612,3 +614,60 @@ def test_tonicisation_compares_following_harmony_with_surrounding_key():
     assert tonicisation.following_surrounding_key_compatibility < 1.0
 
     assert tonicisation.contrast > 0
+
+
+def test_score_tonal_region_ranks_candidate_keys():
+    chart = {
+        "chart_id": "region_scoring_test",
+        "sections": [
+            {
+                "section_id": "A",
+                "bars": [
+                    {
+                        "bar_number": 1,
+                        "chords": [
+                            {"beat": 1, "duration": 4, "symbol": "Cmaj7"},
+                        ],
+                    },
+                    {
+                        "bar_number": 2,
+                        "chords": [
+                            {"beat": 1, "duration": 4, "symbol": "Dm7"},
+                        ],
+                    },
+                    {
+                        "bar_number": 3,
+                        "chords": [
+                            {"beat": 1, "duration": 4, "symbol": "G7"},
+                        ],
+                    },
+                ],
+            },
+        ],
+    }
+
+    progression = extract_chord_progression(chart)
+    events = progression_to_harmonic_events(progression)
+
+    hypotheses = score_tonal_region(
+        events,
+        (
+            CandidateKey("G", "major"),
+            CandidateKey("C", "major"),
+            CandidateKey("D", "major"),
+        ),
+    )
+
+    assert len(hypotheses) == 3
+    assert hypotheses[0].key == CandidateKey("C", "major")
+    assert hypotheses[0].score > hypotheses[1].score
+    assert hypotheses[1].score > hypotheses[2].score
+
+
+def test_score_tonal_region_handles_empty_events():
+    hypotheses = score_tonal_region(
+        (),
+        (CandidateKey("C", "major"),),
+    )
+
+    assert hypotheses == ()
