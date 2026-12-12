@@ -12,7 +12,7 @@ from jazz_recogniser.database.ireal_import import (
     ImportedTune,
 )
 from types import SimpleNamespace
-
+from pyRealParser import Tune
 
 # ---------------------------------------------------------------------
 # Chord notation tests
@@ -146,6 +146,34 @@ def test_two_bar_repeat_is_retained():
     repeat_bar = sections[0].bars[-1]
 
     assert repeat_bar.repeat_symbol == "two_bar_repeat"
+
+
+def test_expanded_two_bar_repeat_repeats_previous_two_measures():
+
+    measures = [
+        "C^7",
+        "D-7",
+        "r",
+        "G7",
+    ]
+
+    expanded_by_parser = Tune._fill_single_double_repeats(
+        measures.copy()
+    )
+
+    tune = SimpleNamespace(
+        measures_as_strings=expanded_by_parser
+    )
+
+    expanded = extract_expanded_measures(tune)
+
+    assert expanded == [
+        ["C^7"],
+        ["D-7"],
+        ["C^7"],
+        ["D-7"],
+    ]
+
 
 
 # ---------------------------------------------------------------------
