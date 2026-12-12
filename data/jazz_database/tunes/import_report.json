@@ -12,7 +12,7 @@
       "bars": 36,
       "chords": 39,
       "explicit_chords": 39,
-      "expanded_chord_events": 35,
+      "expanded_chord_events": 41,
       "warnings": [
         "The chart contains U markers whose meaning is unresolved"
       ]
@@ -24,7 +24,7 @@
       "bars": 36,
       "chords": 36,
       "explicit_chords": 36,
-      "expanded_chord_events": 35,
+      "expanded_chord_events": 38,
       "warnings": [
         "The chart contains U markers whose meaning is unresolved"
       ]
@@ -36,7 +36,7 @@
       "bars": 26,
       "chords": 38,
       "explicit_chords": 38,
-      "expanded_chord_events": 32,
+      "expanded_chord_events": 54,
       "warnings": []
     },
     {
@@ -46,7 +46,7 @@
       "bars": 12,
       "chords": 16,
       "explicit_chords": 16,
-      "expanded_chord_events": 12,
+      "expanded_chord_events": 16,
       "warnings": []
     },
     {
@@ -56,7 +56,7 @@
       "bars": 12,
       "chords": 16,
       "explicit_chords": 16,
-      "expanded_chord_events": 12,
+      "expanded_chord_events": 16,
       "warnings": []
     },
     {
@@ -66,7 +66,7 @@
       "bars": 12,
       "chords": 20,
       "explicit_chords": 20,
-      "expanded_chord_events": 12,
+      "expanded_chord_events": 20,
       "warnings": []
     },
     {
@@ -76,7 +76,7 @@
       "bars": 33,
       "chords": 19,
       "explicit_chords": 19,
-      "expanded_chord_events": 48,
+      "expanded_chord_events": 49,
       "warnings": []
     },
     {
@@ -106,7 +106,7 @@
       "bars": 26,
       "chords": 37,
       "explicit_chords": 37,
-      "expanded_chord_events": 32,
+      "expanded_chord_events": 48,
       "warnings": []
     },
     {
@@ -116,7 +116,7 @@
       "bars": 32,
       "chords": 33,
       "explicit_chords": 33,
-      "expanded_chord_events": 32,
+      "expanded_chord_events": 36,
       "warnings": []
     },
     {
@@ -126,7 +126,7 @@
       "bars": 32,
       "chords": 32,
       "explicit_chords": 32,
-      "expanded_chord_events": 32,
+      "expanded_chord_events": 37,
       "warnings": []
     },
     {
@@ -136,7 +136,7 @@
       "bars": 16,
       "chords": 26,
       "explicit_chords": 26,
-      "expanded_chord_events": 15,
+      "expanded_chord_events": 25,
       "warnings": [
         "The chart contains U markers whose meaning is unresolved"
       ]
@@ -148,7 +148,7 @@
       "bars": 20,
       "chords": 19,
       "explicit_chords": 19,
-      "expanded_chord_events": 32,
+      "expanded_chord_events": 34,
       "warnings": []
     },
     {
@@ -158,7 +158,7 @@
       "bars": 26,
       "chords": 35,
       "explicit_chords": 35,
-      "expanded_chord_events": 32,
+      "expanded_chord_events": 41,
       "warnings": []
     },
     {
@@ -188,7 +188,7 @@
       "bars": 38,
       "chords": 27,
       "explicit_chords": 27,
-      "expanded_chord_events": 47,
+      "expanded_chord_events": 50,
       "warnings": [
         "The chart contains U markers whose meaning is unresolved"
       ]
@@ -200,7 +200,7 @@
       "bars": 32,
       "chords": 51,
       "explicit_chords": 51,
-      "expanded_chord_events": 32,
+      "expanded_chord_events": 51,
       "warnings": []
     },
     {
@@ -210,7 +210,7 @@
       "bars": 32,
       "chords": 32,
       "explicit_chords": 32,
-      "expanded_chord_events": 31,
+      "expanded_chord_events": 36,
       "warnings": [
         "The chart contains U markers whose meaning is unresolved"
       ]
@@ -222,7 +222,7 @@
       "bars": 37,
       "chords": 44,
       "explicit_chords": 44,
-      "expanded_chord_events": 71,
+      "expanded_chord_events": 94,
       "warnings": []
     },
     {
@@ -252,7 +252,7 @@
       "bars": 26,
       "chords": 41,
       "explicit_chords": 41,
-      "expanded_chord_events": 37,
+      "expanded_chord_events": 62,
       "warnings": []
     },
     {
@@ -282,7 +282,7 @@
       "bars": 40,
       "chords": 33,
       "explicit_chords": 33,
-      "expanded_chord_events": 70,
+      "expanded_chord_events": 72,
       "warnings": [
         "The chart contains U markers whose meaning is unresolved"
       ]
@@ -294,7 +294,7 @@
       "bars": 26,
       "chords": 38,
       "explicit_chords": 38,
-      "expanded_chord_events": 32,
+      "expanded_chord_events": 54,
       "warnings": []
     },
     {
@@ -304,7 +304,7 @@
       "bars": 32,
       "chords": 35,
       "explicit_chords": 35,
-      "expanded_chord_events": 32,
+      "expanded_chord_events": 40,
       "warnings": []
     },
     {
@@ -326,7 +326,7 @@
       "bars": 32,
       "chords": 29,
       "explicit_chords": 29,
-      "expanded_chord_events": 32,
+      "expanded_chord_events": 35,
       "warnings": []
     },
     {
@@ -346,7 +346,7 @@
       "bars": 16,
       "chords": 15,
       "explicit_chords": 15,
-      "expanded_chord_events": 16,
+      "expanded_chord_events": 20,
       "warnings": []
     },
     {
@@ -356,7 +356,7 @@
       "bars": 24,
       "chords": 36,
       "explicit_chords": 36,
-      "expanded_chord_events": 26,
+      "expanded_chord_events": 44,
       "warnings": []
     },
     {
@@ -366,7 +366,7 @@
       "bars": 26,
       "chords": 31,
       "explicit_chords": 31,
-      "expanded_chord_events": 31,
+      "expanded_chord_events": 41,
       "warnings": [
         "The chart contains U markers whose meaning is unresolved"
       ]
@@ -378,7 +378,7 @@
       "bars": 14,
       "chords": 21,
       "explicit_chords": 21,
-      "expanded_chord_events": 13,
+      "expanded_chord_events": 22,
       "warnings": [
         "The chart contains U markers whose meaning is unresolved"
       ]
@@ -390,7 +390,7 @@
       "bars": 33,
       "chords": 42,
       "explicit_chords": 42,
-      "expanded_chord_events": 40,
+      "expanded_chord_events": 55,
       "warnings": []
     },
     {
@@ -400,7 +400,7 @@
       "bars": 12,
       "chords": 12,
       "explicit_chords": 12,
-      "expanded_chord_events": 12,
+      "expanded_chord_events": 14,
       "warnings": []
     },
     {
@@ -410,7 +410,7 @@
       "bars": 52,
       "chords": 47,
       "explicit_chords": 47,
-      "expanded_chord_events": 64,
+      "expanded_chord_events": 67,
       "warnings": []
     },
     {
@@ -430,7 +430,7 @@
       "bars": 26,
       "chords": 22,
       "explicit_chords": 22,
-      "expanded_chord_events": 32,
+      "expanded_chord_events": 36,
       "warnings": []
     },
     {
@@ -450,7 +450,7 @@
       "bars": 26,
       "chords": 38,
       "explicit_chords": 38,
-      "expanded_chord_events": 32,
+      "expanded_chord_events": 54,
       "warnings": []
     },
     {
@@ -460,7 +460,7 @@
       "bars": 32,
       "chords": 32,
       "explicit_chords": 32,
-      "expanded_chord_events": 32,
+      "expanded_chord_events": 37,
       "warnings": []
     },
     {
@@ -470,7 +470,7 @@
       "bars": 32,
       "chords": 35,
       "explicit_chords": 35,
-      "expanded_chord_events": 32,
+      "expanded_chord_events": 36,
       "warnings": []
     },
     {
@@ -490,7 +490,7 @@
       "bars": 26,
       "chords": 26,
       "explicit_chords": 26,
-      "expanded_chord_events": 32,
+      "expanded_chord_events": 34,
       "warnings": []
     },
     {
@@ -510,7 +510,7 @@
       "bars": 32,
       "chords": 41,
       "explicit_chords": 41,
-      "expanded_chord_events": 56,
+      "expanded_chord_events": 67,
       "warnings": []
     },
     {
@@ -520,7 +520,7 @@
       "bars": 26,
       "chords": 37,
       "explicit_chords": 37,
-      "expanded_chord_events": 32,
+      "expanded_chord_events": 45,
       "warnings": []
     },
     {
@@ -530,7 +530,7 @@
       "bars": 30,
       "chords": 17,
       "explicit_chords": 17,
-      "expanded_chord_events": 44,
+      "expanded_chord_events": 48,
       "warnings": []
     },
     {
@@ -540,7 +540,7 @@
       "bars": 16,
       "chords": 32,
       "explicit_chords": 32,
-      "expanded_chord_events": 16,
+      "expanded_chord_events": 32,
       "warnings": []
     },
     {
@@ -550,7 +550,7 @@
       "bars": 40,
       "chords": 36,
       "explicit_chords": 36,
-      "expanded_chord_events": 80,
+      "expanded_chord_events": 88,
       "warnings": []
     },
     {
@@ -560,7 +560,7 @@
       "bars": 26,
       "chords": 38,
       "explicit_chords": 38,
-      "expanded_chord_events": 32,
+      "expanded_chord_events": 54,
       "warnings": []
     },
     {

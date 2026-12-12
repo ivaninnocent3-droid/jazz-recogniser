@@ -231,6 +231,18 @@ ROOT_PATTERN = re.compile(
     r"^([A-Ga-g][#b]?)(.*)$"
 )
 
+# Finds consecutive iReal chord symbols in measures where
+# pyRealParser has removed the spaces between them.
+#
+# Examples:
+#   D-7G7       -> D-7, G7
+#   C#-7F#7     -> C#-7, F#7
+#   Gh7C7b9     -> Gh7, C7b9
+#   B-7/A       -> B-7/A
+CONCATENATED_CHORD_PATTERN = re.compile(
+    r"(?<!/)([A-G][#b]?[^A-G/]*(?:/[A-G][#b]?)?)"
+)
+
 CHORD_SUFFIX_STARTS = (
     "-", "^", "h", "o", "+", "m", "maj",
     "dim", "aug", "sus", "6", "7", "9",
@@ -509,7 +521,45 @@ def parse_chart_string(chart_string: str):
 # Repeat-expanded representation
 # ---------------------------------------------------------------------
 
+def _split_concatenated_chord_token(token: str) -> list[str]:
+    """
+    Split multiple chord symbols that have been concatenated
+    without spaces.
+
+    Preserve a token unchanged if it is already a valid chord,
+    or if it cannot be safely split.
+    """
+
+    # First check whether the entire token is already a valid chord.
+    inspected = inspect_chord_symbol(token)
+
+    if inspected.parse_status == "supported":
+        return [token]
+
+    # Attempt to identify multiple consecutive chord symbols.
+    candidates = CONCATENATED_CHORD_PATTERN.findall(token)
+
+    # Only accept the split if every character belongs to a
+    # recognised chord candidate.
+    if (
+        len(candidates) > 1
+        and "".join(candidates) == token
+    ):
+        return candidates
+
+    # Retain unsupported or ambiguous symbols rather than
+    # silently discarding them.
+    return [token]
+
+
 def extract_expanded_measures(tune: Tune):
+    """
+    Extract expanded measures while preserving individual
+    chord boundaries.
+
+    pyRealParser can concatenate multiple chords within a measure,
+    so each token is checked for possible chord boundaries.
+    """
 
     expanded = []
 
@@ -517,11 +567,18 @@ def extract_expanded_measures(tune: Tune):
 
         symbols, _ = extract_chord_symbols(measure)
 
-        expanded.append([
-            symbol
-            for symbol in symbols
-            if symbol.lower() not in {"n", "nn"}
-        ])
+        expanded_symbols = []
+
+        for symbol in symbols:
+
+            if symbol.lower() in {"n", "nn"}:
+                continue
+
+            expanded_symbols.extend(
+                _split_concatenated_chord_token(symbol)
+            )
+
+        expanded.append(expanded_symbols)
 
     return expanded
 

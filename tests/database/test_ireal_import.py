@@ -5,11 +5,13 @@ from jazz_recogniser.database.ireal_import import (
     extract_prefix_markers,
     inspect_chord_symbol,
     extract_chord_symbols,
+    extract_expanded_measures,
     normalise_ireal_chord_symbol,
     parse_chart_string,
     save_imported_tune,
     ImportedTune,
 )
+from types import SimpleNamespace
 
 
 # ---------------------------------------------------------------------
@@ -232,3 +234,98 @@ def test_slash_chord_is_extracted_as_one_symbol():
     sections, _, _ = parse_chart_string("*AT44B-7/A|C^7")
 
     assert sections[0].bars[0].chords[0].symbol == "B-7/A"
+
+# ---------------------------------------------------------------------
+# Expanded measure chord separation tests
+# ---------------------------------------------------------------------
+
+def test_expanded_measure_splits_concatenated_chords():
+
+    tune = SimpleNamespace(
+        measures_as_strings=[
+            "D-7G7",
+        ]
+    )
+
+    expanded = extract_expanded_measures(tune)
+
+    assert expanded == [
+        ["D-7", "G7"]
+    ]
+
+
+def test_expanded_measure_splits_sharp_root_chords():
+
+    tune = SimpleNamespace(
+        measures_as_strings=[
+            "C#-7F#7",
+        ]
+    )
+
+    expanded = extract_expanded_measures(tune)
+
+    assert expanded == [
+        ["C#-7", "F#7"]
+    ]
+
+
+def test_expanded_measure_splits_half_diminished_and_dominant():
+
+    tune = SimpleNamespace(
+        measures_as_strings=[
+            "Gh7C7b9",
+        ]
+    )
+
+    expanded = extract_expanded_measures(tune)
+
+    assert expanded == [
+        ["Gh7", "C7b9"]
+    ]
+
+
+def test_expanded_measure_preserves_slash_chord():
+
+    tune = SimpleNamespace(
+        measures_as_strings=[
+            "B-7/A",
+        ]
+    )
+
+    expanded = extract_expanded_measures(tune)
+
+    assert expanded == [
+        ["B-7/A"]
+    ]
+
+
+def test_expanded_measure_preserves_already_separated_chords():
+
+    tune = SimpleNamespace(
+        measures_as_strings=[
+            "D-7 G7",
+            "C^7",
+        ]
+    )
+
+    expanded = extract_expanded_measures(tune)
+
+    assert expanded == [
+        ["D-7", "G7"],
+        ["C^7"],
+    ]
+
+
+def test_expanded_measure_retains_unsupported_symbol():
+
+    tune = SimpleNamespace(
+        measures_as_strings=[
+            "C7xyz",
+        ]
+    )
+
+    expanded = extract_expanded_measures(tune)
+
+    assert expanded == [
+        ["C7xyz"]
+    ]
