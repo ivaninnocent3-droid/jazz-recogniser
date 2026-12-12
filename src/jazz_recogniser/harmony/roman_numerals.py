@@ -1,5 +1,7 @@
 from jazz_recogniser.harmony.pitch import note_to_pitch_class
 from jazz_recogniser.harmony.chord import Chord, chord_to_pitch_classes
+from jazz_recogniser.harmony.chord_qualities import CHORD_INTERVALS
+from jazz_recogniser.harmony.chord import ALTERATION_INTERVALS
 from dataclasses import dataclass
 
 @dataclass(frozen=True)
@@ -9,6 +11,36 @@ class ChordInterpretation:
     scale_name: str
     interpretation_type: str
 
+CHORD_TONE_ROLES = {
+    "major": ("root", "third", "fifth"),
+    "minor": ("root", "third", "fifth"),
+    "diminished": ("root", "third", "fifth"),
+    "augmented": ("root", "third", "fifth"),
+
+    "sus2": ("root", "suspension", "fifth"),
+    "sus4": ("root", "suspension", "fifth"),
+
+    "major6": ("root", "third", "fifth", "sixth"),
+    "minor6": ("root", "third", "fifth", "sixth"),
+
+    "dominant7": ("root", "third", "fifth", "seventh"),
+    "major7": ("root", "third", "fifth", "seventh"),
+    "minor7": ("root", "third", "fifth", "seventh"),
+    "half_diminished7": ("root", "third", "fifth", "seventh"),
+    "diminished7": ("root", "third", "fifth", "seventh"),
+    "minor_major7": ("root", "third", "fifth", "seventh"),
+}
+
+CHORD_TONE_ROLE_WEIGHTS = {
+    "root": 4,
+    "third": 3,
+    "fifth": 1,
+    "seventh": 3,
+    "sixth": 2,
+    "suspension": 3,
+    "extension": 0.5,
+}
+
 MAJOR_SCALE_INTERVALS = (0, 2, 4, 5, 7, 9, 11)
 
 MINOR_SCALE_INTERVALS = {
@@ -16,6 +48,27 @@ MINOR_SCALE_INTERVALS = {
     "harmonic_minor": (0, 2, 3, 5, 7, 8, 11),
     "melodic_minor": (0, 2, 3, 5, 7, 9, 11),
 }
+
+def get_chord_tone_weights(chord: Chord) -> list[float]:
+    """Return the importance weight of each chord interval."""
+
+    roles = CHORD_TONE_ROLES[chord.quality]
+
+    weights = [
+        CHORD_TONE_ROLE_WEIGHTS[role]
+        for role in roles
+    ]
+
+    for alteration in chord.alterations:
+        if alteration in ("b5", "#5"):
+            # An altered fifth replaces the original fifth.
+            # Its importance remains unchanged.
+            continue
+
+        # Other alterations are additional chord tones.
+        weights.append(CHORD_TONE_ROLE_WEIGHTS["extension"])
+
+    return weights
 
 def build_scale_pitch_classes(
     tonic: str,
@@ -219,6 +272,34 @@ def chord_is_diatonic(
     chord_pitch_classes = set(chord_to_pitch_classes(chord))
 
     return chord_pitch_classes.issubset(set(scale_pitch_classes))
+
+def chord_scale_compatibility(
+    chord: Chord,
+    scale_pitch_classes: tuple[int, ...],
+) -> float:
+    """Return a weighted score for how well a chord fits a scale."""
+
+    intervals = list(CHORD_INTERVALS[chord.quality])
+    weights = get_chord_tone_weights(chord)
+
+    # Alterations to the fifth replace the existing fifth.
+    for alteration in chord.alterations:
+        if alteration in ("b5", "#5"):
+            fifth_index = 2
+            intervals[fifth_index] = ALTERATION_INTERVALS[alteration]
+        else:
+            intervals.append(ALTERATION_INTERVALS[alteration])
+
+    total_weight = sum(weights)
+    compatible_weight = 0
+
+    for interval, weight in zip(intervals, weights):
+        pitch_class = (chord.root_pitch_class + interval) % 12
+
+        if pitch_class in scale_pitch_classes:
+            compatible_weight += weight
+
+    return compatible_weight / total_weight
 
 
 ROMAN_NUMERALS = {

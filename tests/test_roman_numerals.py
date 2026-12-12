@@ -2,6 +2,7 @@
 import pytest
 
 from jazz_recogniser.harmony.chord import parse_chord_symbol
+from jazz_recogniser.harmony.roman_numerals import chord_scale_compatibility
 from jazz_recogniser.harmony.roman_numerals import (
     build_roman_numeral,
     build_scale_pitch_classes,
@@ -29,6 +30,23 @@ from jazz_recogniser.harmony.roman_numerals import (
 )
 def test_build_roman_numeral(degree, quality, expected):
     assert build_roman_numeral(degree, quality) == expected
+
+
+@pytest.mark.parametrize(
+    "symbol, expected_score",
+    [
+        ("C7", 1.0),
+        ("C7b9", 11 / 11.5),
+        ("C7#11", 11 / 11.5),
+        ("C7b13", 11 / 11.5),
+        ("C7b5", 10 / 11),
+    ],
+)
+def test_chord_scale_compatibility_in_f_major(symbol, expected_score):
+    chord = parse_chord_symbol(symbol)
+    f_major = build_scale_pitch_classes("F", (0, 2, 4, 5, 7, 9, 11))
+
+    assert chord_scale_compatibility(chord, f_major) == pytest.approx(expected_score)
 
 
 def test_unknown_chord_quality_returns_none():
