@@ -1,0 +1,614 @@
+from dataclasses import FrozenInstanceError
+from jazz_recogniser.harmony.harmonic_map import progression_to_harmonic_events, score_preceding_harmony
+from jazz_recogniser.harmony.harmonic_map import analyse_harmonic_events
+from jazz_recogniser.harmony.key_analysis import CandidateKey
+from jazz_recogniser.harmony.progression import extract_chord_progression
+from jazz_recogniser.harmony.harmonic_map import detect_tonicisations
+
+import pytest
+
+from jazz_recogniser.harmony.chord import Chord
+from jazz_recogniser.harmony.harmonic_map import (
+    HarmonicEvent,
+    HarmonicMap,
+    KeyCompatibility,
+    KeyHypothesis,
+    Modulation,
+    Tonicisation,
+    TonalRegion,
+)
+from jazz_recogniser.harmony.key_analysis import CandidateKey
+from jazz_recogniser.harmony.harmonic_map import analyse_dominant_resolutions
+from jazz_recogniser.harmony.harmonic_map import analyse_dominant_aftermath
+
+
+def test_harmonic_map_can_be_created():
+    harmonic_map = HarmonicMap(chart_id="test_chart", events=())
+
+    assert harmonic_map.chart_id == "test_chart"
+    assert harmonic_map.events == ()
+    assert harmonic_map.tonicisations == ()
+    assert harmonic_map.tonal_regions == ()
+    assert harmonic_map.modulations == ()
+
+
+def test_key_hypothesis_can_store_score_and_confidence():
+    key = CandidateKey(tonic="C", mode="major")
+    hypothesis = KeyHypothesis(key=key, score=0.85, confidence=0.9)
+
+    assert hypothesis.key == key
+    assert hypothesis.score == 0.85
+    assert hypothesis.confidence == 0.9
+
+
+def test_key_compatibility_stores_chord_fit():
+    key = CandidateKey(tonic="G", mode="major")
+    compatibility = KeyCompatibility(key=key, compatibility=0.75)
+
+    assert compatibility.key == key
+    assert compatibility.compatibility == 0.75
+
+
+def test_harmonic_event_has_empty_analysis_defaults():
+    chord = Chord(
+        root="C",
+        root_pitch_class=0,
+        quality="major",
+        alterations=(),
+    )
+
+    event = HarmonicEvent(
+        event_index=0,
+        section_id="A",
+        bar_number=1,
+        beat=1.0,
+        duration=4.0,
+        symbol="C",
+        chord=chord,
+    )
+
+    assert event.interpretations == ()
+    assert event.key_compatibilities == ()
+
+
+def test_tonal_region_can_contain_multiple_key_candidates():
+    c_major = CandidateKey(tonic="C", mode="major")
+    a_minor = CandidateKey(tonic="A", mode="minor")
+
+    region = TonalRegion(
+        start_event_index=0,
+        end_event_index=8,
+        candidates=(
+            KeyHypothesis(key=c_major, score=0.9),
+            KeyHypothesis(key=a_minor, score=0.85),
+        ),
+    )
+
+    assert len(region.candidates) == 2
+    assert region.candidates[0].key == c_major
+    assert region.candidates[1].key == a_minor
+
+
+def test_harmonic_map_is_immutable():
+    harmonic_map = HarmonicMap(chart_id="test_chart", events=())
+
+    with pytest.raises(FrozenInstanceError):
+        harmonic_map.chart_id = "changed"
+
+def test_progression_converts_to_harmonic_events():
+    progression = {
+        "chart_id": "test_chart",
+        "progression": [
+            {
+                "section_id": "A",
+                "bar_number": 1,
+                "beat": 1,
+                "duration": 4,
+                "symbol": "Cm7",
+                "root": "C",
+                "root_pitch_class": 0,
+                "quality": "minor7",
+                "alterations": (),
+                "pitch_classes": (0, 3, 7, 10),
+            },
+            {
+                "section_id": "A",
+                "bar_number": 2,
+                "beat": 1,
+                "duration": 4,
+                "symbol": "F7",
+                "root": "F",
+                "root_pitch_class": 5,
+                "quality": "dominant7",
+                "alterations": (),
+                "pitch_classes": (5, 9, 0, 3),
+            },
+        ],
+    }
+
+    events = progression_to_harmonic_events(progression)
+
+    assert len(events) == 2
+    assert events[0].event_index == 0
+    assert events[1].event_index == 1
+
+    assert events[0].chord == Chord(
+        root="C",
+        root_pitch_class=0,
+        quality="minor7",
+        alterations=(),
+    )
+
+    assert events[1].chord.root == "F"
+    assert events[1].symbol == "F7"
+
+
+def test_progression_conversion_preserves_timing_and_position():
+    progression = {
+        "chart_id": "test_chart",
+        "progression": [
+            {
+                "section_id": "A",
+                "bar_number": 3,
+                "beat": 1,
+                "duration": 2,
+                "symbol": "Gm7",
+                "root": "G",
+                "root_pitch_class": 7,
+                "quality": "minor7",
+                "alterations": (),
+                "pitch_classes": (7, 10, 2, 5),
+            },
+            {
+                "section_id": "A",
+                "bar_number": 3,
+                "beat": 3,
+                "duration": 2,
+                "symbol": "Gb7",
+                "root": "Gb",
+                "root_pitch_class": 6,
+                "quality": "dominant7",
+                "alterations": (),
+                "pitch_classes": (6, 10, 1, 4),
+            },
+        ],
+    }
+
+    events = progression_to_harmonic_events(progression)
+
+    assert events[0].bar_number == 3
+    assert events[0].beat == 1
+    assert events[0].duration == 2
+
+    assert events[1].bar_number == 3
+    assert events[1].beat == 3
+    assert events[1].duration == 2
+
+    assert events[0].symbol == "Gm7"
+    assert events[1].symbol == "Gb7"
+
+
+def test_progression_conversion_returns_tuple():
+    progression = {"chart_id": "empty", "progression": []}
+
+    events = progression_to_harmonic_events(progression)
+
+    assert events == ()
+    assert isinstance(events, tuple)
+
+def make_test_progression():
+    chart = {
+        "chart_id": "test_chart",
+        "sections": [
+            {
+                "section_id": "A",
+                "bars": [
+                    {
+                        "bar_number": 1,
+                        "chords": [
+                            {
+                                "beat": 1,
+                                "duration": 4,
+                                "symbol": "Dm7",
+                            }
+                        ],
+                    }
+                ],
+            }
+        ],
+    }
+
+    progression = extract_chord_progression(chart)
+    events = progression_to_harmonic_events(progression)
+
+    return progression, events
+
+def test_analyse_events_attaches_major_key_interpretations():
+    progression, events = make_test_progression()
+
+    analysed = analyse_harmonic_events(
+        progression,
+        events,
+        (CandidateKey("C", "major"),),
+    )
+
+    assert len(analysed) == 1
+
+    interpretations = analysed[0].interpretations
+
+    assert any(
+        interpretation.roman_numeral == "ii7"
+        and interpretation.tonic == "C"
+        and interpretation.interpretation_type == "diatonic"
+        for interpretation in interpretations
+    )
+
+def test_analyse_events_preserves_multiple_candidate_keys():
+    progression, events = make_test_progression()
+
+    analysed = analyse_harmonic_events(
+        progression,
+        events,
+        (
+            CandidateKey("C", "major"),
+            CandidateKey("G", "major"),
+        ),
+    )
+
+    compatibilities = analysed[0].key_compatibilities
+
+    assert len(compatibilities) == 2
+
+    assert compatibilities[0].key == CandidateKey("C", "major")
+    assert compatibilities[0].compatibility == pytest.approx(1.0)
+
+    assert compatibilities[1].key == CandidateKey("G", "major")
+    assert compatibilities[1].compatibility == pytest.approx(8 / 11)
+
+def test_analyse_events_preserves_minor_scale_interpretations():
+    chart = {
+        "chart_id": "minor_test",
+        "sections": [
+            {
+                "section_id": "A",
+                "bars": [
+                    {
+                        "bar_number": 1,
+                        "chords": [
+                            {
+                                "beat": 1,
+                                "duration": 4,
+                                "symbol": "E7",
+                            }
+                        ],
+                    }
+                ],
+            }
+        ],
+    }
+
+    progression = extract_chord_progression(chart)
+    events = progression_to_harmonic_events(progression)
+
+    analysed = analyse_harmonic_events(
+        progression,
+        events,
+        (CandidateKey("A", "minor"),),
+    )
+
+    interpretations = analysed[0].interpretations
+    scale_names = {
+        interpretation.scale_name
+        for interpretation in interpretations
+    }
+
+    assert "harmonic_minor" in scale_names
+    assert "melodic_minor" in scale_names
+    assert analysed[0].key_compatibilities[0].compatibility == pytest.approx(1.0)
+
+def test_analyse_dominant_resolutions():
+    chart = {
+        "chart_id": "resolution_test",
+        "sections": [
+            {
+                "section_id": "A",
+                "bars": [
+                    {
+                        "bar_number": 1,
+                        "chords": [
+                            {"beat": 1, "duration": 2, "symbol": "A7"},
+                            {"beat": 3, "duration": 2, "symbol": "Dm7"},
+                            {"beat": 1, "duration": 4, "symbol": "G7"},
+                        ],
+                    }
+                ],
+            }
+        ],
+    }
+
+    progression = extract_chord_progression(chart)
+
+    resolutions = analyse_dominant_resolutions(progression)
+
+    assert len(resolutions) == 1
+
+    resolution = resolutions[0]
+
+    assert resolution.from_event_index == 0
+    assert resolution.to_event_index == 1
+    assert resolution.root_motion_semitones == 5
+    assert resolution.resolution_type == "minor_tonic"
+
+def test_analyse_dominant_aftermath():
+    chart = {
+        "chart_id": "aftermath_test",
+        "sections": [
+            {
+                "section_id": "A",
+                "bars": [
+                    {
+                        "bar_number": 1,
+                        "chords": [
+                            {"beat": 1, "duration": 2, "symbol": "A7"},
+                            {"beat": 3, "duration": 2, "symbol": "Dm7"},
+                        ],
+                    },
+                    {
+                        "bar_number": 2,
+                        "chords": [
+                            {"beat": 1, "duration": 4, "symbol": "Dm7"},
+                        ],
+                    },
+                    {
+                        "bar_number": 3,
+                        "chords": [
+                            {"beat": 1, "duration": 4, "symbol": "G7"},
+                        ],
+                    },
+                ],
+            }
+        ],
+    }
+
+    progression = extract_chord_progression(chart)
+    aftermath = analyse_dominant_aftermath(progression)
+
+    assert len(aftermath) == 1
+
+    result = aftermath[0]
+
+    assert result.resolution.from_event_index == 0
+    assert result.resolution.to_event_index == 1
+    assert result.target_duration == 6
+    assert result.target_event_count == 2
+    assert result.dominant_duration == 2
+    assert result.target_to_dominant_duration_ratio == pytest.approx(3.0)
+    assert result.following_symbol == "G7"
+    assert result.outcome == "moves_elsewhere"
+
+
+def test_analyse_dominant_aftermath_handles_no_resolutions():
+    chart = {
+        "chart_id": "no_resolution_test",
+        "sections": [
+            {
+                "section_id": "A",
+                "bars": [
+                    {
+                        "bar_number": 1,
+                        "chords": [
+                            {"beat": 1, "duration": 4, "symbol": "Cmaj7"},
+                        ],
+                    },
+                ],
+            },
+        ],
+    }
+
+    progression = extract_chord_progression(chart)
+
+    assert analyse_dominant_aftermath(progression) == ()
+
+def test_detect_tonicisation():
+    chart = {
+        "chart_id": "tonicisation_test",
+        "sections": [
+            {
+                "section_id": "A",
+                "bars": [
+                    {
+                        "bar_number": 1,
+                        "chords": [
+                            {"beat": 1, "duration": 2, "symbol": "A7"},
+                            {"beat": 3, "duration": 2, "symbol": "Dm7"},
+                        ],
+                    },
+                    {
+                        "bar_number": 2,
+                        "chords": [
+                            {"beat": 1, "duration": 4, "symbol": "Dm7"},
+                        ],
+                    },
+                    {
+                        "bar_number": 3,
+                        "chords": [
+                            {"beat": 1, "duration": 4, "symbol": "G7"},
+                        ],
+                    },
+                ],
+            }
+        ],
+    }
+
+    progression = extract_chord_progression(chart)
+    events = progression_to_harmonic_events(progression)
+    aftermaths = analyse_dominant_aftermath(progression)
+
+    tonicisations = detect_tonicisations(events, aftermaths)
+
+    assert len(tonicisations) == 1
+
+    tonicisation = tonicisations[0]
+
+    assert tonicisation.target_key == CandidateKey(
+        tonic="D",
+        mode="minor",
+    )
+    assert tonicisation.dominant_event_index == 0
+    assert tonicisation.resolution_event_index == 1
+    assert "dominant_resolves_to_minor_tonic" in tonicisation.evidence
+    assert "target_chord_repeats" in tonicisation.evidence
+    assert tonicisation.following_harmony_compatibility is not None
+    assert 0 <= tonicisation.following_harmony_compatibility <= 1
+    assert tonicisation.supporting_event_indices == (3,)
+
+def test_following_harmony_compatibility_is_duration_weighted():
+    chart = {
+        "chart_id": "duration_weighting_test",
+        "sections": [
+            {
+                "section_id": "A",
+                "bars": [
+                    {
+                        "bar_number": 1,
+                        "chords": [
+                            {"beat": 1, "duration": 2, "symbol": "A7"},
+                            {"beat": 3, "duration": 2, "symbol": "Dm7"},
+                        ],
+                    },
+                    {
+                        "bar_number": 2,
+                        "chords": [
+                            {"beat": 1, "duration": 1, "symbol": "Fmaj7"},
+                            {"beat": 2, "duration": 3, "symbol": "Bm7"},
+                        ],
+                    },
+                ],
+            }
+        ],
+    }
+
+    progression = extract_chord_progression(chart)
+    events = progression_to_harmonic_events(progression)
+    aftermaths = analyse_dominant_aftermath(progression)
+
+    tonicisations = detect_tonicisations(events, aftermaths)
+
+    assert len(tonicisations) == 1
+
+    tonicisation = tonicisations[0]
+
+    assert tonicisation.supporting_event_indices == (2, 3)
+
+    # Fmaj7 scores 1.0 in D minor.
+    # Bm7 scores 10/11 in D melodic minor.
+    # Their durations are 1 and 3 beats respectively.
+    expected_score = (1 + 3 * (10 / 11)) / 4
+
+    assert tonicisation.following_harmony_compatibility == pytest.approx(
+        expected_score
+    )
+
+def test_score_preceding_harmony_against_surrounding_key():
+    chart = {
+        "chart_id": "surrounding_key_test",
+        "sections": [
+            {
+                "section_id": "A",
+                "bars": [
+                    {
+                        "bar_number": 1,
+                        "chords": [
+                            {"beat": 1, "duration": 2, "symbol": "Fmaj7"},
+                            {"beat": 3, "duration": 2, "symbol": "Cmaj7"},
+                        ],
+                    },
+                    {
+                        "bar_number": 2,
+                        "chords": [
+                            {"beat": 1, "duration": 4, "symbol": "A7"},
+                        ],
+                    },
+                ],
+            }
+        ],
+    }
+
+    progression = extract_chord_progression(chart)
+    events = progression_to_harmonic_events(progression)
+
+    c_major_score, indices = score_preceding_harmony(
+        events,
+        CandidateKey(tonic="C", mode="major"),
+        before_index=2,
+    )
+
+    f_major_score, _ = score_preceding_harmony(
+        events,
+        CandidateKey(tonic="F", mode="major"),
+        before_index=2,
+    )
+
+    assert indices == (0, 1)
+    assert c_major_score == pytest.approx(1.0)
+    assert f_major_score < c_major_score
+
+def test_tonicisation_compares_following_harmony_with_surrounding_key():
+    chart = {
+        "chart_id": "tonicisation_contrast_test",
+        "sections": [
+            {
+                "section_id": "A",
+                "bars": [
+                    {
+                        "bar_number": 1,
+                        "chords": [
+                            {"beat": 1, "duration": 2, "symbol": "Cmaj7"},
+                            {"beat": 3, "duration": 2, "symbol": "G7"},
+                        ],
+                    },
+                    {
+                        "bar_number": 2,
+                        "chords": [
+                            {"beat": 1, "duration": 2, "symbol": "A7"},
+                            {"beat": 3, "duration": 2, "symbol": "Dm7"},
+                        ],
+                    },
+                    {
+                        "bar_number": 3,
+                        "chords": [
+                            {"beat": 1, "duration": 2, "symbol": "Gm7"},
+                            {"beat": 3, "duration": 2, "symbol": "Bbmaj7"},
+                        ],
+                    },
+                ],
+            }
+        ],
+    }
+
+    progression = extract_chord_progression(chart)
+    events = progression_to_harmonic_events(progression)
+    aftermaths = analyse_dominant_aftermath(progression)
+
+    tonicisations = detect_tonicisations(
+        events,
+        aftermaths,
+        surrounding_key=CandidateKey(tonic="C", mode="major"),
+    )
+
+    assert len(tonicisations) == 1
+
+    tonicisation = tonicisations[0]
+
+    assert tonicisation.surrounding_key == CandidateKey(
+        tonic="C",
+        mode="major",
+    )
+
+    assert tonicisation.preceding_harmony_compatibility == pytest.approx(1.0)
+
+    assert tonicisation.following_harmony_compatibility == pytest.approx(1.0)
+
+    assert tonicisation.following_surrounding_key_compatibility < 1.0
+
+    assert tonicisation.contrast > 0

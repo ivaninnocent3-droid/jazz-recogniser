@@ -1,0 +1,510 @@
+
+from dataclasses import dataclass
+
+from jazz_recogniser.harmony.chord import Chord
+from jazz_recogniser.harmony.roman_numerals import ChordInterpretation
+from jazz_recogniser.harmony.harmonic_context import (
+    analyse_resolution_aftermath as calculate_resolution_aftermath,
+    detect_dominant_resolutions,
+)
+from jazz_recogniser.harmony.key_analysis import (
+    CandidateKey,
+    MAJOR_SCALE_INTERVALS,
+    MINOR_SCALE_INTERVALS,
+    score_progression_against_keys,
+)
+from jazz_recogniser.harmony.roman_numerals import (
+    build_scale_pitch_classes,
+    chord_scale_compatibility,
+)
+
+
+@dataclass(frozen=True)
+class KeyHypothesis:
+    """Represent a possible key and the evidence supporting it."""
+
+    key: CandidateKey
+    score: float
+    confidence: float | None = None
+
+@dataclass(frozen=True)
+class DominantResolution:
+    """Represent a dominant chord resolving to the following chord."""
+
+    from_event_index: int
+    to_event_index: int
+    root_motion_semitones: int
+    resolution_type: str
+
+
+@dataclass(frozen=True)
+class KeyCompatibility:
+    """Represent how well an individual chord fits a candidate key."""
+
+    key: CandidateKey
+    compatibility: float
+
+
+@dataclass(frozen=True)
+class HarmonicEvent:
+    """Represent an individual chord event in a progression."""
+
+    event_index: int
+    section_id: str
+    bar_number: int
+    beat: float
+    duration: float
+    symbol: str
+    chord: Chord
+    interpretations: tuple[ChordInterpretation, ...] = ()
+    key_compatibilities: tuple[KeyCompatibility, ...] = ()
+
+
+@dataclass(frozen=True)
+class Tonicisation:
+    """Represent a temporary emphasis on another tonal centre."""
+
+    target_key: CandidateKey
+    dominant_event_index: int
+    resolution_event_index: int
+    evidence: tuple[str, ...] = ()
+    confidence: float | None = None
+    following_harmony_compatibility: float | None = None
+    supporting_event_indices: tuple[int, ...] = ()
+    surrounding_key: CandidateKey | None = None
+    preceding_harmony_compatibility: float | None = None
+    contrast: float | None = None
+    following_surrounding_key_compatibility: float | None = None
+
+
+@dataclass(frozen=True)
+class TonalRegion:
+    """Represent a persistent tonal context across part of a progression.
+
+    The start index is inclusive and the end index is exclusive.
+    """
+
+    start_event_index: int
+    end_event_index: int
+    candidates: tuple[KeyHypothesis, ...]
+
+
+@dataclass(frozen=True)
+class Modulation:
+    """Represent a transition between two tonal regions."""
+
+    from_region_index: int
+    to_region_index: int
+    evidence: tuple[str, ...] = ()
+    confidence: float | None = None
+
+
+@dataclass(frozen=True)
+class HarmonicMap:
+    """Represent the complete harmonic analysis of a progression."""
+
+    chart_id: str
+    events: tuple[HarmonicEvent, ...]
+    tonicisations: tuple[Tonicisation, ...] = ()
+    tonal_regions: tuple[TonalRegion, ...] = ()
+    modulations: tuple[Modulation, ...] = ()
+    dominant_resolutions: tuple[DominantResolution, ...] = ()
+    resolution_aftermath: tuple[ResolutionAftermath, ...] = ()
+
+@dataclass(frozen=True)
+class ResolutionAftermath:
+    """Represent the harmonic context following a dominant resolution."""
+
+    resolution: DominantResolution
+    target_duration: float
+    target_event_count: int
+    following_symbol: str | None
+    dominant_duration: float
+    target_to_dominant_duration_ratio: float | None
+    outcome: str
+
+def progression_to_harmonic_events(
+    progression: dict,
+) -> tuple[HarmonicEvent, ...]:
+    """Convert an extracted chord progression into harmonic events."""
+    events = []
+
+    for event_index, chord_data in enumerate(progression["progression"]):
+        chord = Chord(
+            root=chord_data["root"],
+            root_pitch_class=chord_data["root_pitch_class"],
+            quality=chord_data["quality"],
+            alterations=chord_data["alterations"],
+        )
+
+        event = HarmonicEvent(
+            event_index=event_index,
+            section_id=chord_data["section_id"],
+            bar_number=chord_data["bar_number"],
+            beat=chord_data["beat"],
+            duration=chord_data["duration"],
+            symbol=chord_data["symbol"],
+            chord=chord,
+        )
+
+        events.append(event)
+
+    return tuple(events)
+
+def analyse_harmonic_events(
+    progression: dict,
+    events: tuple[HarmonicEvent, ...],
+    candidate_keys: tuple[CandidateKey, ...],
+) -> tuple[HarmonicEvent, ...]:
+    """Attach key interpretations and compatibility to each harmonic event."""
+
+    key_results = score_progression_against_keys(
+        progression,
+        candidate_keys,
+    )
+
+    analysed_events = []
+
+    for event_index, event in enumerate(events):
+        interpretations = []
+        compatibilities = []
+
+        for result in key_results:
+            chord_result = result["chords"][event_index]
+
+            interpretations.extend(
+                ChordInterpretation(
+                    tonic=result["tonic"],
+                    roman_numeral=interpretation["roman_numeral"],
+                    scale_name=interpretation["scale_name"],
+                    interpretation_type=interpretation["interpretation_type"],
+                )
+                for interpretation in chord_result["interpretations"]
+            )
+
+            compatibilities.append(
+                KeyCompatibility(
+                    key=CandidateKey(
+                        tonic=result["tonic"],
+                        mode=result["mode"],
+                    ),
+                    compatibility=chord_result["compatibility"],
+                )
+            )
+
+        analysed_events.append(
+            HarmonicEvent(
+                event_index=event.event_index,
+                section_id=event.section_id,
+                bar_number=event.bar_number,
+                beat=event.beat,
+                duration=event.duration,
+                symbol=event.symbol,
+                chord=event.chord,
+                interpretations=tuple(interpretations),
+                key_compatibilities=tuple(compatibilities),
+            )
+        )
+
+    return tuple(analysed_events)
+
+def analyse_dominant_resolutions(
+    progression: dict,
+) -> tuple[DominantResolution, ...]:
+    """Detect dominant resolutions and convert them into harmonic-map objects."""
+
+    resolutions = detect_dominant_resolutions(progression)
+
+    return tuple(
+        DominantResolution(
+            from_event_index=resolution["from_event_index"],
+            to_event_index=resolution["to_event_index"],
+            root_motion_semitones=resolution["root_motion_semitones"],
+            resolution_type=resolution["resolution_type"],
+        )
+        for resolution in resolutions
+    )
+
+def analyse_dominant_aftermath(
+    progression: dict,
+) -> tuple[ResolutionAftermath, ...]:
+    """Analyse the context following detected dominant resolutions."""
+
+    raw_resolutions = detect_dominant_resolutions(progression)
+
+    if not raw_resolutions:
+        return ()
+
+    aftermath_results = calculate_resolution_aftermath(
+        progression,
+        raw_resolutions,
+    )
+
+    results = []
+
+    for aftermath in aftermath_results:
+        raw_resolution = aftermath["resolution"]
+
+        resolution = DominantResolution(
+            from_event_index=raw_resolution["from_event_index"],
+            to_event_index=raw_resolution["to_event_index"],
+            root_motion_semitones=raw_resolution["root_motion_semitones"],
+            resolution_type=raw_resolution["resolution_type"],
+        )
+
+        following_chord = aftermath["following_chord"]
+
+        results.append(
+            ResolutionAftermath(
+                resolution=resolution,
+                target_duration=aftermath["target_duration"],
+                target_event_count=aftermath["target_event_count"],
+                following_symbol=(
+                    following_chord["symbol"]
+                    if following_chord is not None
+                    else None
+                ),
+                dominant_duration=aftermath["dominant_duration"],
+                target_to_dominant_duration_ratio=aftermath[
+                    "target_to_dominant_duration_ratio"
+                ],
+                outcome=aftermath["outcome"],
+            )
+        )
+
+    return tuple(results)
+
+def detect_tonicisations(
+    events: tuple[HarmonicEvent, ...],
+    aftermaths: tuple[ResolutionAftermath, ...],
+    surrounding_key: CandidateKey | None = None,
+) -> tuple[Tonicisation, ...]:
+    """Identify candidate tonicisations from dominant resolutions."""
+
+    tonicisations = []
+
+    for aftermath in aftermaths:
+        resolution = aftermath.resolution
+
+        if resolution.resolution_type == "major_tonic":
+            mode = "major"
+        elif resolution.resolution_type == "minor_tonic":
+            mode = "minor"
+        else:
+            continue
+
+        target_event = events[resolution.to_event_index]
+
+        last_target_index = resolution.to_event_index
+
+        while (
+            last_target_index + 1 < len(events)
+            and events[last_target_index + 1].symbol == target_event.symbol
+        ):
+            last_target_index += 1
+
+        following_compatibility, supporting_indices = (
+            score_following_harmony(
+                events,
+                CandidateKey(
+                    tonic=target_event.chord.root,
+                    mode=mode,
+                ),
+                last_target_index + 1,
+            )
+        )
+
+        preceding_compatibility = None
+        following_surrounding_compatibility = None
+        contrast = None
+
+        if surrounding_key is not None:
+            preceding_compatibility, _ = score_preceding_harmony(
+                events,
+                surrounding_key,
+                resolution.from_event_index,
+            )
+
+            supporting_events = tuple(
+                events[index] for index in supporting_indices
+            )
+
+            following_surrounding_compatibility = (
+                score_harmony_events(
+                    supporting_events,
+                    surrounding_key,
+                )
+            )
+
+            if (
+                following_compatibility is not None
+                and following_surrounding_compatibility is not None
+            ):
+                contrast = (
+                    following_compatibility
+                    - following_surrounding_compatibility
+                )
+
+        evidence = [
+            f"dominant_resolves_to_{mode}_tonic",
+        ]
+
+        if aftermath.target_event_count > 1:
+            evidence.append("target_chord_repeats")
+
+        evidence.append(
+            f"target_duration_{aftermath.target_duration}_beats"
+        )
+
+        if aftermath.following_symbol is not None:
+            evidence.append(
+                f"followed_by_{aftermath.following_symbol}"
+            )
+
+        tonicisations.append(
+            Tonicisation(
+                target_key=CandidateKey(
+                    tonic=target_event.chord.root,
+                    mode=mode,
+                ),
+                dominant_event_index=resolution.from_event_index,
+                resolution_event_index=resolution.to_event_index,
+                following_harmony_compatibility=following_compatibility,
+                supporting_event_indices=supporting_indices,
+                evidence=tuple(evidence),
+                surrounding_key=surrounding_key,
+                preceding_harmony_compatibility=preceding_compatibility,
+                contrast=contrast,
+                following_surrounding_key_compatibility=(
+                    following_surrounding_compatibility
+                ),
+            )
+        )
+
+    return tuple(tonicisations)
+
+def score_following_harmony(
+    events: tuple[HarmonicEvent, ...],
+    target_key: CandidateKey,
+    start_index: int,
+    max_events: int = 2,
+) -> tuple[float | None, tuple[int, ...]]:
+    """Score subsequent chords against a candidate tonicisation key."""
+
+    following_events = []
+
+    for event in events[start_index:]:
+        if following_events and (
+            event.section_id != following_events[0].section_id
+        ):
+            break
+
+        following_events.append(event)
+
+        if len(following_events) >= max_events:
+            break
+
+    if not following_events:
+        return None, ()
+
+    if target_key.mode == "major":
+        scale_intervals = (MAJOR_SCALE_INTERVALS,)
+    else:
+        scale_intervals = tuple(MINOR_SCALE_INTERVALS.values())
+
+    scale_pitch_classes = tuple(
+        build_scale_pitch_classes(target_key.tonic, intervals)
+        for intervals in scale_intervals
+    )
+
+    weighted_score = 0.0
+    total_duration = 0.0
+
+    for event in following_events:
+        compatibility = max(
+            chord_scale_compatibility(event.chord, scale)
+            for scale in scale_pitch_classes
+        )
+
+        weighted_score += compatibility * event.duration
+        total_duration += event.duration
+
+    score = score_harmony_events(
+        tuple(following_events),
+        target_key,
+    )
+
+    return score, tuple(
+        event.event_index for event in following_events
+    )
+
+def score_harmony_events(
+    events: tuple[HarmonicEvent, ...],
+    candidate_key: CandidateKey,
+) -> float | None:
+    """Calculate duration-weighted compatibility with a candidate key."""
+
+    if not events:
+        return None
+
+    if candidate_key.mode == "major":
+        scales = (MAJOR_SCALE_INTERVALS,)
+    else:
+        scales = tuple(MINOR_SCALE_INTERVALS.values())
+
+    scale_pitch_classes = tuple(
+        build_scale_pitch_classes(candidate_key.tonic, intervals)
+        for intervals in scales
+    )
+
+    weighted_score = 0.0
+    total_duration = 0.0
+
+    for event in events:
+        compatibility = max(
+            chord_scale_compatibility(event.chord, scale)
+            for scale in scale_pitch_classes
+        )
+
+        weighted_score += compatibility * event.duration
+        total_duration += event.duration
+
+    return (
+        weighted_score / total_duration
+        if total_duration > 0
+        else None
+    )
+
+def score_preceding_harmony(
+    events: tuple[HarmonicEvent, ...],
+    surrounding_key: CandidateKey,
+    before_index: int,
+    max_events: int = 2,
+) -> tuple[float | None, tuple[int, ...]]:
+    """Score the chords preceding an event against the surrounding key."""
+
+    if before_index <= 0:
+        return None, ()
+
+    reference_section = events[before_index].section_id
+    preceding_events = []
+
+    for event in reversed(events[:before_index]):
+        if event.section_id != reference_section:
+            break
+
+        preceding_events.append(event)
+
+        if len(preceding_events) >= max_events:
+            break
+
+    preceding_events.reverse()
+
+    score = score_harmony_events(
+        tuple(preceding_events),
+        surrounding_key,
+    )
+
+    return score, tuple(
+        event.event_index for event in preceding_events
+    )
