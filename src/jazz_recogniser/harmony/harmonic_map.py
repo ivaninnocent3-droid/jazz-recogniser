@@ -141,6 +141,17 @@ class Modulation:
     evidence: tuple[str, ...] = ()
     confidence: float | None = None
 
+@dataclass(frozen=True)
+class ModulationAssessment:
+    """Represent the evidence and outcome for a possible modulation."""
+
+    from_region_index: int
+    to_region_index: int
+    previous_key: CandidateKey
+    next_key: CandidateKey
+    status: str
+    evidence: tuple[str, ...] = ()
+
 
 @dataclass(frozen=True)
 class HarmonicMap:
@@ -153,6 +164,7 @@ class HarmonicMap:
     modulations: tuple[Modulation, ...] = ()
     dominant_resolutions: tuple[DominantResolution, ...] = ()
     resolution_aftermath: tuple[ResolutionAftermath, ...] = ()
+    modulation_assessments: tuple[ModulationAssessment, ...] = ()
 
 @dataclass(frozen=True)
 class ResolutionAftermath:
@@ -901,6 +913,210 @@ def analyse_modulation_context(
         late_next_key_fit=late_next_fit,
     )
 
+def assess_modulation_context(
+    context: ModulationContextEvidence,
+    previous_region: TonalRegion,
+    next_region: TonalRegion,
+) -> ModulationAssessment:
+    """Decide whether the evidence supports a genuine modulation."""
+
+    compatibility = context.compatibility
+
+    previous_key = compatibility.previous_key
+    next_key = compatibility.next_key
+
+    evidence = []
+
+    if previous_key == next_key:
+        return ModulationAssessment(
+            from_region_index=0,
+            to_region_index=1,
+            previous_key=previous_key,
+            next_key=next_key,
+            status="not_modulation",
+            evidence=("leading_keys_are_identical",),
+        )
+
+    # Check whether the leading key of either region remains a
+    # plausible candidate in the other region.
+    previous_candidates = {
+        hypothesis.key
+        for hypothesis in previous_region.candidates
+    }
+
+    next_candidates = {
+        hypothesis.key
+        for hypothesis in next_region.candidates
+    }
+
+    ambiguous_candidates = (
+        next_key in previous_candidates
+        and previous_key in next_candidates
+    )
+
+    if ambiguous_candidates:
+        evidence.append("both_leading_keys_remain_plausible")
+
+    # Measure the change in relative compatibility.
+    strong_compatibility_shift = (
+        compatibility.relative_advantage_after >= 0.10
+        and compatibility.relative_advantage_change >= 0.15
+        and compatibility.previous_key_fit_change <= -0.05
+        and compatibility.next_key_fit_change >= 0.05
+    )
+
+    if compatibility.previous_key_fit_change <= -0.05:
+        evidence.append("previous_key_fit_declines")
+
+    if compatibility.next_key_fit_change >= 0.05:
+        evidence.append("next_key_fit_improves")
+
+    if compatibility.relative_advantage_change >= 0.15:
+        evidence.append("substantial_relative_key_advantage_change")
+
+    if compatibility.relative_advantage_after >= 0.10:
+        evidence.append("next_key_has_clearer_compatibility")
+
+    # Check whether the later part of the new region continues
+    # to favour the new key.
+    early_advantage = None
+    late_advantage = None
+
+    if (
+        context.early_previous_key_fit is not None
+        and context.early_next_key_fit is not None
+    ):
+        early_advantage = (
+            context.early_next_key_fit
+            - context.early_previous_key_fit
+        )
+
+    if (
+        context.late_previous_key_fit is not None
+        and context.late_next_key_fit is not None
+    ):
+        late_advantage = (
+            context.late_next_key_fit
+            - context.late_previous_key_fit
+        )
+
+    persistent_support = (
+        late_advantage is not None
+        and late_advantage >= 0.05
+        and (
+            early_advantage is None
+            or late_advantage >= early_advantage - 0.05
+        )
+    )
+
+    if persistent_support:
+        evidence.append("new_key_remains_supported_in_later_harmony")
+
+    # A dominant resolution or tonicisation towards the new tonic
+    # provides additional evidence, but is not compulsory.
+    cadential_support = (
+        bool(context.dominant_resolution_indices)
+        or bool(context.tonicisation_indices)
+    )
+
+    if context.dominant_resolution_indices:
+        evidence.append("dominant_resolution_to_new_tonic")
+
+    if context.tonicisation_indices:
+        evidence.append("tonicisation_towards_new_key")
+
+    if not cadential_support:
+        evidence.append("no_detected_cadential_support")
+
+    # Confirm only when the compatibility shift is substantial,
+    # the new key persists, and the evidence is not strongly ambiguous.
+    confirmed = (
+        strong_compatibility_shift
+        and persistent_support
+        and not ambiguous_candidates
+        and (
+            cadential_support
+            or compatibility.relative_advantage_after >= 0.25
+        )
+    )
+
+    if confirmed:
+        status = "confirmed"
+    elif (
+        strong_compatibility_shift
+        or (
+            compatibility.relative_advantage_change >= 0.10
+            and compatibility.relative_advantage_after >= 0.05
+        )
+    ):
+        status = "possible"
+    else:
+        status = "not_modulation"
+
+    return ModulationAssessment(
+        from_region_index=0,
+        to_region_index=1,
+        previous_key=previous_key,
+        next_key=next_key,
+        status=status,
+        evidence=tuple(evidence),
+    )
+
+def analyse_modulation_assessments(
+    events: tuple[HarmonicEvent, ...],
+    tonal_regions: tuple[TonalRegion, ...],
+    dominant_resolutions: tuple[DominantResolution, ...],
+    tonicisations: tuple[Tonicisation, ...],
+) -> tuple[ModulationAssessment, ...]:
+    """Assess every boundary between consecutive tonal regions."""
+
+    assessments = []
+
+    for region_index in range(len(tonal_regions) - 1):
+        previous_region = tonal_regions[region_index]
+        next_region = tonal_regions[region_index + 1]
+
+        comparison = compare_tonal_regions(
+            events,
+            previous_region,
+            next_region,
+        )
+
+        if comparison is None:
+            continue
+
+        compatibility = calculate_modulation_evidence(
+            comparison,
+        )
+
+        context = analyse_modulation_context(
+            events,
+            next_region,
+            compatibility,
+            dominant_resolutions,
+            tonicisations,
+        )
+
+        assessment = assess_modulation_context(
+            context,
+            previous_region,
+            next_region,
+        )
+
+        # Replace the local region indices with their actual positions.
+        assessment = ModulationAssessment(
+            from_region_index=region_index,
+            to_region_index=region_index + 1,
+            previous_key=assessment.previous_key,
+            next_key=assessment.next_key,
+            status=assessment.status,
+            evidence=assessment.evidence,
+        )
+
+        assessments.append(assessment)
+
+    return tuple(assessments)
+
 
 def score_preceding_harmony(
     events: tuple[HarmonicEvent, ...],
@@ -974,12 +1190,30 @@ def analyse_harmonic_map(
         resolution_aftermath,
     )
 
+    modulation_assessments = analyse_modulation_assessments(
+        analysed_events,
+        tonal_regions,
+        dominant_resolutions,
+        tonicisations,
+    )
+
+    modulations = tuple(
+        Modulation(
+            from_region_index=assessment.from_region_index,
+            to_region_index=assessment.to_region_index,
+            evidence=assessment.evidence,
+        )
+        for assessment in modulation_assessments
+        if assessment.status == "confirmed"
+    )
+
     return HarmonicMap(
         chart_id=progression["chart_id"],
         events=analysed_events,
         tonicisations=tonicisations,
         tonal_regions=tonal_regions,
-        modulations=(),
+        modulations=modulations,
         dominant_resolutions=dominant_resolutions,
         resolution_aftermath=resolution_aftermath,
+        modulation_assessments=modulation_assessments,
     )

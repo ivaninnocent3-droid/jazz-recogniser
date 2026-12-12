@@ -1,0 +1,501 @@
+{
+  "playlist_name": "Up",
+  "song_count": 55,
+  "songs": [
+    {
+      "index": 1,
+      "title": "Airegin",
+      "composer": "Rollins Sonny",
+      "style": "Up Tempo Swing",
+      "key": "F-",
+      "raw_chart": "1r34LbKcu7QyX5b4F-XyQyX-bB|QyX7F|QXy-F|QyX5b9#7C|Q|F7#94TA*[BZL7#yQKclC|QyX7^CZL7G 7D-|QyX7^bDB*[]  #-7 FX-bB||QyX7|C-7 yX7bE|QyX7-bBZ LlcKQyX7^bBZL7FQ|Ab^QyX7^7F|Qy7b9 ]QyX7F|QyX-F|Qy5Xb9#7C|QyX-FA*[|Bb-XC 7hGyX7F|yQ|BbCZL7G 7-D|QyX7b^DC*[]  lcKQyX-h7XyQX5b9#Q|Bb-7XyQ|Eb7XyQ|UAb^7XyQ|Gh7 C7b9 Z ",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 2,
+      "title": "All The Things You Are",
+      "composer": "Kern Jerome",
+      "style": "Medium Up Swing",
+      "key": "Ab",
+      "raw_chart": "1r34LbKcu77G 7-4F-7X7^bD|QyX7^bA|QXy7bE|QyX7-bB|QyXyQ|D4T[A*7^bA|XyQKcbE|QyX7bB|QyX7F-|QyX7-C[B*]  l^7XyQ7^CZL lcKQ-7 D7|QyX7D|QyX7-A[*C]  lcKQyX7^GZLG^7XyA|QyXyX7-b7XyQ|7-F[D*]QyX31b7|CQyX7^E|QyX9b7BXyQ|Bh#FZLbB|QyXyQ|AQyX7-C|QyX7^-b|DQyX7^bD|QyX7^b|Bo7X7bE|Q-7XyQ|Eb7XyQ|UAb^7XyQ|Gh7 C7b9 Z",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 3,
+      "title": "Anthropology",
+      "composer": "Parker Charlie",
+      "style": "Up Tempo Swing",
+      "key": "Bb",
+      "raw_chart": "1r34LbKcu7bEZL74Bb^7FZL7F 7-CZL7G -7DZL7F 7-CZL7G -7 Bb4T{A*QyX6bLZN1D 7-C2NZL QyXQy}X 7F 7-CZL7G 7-F7LZB7bA 7A*]  7XyQKX7FZL lcKQyX7CLZ lcKQyX7GZL lcyQKclD[B*]7bA 7 G7LZbB 7-FZL7F 7-CLZ7G 7-DZL7F 7-C7LZEb7^bB[LZC-7 F7LZBb6   Z",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 4,
+      "title": "Au Privave",
+      "composer": "Parker Charlie",
+      "style": "Up Tempo Swing",
+      "key": "F",
+      "raw_chart": "1r34LbKcu7QyX7F7XyQ|oB|QyX7bBZL7F -7C|QyX7F|QyX7bB7XyQ|F44T[|A-7 D7LZG-7XyQ|C7XyQ|F7 D7LZG-7 C7 Z",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 5,
+      "title": "Billie's Bounce",
+      "composer": "Parker Charlie",
+      "style": "Medium Up Swing",
+      "key": "F",
+      "raw_chart": "1r34LbKcu7QyX7F7XyQ|oB|QyX7bBZL7F -7C|QyX7F|QyX7bB7XyQ|F44T[|A-7 D7LZG-7XyQ|C7XyQ|F7 D7LZG-7 C7 Z",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 6,
+      "title": "Blues For Alice",
+      "composer": "Parker Charlie",
+      "style": "Medium Up Swing",
+      "key": "F",
+      "raw_chart": "1r34LbKcu7B|QyX^7XyQ7F 7-CZL)7bD(7 G7-DZL9b7A 7hE|LZBb7F44T[GZL7-b7LZA|QyX7C|QyX7-GZ7LbD 7-bAZL7D 7-A-7 DE 7-b-7 C7 Z ",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 7,
+      "title": "Bolivia",
+      "composer": "Walton Cedar",
+      "style": "Up Tempo Swing",
+      "key": "D",
+      "raw_chart": "1r34LbKcu7s7bB(LZxLZE44T[A*Y})^E( ZxLxZLxZLxZLxZLxb^7  7G{i*X7-B|A13Xyb7#F|QyX7^G|Qy9Xb31bA|QyX7^D|Q13XyQZL)suyX7^F7#11X7-G|QyX7h#G|QyAX/7-B|QyX7-B|Qy C7LZ^C|QyLxZLx9XyQ|xZLxZLxZL7G{B*Q]yX9#7A|QyX7^bBLZxLZb7B|QZx (E^)}",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 8,
+      "title": "Caravan",
+      "composer": "Ellington Duke",
+      "style": "Latin",
+      "key": "F-",
+      "raw_chart": "1r34LbKcu7 x ZL4C7b9 lcKQyX9b7CZL  xZL x ZL lcKQyXLZ x 4T{A* >eni9XyQKL x ZL lcKQyX-ZFL x ZL x ZL lcZ x<Fb7CZLEZL x[F7Xy ZL lcKQyX7bBZ Lx ZL x ZL lcKQx LZ B*Y} niF lKcl LD<QyX7GZL lcKQXy6bAZL x ZL x Z.C. aQyX7be>|Db7   Z",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 9,
+      "title": "Cherokee",
+      "composer": "Noble Ray",
+      "style": "Up Tempo Swing",
+      "key": "Bb",
+      "raw_chart": "1r34LbKcu7yX7bA4Bb6XKQyX7^bE|QyX7b|BQyX7-FZL lcKQycl LZ4T{A*7-C|QLZBb6G|QyX7-C1NZL lKcQyX7CZL lcKQyX7b9Xy lcKQ[B*Y]7#5XyiF<lcKQyX6bB|QXy7F|QyX7-C2N|}Qne>  F|QyX lcKQyQ|F#|QyX7E|QyX7-BZ LlcKQyX7^B|QyX7A^7XyX7-#C .C.DXyQ|D|QyX7C|QyX7-GZ LlcKQyX7^G|QyX7C-7 <7-AZLal 2nd ending> LZF7#5   ]",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 10,
+      "title": "Confirmation",
+      "composer": "Parker Charlie",
+      "style": "Up Tempo Swing",
+      "key": "F",
+      "raw_chart": "1r34LbKcu7 7-A|4F^7XBZL7F 7-CZL7G -7DZL9b7A 7hE|Qyb7XyQ4T{A*C[B*]1G7XyFZL7C 7-G2NZL yQXQyX}QyX9b7C|Q^7XyQNZL7D-G|Qy|F7Xy|QyX7bA|QyX7-bZEL lcKQyX7^bB|QDb^7XQyX7-yX7bBlt ]*7-CZL7G 7-DZL97bA 7hE|QyX7^F[A F7LZa7C 7Q|A-7 D7LZG-7 C7LZF^7 C7 Z",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 11,
+      "title": "Donna Lee",
+      "composer": "Parker Charlie",
+      "style": "Up Tempo Swing",
+      "key": "Ab",
+      "raw_chart": "1r34LbKcu7^bA|Q4Ab^7|QyX7-bBZL lcKyQX7bB|QyX7F|QyXEb7Xy4T[A*QyX7bEb-7 7F|QyX7^bA|QyXb7G|QyX7^bDZL7bAXyQ|B|QyX7ZL lcZBb-7bB|QyX7F|QyX7^Ab[B*]QyX7bE|QyX7XyQKL lcKB|QyXQ|C7bX9b7C|QyX-F|Qy9Xb7C|QyX-F|QyX9yQ|F-yX7hGo7XyQ|C-7 F7LZBb-7 Eb7LZAb^7XyQ|Bb-7 Eb7 Z",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 12,
+      "title": "Four",
+      "composer": "Davis Miles",
+      "style": "Up Tempo Swing",
+      "key": "Eb",
+      "raw_chart": "1r34LbKcu77-bAZ4Eb^7QyX7-F|QyX7bA|yQX7-bEZL lcKQyXKcl L4T[A*^bE|Qb7XyQ|QyX7-FZL7B 7-F#|QyXG/7^bE[B*]Bb7XyD|QyX7-bEZQ|F#-QyX7^bE[A*]QyXb7B|QyX7-FZL7B 7Kcl LyXG/7QyXG/b7XyQC*]QyX7bD|QyX7b-AZL lcKQyX7-F|[Eb^7A|QyXQyX7^ B7LZbB 7-FZL7-bG 7G-|QyX7bB|QyX7-F7LZEb7-#F|Kcl  Z",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 13,
+      "title": "Giant Steps",
+      "composer": "Coltrane John",
+      "style": "Up Tempo Swing",
+      "key": "Eb",
+      "raw_chart": "1r34LbKcu77^bEZ^7 D77^GZL7D 7-A|Qy7X^bEZL7bB 7^GZL Bb7LB44T[ 7-#CZB^7X^GZL7D 7-A|QyX^7bEZL7bB 7-F|Qy7XyQ|L7#F F#7LZB^7XyQ|F-7 Bb7LZUEb^7XyQ|C#-7 F#7 Z",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 14,
+      "title": "Groovin' High",
+      "composer": "Gillespie Dizzy",
+      "style": "Up Tempo Swing",
+      "key": "Eb",
+      "raw_chart": "1r34LbKcu7|QyX7b^7XylcKQyX7^bE|QyXD7|QyX7-AZL lcKQ LZG-E44T{-F|Qy|F7Xy|QyX7-G1N|QyX7Bb|QyX7-FZL lcKQF#-7XQyX7C7XyQ|Bb7XyQ}|N2F-7XyQ|Ab-7 Db7LZEb6XyQ|F-7 Bb7 Z",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 15,
+      "title": "Have You Met Miss Jones?",
+      "composer": "Rodgers Richard",
+      "style": "Medium Swing",
+      "key": "F",
+      "raw_chart": "1r34LbKcu7-G1N|4F^7XD|QyX7-A|QyX7CQ|yX7-G|QyX7D|Qy-7XyQ4TA*{7-bA|C7XyQbBB*[]QyX7F|Qy7X-C2NZL QyXQyX}^7XyQ|QyX77-G|QZGb^7GZL7bD 7-bA|Qy7X^DZL7A 7-E|QyXb^7XyL7bD  7-GZ[*AF^-A|QyX7C|QyX7-ZGL7D 7-AZL7bB 77 D7L] 7C C7LZF6XyQ|G-7 C7 Z ",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 16,
+      "title": "Impressions",
+      "composer": "Coltrane John",
+      "style": "Up Tempo Swing",
+      "key": "D-",
+      "raw_chart": "1r34LbKcu7 x ZL4D-11 lcKQyX11-DZL  xZL x ZL lcKQyXLZ x 4T[A*  x ZD-11XL lcKQyX11-DZLx  ZL x ZL lcKQyZ x L[A*]  x ZLb-11X lcKQyX11-bEZLx  ZL x ZL lcKQyLZ x E[B*] ]*A[D-11XyQKcl LZ x LZ x LZD-11XyQKcl LZ x LZ x  Z",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 17,
+      "title": "Inner Urge",
+      "composer": "Henderson Joe",
+      "style": "Up Tempo Swing",
+      "key": "G",
+      "raw_chart": "1r34LbKcu7 ZL x4F#h7cKQyX11#7^FZL  xZL x ZL lcKQyXl LZ 4T[A*L x Zb^7#1QyX11#7^bDZL xZ L x ZL lcKQyX1Kcl LEZL x7^C|QZE^7#7^B|QyX11#7^D|yQX11#7^bD|QyX11#11XyL x ZXyQ|A^7XyQ|Bb7XyQ|G^7   Z",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 18,
+      "title": "Invitation",
+      "composer": "Kaper Bronislau",
+      "style": "Even 8ths",
+      "key": "C-",
+      "raw_chart": "1r34LbKcu7lcKQy4C-7XQyX7F|QyX7-CZLx  ZL x ZL lcKQy|Bb7X4TA*[yX11#-7XyQyX7bA|QyX7-bEZ Lx ZL x ZLQ lcKQ|Db7bEZL E|QyX ][*B lcKQyX7-BZLtl7a#F 7#F|QyX7-#CLZB-7 lcKQZL lcltLZA-GZLtla7D 7D|QXy7-AZL lcKQyX7-7XyQKa7E 7XQyX]1XyQKa7G>adoC la .CD.<|QyX9b7DZL lcltXyQ1#7bE  lcKZB7#1-bEU|QyX9#7bB|yQX7hFZL lcKQyX1^7XyQLQ QyZ ",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 19,
+      "title": "Joy Spring",
+      "composer": "Brown Clifford",
+      "style": "Up Tempo Swing",
+      "key": "F",
+      "raw_chart": "1r34LbKcu77-GZL4F^7X-AZL7bE 7-bB|QXy7^FZL7C 7-G|Qy7 Ab74T[A*QyX7^F^7XybD 7-bA|QyX7^b[GB*] 7bD 7-bA|Q7LZGbZL7C 7^G[CE7LZB 7-A|QyX7^bGZLb7D 7-bAZL7A 7-bD7 ]* 7-B|7^bGZ-7 C77-bA|QyX7^bEZLb7B 7-F|QyX7^FZL Db7LG|QyX7-AZL-7 C7-bB|QyX7^FZL7C7 -G|QyX7^F[A*] 7 Eb7G|QyX Ab7LZG-7 C7LZF^7XyQ|G-7 C7 Z",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 20,
+      "title": "Just Friends",
+      "composer": "Klenner John",
+      "style": "Medium Swing",
+      "key": "G",
+      "raw_chart": "1r34LbKcu7QyX7-4C^7XlcKQyX7^G|QyX7|FQyX7-CZL lcKQy LZBb4TA*[AZL lyQ][*7A|QyX7-E|QyX7G^|QyX7D|QyX7-ABXyQKcX7bE|KQyX7LZD-7X7F|QyX7-CZL lKcQyX7^CA*[] 7G yQ|G^7D 7-7-EZLBb-7X7h#F|QyX7D|QyX-7AC*[]QyX7bE|Qy B7b9ZL lcXyQ|A7XyQ|A-7 D7LZUG6XyQ|D-7 G7 Z ",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 21,
+      "title": "Lazy Bird",
+      "composer": "Coltrane John",
+      "style": "Up Tempo Swing",
+      "key": "G",
+      "raw_chart": "1r34LbKcu77D 7-4A-7 7^bE|QyX7bB|Qy7X-FZL7F 7-CZL7DXyQ|A4T{A*7-B[B^7XyQcKQyX7^G2NZL QXyQyX} 7bD 7-bA|l  ]*G1NZL-bA|Q7XyQ||QyX7D|QyX7-AZ7LbE 7-bB|QyX7^AG^7XyE|QyX-A|Qy ]*A[|QyX7bB|QyX7-FLZ7F 7-CZL7D 7-AEb^7X7bD 79b7D|QLZG^A|QyX7bE|QyX117#F|QYZ  lcKQyX7-7XyQ,7D 7|QyX7^7XyQyX7bE|QyX9b7bBQ|yX7^F|QyX9b7C|Q|Ab^G|QyXDb7#11   Z",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 22,
+      "title": "Milestones (New)",
+      "composer": "Davis Miles",
+      "style": "Up Tempo Swing",
+      "key": "G-",
+      "raw_chart": "1r34LbKcu7ZLxZL4G-7LL7-G[A*Y] xZLxLZxZLxZLxZLxZLxZZxLZx4T[A*ZLxZLZxLZxLxZLxZLxZLxZLxLZxZLxZL-A[B*Y] ZxLZxLxZLxxLZxLZxLZxLZx ]Y*A[G-7LZxLZxLZxLZxLZxLZxLZx Z",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 23,
+      "title": "Minority",
+      "composer": "Gryce Gigi",
+      "style": "Up Tempo Swing",
+      "key": "F-",
+      "raw_chart": "1r34LbKcu7-C|Qy-^7XyQyX7^-F|QyX31CQ|yX9-G|QyX6-F|Q|F-6XF44T[yX9-#F13Xy31bD|QyX9-bA|QXy31bE|QyX9-bB|QXyQ|F|QyX9Q|B13XyQ|G-9XyQ|C7b13XyQZ ",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 24,
+      "title": "Moment's Notice",
+      "composer": "Coltrane John",
+      "style": "Up Tempo Swing",
+      "key": "Eb",
+      "raw_chart": "1r34LbKcu7-bEZL-7 A7DZL7bD 7-bA|Qy7X^bEZL7bB 7-FZL-7 G7E44T{A|QyXLZDb^L7bE 7-bBZL7B -7CZL7G 7-D|QyX7ZAb^77bA 7-G2N|b7LZN 7-F|QyX6bGZL7Db 7-bAZL7C 7-G1Bb7 }D 7-bB/7-FZF-7 B/7-G|QyXbB/7-|FQyXbB/6bEZL7bBbXyQ|L7C 7bXyQ|Eb6/Bb F-7/BbLZG-7/Bb F-7/BbLZEb6 nLZ n  Z",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 25,
+      "title": "Mr. P.C.",
+      "composer": "Coltrane John",
+      "style": "Up Tempo Swing",
+      "key": "C-",
+      "raw_chart": "1r34LbKcu7ZL lc-7XyQ-CZL lcKQyX7-FLZ x ZL x ZL lcK7XyQKC44T[Ab7XyQ|G7b13XyQ|C-7XyQKcl  Z ",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 26,
+      "title": "Nardis",
+      "composer": "Davis Miles",
+      "style": "Medium Swing",
+      "key": "E-",
+      "raw_chart": "1r34LbKcu77^E|Q4E-7X|QyX7-A|QyX7^CQ|yX7B|QyX7^F|QyF^7Xy4T{A*G|QyX-7XyQyX7^F|QyX7-A|QXy7^F|QyX7-A[B*}Q|D-7E|QyXA|QyXC^7XyyX7B|QyX7^F|Qy7X-E[A*]QyX7^F|QQ|C^7|QyX7-7XyQ|F^7XyQ|E^7XyQ|E-7   Z",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 27,
+      "title": "Nica's Dream",
+      "composer": "Silver Horace",
+      "style": "Latin",
+      "key": "Bb-",
+      "raw_chart": "1r34LbKcu7bAZL 4Bb-^X7^-bBZL lcKQy7X^-bAZL lcKQyX7yQKcl4T{A*5#7F||Db7X9#7C|QyX7^bG|QXy7bD|QyX7-bA|Qy#5XyQQyX7-|QyX7l LZBlcKQyXsus7bA[BY*} Q lcKQyX7^-b LZFhcKQyXcKQyXXyQ|EAZL7A 7-E|QyX7b^D|QyX7bA|QyX7bb7sus5#7bB la .h7XyQyX7^bD|QyX7bA|yQX7bE|QyX5#7bB|Q<D.CFZL l5#9#7|Ch7 7bG|QyX7^-bA|QXy7^-bB[QY] 9b7FXyQ|C>adoCXyQ|F7#5XyQKcl LZUBb-^7 nLZ n  Z",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 28,
+      "title": "Oleo",
+      "composer": "Rollins Sonny",
+      "style": "Up Tempo Swing",
+      "key": "Bb",
+      "raw_chart": "1r34LbKcu7bEZL74Bb^7FZL7F 7-CZL7G -7DZL7F 7-CZL7G -7 Bb4T{A*QyX6bLZN1D 7-C2NZL QyXQy}X 7F 7-CZL7G 7-F7LZB7bA 7A*]  7XyQKX7FZL lcKQyX7CLZ lcKQyX7GZL lcyQKclD[B*]7bA 7 G7LZbB 7-FZL7F 7-CLZ7G 7-DZL7F 7-C7LZEb7^bB[LZC-7 F7LZBb6   Z",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 29,
+      "title": "On Green Dolphin Street",
+      "composer": "Kaper Bronislau",
+      "style": "Up Tempo Swing",
+      "key": "Eb",
+      "raw_chart": "1r34LbKcu7QyXbE4Eb^7QyXbE/7FZL lcKyQX7-bEZL lcKQyX|E^7/4T[A*bAZL XyQ|CX7^bE|QyXtla7b|BQyX7-F[B*]QyX7yQKcl7^bE|EZL l|Db7a7^bE[A*] 7bB 7F-|QyX7^bG|QyXtlXyQKcQyX7--F[C*QKcl C|QyX7^bE|QyXb/E7^E|QyXbE/7FZL7XyQ]yX7-bZL7C /EbLZ9b7D 7hAZLbB/7C- 7-CZL9b7G 7hDLZG-77-F 7F-7 Bb7LZEb6XyQ|F-7 Bb7 Z",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 30,
+      "title": "One Finger Snap",
+      "composer": "Hancock Herbie",
+      "style": "Up Tempo Swing",
+      "key": "Eb",
+      "raw_chart": "1r34LbKcu7x ZL 7susXlcKQyXsus7bEZLx  ZL x ZL lcKQy LZ xC44T[QyX7h7susXtla7C|QyX7hGZLx  ZL x ZL lcKQyXyQ|FbAZL |Bb7altXyQ|UEb^7XyQKcl LZDh7XyQ|G7alt   Z",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 31,
+      "title": "Out Of Nowhere",
+      "composer": "Green Johnny",
+      "style": "Medium Swing",
+      "key": "G",
+      "raw_chart": "1r34LbKcu7yX7-B4G^7XKQyX7^G|QyX7bEQ|yX7-bBZL lcKQycl LZ4T[A* lcKQ9XyQ]ZL lcKQyX7-A|QXy9b7E|QyX7-A[B*Eb7Xyb7E|QyX7^GXyQ|DbE|QyX7-bBZL lKcQyX7^G[A*]QyX77XyQ|7-AZL6-C|QLZB-7|QyX9b7E|QyX7-[AC*]QyX9b7E|QyXA-7Xy lcKQXyQ|B-7 Bbo7LZA-7 D7LZG6XyQ|A-7 D7 Z",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 32,
+      "title": "Pent Up House",
+      "composer": "Rollins Sonny",
+      "style": "Up Tempo Swing",
+      "key": "G",
+      "raw_chart": "1r34LbKcu7cKQyX-7XyQyX7D|QyX7-AZL clKQyX7^G|QyX7D|Q|G^7A44T[KQyX7-7XyQX7D|QyX7-A|QyXF7|QyX7-C|QyX7G|yQ|G^DZL lcl  Z",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 33,
+      "title": "Recordame",
+      "composer": "Henderson Joe",
+      "style": "Bossa Nova",
+      "key": "A-",
+      "raw_chart": "1r34LbKcu7[] 7F-XyQKL x ZL lcKQyX-ZCL x ZL x ZL lcZC-7 A44T[7C 7-yQ|Bb7^bGZL7bD 7-bAQ|yX7^bAZL7bE 7-XyQ|GX7^bBLZF^7XyQ|E7#9   Z",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 34,
+      "title": "Rhythm-a-ning",
+      "composer": "Monk Thelonious",
+      "style": "Medium Up Swing",
+      "key": "Bb",
+      "raw_chart": "1r34LbKcu77bEZL4Bb G 7bBZL7F 7-CZLG7 bBZL7F 7-CZL7Bb7/D4TA*{CZL lZBb7/7GZL lcKQyX7DB[*} 7F 7-CZL7G FXyQKcL7oE  7-CZcl LZBZL7F 7-CZL7G BbA*[]  lcKQyX7Fb G7LKQyX7F7LZBb7 Bb7/DLZEb7 Eo7LZBb7/F G7LZC-7 F7 Z ",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 35,
+      "title": "Scrapple From The Apple",
+      "composer": "Parker Charlie",
+      "style": "Up Tempo Swing",
+      "key": "F",
+      "raw_chart": "1r34LbKcu77oB 74G-7XA/7F 7^F|QyX7CQ|yX7-G|QyX7C|QyLZBb^4T{A*[B*]Q^7 G-ZL7C 7^F2NZL QXyQyX} 7D 7-AZL7F^7XyF1NZL7-G[AKcl LcKQyX7CZL lcKQXy7GZL lcKQyX7DZl  ]*QyX7A-G 7^7XyQ|oB 7^bBZLA/7F ^7F|QyX7C|QyX7-G7LZUFC|QyX7LZA-7 D7 Z",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 36,
+      "title": "Serenity",
+      "composer": "Henderson Joe",
+      "style": "Medium Swing",
+      "key": "Eb",
+      "raw_chart": "1r34LbKcu7B 7-Fh7XyQ7-EZL11#7^bG 1#17^bA|QyX31b7G| A7LZD44T[7FZL7b^7 sZL7bD 7-bA|QyX7)hA(7-Cl|,7G,hDG7 GbEZL7bXyQ|E^7#11XyQ|F-7 Bb7#5LZUEb^7XyQ|Dh7 G7b13 Z ",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 37,
+      "title": "Seven Steps To Heaven",
+      "composer": "Feldman Victor",
+      "style": "Up Tempo Swing",
+      "key": "F",
+      "raw_chart": "1r34LbKcu7QyX314F13XX31F|QyX31bE|QXy31F|QyX31bE|QyyQ|Eb4T[i*G|QyXyQKclbA 7-DZL7A 7hELZ7bB 7^F{A*Y]  7LZG7X31F||QyX7|C7XyX7-D|QyX7^C[B*Q}yX6FZL6E 6bE|QyQ|E-QyX7- 7^F[b7LZEC 7-G|QyX7^bGZ7LbD 7-bA|QyX7^b7 ]*AB 7-FFZL6EEh7 AQyX7C|QyX7-G|QXy7GZL7bA 7-DZL7|Eb6 ZL7bB6   Z",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 38,
+      "title": "Solar",
+      "composer": "Davis Miles",
+      "style": "Medium Swing",
+      "key": "C-",
+      "raw_chart": "1r34LbKcu7bB|Qy-6XyQL lcKQyX7^F|Qy7XC|QyX7-GZL lcKZF-7XC44T[7XyQ|Eb^7XyQ|Eb-7 Ab7LZDb^7XyQ|Dh7 G7b9 Z ",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 39,
+      "title": "Song Is You, The",
+      "composer": "Kern Jerome",
+      "style": "Up Tempo Swing",
+      "key": "C",
+      "raw_chart": "1r34LbKcu77-D|Q4C^7XQyX7^C|QyX7G|QXy7-D|QyX7obE|Qy|A7Xy4T{A*yX7bB7XyQ|-F1N|QyX7G|QyX-7D|QyX7A|QyX7-E7XyQ|G|QyXE[B*] A7LZh#FZL x ZL lcKyQX6C2N|} 7G 7-D7 B7 7-E|Q9b7#DKcl Lh#AZL lcKQyX7^|EQyX7B|QyX7-#FZ7XyQ|QyX7^ lcKQ#-7XyL lcKQyX7#FZL clKQyX7#CZL lcKQZB7XyG|QyXAZL7-C^7LZBZL7^FZL7CZL7-ZGL7GZL7-DZL7obEb7LZE[A*] 7LZD-7LZG7LZC6LZA7LZD-7LZG7 Z",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 40,
+      "title": "Straight No Chaser",
+      "composer": "Monk Thelonious",
+      "style": "Medium Up Swing",
+      "key": "Bb",
+      "raw_chart": "1r34LbKcu7cKQyXb7XyQ lcKQyX7bEZL lKcQyX7bB|QyX7bE|LZBb7B44T[i noi7XyQKsivaD seliM<ZQXy7F|QyX7bBZL lc versFZL ls in the key of F>",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 41,
+      "title": "Take The A Train",
+      "composer": "Strayhorn Billy",
+      "style": "Medium Up Swing",
+      "key": "C",
+      "raw_chart": "1r34LbKcu7yX6C14C6Xy7G|QyX7-DZL lcQKyX11#7DZL lcKQXyQ|N4T{A*ZL lc G7 }^F[B*] 7C 7-G|yQX6C2NZL QyXQyX7XyQK7-D|QL lcK x LZ[A*] 9b7G 7G|QXy7-DZL lcKQyX7DC6XyQZL x ZD7#11XyQKcl LZD-7XyQ|G7XyQ|C6XyQ|D-7 G7 Z",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 42,
+      "title": "Tenor Madness",
+      "composer": "Rollins Sonny",
+      "style": "Medium Up Swing",
+      "key": "Bb",
+      "raw_chart": "1r34LbKcu7cKQyXb7XyQ lcKQyX7bEZL lKcQyX7bB|QyX7bE|LZBb7B44T[l LZC-7XyQ|F7XyQ|Bb7XyQ|F7   Z",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 43,
+      "title": "Theme, The",
+      "composer": "Davis Miles",
+      "style": "Up Tempo Swing",
+      "key": "Bb",
+      "raw_chart": "1r34LbKcu7bEZL74Bb^7FZL7F 7-CZL7G -7DZL7F 7-CZL7G -7 Bb4T{A*QyX6bLZN1D 7-C2NZL QyXQy}X 7F 7-CZL7G 7-F7LZB7bA 7A*]  7XyQKX7FZL lcKQyX7CLZ lcKQyX7GZL lcyQKclD[B*]7bA 7 G7LZbB 7-FZL7F 7-CLZ7G 7-DZL7F 7-C7LZEb7^bB[LZC-7 F7LZBb6   Z",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 44,
+      "title": "There Will Never Be Another You",
+      "composer": "Warren Harry",
+      "style": "Medium Up Swing",
+      "key": "Eb",
+      "raw_chart": "1r34LbKcu77-bBZ4Eb^7QyX7-C|QyX9b7GQ|yX7hDZL lcKQyXKcl L4T[A*X7F|Qb7XyQ|QyX7^bE|QyX117#bD|QyX7^bA[B*]C-7XyE|QyXX9b7G LZF-hDZL lcKQyX7^b[EA*]QyX7bB|QyX77XyQ|lcKQyQyX117XyQKQyX7^bA[C*]QyXb7E|QyX7-bBZL lc|Db7#-C|QybB 6bXyQ|AB 7-FZL7C 7-GZ7LbA 7^bEZL7D 7hb7LZE7^bE|7 Z",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 45,
+      "title": "This I Dig Of You",
+      "composer": "Mobley Hank",
+      "style": "Medium Up Swing",
+      "key": "Bb",
+      "raw_chart": "1r34LbKcu7yXF/74Bb^7XF/7-C|QyXF/7-|DQyXF/7-C|QyXF/yQ|D-4TA*[L9b7A/FXyQQyX7^bEB*[] 7b B7-F|QyXF/7^bB||Eh7 7-C|Q/7^bByQ|G7yX7F|QyX7-C|Qy7X#F|QyX7-#C|QyXQ][*AX7-DZ|QyXFC-7/FQyXF/7-D|QyXF/-7C|QyXF/7-D|QyX|C-7/|QyXFX7G|QFXyQ|ZL9b7A 7hE|QyX^7bEC*[] 7bB 7-FD-7Xy/7^bByQ|C-7XyQ|F7XyQ|Bb^7XyQKcl  Z ",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 46,
+      "title": "Tune Up",
+      "composer": "Davis Miles",
+      "style": "Up Tempo Swing",
+      "key": "Bb",
+      "raw_chart": "1r34LbKcu7cKQyX-7XyQyX7G|QyX7-DZL clKQyX7^D|QyX7A|Q|C^7E44T{^bB|Q-7XyQQyX7-E1N|QyX7-|GQyX7^bB|QyX7F||F7XyCZL l7XyQ|A7XyQ}|N2E-7XyQ|A7XyQ|D^7XyQKcl  Z",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 47,
+      "title": "Upper Manhattan Medical Group",
+      "composer": "Strayhorn Billy",
+      "style": "Medium Up Swing",
+      "key": "Db",
+      "raw_chart": "1r34LbKcu7^bDZL4Fh7XobD|QyX7bA|QyX-7bE|QyX9b7bB|Qy7 Db64T{A*B*]QyN1Db-QyX7-bA2NZL QyQXyX}QyX7bG|QyX7|Db7X|QyX7-bG|QyQ|C77bD|QyX7hbAZL clKQyX7^F|QyX31bb13XyX7hG[X7obDb7XyQbA|QyX7-bE|QyXb97bB|QyX7hF[A*]7XyQ|A|QyXyQ|Db6XyQ|Dbo7XyQ|Db6   Z",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 48,
+      "title": "What Is This Thing Called Love",
+      "composer": "Porter Cole",
+      "style": "Up Tempo Swing",
+      "key": "C",
+      "raw_chart": "1r34LbKcu7^C|Qy4Gh7X|QyX7hDZL lcKQXy6-F|QyX9b7C|QyG7#5X4T{A*L lcKcl  }AZL lcKQyX7^bBQ|yX7F|QyX7-C[B*b7XyQKQyX7QyX7hyQ|G7cKQyX6-F|QyX9bC7|QyX7hG[A*]QyXl LZDX7hDZ|G7#5XyQ|C^7XyQKcl  Z",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 49,
+      "title": "Without A Song",
+      "composer": "Youmans Vincent",
+      "style": "Up Tempo Swing",
+      "key": "Eb",
+      "raw_chart": "1r34LbKcu7QyX7b4Eb^77^bE|QyX7bD|Qy7X^bA|QyX7bE|QyXXyQ|E4T{A*bE1N|XyQ|DB|QyX7-FZL7C 7G-|QyX7^bE|QyX7bb7XyQ7^bA|bE|QyF-7 BQyX6bE2N|} 7bB7 -FZL7C 7-GZL7b|Ab7X|QyX6-G|QyEb7XyZL7bB 7-FZL7C -7G|QyX7^bA[B*]QEb^7X|QyX67bB 7Ah7 DC>gnidnE dr3 l a.C.D< 7-GZL9b77LZF-|QyX7 ]Y|N3Eb6XyQ|C-7XyQ|F-7XyQ|Bb7   Z",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 50,
+      "title": "Yardbird Suite",
+      "composer": "Parker Charlie",
+      "style": "Medium Up Swing",
+      "key": "C",
+      "raw_chart": "1r34LbKcu7E1N|Q4C6XyQyX7D|QyX7AZL7Bb 7CZL7bB 7-F|Q|G7Xy4T{A*X7-E[LZD-7b7B 7h#F|QyX6CN2ZL QyXQyX} 7G 9 ]*B7A 7--D|Qyh7 B77A 7hE|QyX7-D|yQX7A|QyX7-EZL9bLZD7X#F|Qy|QyX7]*A[C7D|QyX7AZL7bB C7ZL7bB 7-F|QyX6XyQ|G 7G 7C6XyQ|D-7 G7 Z",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 51,
+      "title": "Yes And No",
+      "composer": "Shorter Wayne",
+      "style": "Up Tempo Swing",
+      "key": "D",
+      "raw_chart": "1r34LbKcu7 x ZL4D7su lcKQyX7^DZL xZ L x ZL lcKQyXsLZ x 4T{A*X}  > D7LZlcKQyX7-EZL lcQKyX7^bBZL7F 7^G<Fine7-AZLX7CZL  *B[yX7-GZL lcKQyXb97DZL lcKQyX7hAQKcl QyXQy  7-A LZF-KQyX7^bEZL lcKyQX7bBZL lcKQyX7cl LZlcKQy<D.C. al Fine>LZD7   Z",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 52,
+      "title": "Mark Time",
+      "composer": "Wheeler Kenny",
+      "style": "Even 8ths",
+      "key": "F",
+      "raw_chart": "1r34LbKcu7yX#C/#^7#1#FQyX11#7^#F|QXy#C/11#7^#FQyX1^7#11F21T[1#7^A1XyQF#7^A|QyXC/11-FyQX11-F|QyXC/11-11XyQ1-F|QbA|QyQ|A^71-bAQyX11-bA|QXyE/11#7^AQyX11#1/EbXyXE/1^CQyXQAb-1C|QyXG/11#7^CQXy11#7^C|QyXbE/1^7#11yX11-7^bE|GXyQ|/11-BQyX11-B|QXy#F/11-BQyX11-BF#XyQ/11#7yX11-QEb^7bB/11#7^bEQyX1#17^bE|QyXbB/11#XyQ|DyX11#QD-11/AXyQ|D-11XyQD-11/AXyQ} =Jazz-Even 8ths=220=3",
+      "trailing_fields": ""
+    },
+    {
+      "index": 53,
+      "title": "A Night In Tunisia",
+      "composer": "Gillespie Dizzy",
+      "style": "Latin",
+      "key": "D-",
+      "raw_chart": "1r34LbKcu7hE|Qy4Eb7XQyX7bE|QyX6-D|yQX7bE|QyX6-D|Qy|D-6X4TA*{QyX7h9LZD-cKQyX7-G|QyX9bD7|QyX7hAB*[}QyXl LZGb7A 7|QyX7XyQ|FX6-D|QyX7bEA*[ ]9b7A 7hE|QyX7^yQ|Eb9b7C|lcKQyQ|Eb7[YZ Q  -DZL9b7 A7hE|QyX6-D|QyXQEh7XyX6-DyX7^-7#11XcKQyX11#7GZL lKcQyX7-DZL lcKQyl LZGbEZL Q|G-7XyQ|Gb7#9XyQKcl LZF^7XyQKcl LZEh7XyQ|A7b9XyQZ ",
+      "trailing_fields": "139=0"
+    },
+    {
+      "index": 54,
+      "title": "C.T.A.",
+      "composer": "Heath Jimmy",
+      "style": "Up Tempo Swing",
+      "key": "Bb",
+      "raw_chart": "1r34LbKcu7-CZL74Bb7 ZL7F 7bGZL7bA b7BZL7F 7bGZL7bABb6 G4T{A*]QyX6ZN1D-F 6bB2NZL QyXQXy} 7F 7-CZL7G 77LZBbL7F 7  lcK#9XyQZL lcKQyX9#7CZ LlcKQyX7GZL lcKF7XyQ7D[B* 7-CZb7 AbbBZL7F 7bGZL7b A7bBZL7F 7bGZL76 G7LB[A*]F7LZBb6 F7LZBb6   Z",
+      "trailing_fields": "0=0"
+    },
+    {
+      "index": 55,
+      "title": "Hot House",
+      "composer": "Dameron Tadd",
+      "style": "Up Tempo Swing",
+      "key": "C",
+      "raw_chart": "1r34LbKcu7C|QyX4Gh7XQyX7hDZL lcKQy7X^-F|QyX9b7C|Qy|G7b94T{A*QyX9bKcl   lcKQyX7^bB|Qy9Xb7F|QyX7-C[B*}LZAb7QyX7^ZL lcZG7b9^-F|QyX9b7C|Qy7XhG[A*]  lcKQyX7XyQKL lcKDh7XyQ|G7b9XyQ|C^7XyQKcl  Z",
+      "trailing_fields": "0=0"
+    }
+  ]
+}

@@ -1,0 +1,525 @@
+{
+  "source": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\ireal_exports\\Up.html",
+  "records_found": 55,
+  "tunes_imported": 55,
+  "decode_failures": [],
+  "export_failures": [],
+  "tunes": [
+    {
+      "title": "Airegin",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\airegin.json",
+      "sections": 4,
+      "bars": 36,
+      "chords": 39,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "All The Things You Are",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\all_the_things_you_are.json",
+      "sections": 4,
+      "bars": 36,
+      "chords": 36,
+      "warnings": [
+        "Unsupported chord symbols: Db-^7, Bo7",
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Anthropology",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\anthropology.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 38,
+      "warnings": []
+    },
+    {
+      "title": "Au Privave",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\au_privave.json",
+      "sections": 1,
+      "bars": 12,
+      "chords": 16,
+      "warnings": [
+        "Unsupported chord symbols: Bo7"
+      ]
+    },
+    {
+      "title": "Billie's Bounce",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\billie_s_bounce.json",
+      "sections": 1,
+      "bars": 12,
+      "chords": 16,
+      "warnings": [
+        "Unsupported chord symbols: Bo7"
+      ]
+    },
+    {
+      "title": "Blues For Alice",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\blues_for_alice.json",
+      "sections": 1,
+      "bars": 12,
+      "chords": 21,
+      "warnings": [
+        "Unsupported chord symbols: G7(, Db7)"
+      ]
+    },
+    {
+      "title": "Bolivia",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\bolivia.json",
+      "sections": 3,
+      "bars": 33,
+      "chords": 22,
+      "warnings": [
+        "Unsupported chord symbols: E^), Eb^7 (, Bb7sus), A13, Ab13b9, B-7/A, E^)"
+      ]
+    },
+    {
+      "title": "Caravan",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\caravan.json",
+      "sections": 2,
+      "bars": 32,
+      "chords": 14,
+      "warnings": [
+        "Unsupported chord symbols: Fine>, G7 <, D., C. al, Fine>"
+      ]
+    },
+    {
+      "title": "Cherokee",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\cherokee.json",
+      "sections": 2,
+      "bars": 36,
+      "chords": 30,
+      "warnings": [
+        "Unsupported chord symbols: Fine>, C-7 <, D., C. al 2nd ending>"
+      ]
+    },
+    {
+      "title": "Confirmation",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\confirmation.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 37,
+      "warnings": [
+        "Unsupported chord symbols: C7alt"
+      ]
+    },
+    {
+      "title": "Donna Lee",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\donna_lee.json",
+      "sections": 2,
+      "bars": 32,
+      "chords": 33,
+      "warnings": [
+        "Unsupported chord symbols: Bo7"
+      ]
+    },
+    {
+      "title": "Four",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\four.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 32,
+      "warnings": [
+        "Unsupported chord symbols: Eb^7/G, Eb^7/G, Eb^7/G"
+      ]
+    },
+    {
+      "title": "Giant Steps",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\giant_steps.json",
+      "sections": 1,
+      "bars": 16,
+      "chords": 26,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Groovin' High",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\groovin_high.json",
+      "sections": 1,
+      "bars": 20,
+      "chords": 19,
+      "warnings": []
+    },
+    {
+      "title": "Have You Met Miss Jones?",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\have_you_met_miss_jones.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 35,
+      "warnings": []
+    },
+    {
+      "title": "Impressions",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\impressions.json",
+      "sections": 3,
+      "bars": 32,
+      "chords": 8,
+      "warnings": [
+        "Unsupported chord symbols: D-11, D-11, D-11, D-11, Eb-11, Eb-11, D-11, D-11"
+      ]
+    },
+    {
+      "title": "Inner Urge",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\inner_urge.json",
+      "sections": 1,
+      "bars": 24,
+      "chords": 12,
+      "warnings": []
+    },
+    {
+      "title": "Invitation",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\invitation.json",
+      "sections": 2,
+      "bars": 38,
+      "chords": 30,
+      "warnings": [
+        "Unsupported chord symbols: F#7alt, E7alt, D7alt, D., C. al, Coda>, G7alt, Eb-^7",
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Joy Spring",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\joy_spring.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 51,
+      "warnings": []
+    },
+    {
+      "title": "Just Friends",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\just_friends.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 32,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Lazy Bird",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\lazy_bird.json",
+      "sections": 3,
+      "bars": 37,
+      "chords": 44,
+      "warnings": [
+        "Unsupported chord symbols: D7 Q"
+      ]
+    },
+    {
+      "title": "Milestones (New)",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\milestones_new.json",
+      "sections": 3,
+      "bars": 40,
+      "chords": 4,
+      "warnings": []
+    },
+    {
+      "title": "Minority",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\minority.json",
+      "sections": 1,
+      "bars": 16,
+      "chords": 16,
+      "warnings": [
+        "Unsupported chord symbols: F-^7, G-9, C13, F-^7, C-9, F13, Bb-9, Eb13, Ab-9, Db13, F#-9, B13, G-9"
+      ]
+    },
+    {
+      "title": "Moment's Notice",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\moment_s_notice.json",
+      "sections": 1,
+      "bars": 26,
+      "chords": 41,
+      "warnings": [
+        "Unsupported chord symbols: Eb6/Bb, F-7/Bb, G-7/Bb, F-7/Bb, Eb6/Bb, F-7/Bb, G-7/Bb, F-7/Bb, Eb6 n"
+      ]
+    },
+    {
+      "title": "Mr. P.C.",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\mr_p_c.json",
+      "sections": 1,
+      "bars": 12,
+      "chords": 6,
+      "warnings": []
+    },
+    {
+      "title": "Nardis",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\nardis.json",
+      "sections": 3,
+      "bars": 24,
+      "chords": 24,
+      "warnings": []
+    },
+    {
+      "title": "Nica's Dream",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\nica_s_dream.json",
+      "sections": 2,
+      "bars": 40,
+      "chords": 36,
+      "warnings": [
+        "Unsupported chord symbols: Bb-^7, Ab-^7, Bb-^7, Bb-^7, Ab7sus, Ab7sus, Db^7 <, D., C. al, Coda>, Bb-^7, Ab-^7, Bb-^7 n",
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Oleo",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\oleo.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 38,
+      "warnings": []
+    },
+    {
+      "title": "On Green Dolphin Street",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\on_green_dolphin_street.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 35,
+      "warnings": [
+        "Unsupported chord symbols: F7/Eb, E^7/Eb, Bb7alt, Db7alt, F7/Eb, E^7/Eb, F-7/Eb, C-7/Bb"
+      ]
+    },
+    {
+      "title": "One Finger Snap",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\one_finger_snap.json",
+      "sections": 1,
+      "bars": 20,
+      "chords": 10,
+      "warnings": [
+        "Unsupported chord symbols: C7sus, Eb7sus, Ab7sus, C7alt, Bb7alt, G7alt",
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Out Of Nowhere",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\out_of_nowhere.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 29,
+      "warnings": [
+        "Unsupported chord symbols: Bbo7"
+      ]
+    },
+    {
+      "title": "Pent Up House",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\pent_up_house.json",
+      "sections": 1,
+      "bars": 16,
+      "chords": 13,
+      "warnings": []
+    },
+    {
+      "title": "Recordame",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\recordame.json",
+      "sections": 1,
+      "bars": 16,
+      "chords": 15,
+      "warnings": []
+    },
+    {
+      "title": "Rhythm-a-ning",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\rhythm_a_ning.json",
+      "sections": 3,
+      "bars": 24,
+      "chords": 36,
+      "warnings": [
+        "Unsupported chord symbols: Bb7/D, Eo7, Bb7/F, Bb7/D, Eo7, Bb7/F"
+      ]
+    },
+    {
+      "title": "Scrapple From The Apple",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\scrapple_from_the_apple.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 31,
+      "warnings": [
+        "Unsupported chord symbols: F7/A, Bo7, F7/A, Bo7",
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Serenity",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\serenity.json",
+      "sections": 1,
+      "bars": 14,
+      "chords": 24,
+      "warnings": [
+        "Unsupported chord symbols: Eb^7 s, C-7(, Ah7)",
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Seven Steps To Heaven",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\seven_steps_to_heaven.json",
+      "sections": 4,
+      "bars": 33,
+      "chords": 42,
+      "warnings": [
+        "Unsupported chord symbols: F13, Eb13, F13, Eb13, F13, Eb13, F13"
+      ]
+    },
+    {
+      "title": "Solar",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\solar.json",
+      "sections": 1,
+      "bars": 12,
+      "chords": 12,
+      "warnings": []
+    },
+    {
+      "title": "Song Is You, The",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\song_is_you_the.json",
+      "sections": 3,
+      "bars": 52,
+      "chords": 47,
+      "warnings": [
+        "Unsupported chord symbols: Ebo7, Ebo7"
+      ]
+    },
+    {
+      "title": "Straight No Chaser",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\straight_no_chaser.json",
+      "sections": 1,
+      "bars": 12,
+      "chords": 10,
+      "warnings": [
+        "Unsupported chord symbols: F7 <Miles, Davis version is in the key of, F>"
+      ]
+    },
+    {
+      "title": "Take The A Train",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\take_the_a_train.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 22,
+      "warnings": []
+    },
+    {
+      "title": "Tenor Madness",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\tenor_madness.json",
+      "sections": 1,
+      "bars": 12,
+      "chords": 9,
+      "warnings": []
+    },
+    {
+      "title": "Theme, The",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\theme_the.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 38,
+      "warnings": []
+    },
+    {
+      "title": "There Will Never Be Another You",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\there_will_never_be_another_you.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 32,
+      "warnings": []
+    },
+    {
+      "title": "This I Dig Of You",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\this_i_dig_of_you.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 35,
+      "warnings": [
+        "Unsupported chord symbols: Bb^7/F, C-7/F, D-7/F, C-7/F, D-7/F, C-7/F, Bb^7/F, Bb^7/F, C-7/F, D-7/F, C-7/F, D-7/F, C-7/F, Bb^7/F"
+      ]
+    },
+    {
+      "title": "Tune Up",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\tune_up.json",
+      "sections": 1,
+      "bars": 20,
+      "chords": 17,
+      "warnings": []
+    },
+    {
+      "title": "Upper Manhattan Medical Group",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\upper_manhattan_medical_group.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 26,
+      "warnings": [
+        "Unsupported chord symbols: Dbo7, Dbo7, Dbo7"
+      ]
+    },
+    {
+      "title": "What Is This Thing Called Love",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\what_is_this_thing_called_love.json",
+      "sections": 3,
+      "bars": 24,
+      "chords": 18,
+      "warnings": []
+    },
+    {
+      "title": "Without A Song",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\without_a_song.json",
+      "sections": 2,
+      "bars": 32,
+      "chords": 44,
+      "warnings": [
+        "Unsupported chord symbols: G-7 <, D., C. al 3rd, Ending>"
+      ]
+    },
+    {
+      "title": "Yardbird Suite",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\yardbird_suite.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 37,
+      "warnings": []
+    },
+    {
+      "title": "Yes And No",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\yes_and_no.json",
+      "sections": 2,
+      "bars": 30,
+      "chords": 21,
+      "warnings": [
+        "Unsupported chord symbols: D7sus, Fine>, A-7 <, D., C. al, Fine>"
+      ]
+    },
+    {
+      "title": "Mark Time",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\mark_time.json",
+      "sections": 1,
+      "bars": 16,
+      "chords": 32,
+      "warnings": [
+        "Unsupported chord symbols: F#^7#11/C#, F#^7#11/C#, F-11, F-11/C, F-11, F-11/C, A^7#11/E, A^7#11/E, Ab-11, Ab-11/Eb, Ab-11, Ab-11/Eb, C^7#11/G, C^7#11/G, B-11, B-11/F#, B-11, B-11/F#, Eb^7#11/Bb, Eb^7#11/Bb, D-11, D-11/A, D-11, D-11/A"
+      ]
+    },
+    {
+      "title": "A Night In Tunisia",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\a_night_in_tunisia.json",
+      "sections": 3,
+      "bars": 40,
+      "chords": 36,
+      "warnings": [
+        "Unsupported chord symbols: D- Q, G-^7"
+      ]
+    },
+    {
+      "title": "C.T.A.",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\c_t_a.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 38,
+      "warnings": []
+    },
+    {
+      "title": "Hot House",
+      "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\hot_house.json",
+      "sections": 3,
+      "bars": 24,
+      "chords": 17,
+      "warnings": [
+        "Unsupported chord symbols: F-^7, F-^7"
+      ]
+    }
+  ]
+}

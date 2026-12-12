@@ -1,0 +1,348 @@
+{
+  "tune_id": "minority",
+  "title": "Minority",
+  "composer": "Gryce Gigi",
+  "style": "Up Tempo Swing",
+  "key": "F-",
+  "time_signature": [
+    4,
+    4
+  ],
+  "sections": [
+    {
+      "section_id": "Unlabelled-1",
+      "label": "Unlabelled",
+      "bars": [
+        {
+          "bar_number": 1,
+          "chords": [
+            {
+              "symbol": "F-^7",
+              "normalised_symbol": null,
+              "parse_status": "unsupported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F-^7"
+        },
+        {
+          "bar_number": 2,
+          "chords": [
+            {
+              "symbol": "F-6",
+              "normalised_symbol": "Fm6",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F-6"
+        },
+        {
+          "bar_number": 3,
+          "chords": [
+            {
+              "symbol": "G-9",
+              "normalised_symbol": null,
+              "parse_status": "unsupported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "G-9"
+        },
+        {
+          "bar_number": 4,
+          "chords": [
+            {
+              "symbol": "C13",
+              "normalised_symbol": null,
+              "parse_status": "unsupported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C13"
+        },
+        {
+          "bar_number": 5,
+          "chords": [
+            {
+              "symbol": "F-^7",
+              "normalised_symbol": null,
+              "parse_status": "unsupported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F-^7"
+        },
+        {
+          "bar_number": 6,
+          "chords": [
+            {
+              "symbol": "F-6",
+              "normalised_symbol": "Fm6",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F-6"
+        },
+        {
+          "bar_number": 7,
+          "chords": [
+            {
+              "symbol": "C-9",
+              "normalised_symbol": null,
+              "parse_status": "unsupported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C-9"
+        },
+        {
+          "bar_number": 8,
+          "chords": [
+            {
+              "symbol": "F13",
+              "normalised_symbol": null,
+              "parse_status": "unsupported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F13"
+        },
+        {
+          "bar_number": 9,
+          "chords": [
+            {
+              "symbol": "Bb-9",
+              "normalised_symbol": null,
+              "parse_status": "unsupported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb-9"
+        },
+        {
+          "bar_number": 10,
+          "chords": [
+            {
+              "symbol": "Eb13",
+              "normalised_symbol": null,
+              "parse_status": "unsupported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eb13"
+        },
+        {
+          "bar_number": 11,
+          "chords": [
+            {
+              "symbol": "Ab-9",
+              "normalised_symbol": null,
+              "parse_status": "unsupported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Ab-9"
+        },
+        {
+          "bar_number": 12,
+          "chords": [
+            {
+              "symbol": "Db13",
+              "normalised_symbol": null,
+              "parse_status": "unsupported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Db13"
+        },
+        {
+          "bar_number": 13,
+          "chords": [
+            {
+              "symbol": "F#-9",
+              "normalised_symbol": null,
+              "parse_status": "unsupported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F#-9"
+        },
+        {
+          "bar_number": 14,
+          "chords": [
+            {
+              "symbol": "B13",
+              "normalised_symbol": null,
+              "parse_status": "unsupported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "B13"
+        },
+        {
+          "bar_number": 15,
+          "chords": [
+            {
+              "symbol": "G-9",
+              "normalised_symbol": null,
+              "parse_status": "unsupported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "G-9"
+        },
+        {
+          "bar_number": 16,
+          "chords": [
+            {
+              "symbol": "C7b13",
+              "normalised_symbol": "C7b13",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C7b13"
+        }
+      ]
+    }
+  ],
+  "original_chart": "[T44F-^7 |F-6 |G-9 |C13 |F-^7 |F-6 |C-9 |F13 |Bb-9 |Eb13 |Ab-9 |Db13 |F#-9 |B13 |G-9 |C7b13",
+  "source_record": "Minority=Gryce Gigi==Up Tempo Swing=F-==1r34LbKcu7-C|Qy-^7XyQyX7^-F|QyX31CQ|yX9-G|QyX6-F|Q|F-6XF44T[yX9-#F13Xy31bD|QyX9-bA|QXy31bE|QyX9-bB|QXyQ|F|QyX9Q|B13XyQ|G-9XyQ|C7b13XyQZ ==0=0",
+  "structural_events": [
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 0
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 1
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 2
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 3
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 4
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 5
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 6
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 7
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 9
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 10
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 11
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 12
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 13
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 14
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 15
+    }
+  ],
+  "expanded_measures": [
+    [
+      "F-^7"
+    ],
+    [
+      "F-6"
+    ],
+    [
+      "G-9"
+    ],
+    [
+      "C13"
+    ],
+    [
+      "F-^7"
+    ],
+    [
+      "F-6"
+    ],
+    [
+      "C-9"
+    ],
+    [
+      "F13"
+    ],
+    [
+      "Bb-9"
+    ],
+    [
+      "Eb13"
+    ],
+    [
+      "Ab-9"
+    ],
+    [
+      "Db13"
+    ],
+    [
+      "F#-9"
+    ],
+    [
+      "B13"
+    ],
+    [
+      "G-9"
+    ],
+    [
+      "C7b13"
+    ]
+  ],
+  "warnings": [
+    "Unsupported chord symbols: F-^7, G-9, C13, F-^7, C-9, F13, Bb-9, Eb13, Ab-9, Db13, F#-9, B13, G-9"
+  ]
+}
