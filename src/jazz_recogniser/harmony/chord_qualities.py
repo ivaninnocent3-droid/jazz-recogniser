@@ -14,6 +14,7 @@ CHORD_INTERVALS = {
 
     # Seventh chords
     "dominant7": (0, 4, 7, 10),
+    "dominant7sus4": (0, 5, 7, 10),
     "major7": (0, 4, 7, 11),
     "minor7": (0, 3, 7, 10),
     "half_diminished7": (0, 3, 6, 10),

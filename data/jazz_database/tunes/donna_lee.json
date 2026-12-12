@@ -201,7 +201,7 @@
       ]
     },
     {
-      "section_id": "B-2",
+      "section_id": "B-1",
       "label": "B",
       "bars": [
         {
@@ -335,8 +335,8 @@
           "chords": [
             {
               "symbol": "Bo7",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Bdim7",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -411,6 +411,12 @@
   "original_chart": "*A[T44Ab^7 |F7 |Bb7 |x |Bb-7 |Eb7 |Ab^7 |Eb-7 Ab7|Db^7 |Gb7 |Ab^7 |F7 |Bb7 |x |Bb-7 |Eb7 ]*B[Ab^7 |F7 |Bb7 |x |Gh7 |C7b9 |F- |C7b9 |F- |C7b9 |F- |Bo7 |C-7 F7|Bb-7 Eb7|Ab^7 |Bb-7 Eb7",
   "source_record": "Donna Lee=Parker Charlie==Up Tempo Swing=Ab==1r34LbKcu7^bA|Q4Ab^7|QyX7-bBZL lcKyQX7bB|QyX7F|QyXEb7Xy4T[A*QyX7bEb-7 7F|QyX7^bA|QyXb7G|QyX7^bDZL7bAXyQ|B|QyX7ZL lcZBb-7bB|QyX7F|QyX7^Ab[B*]QyX7bE|QyX7XyQKL lcKB|QyXQ|C7bX9b7C|QyX-F|Qy9Xb7C|QyX-F|QyX9yQ|F-yX7hGo7XyQ|C-7 F7LZBb-7 Eb7LZAb^7XyQ|Bb-7 Eb7 Z==0=0",
   "structural_events": [
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
     {
       "type": "bar_delimiter",
       "symbol": "[",
@@ -494,6 +500,12 @@
     {
       "type": "bar_delimiter",
       "symbol": "]",
+      "after_bar": 16
+    },
+    {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
       "after_bar": 16
     },
     {
@@ -600,8 +612,7 @@
       "Ab^7"
     ],
     [
-      "Eb-7",
-      "Ab7"
+      "Eb-7Ab7"
     ],
     [
       "Db^7"
@@ -664,22 +675,17 @@
       "Bo7"
     ],
     [
-      "C-7",
-      "F7"
+      "C-7F7"
     ],
     [
-      "Bb-7",
-      "Eb7"
+      "Bb-7Eb7"
     ],
     [
       "Ab^7"
     ],
     [
-      "Bb-7",
-      "Eb7"
+      "Bb-7Eb7"
     ]
   ],
-  "warnings": [
-    "Unsupported chord symbols: Bo7"
-  ]
+  "warnings": []
 }

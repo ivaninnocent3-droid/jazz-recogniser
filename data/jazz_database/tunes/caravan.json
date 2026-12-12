@@ -129,20 +129,14 @@
         },
         {
           "bar_number": 16,
-          "chords": [
-            {
-              "symbol": "Fine>",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
-            }
-          ],
+          "chords": [],
           "repeat_symbol": null,
           "raw_content": "x<Fine>"
         }
       ]
     },
     {
-      "section_id": "B-2",
+      "section_id": "B-1",
       "label": "B",
       "bars": [
         {
@@ -257,24 +251,9 @@
           "bar_number": 31,
           "chords": [
             {
-              "symbol": "G7 <",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
-            },
-            {
-              "symbol": "D.",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
-            },
-            {
-              "symbol": "C. al",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
-            },
-            {
-              "symbol": "Fine>",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "symbol": "G7",
+              "normalised_symbol": "G7",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -298,6 +277,12 @@
   "original_chart": "*A{T44C7b9 |x |x |x |C7b9 |x |x |x |C7b9 |x |x |x |F- |x |x |x<Fine> }*B[F7 |x |x |x |Bb7 |x |x |x |Eb7 |x |x |x |Ab6 |x |G7 <D.C. al Fine>|Db7",
   "source_record": "Caravan=Ellington Duke==Latin=F-==1r34LbKcu7 x ZL4C7b9 lcKQyX9b7CZL  xZL x ZL lcKQyXLZ x 4T{A* >eni9XyQKL x ZL lcKQyX-ZFL x ZL x ZL lcZ x<Fb7CZLEZL x[F7Xy ZL lcKQyX7bBZ Lx ZL x ZL lcKQx LZ B*Y} niF lKcl LD<QyX7GZL lcKQXy6bAZL x ZL x Z.C. aQyX7be>|Db7   Z==0=0",
   "structural_events": [
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
     {
       "type": "bar_delimiter",
       "symbol": "{",
@@ -379,8 +364,19 @@
       "after_bar": 15
     },
     {
+      "type": "text_annotation",
+      "text": "Fine",
+      "bar_number": 16
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "}",
+      "after_bar": 16
+    },
+    {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
       "after_bar": 16
     },
     {
@@ -457,6 +453,11 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 30
+    },
+    {
+      "type": "text_annotation",
+      "text": "D.C. al Fine",
+      "bar_number": 31
     },
     {
       "type": "bar_delimiter",
@@ -610,7 +611,5 @@
       "Db7"
     ]
   ],
-  "warnings": [
-    "Unsupported chord symbols: Fine>, G7 <, D., C. al, Fine>"
-  ]
+  "warnings": []
 }

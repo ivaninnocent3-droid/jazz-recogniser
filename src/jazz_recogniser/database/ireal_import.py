@@ -13,10 +13,6 @@ from pyRealParser import Tune
 from jazz_recogniser.harmony.chord import parse_chord_symbol
 
 
-# ---------------------------------------------------------------------
-# Data structures
-# ---------------------------------------------------------------------
-
 @dataclass
 class ImportedChord:
     symbol: str
@@ -56,35 +52,32 @@ class ImportedTune:
 
 
 # ---------------------------------------------------------------------
-# HTML playlist extraction
+# HTML extraction
 # ---------------------------------------------------------------------
 
 class IRealLinkExtractor(HTMLParser):
-    """Find iReal Pro playlist links in an exported HTML file."""
 
     def __init__(self):
         super().__init__()
-        self.links: list[str] = []
+        self.links = []
 
     def handle_starttag(self, tag, attrs):
+
         if tag.lower() != "a":
             return
 
-        attributes = dict(attrs)
-        href = attributes.get("href", "")
+        href = dict(attrs).get("href", "")
 
         if href.startswith("irealb://"):
             self.links.append(href)
 
 
 def extract_ireal_link(html_path: str | Path) -> str:
-    """Return the irealb:// link from an exported playlist."""
 
     html_path = Path(html_path)
-    html = html_path.read_text(encoding="utf-8")
 
     parser = IRealLinkExtractor()
-    parser.feed(html)
+    parser.feed(html_path.read_text(encoding="utf-8"))
 
     if not parser.links:
         raise ValueError(f"No iReal Pro link found in {html_path}")
@@ -98,25 +91,13 @@ def extract_ireal_link(html_path: str | Path) -> str:
 
 
 # ---------------------------------------------------------------------
-# iReal URL decoding
+# URL decoding
 # ---------------------------------------------------------------------
 
 CHORDS_PREFIX = "1r34LbKcu7"
 
-# Recognises common iReal chord symbols, including slash chords.
-CHORD_PATTERN = re.compile(
-    r"(?<!/)([A-GNn][^A-GN/]*(?:/[A-GN][#b]?)?)"
-)
-
 
 def extract_tune_records(ireal_url: str) -> list[str]:
-    """
-    Split a playlist URL into individual tune records.
-
-    The final playlist-name field is excluded. We identify actual tune
-    records by the iReal chart-data prefix rather than assuming that
-    every segment is a song.
-    """
 
     decoded_url = urllib.parse.unquote(ireal_url)
 
@@ -125,25 +106,23 @@ def extract_tune_records(ireal_url: str) -> list[str]:
 
     payload = decoded_url[len("irealb://"):]
 
-    records = payload.split("===")
-
     return [
         record
-        for record in records
+        for record in payload.split("===")
         if CHORDS_PREFIX in record
     ]
 
 
 def decode_tune_records(records: list[str]):
-    """Decode individual records using pyRealParser."""
 
     decoded = []
     failures = []
 
     for index, record in enumerate(records, start=1):
+
         try:
-            tune = Tune(record)
-            decoded.append((record, tune))
+            decoded.append((record, Tune(record)))
+
         except Exception as error:
             failures.append({
                 "record_number": index,
@@ -155,51 +134,72 @@ def decode_tune_records(records: list[str]):
 
 
 # ---------------------------------------------------------------------
-# Chord notation conversion
+# Chord normalisation
 # ---------------------------------------------------------------------
 
 def normalise_ireal_chord_symbol(symbol: str) -> str:
-    """
-    Convert common iReal chord notation into notation supported by
-    jazz_recogniser.harmony.chord.parse_chord_symbol.
+    """Convert iReal chord notation into the project's notation."""
 
-    The original symbol is always retained separately.
-    """
+    symbol = symbol.strip()
 
-    match = re.fullmatch(r"([A-G][#b]?)(.*)", symbol.strip())
+    if symbol.count("/") > 1:
+        raise ValueError(f"Invalid slash chord: {symbol}")
+
+    bass = None
+
+    if "/" in symbol:
+        symbol, bass = symbol.rsplit("/", 1)
+
+        if not re.fullmatch(r"[A-G][#b]?", bass):
+            raise ValueError(f"Invalid slash bass: {bass}")
+
+    match = re.fullmatch(r"([A-G][#b]?)(.*)", symbol)
 
     if not match:
         raise ValueError(f"Unrecognised chord symbol: {symbol}")
 
     root, suffix = match.groups()
 
-    # iReal minor notation: C-, C-7, C-6
-    if suffix.startswith("-"):
+    if suffix.startswith("-^"):
+        suffix = "mmaj" + suffix[2:]
+
+    elif suffix.startswith("-"):
         suffix = "m" + suffix[1:]
 
-    # iReal major-seventh notation: C^7
     elif suffix.startswith("^"):
         suffix = "maj" + suffix[1:]
 
-    # iReal half-diminished notation: Ch7
-    elif suffix.startswith("h"):
+    elif suffix.startswith("h7"):
         suffix = "m7b5" + suffix[2:]
 
-    # Common diminished and augmented notation
+    elif suffix.startswith("h"):
+        suffix = "m7b5" + suffix[1:]
+
+    elif suffix.startswith("o7"):
+        suffix = "dim7" + suffix[2:]
+
     elif suffix.startswith("o"):
         suffix = "dim" + suffix[1:]
 
     elif suffix.startswith("+"):
         suffix = "aug" + suffix[1:]
 
-    return root + suffix
+    if suffix.startswith("7sus") and not suffix.startswith("7sus4"):
+        suffix = "7sus4" + suffix[4:]
+
+    result = root + suffix
+
+    if bass is not None:
+        result += "/" + bass
+
+    return result
 
 
 def inspect_chord_symbol(symbol: str) -> ImportedChord:
-    """Normalise and check a chord without discarding the original."""
 
     try:
         normalised = normalise_ireal_chord_symbol(symbol)
+
         parse_chord_symbol(normalised)
 
         return ImportedChord(
@@ -209,6 +209,7 @@ def inspect_chord_symbol(symbol: str) -> ImportedChord:
         )
 
     except ValueError:
+
         return ImportedChord(
             symbol=symbol,
             normalised_symbol=None,
@@ -217,73 +218,190 @@ def inspect_chord_symbol(symbol: str) -> ImportedChord:
 
 
 # ---------------------------------------------------------------------
-# Chart parsing
+# Tokenisation
 # ---------------------------------------------------------------------
 
-SECTION_PATTERN = re.compile(r"\*([A-Z])")
+SECTION_OR_DELIMITER_PATTERN = re.compile(
+    r"(\*[A-Z]|[|{}\[\]])"
+)
+
 TIME_SIGNATURE_PATTERN = re.compile(r"T(\d)(\d)")
 
+ROOT_PATTERN = re.compile(
+    r"^([A-Ga-g][#b]?)(.*)$"
+)
 
-def extract_prefix_markers(content: str) -> tuple[str, list[str]]:
-    """
-    Remove recognised structural markers appearing at the beginning
-    of a chart segment.
+CHORD_SUFFIX_STARTS = (
+    "-", "^", "h", "o", "+", "m", "maj",
+    "dim", "aug", "sus", "6", "7", "9",
+    "11", "13",
+)
 
-    U is deliberately recorded as unresolved. We do not assume its
-    meaning.
-    """
+
+def _looks_like_chord_token(token: str) -> bool:
+    """Reject ordinary text such as Fine>, D.C. and C. al."""
+
+    match = ROOT_PATTERN.fullmatch(token)
+
+    if not match:
+        return False
+
+    suffix = match.group(2)
+
+    return (
+        not suffix
+        or suffix.startswith(CHORD_SUFFIX_STARTS)
+    )
+
+
+def _split_chart_tokens(content: str):
+
+    annotations = re.findall(r"<([^>]*)>", content)
+
+    content = re.sub(r"<[^>]*>", " ", content)
+
+    tokens = []
+    buffer = []
+    parenthesis_depth = 0
+
+    def flush():
+
+        if buffer:
+            token = "".join(buffer).strip()
+
+            if token:
+                tokens.append(token)
+
+            buffer.clear()
+
+    for character in content:
+
+        if character == "(":
+
+            if parenthesis_depth == 0:
+                flush()
+
+            parenthesis_depth += 1
+
+        elif character == ")":
+
+            if parenthesis_depth:
+                parenthesis_depth -= 1
+
+        elif parenthesis_depth:
+            continue
+
+        elif character.isspace() or character == ",":
+            flush()
+
+        else:
+            buffer.append(character)
+
+    flush()
+
+    return tokens, annotations
+
+
+def extract_chord_symbols(content: str):
+
+    tokens, annotations = _split_chart_tokens(content)
+
+    symbols = []
+
+    for token in tokens:
+
+        if token.lower() in {"n", "nn"}:
+            symbols.append(token)
+
+        elif _looks_like_chord_token(token):
+            symbols.append(token)
+
+    return symbols, annotations
+
+
+# ---------------------------------------------------------------------
+# Structural markers
+# ---------------------------------------------------------------------
+
+def extract_prefix_markers(content: str):
 
     markers = []
-
     content = content.strip()
 
     while True:
+
         match = re.match(r"^(U|S|Q|N\d)", content)
 
         if not match:
             break
 
         marker = match.group(1)
+
         markers.append(marker)
+
         content = content[len(marker):].lstrip()
 
     return content, markers
 
 
-def parse_chart_string(
-    chart_string: str,
-) -> tuple[list[ImportedSection], list[int], list[dict]]:
-    """
-    Parse a decoded iReal chart into sections, bars and structural
-    events.
+# ---------------------------------------------------------------------
+# Chart parsing
+# ---------------------------------------------------------------------
 
-    This does not assign chord beats or durations.
+def parse_chart_string(chart_string: str):
 
-    Bar delimiters are interpreted as boundaries, while the delimiter
-    symbols themselves are preserved in structural_events.
-    """
+    sections = []
+    structural_events = []
 
-    sections: list[ImportedSection] = []
-    structural_events: list[dict] = []
+    section_counts = {}
 
-    active_label = "Unlabelled"
-    current_section: ImportedSection | None = None
+    current_section = None
 
     time_signature = [4, 4]
     bar_number = 0
 
-    # Retain delimiters so repeat and section structure is not lost.
-    parts = re.split(r"([|{}\[\]])", chart_string)
+    parts = SECTION_OR_DELIMITER_PATTERN.split(chart_string)
 
     for part in parts:
 
-        # Structural delimiters
+        if not part:
+            continue
+
+        # Every section marker starts a new section occurrence.
+        if re.fullmatch(r"\*[A-Z]", part):
+
+            label = part[1]
+
+            section_counts[label] = (
+                section_counts.get(label, 0) + 1
+            )
+
+            current_section = ImportedSection(
+                section_id=f"{label}-{section_counts[label]}",
+                label=label,
+                bars=[],
+            )
+
+            sections.append(current_section)
+
+            structural_events.append({
+                "type": "section_start",
+                "symbol": part,
+                "section_id": current_section.section_id,
+                "after_bar": bar_number,
+            })
+
+            continue
+
+        # Preserve chart delimiters.
         if part in {"|", "[", "]", "{", "}"}:
+
             structural_events.append({
                 "type": "bar_delimiter",
                 "symbol": part,
                 "after_bar": bar_number,
             })
+
             continue
 
         content = part.strip()
@@ -291,27 +409,27 @@ def parse_chart_string(
         if not content:
             continue
 
-        # Extract section labels
-        labels = SECTION_PATTERN.findall(content)
-
-        if labels:
-            active_label = labels[-1]
-            content = SECTION_PATTERN.sub("", content)
-
-        # Extract time signature
+        # Time signature.
         time_match = TIME_SIGNATURE_PATTERN.search(content)
 
         if time_match:
+
             time_signature = [
                 int(time_match.group(1)),
                 int(time_match.group(2)),
             ]
-            content = TIME_SIGNATURE_PATTERN.sub("", content)
 
-        # Extract leading structural markers
+            content = TIME_SIGNATURE_PATTERN.sub(
+                "",
+                content,
+                count=1,
+            )
+
+        # Prefix markers.
         content, markers = extract_prefix_markers(content)
 
         for marker in markers:
+
             structural_events.append({
                 "type": "unresolved_or_structural_marker",
                 "symbol": marker,
@@ -323,13 +441,17 @@ def parse_chart_string(
         if not content:
             continue
 
-        # A new section is created whenever the label changes.
-        if current_section is None or current_section.label != active_label:
-            section_id = f"{active_label}-{len(sections) + 1}"
+        if current_section is None:
+
+            section_counts["Unlabelled"] = (
+                section_counts.get("Unlabelled", 0) + 1
+            )
 
             current_section = ImportedSection(
-                section_id=section_id,
-                label=active_label,
+                section_id=(
+                    f"Unlabelled-{section_counts['Unlabelled']}"
+                ),
+                label="Unlabelled",
                 bars=[],
             )
 
@@ -337,7 +459,6 @@ def parse_chart_string(
 
         bar_number += 1
 
-        # Recognise standalone repeat symbols.
         repeat_symbol = None
 
         if content.lower() == "x":
@@ -346,24 +467,28 @@ def parse_chart_string(
         elif content.lower() == "r":
             repeat_symbol = "two_bar_repeat"
 
-        # Use pyRealParser's chord recogniser to identify chord tokens.
-        # We do not use its flattened measure output as the source of
-        # section or bar boundaries.
-        chord_symbols = [
-            symbol.strip()
-            for symbol in CHORD_PATTERN.findall(content)
-            if symbol.strip()
-        ]
+        chord_symbols, annotations = extract_chord_symbols(content)
+
+        for annotation in annotations:
+
+            structural_events.append({
+                "type": "text_annotation",
+                "text": annotation,
+                "bar_number": bar_number,
+            })
 
         chords = []
 
         for symbol in chord_symbols:
+
             if symbol.lower() in {"n", "nn"}:
+
                 structural_events.append({
                     "type": "no_chord",
                     "symbol": symbol,
                     "bar_number": bar_number,
                 })
+
                 continue
 
             chords.append(inspect_chord_symbol(symbol))
@@ -381,27 +506,22 @@ def parse_chart_string(
 
 
 # ---------------------------------------------------------------------
-# Optional repeat-expanded representation
+# Repeat-expanded representation
 # ---------------------------------------------------------------------
 
-def extract_expanded_measures(tune: Tune) -> list[list[str]]:
-    """
-    Extract pyRealParser's repeat-expanded measures.
-
-    This is a secondary representation only. It is not used to replace
-    the original chart or the section-preserving representation.
-    """
+def extract_expanded_measures(tune: Tune):
 
     expanded = []
 
     for measure in tune.measures_as_strings:
-        symbols = [
-            symbol.strip()
-            for symbol in CHORD_PATTERN.findall(measure)
-            if symbol.strip()
-        ]
 
-        expanded.append(symbols)
+        symbols, _ = extract_chord_symbols(measure)
+
+        expanded.append([
+            symbol
+            for symbol in symbols
+            if symbol.lower() not in {"n", "nn"}
+        ])
 
     return expanded
 
@@ -411,24 +531,24 @@ def extract_expanded_measures(tune: Tune) -> list[list[str]]:
 # ---------------------------------------------------------------------
 
 def slugify(value: str) -> str:
+
     value = value.lower()
+
     value = re.sub(r"[^a-z0-9]+", "_", value)
+
     return value.strip("_")
 
 
-def import_tune(record: str, tune: Tune) -> ImportedTune:
-    """Convert one decoded pyRealParser Tune into our intermediate format."""
+def import_tune(record: str, tune: Tune):
 
-    # Some installed pyRealParser versions expose raw_chord_string;
-    # older versions may expose only chord_string.
     original_chart = getattr(
         tune,
         "raw_chord_string",
         tune.chord_string,
     )
 
-    sections, time_signature, structural_events = parse_chart_string(
-        tune.chord_string
+    sections, time_signature, structural_events = (
+        parse_chart_string(original_chart)
     )
 
     warnings = []
@@ -445,8 +565,10 @@ def import_tune(record: str, tune: Tune) -> ImportedTune:
     ]
 
     if unsupported:
+
         warnings.append(
-            "Unsupported chord symbols: " + ", ".join(unsupported)
+            "Unsupported chord symbols: "
+            + ", ".join(unsupported)
         )
 
     if any(
@@ -454,6 +576,7 @@ def import_tune(record: str, tune: Tune) -> ImportedTune:
         and event["symbol"] == "U"
         for event in structural_events
     ):
+
         warnings.append(
             "The chart contains U markers whose meaning is unresolved"
         )
@@ -478,16 +601,15 @@ def import_tune(record: str, tune: Tune) -> ImportedTune:
 # JSON export
 # ---------------------------------------------------------------------
 
-def save_imported_tune(
-    tune: ImportedTune,
-    output_directory: str | Path,
-) -> Path:
+def save_imported_tune(tune: ImportedTune, output_directory):
+
     output_directory = Path(output_directory)
     output_directory.mkdir(parents=True, exist_ok=True)
 
     output_path = output_directory / f"{tune.tune_id}.json"
 
     with output_path.open("w", encoding="utf-8") as file:
+
         json.dump(
             asdict(tune),
             file,
@@ -498,13 +620,10 @@ def save_imported_tune(
     return output_path
 
 
-def import_playlist(
-    html_path: str | Path,
-    output_directory: str | Path,
-) -> dict:
-    """Import every tune in an iReal Pro HTML playlist."""
+def import_playlist(html_path, output_directory):
 
     ireal_url = extract_ireal_link(html_path)
+
     records = extract_tune_records(ireal_url)
 
     decoded, failures = decode_tune_records(records)
@@ -513,9 +632,26 @@ def import_playlist(
     export_failures = []
 
     for record, tune in decoded:
+
         try:
+
             result = import_tune(record, tune)
-            output_path = save_imported_tune(result, output_directory)
+
+            output_path = save_imported_tune(
+                result,
+                output_directory,
+            )
+
+            explicit_chords = sum(
+                len(bar.chords)
+                for section in result.sections
+                for bar in section.bars
+            )
+
+            expanded_chord_events = sum(
+                len(measure)
+                for measure in result.expanded_measures
+            )
 
             imported.append({
                 "title": result.title,
@@ -525,15 +661,14 @@ def import_playlist(
                     len(section.bars)
                     for section in result.sections
                 ),
-                "chords": sum(
-                    len(bar.chords)
-                    for section in result.sections
-                    for bar in section.bars
-                ),
+                "chords": explicit_chords,
+                "explicit_chords": explicit_chords,
+                "expanded_chord_events": expanded_chord_events,
                 "warnings": result.warnings,
             })
 
         except Exception as error:
+
             export_failures.append({
                 "title": tune.title,
                 "error": str(error),

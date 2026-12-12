@@ -92,13 +92,8 @@
           "bar_number": 6,
           "chords": [
             {
-              "symbol": "Eb^7 s",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
-            },
-            {
-              "symbol": "Dh",
-              "normalised_symbol": "Dm7b5",
+              "symbol": "Eb^7",
+              "normalised_symbol": "Ebmaj7",
               "parse_status": "supported"
             },
             {
@@ -112,18 +107,7 @@
         },
         {
           "bar_number": 7,
-          "chords": [
-            {
-              "symbol": "C-7(",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
-            },
-            {
-              "symbol": "Ah7)",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
-            }
-          ],
+          "chords": [],
           "repeat_symbol": null,
           "raw_content": "lC-7(Ah7)"
         },
@@ -321,32 +305,25 @@
       "G7b13"
     ],
     [
-      "Ab^7#11",
-      "Gb^7#11"
+      "Ab^7#11Gb^7#11"
     ],
     [
-      "E-7",
-      "A7"
+      "E-7A7"
     ],
     [
-      "F-7",
-      "Bb7"
+      "F-7Bb7"
     ],
     [
-      "Eb^7",
-      "Dh",
-      "G7"
+      "Eb^7DhG7"
     ],
     [
       "C-7"
     ],
     [
-      "Ab-7",
-      "Db7"
+      "Ab-7Db7"
     ],
     [
-      "G7",
-      "Gb7"
+      "G7Gb7"
     ],
     [
       "F7"
@@ -355,19 +332,14 @@
       "E^7#11"
     ],
     [
-      "F-7",
-      "Bb7#5"
+      "F-7Bb7#5"
     ],
+    [],
     [
-      "Eb^7"
-    ],
-    [
-      "Dh7",
-      "G7b13"
+      "Dh7G7b13"
     ]
   ],
   "warnings": [
-    "Unsupported chord symbols: Eb^7 s, C-7(, Ah7)",
     "The chart contains U markers whose meaning is unresolved"
   ]
 }

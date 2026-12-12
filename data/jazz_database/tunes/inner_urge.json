@@ -236,6 +236,12 @@
   "source_record": "Inner Urge=Henderson Joe==Up Tempo Swing=G==1r34LbKcu7 ZL x4F#h7cKQyX11#7^FZL  xZL x ZL lcKQyXl LZ 4T[A*L x Zb^7#1QyX11#7^bDZL xZ L x ZL lcKQyX1Kcl LEZL x7^C|QZE^7#7^B|QyX11#7^D|yQX11#7^bD|QyX11#11XyL x ZXyQ|A^7XyQ|Bb7XyQ|G^7   Z==0=0",
   "structural_events": [
     {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "[",
       "after_bar": 0

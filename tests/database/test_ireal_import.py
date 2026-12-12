@@ -4,6 +4,7 @@ import json
 from jazz_recogniser.database.ireal_import import (
     extract_prefix_markers,
     inspect_chord_symbol,
+    extract_chord_symbols,
     normalise_ireal_chord_symbol,
     parse_chart_string,
     save_imported_tune,
@@ -31,11 +32,13 @@ def test_normalise_half_diminished():
     assert normalise_ireal_chord_symbol("Gh7") == "Gm7b5"
 
 
-def test_normalise_altered_dominant():
-    assert (
-        normalise_ireal_chord_symbol("C7#9b5")
-        == "C7#9b5"
-    )
+def test_altered_dominant_is_supported_and_marked():
+
+    chord = inspect_chord_symbol("C7alt")
+
+    assert chord.symbol == "C7alt"
+    assert chord.normalised_symbol == "C7alt"
+    assert chord.parse_status == "supported"
 
 
 def test_supported_chord_is_identified():
@@ -46,12 +49,12 @@ def test_supported_chord_is_identified():
     assert chord.parse_status == "supported"
 
 
-def test_unsupported_chord_is_retained():
+def test_altered_chord_is_supported():
     chord = inspect_chord_symbol("C7alt")
 
     assert chord.symbol == "C7alt"
-    assert chord.normalised_symbol is None
-    assert chord.parse_status == "unsupported"
+    assert chord.normalised_symbol == "C7alt"
+    assert chord.parse_status == "supported"
 
 
 # ---------------------------------------------------------------------
@@ -173,3 +176,59 @@ def test_json_export(tmp_path):
     assert saved["title"] == "Test Tune"
     assert saved["composer"] == "Test Composer"
     assert saved["original_chart"] == "F- |Bb-"
+
+def test_normalise_minor_major_seventh():
+    assert normalise_ireal_chord_symbol("Db-^7") == "Dbmmaj7"
+
+
+def test_normalise_diminished_seventh():
+    assert normalise_ireal_chord_symbol("Bo7") == "Bdim7"
+
+
+def test_normalise_minor_eleventh():
+    assert normalise_ireal_chord_symbol("D-11") == "Dm11"
+
+
+def test_normalise_slash_chord():
+    assert normalise_ireal_chord_symbol("B-7/A") == "Bm7/A"
+
+
+def test_chart_tokeniser_ignores_annotations():
+
+    symbols, annotations = extract_chord_symbols(
+        "G7 <Miles, Davis version> D.C. al Fine> C. al"
+    )
+
+    assert symbols == ["G7"]
+    assert annotations == ["Miles, Davis version"]
+
+
+def test_parenthesised_alternative_is_not_primary_chord():
+
+    symbols, _ = extract_chord_symbols("G7(, Db7)")
+
+    assert symbols == ["G7"]
+
+
+def test_repeated_section_labels_are_preserved():
+
+    chart = "*A[T44G-7|x]*A[G-7|x]*B[A-|x]*A[G-7|x]"
+
+    sections, time_signature, _ = parse_chart_string(chart)
+
+    assert time_signature == [4, 4]
+
+    assert [section.label for section in sections] == [
+        "A", "A", "B", "A"
+    ]
+
+    assert [section.section_id for section in sections] == [
+        "A-1", "A-2", "B-1", "A-3"
+    ]
+
+
+def test_slash_chord_is_extracted_as_one_symbol():
+
+    sections, _, _ = parse_chart_string("*AT44B-7/A|C^7")
+
+    assert sections[0].bars[0].chords[0].symbol == "B-7/A"

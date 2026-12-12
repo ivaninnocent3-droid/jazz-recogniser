@@ -18,8 +18,8 @@
           "chords": [
             {
               "symbol": "D7sus",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "D7sus4",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -139,20 +139,14 @@
         },
         {
           "bar_number": 14,
-          "chords": [
-            {
-              "symbol": "Fine>",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
-            }
-          ],
+          "chords": [],
           "repeat_symbol": null,
           "raw_content": "x<Fine>"
         }
       ]
     },
     {
-      "section_id": "B-2",
+      "section_id": "B-1",
       "label": "B",
       "bars": [
         {
@@ -285,24 +279,9 @@
           "bar_number": 29,
           "chords": [
             {
-              "symbol": "A-7 <",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
-            },
-            {
-              "symbol": "D.",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
-            },
-            {
-              "symbol": "C. al",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
-            },
-            {
-              "symbol": "Fine>",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "symbol": "A-7",
+              "normalised_symbol": "Am7",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -326,6 +305,12 @@
   "original_chart": "*A{T44D7sus |x |x |x |D^7 |x |x |x |A-7 D7|G^7 F7|Bb^7 |x |E-7 |x<Fine> } *B[Ah7 |x |D7b9 |x |G-7 |x |C7 |x |F-7 |x |Bb7 |x |Eb^7 |x |A-7 <D.C. al Fine>|D7",
   "source_record": "Yes And No=Shorter Wayne==Up Tempo Swing=D==1r34LbKcu7 x ZL4D7su lcKQyX7^DZL xZ L x ZL lcKQyXsLZ x 4T{A*X}  > D7LZlcKQyX7-EZL lcQKyX7^bBZL7F 7^G<Fine7-AZLX7CZL  *B[yX7-GZL lcKQyXb97DZL lcKQyX7hAQKcl QyXQy  7-A LZF-KQyX7^bEZL lcKyQX7bBZL lcKQyX7cl LZlcKQy<D.C. al Fine>LZD7   Z==0=0",
   "structural_events": [
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
     {
       "type": "bar_delimiter",
       "symbol": "{",
@@ -397,8 +382,19 @@
       "after_bar": 13
     },
     {
+      "type": "text_annotation",
+      "text": "Fine",
+      "bar_number": 14
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "}",
+      "after_bar": 14
+    },
+    {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
       "after_bar": 14
     },
     {
@@ -477,6 +473,11 @@
       "after_bar": 28
     },
     {
+      "type": "text_annotation",
+      "text": "D.C. al Fine",
+      "bar_number": 29
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 29
@@ -508,12 +509,10 @@
       "D^7"
     ],
     [
-      "A-7",
-      "D7"
+      "A-7D7"
     ],
     [
-      "G^7",
-      "F7"
+      "G^7F7"
     ],
     [
       "Bb^7"
@@ -552,12 +551,10 @@
       "D^7"
     ],
     [
-      "A-7",
-      "D7"
+      "A-7D7"
     ],
     [
-      "G^7",
-      "F7"
+      "G^7F7"
     ],
     [
       "Bb^7"
@@ -620,7 +617,5 @@
       "D7"
     ]
   ],
-  "warnings": [
-    "Unsupported chord symbols: D7sus, Fine>, A-7 <, D., C. al, Fine>"
-  ]
+  "warnings": []
 }

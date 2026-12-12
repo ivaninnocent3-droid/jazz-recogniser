@@ -100,7 +100,7 @@
       ]
     },
     {
-      "section_id": "B-2",
+      "section_id": "B-1",
       "label": "B",
       "bars": [
         {
@@ -190,7 +190,7 @@
       ]
     },
     {
-      "section_id": "A-3",
+      "section_id": "A-2",
       "label": "A",
       "bars": [
         {
@@ -280,7 +280,7 @@
       ]
     },
     {
-      "section_id": "C-4",
+      "section_id": "C-1",
       "label": "C",
       "bars": [
         {
@@ -341,8 +341,8 @@
             },
             {
               "symbol": "Bbo7",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Bbdim7",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -401,6 +401,12 @@
   "source_record": "Out Of Nowhere=Green Johnny==Medium Swing=G==1r34LbKcu7yX7-B4G^7XKQyX7^G|QyX7bEQ|yX7-bBZL lcKQycl LZ4T[A* lcKQ9XyQ]ZL lcKQyX7-A|QXy9b7E|QyX7-A[B*Eb7Xyb7E|QyX7^GXyQ|DbE|QyX7-bBZL lKcQyX7^G[A*]QyX77XyQ|7-AZL6-C|QLZB-7|QyX9b7E|QyX7-[AC*]QyX9b7E|QyXA-7Xy lcKQXyQ|B-7 Bbo7LZA-7 D7LZG6XyQ|A-7 D7 Z==0=0",
   "structural_events": [
     {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "[",
       "after_bar": 0
@@ -443,6 +449,12 @@
     {
       "type": "bar_delimiter",
       "symbol": "]",
+      "after_bar": 8
+    },
+    {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
       "after_bar": 8
     },
     {
@@ -491,6 +503,12 @@
       "after_bar": 16
     },
     {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-2",
+      "after_bar": 16
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "[",
       "after_bar": 16
@@ -533,6 +551,12 @@
     {
       "type": "bar_delimiter",
       "symbol": "]",
+      "after_bar": 24
+    },
+    {
+      "type": "section_start",
+      "symbol": "*C",
+      "section_id": "C-1",
       "after_bar": 24
     },
     {
@@ -662,22 +686,17 @@
       "C-6"
     ],
     [
-      "B-7",
-      "Bbo7"
+      "B-7Bbo7"
     ],
     [
-      "A-7",
-      "D7"
+      "A-7D7"
     ],
     [
       "G6"
     ],
     [
-      "A-7",
-      "D7"
+      "A-7D7"
     ]
   ],
-  "warnings": [
-    "Unsupported chord symbols: Bbo7"
-  ]
+  "warnings": []
 }

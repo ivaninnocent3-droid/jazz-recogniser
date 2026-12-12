@@ -181,7 +181,7 @@
       ]
     },
     {
-      "section_id": "B-2",
+      "section_id": "B-1",
       "label": "B",
       "bars": [
         {
@@ -259,7 +259,7 @@
       ]
     },
     {
-      "section_id": "A-3",
+      "section_id": "A-2",
       "label": "A",
       "bars": [
         {
@@ -400,6 +400,12 @@
   "source_record": "Anthropology=Parker Charlie==Up Tempo Swing=Bb==1r34LbKcu7bEZL74Bb^7FZL7F 7-CZL7G -7DZL7F 7-CZL7G -7 Bb4T{A*QyX6bLZN1D 7-C2NZL QyXQy}X 7F 7-CZL7G 7-F7LZB7bA 7A*]  7XyQKX7FZL lcKQyX7CLZ lcKQyX7GZL lcyQKclD[B*]7bA 7 G7LZbB 7-FZL7F 7-CLZ7G 7-DZL7F 7-C7LZEb7^bB[LZC-7 F7LZBb6   Z==0=0",
   "structural_events": [
     {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "{",
       "after_bar": 0
@@ -470,6 +476,12 @@
       "after_bar": 10
     },
     {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
+      "after_bar": 10
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "[",
       "after_bar": 10
@@ -515,6 +527,12 @@
       "after_bar": 18
     },
     {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-2",
+      "after_bar": 18
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "[",
       "after_bar": 18
@@ -557,64 +575,49 @@
   ],
   "expanded_measures": [
     [
-      "Bb^7",
-      "G7"
+      "Bb^7G7"
     ],
     [
-      "C-7",
-      "F7"
+      "C-7F7"
     ],
     [
-      "D-7",
-      "G7"
+      "D-7G7"
     ],
     [
-      "C-7",
-      "F7"
+      "C-7F7"
     ],
     [
-      "F-7",
-      "Bb7"
+      "F-7Bb7"
     ],
     [
-      "Eb7",
-      "Ab7"
+      "Eb7Ab7"
     ],
     [
-      "D-7",
-      "G7"
+      "D-7G7"
     ],
     [
-      "C-7",
-      "F7"
+      "C-7F7"
     ],
     [
-      "Bb^7",
-      "G7"
+      "Bb^7G7"
     ],
     [
-      "C-7",
-      "F7"
+      "C-7F7"
     ],
     [
-      "D-7",
-      "G7"
+      "D-7G7"
     ],
     [
-      "C-7",
-      "F7"
+      "C-7F7"
     ],
     [
-      "F-7",
-      "Bb7"
+      "F-7Bb7"
     ],
     [
-      "Eb7",
-      "Ab7"
+      "Eb7Ab7"
     ],
     [
-      "C-7",
-      "F7"
+      "C-7F7"
     ],
     [
       "Bb6"
@@ -644,32 +647,25 @@
       "F7"
     ],
     [
-      "Bb^7",
-      "G7"
+      "Bb^7G7"
     ],
     [
-      "C-7",
-      "F7"
+      "C-7F7"
     ],
     [
-      "D-7",
-      "G7"
+      "D-7G7"
     ],
     [
-      "C-7",
-      "F7"
+      "C-7F7"
     ],
     [
-      "F-7",
-      "Bb7"
+      "F-7Bb7"
     ],
     [
-      "Eb7",
-      "Ab7"
+      "Eb7Ab7"
     ],
     [
-      "C-7",
-      "F7"
+      "C-7F7"
     ],
     [
       "Bb6"

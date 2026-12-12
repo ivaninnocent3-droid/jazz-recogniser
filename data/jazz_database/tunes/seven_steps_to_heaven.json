@@ -24,8 +24,8 @@
           "chords": [
             {
               "symbol": "F13",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "F13",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -36,8 +36,8 @@
           "chords": [
             {
               "symbol": "Eb13",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Eb13",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -48,8 +48,8 @@
           "chords": [
             {
               "symbol": "F13",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "F13",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -60,8 +60,8 @@
           "chords": [
             {
               "symbol": "Eb13",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Eb13",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -72,8 +72,8 @@
           "chords": [
             {
               "symbol": "F13",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "F13",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -84,8 +84,8 @@
           "chords": [
             {
               "symbol": "Eb13",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Eb13",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -96,8 +96,8 @@
           "chords": [
             {
               "symbol": "F13",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "F13",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -112,7 +112,7 @@
       ]
     },
     {
-      "section_id": "A-2",
+      "section_id": "A-1",
       "label": "A",
       "bars": [
         {
@@ -234,7 +234,7 @@
       ]
     },
     {
-      "section_id": "B-3",
+      "section_id": "B-1",
       "label": "B",
       "bars": [
         {
@@ -351,7 +351,7 @@
       ]
     },
     {
-      "section_id": "A-4",
+      "section_id": "A-2",
       "label": "A",
       "bars": [
         {
@@ -522,6 +522,12 @@
       "after_bar": 9
     },
     {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 9
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "{",
       "after_bar": 9
@@ -567,6 +573,12 @@
       "after_bar": 17
     },
     {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
+      "after_bar": 17
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "[",
       "after_bar": 17
@@ -609,6 +621,12 @@
     {
       "type": "bar_delimiter",
       "symbol": "]",
+      "after_bar": 25
+    },
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-2",
       "after_bar": 25
     },
     {
@@ -678,16 +696,13 @@
       "F13"
     ],
     [
-      "F^7",
-      "Bb7"
+      "F^7Bb7"
     ],
     [
-      "Eh7",
-      "A7"
+      "Eh7A7"
     ],
     [
-      "D-7",
-      "Ab7"
+      "D-7Ab7"
     ],
     [
       "G7"
@@ -699,23 +714,19 @@
       "C7"
     ],
     [
-      "Eb6",
-      "E6"
+      "Eb6E6"
     ],
     [
       "F6"
     ],
     [
-      "F^7",
-      "Bb7"
+      "F^7Bb7"
     ],
     [
-      "Eh7",
-      "A7"
+      "Eh7A7"
     ],
     [
-      "D-7",
-      "Ab7"
+      "D-7Ab7"
     ],
     [
       "G7"
@@ -727,8 +738,7 @@
       "C7"
     ],
     [
-      "Eb6",
-      "E6"
+      "Eb6E6"
     ],
     [
       "F6"
@@ -743,34 +753,28 @@
       "E-7"
     ],
     [
-      "F-7",
-      "Bb7"
+      "F-7Bb7"
     ],
     [
       "Eb^7"
     ],
     [
-      "Ab-7",
-      "Db7"
+      "Ab-7Db7"
     ],
     [
       "Gb^7"
     ],
     [
-      "G-7",
-      "C7"
+      "G-7C7"
     ],
     [
-      "F^7",
-      "Bb7"
+      "F^7Bb7"
     ],
     [
-      "Eh7",
-      "A7"
+      "Eh7A7"
     ],
     [
-      "D-7",
-      "Ab7"
+      "D-7Ab7"
     ],
     [
       "G7"
@@ -782,14 +786,11 @@
       "C7"
     ],
     [
-      "Eb6",
-      "E6"
+      "Eb6E6"
     ],
     [
       "F6"
     ]
   ],
-  "warnings": [
-    "Unsupported chord symbols: F13, Eb13, F13, Eb13, F13, Eb13, F13"
-  ]
+  "warnings": []
 }

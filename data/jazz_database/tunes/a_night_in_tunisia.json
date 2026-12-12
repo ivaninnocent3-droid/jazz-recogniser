@@ -117,7 +117,7 @@
       ]
     },
     {
-      "section_id": "B-2",
+      "section_id": "B-1",
       "label": "B",
       "bars": [
         {
@@ -218,7 +218,7 @@
       ]
     },
     {
-      "section_id": "A-3",
+      "section_id": "A-2",
       "label": "A",
       "bars": [
         {
@@ -314,9 +314,9 @@
           "bar_number": 24,
           "chords": [
             {
-              "symbol": "D- Q",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "symbol": "D-",
+              "normalised_symbol": "Dm",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -399,8 +399,8 @@
           "chords": [
             {
               "symbol": "G-^7",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Gmmaj7",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -490,6 +490,12 @@
       "after_bar": 0
     },
     {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 1
@@ -535,6 +541,12 @@
       "after_bar": 8
     },
     {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
+      "after_bar": 8
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 9
@@ -577,6 +589,12 @@
     {
       "type": "bar_delimiter",
       "symbol": "[",
+      "after_bar": 16
+    },
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-2",
       "after_bar": 16
     },
     {
@@ -720,8 +738,7 @@
       "D-6"
     ],
     [
-      "Eh7",
-      "A7b9"
+      "Eh7A7b9"
     ],
     [
       "D-"
@@ -745,108 +762,7 @@
       "D-6"
     ],
     [
-      "Eh7",
-      "A7b9"
-    ],
-    [
-      "D-"
-    ],
-    [
-      "Ah7"
-    ],
-    [
-      "D7b9"
-    ],
-    [
-      "G-7"
-    ],
-    [
-      "G-7"
-    ],
-    [
-      "Gh7"
-    ],
-    [
-      "C7b9"
-    ],
-    [
-      "F^7"
-    ],
-    [
-      "Eh7",
-      "A7b9"
-    ],
-    [
-      "Eb7"
-    ],
-    [
-      "D-6"
-    ],
-    [
-      "Eb7"
-    ],
-    [
-      "D-6"
-    ],
-    [
-      "Eb7"
-    ],
-    [
-      "D-6"
-    ],
-    [
-      "Eh7",
-      "A7b9"
-    ],
-    [
-      "D-"
-    ],
-    [
-      "Eb7"
-    ],
-    [
-      "D-6"
-    ],
-    [
-      "Eb7"
-    ],
-    [
-      "D-6"
-    ],
-    [
-      "Eb7"
-    ],
-    [
-      "D-6"
-    ],
-    [
-      "Eh7",
-      "A7b9"
-    ],
-    [
-      "D-"
-    ],
-    [
-      "Eb7"
-    ],
-    [
-      "D-6"
-    ],
-    [
-      "Eb7"
-    ],
-    [
-      "D-6"
-    ],
-    [
-      "Eb7"
-    ],
-    [
-      "D-6"
-    ],
-    [
-      "Eh7",
-      "A7b9"
+      "Eh7A7b9"
     ],
     [
       "D-"
@@ -873,8 +789,7 @@
       "F^7"
     ],
     [
-      "Eh7",
-      "A7b9"
+      "Eh7A7b9"
     ],
     [
       "Eb7"
@@ -895,8 +810,103 @@
       "D-6"
     ],
     [
-      "Eh7",
-      "A7b9"
+      "Eh7A7b9"
+    ],
+    [
+      "D-"
+    ],
+    [
+      "Eb7"
+    ],
+    [
+      "D-6"
+    ],
+    [
+      "Eb7"
+    ],
+    [
+      "D-6"
+    ],
+    [
+      "Eb7"
+    ],
+    [
+      "D-6"
+    ],
+    [
+      "Eh7A7b9"
+    ],
+    [
+      "D-"
+    ],
+    [
+      "Eb7"
+    ],
+    [
+      "D-6"
+    ],
+    [
+      "Eb7"
+    ],
+    [
+      "D-6"
+    ],
+    [
+      "Eb7"
+    ],
+    [
+      "D-6"
+    ],
+    [
+      "Eh7A7b9"
+    ],
+    [
+      "D-"
+    ],
+    [
+      "Ah7"
+    ],
+    [
+      "D7b9"
+    ],
+    [
+      "G-7"
+    ],
+    [
+      "G-7"
+    ],
+    [
+      "Gh7"
+    ],
+    [
+      "C7b9"
+    ],
+    [
+      "F^7"
+    ],
+    [
+      "Eh7A7b9"
+    ],
+    [
+      "Eb7"
+    ],
+    [
+      "D-6"
+    ],
+    [
+      "Eb7"
+    ],
+    [
+      "D-6"
+    ],
+    [
+      "Eb7"
+    ],
+    [
+      "D-6"
+    ],
+    [
+      "Eh7A7b9"
     ],
     [
       "D-"
@@ -950,7 +960,5 @@
       "A7b9"
     ]
   ],
-  "warnings": [
-    "Unsupported chord symbols: D- Q, G-^7"
-  ]
+  "warnings": []
 }

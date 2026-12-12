@@ -18,8 +18,8 @@
           "chords": [
             {
               "symbol": "F-^7",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Fmmaj7",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -42,8 +42,8 @@
           "chords": [
             {
               "symbol": "G-9",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Gm9",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -54,8 +54,8 @@
           "chords": [
             {
               "symbol": "C13",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "C13",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -66,8 +66,8 @@
           "chords": [
             {
               "symbol": "F-^7",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Fmmaj7",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -90,8 +90,8 @@
           "chords": [
             {
               "symbol": "C-9",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Cm9",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -102,8 +102,8 @@
           "chords": [
             {
               "symbol": "F13",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "F13",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -114,8 +114,8 @@
           "chords": [
             {
               "symbol": "Bb-9",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Bbm9",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -126,8 +126,8 @@
           "chords": [
             {
               "symbol": "Eb13",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Eb13",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -138,8 +138,8 @@
           "chords": [
             {
               "symbol": "Ab-9",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Abm9",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -150,8 +150,8 @@
           "chords": [
             {
               "symbol": "Db13",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Db13",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -162,8 +162,8 @@
           "chords": [
             {
               "symbol": "F#-9",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "F#m9",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -174,8 +174,8 @@
           "chords": [
             {
               "symbol": "B13",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "B13",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -186,8 +186,8 @@
           "chords": [
             {
               "symbol": "G-9",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Gm9",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -342,7 +342,5 @@
       "C7b13"
     ]
   ],
-  "warnings": [
-    "Unsupported chord symbols: F-^7, G-9, C13, F-^7, C-9, F13, Bb-9, Eb13, Ab-9, Db13, F#-9, B13, G-9"
-  ]
+  "warnings": []
 }

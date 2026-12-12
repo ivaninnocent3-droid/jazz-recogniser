@@ -161,7 +161,7 @@
       ]
     },
     {
-      "section_id": "B-2",
+      "section_id": "B-1",
       "label": "B",
       "bars": [
         {
@@ -252,8 +252,8 @@
             },
             {
               "symbol": "C7alt",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "C7alt",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -262,7 +262,7 @@
       ]
     },
     {
-      "section_id": "A-3",
+      "section_id": "A-2",
       "label": "A",
       "bars": [
         {
@@ -398,6 +398,12 @@
   "source_record": "Confirmation=Parker Charlie==Up Tempo Swing=F==1r34LbKcu7 7-A|4F^7XBZL7F 7-CZL7G -7DZL9b7A 7hE|Qyb7XyQ4T{A*C[B*]1G7XyFZL7C 7-G2NZL yQXQyX}QyX9b7C|Q^7XyQNZL7D-G|Qy|F7Xy|QyX7bA|QyX7-bZEL lcKQyX7^bB|QDb^7XQyX7-yX7bBlt ]*7-CZL7G 7-DZL97bA 7hE|QyX7^F[A F7LZa7C 7Q|A-7 D7LZG-7 C7LZF^7 C7 Z==0=0",
   "structural_events": [
     {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "{",
       "after_bar": 0
@@ -468,6 +474,12 @@
       "after_bar": 10
     },
     {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
+      "after_bar": 10
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "[",
       "after_bar": 10
@@ -510,6 +522,12 @@
     {
       "type": "bar_delimiter",
       "symbol": "]",
+      "after_bar": 18
+    },
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-2",
       "after_bar": 18
     },
     {
@@ -558,23 +576,19 @@
       "F^7"
     ],
     [
-      "Eh7",
-      "A7b9"
+      "Eh7A7b9"
     ],
     [
-      "D-7",
-      "G7"
+      "D-7G7"
     ],
     [
-      "C-7",
-      "F7"
+      "C-7F7"
     ],
     [
       "Bb7"
     ],
     [
-      "A-7",
-      "D7"
+      "A-7D7"
     ],
     [
       "G7"
@@ -586,27 +600,22 @@
       "F^7"
     ],
     [
-      "Eh7",
-      "A7b9"
+      "Eh7A7b9"
     ],
     [
-      "D-7",
-      "G7"
+      "D-7G7"
     ],
     [
-      "C-7",
-      "F7"
+      "C-7F7"
     ],
     [
       "Bb7"
     ],
     [
-      "A-7",
-      "D7"
+      "A-7D7"
     ],
     [
-      "G-7",
-      "C7"
+      "G-7C7"
     ],
     [
       "F^7"
@@ -633,41 +642,32 @@
       "Db^7"
     ],
     [
-      "G-7",
-      "C7at"
+      "G-7C7at"
     ],
     [
       "F^7"
     ],
     [
-      "Eh7",
-      "A7b9"
+      "Eh7A7b9"
     ],
     [
-      "D-7",
-      "G7"
+      "D-7G7"
     ],
     [
-      "C-7",
-      "F7"
+      "C-7F7"
     ],
     [
       "Bb7"
     ],
     [
-      "A-7",
-      "D7"
+      "A-7D7"
     ],
     [
-      "G-7",
-      "C7"
+      "G-7C7"
     ],
     [
-      "F^7",
-      "C7"
+      "F^7C7"
     ]
   ],
-  "warnings": [
-    "Unsupported chord symbols: C7alt"
-  ]
+  "warnings": []
 }

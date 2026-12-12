@@ -51,14 +51,9 @@
               "parse_status": "supported"
             },
             {
-              "symbol": "G7(",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
-            },
-            {
-              "symbol": "Db7)",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "symbol": "G7",
+              "normalised_symbol": "G7",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -274,31 +269,25 @@
       "F^7"
     ],
     [
-      "Eh7",
-      "A7b9"
+      "Eh7A7b9"
     ],
     [
-      "D-7",
-      "G7"
+      "D-7G7"
     ],
     [
-      "C-7",
-      "F7"
+      "C-7F7"
     ],
     [
       "Bb7"
     ],
     [
-      "Bb-7",
-      "Eb7"
+      "Bb-7Eb7"
     ],
     [
-      "A-7",
-      "D7"
+      "A-7D7"
     ],
     [
-      "Ab-7",
-      "Db7"
+      "Ab-7Db7"
     ],
     [
       "G-7"
@@ -307,15 +296,11 @@
       "C7"
     ],
     [
-      "A-7",
-      "D-7"
+      "A-7D-7"
     ],
     [
-      "G-7",
-      "C7"
+      "G-7C7"
     ]
   ],
-  "warnings": [
-    "Unsupported chord symbols: G7(, Db7)"
-  ]
+  "warnings": []
 }

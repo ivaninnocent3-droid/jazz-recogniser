@@ -31,6 +31,9 @@ def extract_chord_progression(chart: dict) -> dict:
                     "quality": chord.quality,
                     "alterations": chord.alterations,
                     "pitch_classes": pitch_classes,
+                    "extensions": chord.extensions,
+                    "bass": chord.bass,
+                    "is_altered": chord.is_altered,
                 })
 
     return {

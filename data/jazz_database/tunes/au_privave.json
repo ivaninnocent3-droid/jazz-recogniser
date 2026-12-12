@@ -83,8 +83,8 @@
           "chords": [
             {
               "symbol": "Bo7",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Bdim7",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -255,8 +255,7 @@
       "F7"
     ],
     [
-      "C-7",
-      "F7"
+      "C-7F7"
     ],
     [
       "Bb7"
@@ -268,8 +267,7 @@
       "F7"
     ],
     [
-      "A-7",
-      "D7"
+      "A-7D7"
     ],
     [
       "G-7"
@@ -278,15 +276,11 @@
       "C7"
     ],
     [
-      "F7",
-      "D7"
+      "F7D7"
     ],
     [
-      "G-7",
-      "C7"
+      "G-7C7"
     ]
   ],
-  "warnings": [
-    "Unsupported chord symbols: Bo7"
-  ]
+  "warnings": []
 }

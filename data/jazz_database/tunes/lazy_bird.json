@@ -150,7 +150,7 @@
       ]
     },
     {
-      "section_id": "B-2",
+      "section_id": "B-1",
       "label": "B",
       "bars": [
         {
@@ -262,7 +262,7 @@
       ]
     },
     {
-      "section_id": "A-3",
+      "section_id": "A-2",
       "label": "A",
       "bars": [
         {
@@ -344,9 +344,9 @@
               "parse_status": "supported"
             },
             {
-              "symbol": "D7 Q",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "symbol": "D7",
+              "normalised_symbol": "D7",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -509,6 +509,12 @@
   "source_record": "Lazy Bird=Coltrane John==Up Tempo Swing=G==1r34LbKcu77D 7-4A-7 7^bE|QyX7bB|Qy7X-FZL7F 7-CZL7DXyQ|A4T{A*7-B[B^7XyQcKQyX7^G2NZL QXyQyX} 7bD 7-bA|l  ]*G1NZL-bA|Q7XyQ||QyX7D|QyX7-AZ7LbE 7-bB|QyX7^AG^7XyE|QyX-A|Qy ]*A[|QyX7bB|QyX7-FLZ7F 7-CZL7D 7-AEb^7X7bD 79b7D|QLZG^A|QyX7bE|QyX117#F|QYZ  lcKQyX7-7XyQ,7D 7|QyX7^7XyQyX7bE|QyX9b7bBQ|yX7^F|QyX9b7C|Q|Ab^G|QyXDb7#11   Z==0=0",
   "structural_events": [
     {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "{",
       "after_bar": 0
@@ -579,6 +585,12 @@
       "after_bar": 10
     },
     {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
+      "after_bar": 10
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "[",
       "after_bar": 10
@@ -621,6 +633,12 @@
     {
       "type": "bar_delimiter",
       "symbol": "]",
+      "after_bar": 18
+    },
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-2",
       "after_bar": 18
     },
     {
@@ -721,12 +739,10 @@
   ],
   "expanded_measures": [
     [
-      "A-7",
-      "D7"
+      "A-7D7"
     ],
     [
-      "C-7",
-      "F7"
+      "C-7F7"
     ],
     [
       "F-7"
@@ -738,23 +754,19 @@
       "Eb^7"
     ],
     [
-      "A-7",
-      "D7"
+      "A-7D7"
     ],
     [
       "G^7"
     ],
     [
-      "Ab-7",
-      "Db7"
+      "Ab-7Db7"
     ],
     [
-      "A-7",
-      "D7"
+      "A-7D7"
     ],
     [
-      "C-7",
-      "F7"
+      "C-7F7"
     ],
     [
       "F-7"
@@ -766,8 +778,7 @@
       "Eb^7"
     ],
     [
-      "A-7",
-      "D7"
+      "A-7D7"
     ],
     [
       "G^7"
@@ -785,8 +796,7 @@
       "A^7"
     ],
     [
-      "Bb-7",
-      "Eb7"
+      "Bb-7Eb7"
     ],
     [
       "A-7"
@@ -798,16 +808,13 @@
       "G^7"
     ],
     [
-      "Ab-7",
-      "Db7"
+      "Ab-7Db7"
     ],
     [
-      "A-7",
-      "D7"
+      "A-7D7"
     ],
     [
-      "C-7",
-      "F7"
+      "C-7F7"
     ],
     [
       "F-7"
@@ -819,47 +826,38 @@
       "Eb^7"
     ],
     [
-      "A-7",
-      "D7"
+      "A-7D7"
+    ],
+    [
+      "G^7"
+    ],
+    [],
+    [
+      "C-7F7"
+    ],
+    [
+      "F-7"
+    ],
+    [
+      "Bb7"
+    ],
+    [
+      "Eb^7"
+    ],
+    [
+      "A-7D7"
     ],
     [
       "G^7"
     ],
     [
-      "A-7",
-      "D7"
+      "Ab-7Db7"
     ],
     [
-      "C-7",
-      "F7"
+      "A-7D7"
     ],
     [
-      "F-7"
-    ],
-    [
-      "Bb7"
-    ],
-    [
-      "Eb^7"
-    ],
-    [
-      "A-7",
-      "D7"
-    ],
-    [
-      "G^7"
-    ],
-    [
-      "Ab-7",
-      "Db7"
-    ],
-    [
-      "A-7",
-      "D7"
-    ],
-    [
-      "C-7",
-      "F7"
+      "C-7F7"
     ],
     [
       "F-7"
@@ -871,8 +869,7 @@
       "Eb^7"
     ],
     [
-      "A-7",
-      "D7"
+      "A-7D7"
     ],
     [
       "G^7"
@@ -890,8 +887,7 @@
       "A^7"
     ],
     [
-      "Bb-7",
-      "Eb7"
+      "Bb-7Eb7"
     ],
     [
       "A-7"
@@ -903,16 +899,13 @@
       "G^7"
     ],
     [
-      "Ab-7",
-      "Db7"
+      "Ab-7Db7"
     ],
     [
-      "A-7",
-      "D7"
+      "A-7D7"
     ],
     [
-      "C-7",
-      "F7"
+      "C-7F7"
     ],
     [
       "F-7"
@@ -924,8 +917,7 @@
       "Eb^7"
     ],
     [
-      "A-7",
-      "D7"
+      "A-7D7"
     ],
     [
       "F7#11"
@@ -961,7 +953,5 @@
       "Db7#11"
     ]
   ],
-  "warnings": [
-    "Unsupported chord symbols: D7 Q"
-  ]
+  "warnings": []
 }

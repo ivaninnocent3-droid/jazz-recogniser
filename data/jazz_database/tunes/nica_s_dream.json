@@ -18,8 +18,8 @@
           "chords": [
             {
               "symbol": "Bb-^7",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Bbmmaj7",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -36,8 +36,8 @@
           "chords": [
             {
               "symbol": "Ab-^7",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Abmmaj7",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -54,8 +54,8 @@
           "chords": [
             {
               "symbol": "Bb-^7",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Bbmmaj7",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -162,8 +162,8 @@
           "chords": [
             {
               "symbol": "Bb-^7",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Bbmmaj7",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -178,7 +178,7 @@
       ]
     },
     {
-      "section_id": "B-2",
+      "section_id": "B-1",
       "label": "B",
       "bars": [
         {
@@ -186,8 +186,8 @@
           "chords": [
             {
               "symbol": "Ab7sus",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Ab7sus4",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -281,8 +281,8 @@
           "chords": [
             {
               "symbol": "Ab7sus",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Ab7sus4",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -346,24 +346,9 @@
           "bar_number": 31,
           "chords": [
             {
-              "symbol": "Db^7 <",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
-            },
-            {
-              "symbol": "D.",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
-            },
-            {
-              "symbol": "C. al",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
-            },
-            {
-              "symbol": "Coda>",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "symbol": "Db^7",
+              "normalised_symbol": "Dbmaj7",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -391,8 +376,8 @@
           "chords": [
             {
               "symbol": "Bb-^7",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Bbmmaj7",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -403,8 +388,8 @@
           "chords": [
             {
               "symbol": "Ab-^7",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Abmmaj7",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -456,9 +441,9 @@
           "bar_number": 39,
           "chords": [
             {
-              "symbol": "Bb-^7 n",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "symbol": "Bb-^7",
+              "normalised_symbol": "Bbmmaj7",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -476,6 +461,12 @@
   "original_chart": "*A{T44Bb-^7 |x |Ab-^7 |x |Bb-^7 |x |Ab-7 |Db7 |Ab-7 |Db7 |Gb^7 |C7#9#5 |F7#5 |x |Bb-^7 |x Q }*B[Ab7sus |x |Fh7 |Bb7#5 |Eb7 |Ab7 |Db^7 |E-7 A7|Ab7sus |x |Fh7 |Bb7#5 |Eb7 |Ab7 |Db^7 <D.C. al Coda>|Ch7 F7b9 ]Q[Bb-^7 |Ab-^7 |Gb7 |C7#9#5 |F7#5 |x |UBb-^7 n|n",
   "source_record": "Nica's Dream=Silver Horace==Latin=Bb-==1r34LbKcu7bAZL 4Bb-^X7^-bBZL lcKQy7X^-bAZL lcKQyX7yQKcl4T{A*5#7F||Db7X9#7C|QyX7^bG|QXy7bD|QyX7-bA|Qy#5XyQQyX7-|QyX7l LZBlcKQyXsus7bA[BY*} Q lcKQyX7^-b LZFhcKQyXcKQyXXyQ|EAZL7A 7-E|QyX7b^D|QyX7bA|QyX7bb7sus5#7bB la .h7XyQyX7^bD|QyX7bA|yQX7bE|QyX5#7bB|Q<D.CFZL l5#9#7|Ch7 7bG|QyX7^-bA|QXy7^-bB[QY] 9b7FXyQ|C>adoCXyQ|F7#5XyQKcl LZUBb-^7 nLZ n  Z==0=0",
   "structural_events": [
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
     {
       "type": "bar_delimiter",
       "symbol": "{",
@@ -562,6 +553,12 @@
       "after_bar": 16
     },
     {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
+      "after_bar": 16
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "[",
       "after_bar": 16
@@ -637,6 +634,11 @@
       "after_bar": 30
     },
     {
+      "type": "text_annotation",
+      "text": "D.C. al Coda",
+      "bar_number": 31
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 31
@@ -690,6 +692,11 @@
       "type": "unresolved_or_structural_marker",
       "symbol": "U",
       "before_bar": 39
+    },
+    {
+      "type": "no_chord",
+      "symbol": "n",
+      "bar_number": 39
     },
     {
       "type": "bar_delimiter",
@@ -821,8 +828,7 @@
       "Db^7"
     ],
     [
-      "E-7",
-      "A7"
+      "E-7A7"
     ],
     [
       "Ab7sus"
@@ -846,8 +852,7 @@
       "Db^7"
     ],
     [
-      "Ch7",
-      "F7b9"
+      "Ch7F7b9"
     ],
     [
       "Bb-^7"
@@ -915,15 +920,10 @@
     [
       "F7#5"
     ],
-    [
-      "Bb-^7n"
-    ],
-    [
-      "n"
-    ]
+    [],
+    []
   ],
   "warnings": [
-    "Unsupported chord symbols: Bb-^7, Ab-^7, Bb-^7, Bb-^7, Ab7sus, Ab7sus, Db^7 <, D., C. al, Coda>, Bb-^7, Ab-^7, Bb-^7 n",
     "The chart contains U markers whose meaning is unresolved"
   ]
 }

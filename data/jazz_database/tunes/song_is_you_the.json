@@ -30,8 +30,8 @@
           "chords": [
             {
               "symbol": "Ebo7",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Ebdim7",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -259,7 +259,7 @@
       ]
     },
     {
-      "section_id": "B-2",
+      "section_id": "B-1",
       "label": "B",
       "bars": [
         {
@@ -421,7 +421,7 @@
       ]
     },
     {
-      "section_id": "A-3",
+      "section_id": "A-2",
       "label": "A",
       "bars": [
         {
@@ -441,8 +441,8 @@
           "chords": [
             {
               "symbol": "Ebo7",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Ebdim7",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -623,6 +623,12 @@
   "source_record": "Song Is You, The=Kern Jerome==Up Tempo Swing=C==1r34LbKcu77-D|Q4C^7XQyX7^C|QyX7G|QXy7-D|QyX7obE|Qy|A7Xy4T{A*yX7bB7XyQ|-F1N|QyX7G|QyX-7D|QyX7A|QyX7-E7XyQ|G|QyXE[B*] A7LZh#FZL x ZL lcKyQX6C2N|} 7G 7-D7 B7 7-E|Q9b7#DKcl Lh#AZL lcKQyX7^|EQyX7B|QyX7-#FZ7XyQ|QyX7^ lcKQ#-7XyL lcKQyX7#FZL clKQyX7#CZL lcKQZB7XyG|QyXAZL7-C^7LZBZL7^FZL7CZL7-ZGL7GZL7-DZL7obEb7LZE[A*] 7LZD-7LZG7LZC6LZA7LZD-7LZG7 Z==0=0",
   "structural_events": [
     {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "{",
       "after_bar": 0
@@ -743,6 +749,12 @@
       "after_bar": 20
     },
     {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
+      "after_bar": 20
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "[",
       "after_bar": 20
@@ -825,6 +837,12 @@
     {
       "type": "bar_delimiter",
       "symbol": "]",
+      "after_bar": 36
+    },
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-2",
       "after_bar": 36
     },
     {
@@ -952,12 +970,10 @@
       "Bb7"
     ],
     [
-      "E-7",
-      "A7"
+      "E-7A7"
     ],
     [
-      "D-7",
-      "G7"
+      "D-7G7"
     ],
     [
       "C^7"
@@ -1005,8 +1021,7 @@
       "C6"
     ],
     [
-      "F#h7",
-      "B7"
+      "F#h7B7"
     ],
     [
       "E^7"
@@ -1105,7 +1120,5 @@
       "G7"
     ]
   ],
-  "warnings": [
-    "Unsupported chord symbols: Ebo7, Ebo7"
-  ]
+  "warnings": []
 }

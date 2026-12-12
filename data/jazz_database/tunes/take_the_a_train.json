@@ -134,7 +134,7 @@
       ]
     },
     {
-      "section_id": "B-2",
+      "section_id": "B-1",
       "label": "B",
       "bars": [
         {
@@ -217,7 +217,7 @@
       ]
     },
     {
-      "section_id": "A-3",
+      "section_id": "A-2",
       "label": "A",
       "bars": [
         {
@@ -316,6 +316,12 @@
   "source_record": "Take The A Train=Strayhorn Billy==Medium Up Swing=C==1r34LbKcu7yX6C14C6Xy7G|QyX7-DZL lcQKyX11#7DZL lcKQXyQ|N4T{A*ZL lc G7 }^F[B*] 7C 7-G|yQX6C2NZL QyXQyX7XyQK7-D|QL lcK x LZ[A*] 9b7G 7G|QXy7-DZL lcKQyX7DC6XyQZL x ZD7#11XyQKcl LZD-7XyQ|G7XyQ|C6XyQ|D-7 G7 Z==0=0",
   "structural_events": [
     {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "{",
       "after_bar": 0
@@ -386,6 +392,12 @@
       "after_bar": 10
     },
     {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
+      "after_bar": 10
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "[",
       "after_bar": 10
@@ -428,6 +440,12 @@
     {
       "type": "bar_delimiter",
       "symbol": "]",
+      "after_bar": 18
+    },
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-2",
       "after_bar": 18
     },
     {
@@ -494,8 +512,7 @@
       "C6"
     ],
     [
-      "D-7",
-      "G7"
+      "D-7G7"
     ],
     [
       "C6"
@@ -519,8 +536,7 @@
       "C6"
     ],
     [
-      "G-7",
-      "C7"
+      "G-7C7"
     ],
     [
       "F^7"
@@ -544,8 +560,7 @@
       "D-7"
     ],
     [
-      "G7",
-      "G7b9"
+      "G7G7b9"
     ],
     [
       "C6"
@@ -569,8 +584,7 @@
       "C6"
     ],
     [
-      "D-7",
-      "G7"
+      "D-7G7"
     ]
   ],
   "warnings": []

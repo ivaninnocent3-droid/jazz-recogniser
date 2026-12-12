@@ -100,7 +100,7 @@
       ]
     },
     {
-      "section_id": "B-2",
+      "section_id": "B-1",
       "label": "B",
       "bars": [
         {
@@ -190,7 +190,7 @@
       ]
     },
     {
-      "section_id": "A-3",
+      "section_id": "A-2",
       "label": "A",
       "bars": [
         {
@@ -284,6 +284,12 @@
   "source_record": "What Is This Thing Called Love=Porter Cole==Up Tempo Swing=C==1r34LbKcu7^C|Qy4Gh7X|QyX7hDZL lcKQXy6-F|QyX9b7C|QyG7#5X4T{A*L lcKcl  }AZL lcKQyX7^bBQ|yX7F|QyX7-C[B*b7XyQKQyX7QyX7hyQ|G7cKQyX6-F|QyX9bC7|QyX7hG[A*]QyXl LZDX7hDZ|G7#5XyQ|C^7XyQKcl  Z==0=0",
   "structural_events": [
     {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "{",
       "after_bar": 0
@@ -329,6 +335,12 @@
       "after_bar": 8
     },
     {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
+      "after_bar": 8
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "[",
       "after_bar": 8
@@ -371,6 +383,12 @@
     {
       "type": "bar_delimiter",
       "symbol": "]",
+      "after_bar": 16
+    },
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-2",
       "after_bar": 16
     },
     {

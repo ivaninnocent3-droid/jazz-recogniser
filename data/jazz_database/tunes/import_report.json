@@ -11,6 +11,8 @@
       "sections": 4,
       "bars": 36,
       "chords": 39,
+      "explicit_chords": 39,
+      "expanded_chord_events": 35,
       "warnings": [
         "The chart contains U markers whose meaning is unresolved"
       ]
@@ -21,8 +23,9 @@
       "sections": 4,
       "bars": 36,
       "chords": 36,
+      "explicit_chords": 36,
+      "expanded_chord_events": 35,
       "warnings": [
-        "Unsupported chord symbols: Db-^7, Bo7",
         "The chart contains U markers whose meaning is unresolved"
       ]
     },
@@ -32,6 +35,8 @@
       "sections": 3,
       "bars": 26,
       "chords": 38,
+      "explicit_chords": 38,
+      "expanded_chord_events": 32,
       "warnings": []
     },
     {
@@ -40,9 +45,9 @@
       "sections": 1,
       "bars": 12,
       "chords": 16,
-      "warnings": [
-        "Unsupported chord symbols: Bo7"
-      ]
+      "explicit_chords": 16,
+      "expanded_chord_events": 12,
+      "warnings": []
     },
     {
       "title": "Billie's Bounce",
@@ -50,49 +55,49 @@
       "sections": 1,
       "bars": 12,
       "chords": 16,
-      "warnings": [
-        "Unsupported chord symbols: Bo7"
-      ]
+      "explicit_chords": 16,
+      "expanded_chord_events": 12,
+      "warnings": []
     },
     {
       "title": "Blues For Alice",
       "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\blues_for_alice.json",
       "sections": 1,
       "bars": 12,
-      "chords": 21,
-      "warnings": [
-        "Unsupported chord symbols: G7(, Db7)"
-      ]
+      "chords": 20,
+      "explicit_chords": 20,
+      "expanded_chord_events": 12,
+      "warnings": []
     },
     {
       "title": "Bolivia",
       "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\bolivia.json",
       "sections": 3,
       "bars": 33,
-      "chords": 22,
-      "warnings": [
-        "Unsupported chord symbols: E^), Eb^7 (, Bb7sus), A13, Ab13b9, B-7/A, E^)"
-      ]
+      "chords": 19,
+      "explicit_chords": 19,
+      "expanded_chord_events": 48,
+      "warnings": []
     },
     {
       "title": "Caravan",
       "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\caravan.json",
       "sections": 2,
       "bars": 32,
-      "chords": 14,
-      "warnings": [
-        "Unsupported chord symbols: Fine>, G7 <, D., C. al, Fine>"
-      ]
+      "chords": 10,
+      "explicit_chords": 10,
+      "expanded_chord_events": 48,
+      "warnings": []
     },
     {
       "title": "Cherokee",
       "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\cherokee.json",
       "sections": 2,
       "bars": 36,
-      "chords": 30,
-      "warnings": [
-        "Unsupported chord symbols: Fine>, C-7 <, D., C. al 2nd ending>"
-      ]
+      "chords": 27,
+      "explicit_chords": 27,
+      "expanded_chord_events": 48,
+      "warnings": []
     },
     {
       "title": "Confirmation",
@@ -100,9 +105,9 @@
       "sections": 3,
       "bars": 26,
       "chords": 37,
-      "warnings": [
-        "Unsupported chord symbols: C7alt"
-      ]
+      "explicit_chords": 37,
+      "expanded_chord_events": 32,
+      "warnings": []
     },
     {
       "title": "Donna Lee",
@@ -110,9 +115,9 @@
       "sections": 2,
       "bars": 32,
       "chords": 33,
-      "warnings": [
-        "Unsupported chord symbols: Bo7"
-      ]
+      "explicit_chords": 33,
+      "expanded_chord_events": 32,
+      "warnings": []
     },
     {
       "title": "Four",
@@ -120,9 +125,9 @@
       "sections": 4,
       "bars": 32,
       "chords": 32,
-      "warnings": [
-        "Unsupported chord symbols: Eb^7/G, Eb^7/G, Eb^7/G"
-      ]
+      "explicit_chords": 32,
+      "expanded_chord_events": 32,
+      "warnings": []
     },
     {
       "title": "Giant Steps",
@@ -130,6 +135,8 @@
       "sections": 1,
       "bars": 16,
       "chords": 26,
+      "explicit_chords": 26,
+      "expanded_chord_events": 15,
       "warnings": [
         "The chart contains U markers whose meaning is unresolved"
       ]
@@ -140,6 +147,8 @@
       "sections": 1,
       "bars": 20,
       "chords": 19,
+      "explicit_chords": 19,
+      "expanded_chord_events": 32,
       "warnings": []
     },
     {
@@ -148,17 +157,19 @@
       "sections": 3,
       "bars": 26,
       "chords": 35,
+      "explicit_chords": 35,
+      "expanded_chord_events": 32,
       "warnings": []
     },
     {
       "title": "Impressions",
       "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\impressions.json",
-      "sections": 3,
+      "sections": 4,
       "bars": 32,
       "chords": 8,
-      "warnings": [
-        "Unsupported chord symbols: D-11, D-11, D-11, D-11, Eb-11, Eb-11, D-11, D-11"
-      ]
+      "explicit_chords": 8,
+      "expanded_chord_events": 32,
+      "warnings": []
     },
     {
       "title": "Inner Urge",
@@ -166,6 +177,8 @@
       "sections": 1,
       "bars": 24,
       "chords": 12,
+      "explicit_chords": 12,
+      "expanded_chord_events": 24,
       "warnings": []
     },
     {
@@ -173,9 +186,10 @@
       "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\invitation.json",
       "sections": 2,
       "bars": 38,
-      "chords": 30,
+      "chords": 27,
+      "explicit_chords": 27,
+      "expanded_chord_events": 47,
       "warnings": [
-        "Unsupported chord symbols: F#7alt, E7alt, D7alt, D., C. al, Coda>, G7alt, Eb-^7",
         "The chart contains U markers whose meaning is unresolved"
       ]
     },
@@ -185,6 +199,8 @@
       "sections": 4,
       "bars": 32,
       "chords": 51,
+      "explicit_chords": 51,
+      "expanded_chord_events": 32,
       "warnings": []
     },
     {
@@ -193,6 +209,8 @@
       "sections": 4,
       "bars": 32,
       "chords": 32,
+      "explicit_chords": 32,
+      "expanded_chord_events": 31,
       "warnings": [
         "The chart contains U markers whose meaning is unresolved"
       ]
@@ -203,16 +221,18 @@
       "sections": 3,
       "bars": 37,
       "chords": 44,
-      "warnings": [
-        "Unsupported chord symbols: D7 Q"
-      ]
+      "explicit_chords": 44,
+      "expanded_chord_events": 71,
+      "warnings": []
     },
     {
       "title": "Milestones (New)",
       "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\milestones_new.json",
-      "sections": 3,
+      "sections": 4,
       "bars": 40,
       "chords": 4,
+      "explicit_chords": 4,
+      "expanded_chord_events": 40,
       "warnings": []
     },
     {
@@ -221,9 +241,9 @@
       "sections": 1,
       "bars": 16,
       "chords": 16,
-      "warnings": [
-        "Unsupported chord symbols: F-^7, G-9, C13, F-^7, C-9, F13, Bb-9, Eb13, Ab-9, Db13, F#-9, B13, G-9"
-      ]
+      "explicit_chords": 16,
+      "expanded_chord_events": 16,
+      "warnings": []
     },
     {
       "title": "Moment's Notice",
@@ -231,9 +251,9 @@
       "sections": 1,
       "bars": 26,
       "chords": 41,
-      "warnings": [
-        "Unsupported chord symbols: Eb6/Bb, F-7/Bb, G-7/Bb, F-7/Bb, Eb6/Bb, F-7/Bb, G-7/Bb, F-7/Bb, Eb6 n"
-      ]
+      "explicit_chords": 41,
+      "expanded_chord_events": 37,
+      "warnings": []
     },
     {
       "title": "Mr. P.C.",
@@ -241,6 +261,8 @@
       "sections": 1,
       "bars": 12,
       "chords": 6,
+      "explicit_chords": 6,
+      "expanded_chord_events": 12,
       "warnings": []
     },
     {
@@ -249,6 +271,8 @@
       "sections": 3,
       "bars": 24,
       "chords": 24,
+      "explicit_chords": 24,
+      "expanded_chord_events": 32,
       "warnings": []
     },
     {
@@ -256,9 +280,10 @@
       "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\nica_s_dream.json",
       "sections": 2,
       "bars": 40,
-      "chords": 36,
+      "chords": 33,
+      "explicit_chords": 33,
+      "expanded_chord_events": 70,
       "warnings": [
-        "Unsupported chord symbols: Bb-^7, Ab-^7, Bb-^7, Bb-^7, Ab7sus, Ab7sus, Db^7 <, D., C. al, Coda>, Bb-^7, Ab-^7, Bb-^7 n",
         "The chart contains U markers whose meaning is unresolved"
       ]
     },
@@ -268,6 +293,8 @@
       "sections": 3,
       "bars": 26,
       "chords": 38,
+      "explicit_chords": 38,
+      "expanded_chord_events": 32,
       "warnings": []
     },
     {
@@ -276,9 +303,9 @@
       "sections": 4,
       "bars": 32,
       "chords": 35,
-      "warnings": [
-        "Unsupported chord symbols: F7/Eb, E^7/Eb, Bb7alt, Db7alt, F7/Eb, E^7/Eb, F-7/Eb, C-7/Bb"
-      ]
+      "explicit_chords": 35,
+      "expanded_chord_events": 32,
+      "warnings": []
     },
     {
       "title": "One Finger Snap",
@@ -286,8 +313,9 @@
       "sections": 1,
       "bars": 20,
       "chords": 10,
+      "explicit_chords": 10,
+      "expanded_chord_events": 19,
       "warnings": [
-        "Unsupported chord symbols: C7sus, Eb7sus, Ab7sus, C7alt, Bb7alt, G7alt",
         "The chart contains U markers whose meaning is unresolved"
       ]
     },
@@ -297,9 +325,9 @@
       "sections": 4,
       "bars": 32,
       "chords": 29,
-      "warnings": [
-        "Unsupported chord symbols: Bbo7"
-      ]
+      "explicit_chords": 29,
+      "expanded_chord_events": 32,
+      "warnings": []
     },
     {
       "title": "Pent Up House",
@@ -307,6 +335,8 @@
       "sections": 1,
       "bars": 16,
       "chords": 13,
+      "explicit_chords": 13,
+      "expanded_chord_events": 16,
       "warnings": []
     },
     {
@@ -315,6 +345,8 @@
       "sections": 1,
       "bars": 16,
       "chords": 15,
+      "explicit_chords": 15,
+      "expanded_chord_events": 16,
       "warnings": []
     },
     {
@@ -323,9 +355,9 @@
       "sections": 3,
       "bars": 24,
       "chords": 36,
-      "warnings": [
-        "Unsupported chord symbols: Bb7/D, Eo7, Bb7/F, Bb7/D, Eo7, Bb7/F"
-      ]
+      "explicit_chords": 36,
+      "expanded_chord_events": 26,
+      "warnings": []
     },
     {
       "title": "Scrapple From The Apple",
@@ -333,8 +365,9 @@
       "sections": 3,
       "bars": 26,
       "chords": 31,
+      "explicit_chords": 31,
+      "expanded_chord_events": 31,
       "warnings": [
-        "Unsupported chord symbols: F7/A, Bo7, F7/A, Bo7",
         "The chart contains U markers whose meaning is unresolved"
       ]
     },
@@ -343,9 +376,10 @@
       "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\serenity.json",
       "sections": 1,
       "bars": 14,
-      "chords": 24,
+      "chords": 21,
+      "explicit_chords": 21,
+      "expanded_chord_events": 13,
       "warnings": [
-        "Unsupported chord symbols: Eb^7 s, C-7(, Ah7)",
         "The chart contains U markers whose meaning is unresolved"
       ]
     },
@@ -355,9 +389,9 @@
       "sections": 4,
       "bars": 33,
       "chords": 42,
-      "warnings": [
-        "Unsupported chord symbols: F13, Eb13, F13, Eb13, F13, Eb13, F13"
-      ]
+      "explicit_chords": 42,
+      "expanded_chord_events": 40,
+      "warnings": []
     },
     {
       "title": "Solar",
@@ -365,6 +399,8 @@
       "sections": 1,
       "bars": 12,
       "chords": 12,
+      "explicit_chords": 12,
+      "expanded_chord_events": 12,
       "warnings": []
     },
     {
@@ -373,19 +409,19 @@
       "sections": 3,
       "bars": 52,
       "chords": 47,
-      "warnings": [
-        "Unsupported chord symbols: Ebo7, Ebo7"
-      ]
+      "explicit_chords": 47,
+      "expanded_chord_events": 64,
+      "warnings": []
     },
     {
       "title": "Straight No Chaser",
       "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\straight_no_chaser.json",
       "sections": 1,
       "bars": 12,
-      "chords": 10,
-      "warnings": [
-        "Unsupported chord symbols: F7 <Miles, Davis version is in the key of, F>"
-      ]
+      "chords": 8,
+      "explicit_chords": 8,
+      "expanded_chord_events": 12,
+      "warnings": []
     },
     {
       "title": "Take The A Train",
@@ -393,6 +429,8 @@
       "sections": 3,
       "bars": 26,
       "chords": 22,
+      "explicit_chords": 22,
+      "expanded_chord_events": 32,
       "warnings": []
     },
     {
@@ -401,6 +439,8 @@
       "sections": 1,
       "bars": 12,
       "chords": 9,
+      "explicit_chords": 9,
+      "expanded_chord_events": 12,
       "warnings": []
     },
     {
@@ -409,6 +449,8 @@
       "sections": 3,
       "bars": 26,
       "chords": 38,
+      "explicit_chords": 38,
+      "expanded_chord_events": 32,
       "warnings": []
     },
     {
@@ -417,6 +459,8 @@
       "sections": 4,
       "bars": 32,
       "chords": 32,
+      "explicit_chords": 32,
+      "expanded_chord_events": 32,
       "warnings": []
     },
     {
@@ -425,9 +469,9 @@
       "sections": 4,
       "bars": 32,
       "chords": 35,
-      "warnings": [
-        "Unsupported chord symbols: Bb^7/F, C-7/F, D-7/F, C-7/F, D-7/F, C-7/F, Bb^7/F, Bb^7/F, C-7/F, D-7/F, C-7/F, D-7/F, C-7/F, Bb^7/F"
-      ]
+      "explicit_chords": 35,
+      "expanded_chord_events": 32,
+      "warnings": []
     },
     {
       "title": "Tune Up",
@@ -435,6 +479,8 @@
       "sections": 1,
       "bars": 20,
       "chords": 17,
+      "explicit_chords": 17,
+      "expanded_chord_events": 32,
       "warnings": []
     },
     {
@@ -443,9 +489,9 @@
       "sections": 3,
       "bars": 26,
       "chords": 26,
-      "warnings": [
-        "Unsupported chord symbols: Dbo7, Dbo7, Dbo7"
-      ]
+      "explicit_chords": 26,
+      "expanded_chord_events": 32,
+      "warnings": []
     },
     {
       "title": "What Is This Thing Called Love",
@@ -453,6 +499,8 @@
       "sections": 3,
       "bars": 24,
       "chords": 18,
+      "explicit_chords": 18,
+      "expanded_chord_events": 32,
       "warnings": []
     },
     {
@@ -460,10 +508,10 @@
       "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\without_a_song.json",
       "sections": 2,
       "bars": 32,
-      "chords": 44,
-      "warnings": [
-        "Unsupported chord symbols: G-7 <, D., C. al 3rd, Ending>"
-      ]
+      "chords": 41,
+      "explicit_chords": 41,
+      "expanded_chord_events": 56,
+      "warnings": []
     },
     {
       "title": "Yardbird Suite",
@@ -471,6 +519,8 @@
       "sections": 3,
       "bars": 26,
       "chords": 37,
+      "explicit_chords": 37,
+      "expanded_chord_events": 32,
       "warnings": []
     },
     {
@@ -478,10 +528,10 @@
       "path": "C:\\Repositories\\Python repos\\Python\\jazz-recogniser\\data\\jazz_database\\tunes\\yes_and_no.json",
       "sections": 2,
       "bars": 30,
-      "chords": 21,
-      "warnings": [
-        "Unsupported chord symbols: D7sus, Fine>, A-7 <, D., C. al, Fine>"
-      ]
+      "chords": 17,
+      "explicit_chords": 17,
+      "expanded_chord_events": 44,
+      "warnings": []
     },
     {
       "title": "Mark Time",
@@ -489,9 +539,9 @@
       "sections": 1,
       "bars": 16,
       "chords": 32,
-      "warnings": [
-        "Unsupported chord symbols: F#^7#11/C#, F#^7#11/C#, F-11, F-11/C, F-11, F-11/C, A^7#11/E, A^7#11/E, Ab-11, Ab-11/Eb, Ab-11, Ab-11/Eb, C^7#11/G, C^7#11/G, B-11, B-11/F#, B-11, B-11/F#, Eb^7#11/Bb, Eb^7#11/Bb, D-11, D-11/A, D-11, D-11/A"
-      ]
+      "explicit_chords": 32,
+      "expanded_chord_events": 16,
+      "warnings": []
     },
     {
       "title": "A Night In Tunisia",
@@ -499,9 +549,9 @@
       "sections": 3,
       "bars": 40,
       "chords": 36,
-      "warnings": [
-        "Unsupported chord symbols: D- Q, G-^7"
-      ]
+      "explicit_chords": 36,
+      "expanded_chord_events": 80,
+      "warnings": []
     },
     {
       "title": "C.T.A.",
@@ -509,6 +559,8 @@
       "sections": 3,
       "bars": 26,
       "chords": 38,
+      "explicit_chords": 38,
+      "expanded_chord_events": 32,
       "warnings": []
     },
     {
@@ -517,9 +569,9 @@
       "sections": 3,
       "bars": 24,
       "chords": 17,
-      "warnings": [
-        "Unsupported chord symbols: F-^7, F-^7"
-      ]
+      "explicit_chords": 17,
+      "expanded_chord_events": 32,
+      "warnings": []
     }
   ]
 }

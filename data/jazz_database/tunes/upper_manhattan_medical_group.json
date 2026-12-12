@@ -66,8 +66,8 @@
           "chords": [
             {
               "symbol": "Dbo7",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Dbdim7",
+              "parse_status": "supported"
             },
             {
               "symbol": "Db6",
@@ -141,7 +141,7 @@
       ]
     },
     {
-      "section_id": "B-2",
+      "section_id": "B-1",
       "label": "B",
       "bars": [
         {
@@ -237,7 +237,7 @@
       ]
     },
     {
-      "section_id": "A-3",
+      "section_id": "A-2",
       "label": "A",
       "bars": [
         {
@@ -293,8 +293,8 @@
           "chords": [
             {
               "symbol": "Dbo7",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Dbdim7",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -317,8 +317,8 @@
           "chords": [
             {
               "symbol": "Dbo7",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Dbdim7",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -342,6 +342,12 @@
   "original_chart": "*A{T44Fh7 |Bb7b9 |Eb-7 |Ab7 |Dbo7 Db6|Db^7 |N1Db-7 |Gb7 } |N2Ab-7 |Db7 ]*B[Gh7 |C7b13 |F^7 |x |Abh7 |Db7b13 |Gb- |Ab7 ]*A[Fh7 |Bb7b9 |Eb-7 |Ab7 |Dbo7 |Db6 |Dbo7 |Db6",
   "source_record": "Upper Manhattan Medical Group=Strayhorn Billy==Medium Up Swing=Db==1r34LbKcu7^bDZL4Fh7XobD|QyX7bA|QyX-7bE|QyX9b7bB|Qy7 Db64T{A*B*]QyN1Db-QyX7-bA2NZL QyQXyX}QyX7bG|QyX7|Db7X|QyX7-bG|QyQ|C77bD|QyX7hbAZL clKQyX7^F|QyX31bb13XyX7hG[X7obDb7XyQbA|QyX7-bE|QyXb97bB|QyX7hF[A*]7XyQ|A|QyXyQ|Db6XyQ|Dbo7XyQ|Db6   Z==0=0",
   "structural_events": [
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
     {
       "type": "bar_delimiter",
       "symbol": "{",
@@ -413,6 +419,12 @@
       "after_bar": 10
     },
     {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
+      "after_bar": 10
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "[",
       "after_bar": 10
@@ -455,6 +467,12 @@
     {
       "type": "bar_delimiter",
       "symbol": "]",
+      "after_bar": 18
+    },
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-2",
       "after_bar": 18
     },
     {
@@ -512,8 +530,7 @@
       "Ab7"
     ],
     [
-      "Dbo7",
-      "Db6"
+      "Dbo7Db6"
     ],
     [
       "Db^7"
@@ -537,8 +554,7 @@
       "Ab7"
     ],
     [
-      "Dbo7",
-      "Db6"
+      "Dbo7Db6"
     ],
     [
       "Db^7"
@@ -598,7 +614,5 @@
       "Db6"
     ]
   ],
-  "warnings": [
-    "Unsupported chord symbols: Dbo7, Dbo7, Dbo7"
-  ]
+  "warnings": []
 }

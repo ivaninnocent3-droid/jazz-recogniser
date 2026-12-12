@@ -125,19 +125,9 @@
           "bar_number": 12,
           "chords": [
             {
-              "symbol": "F7 <Miles",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
-            },
-            {
-              "symbol": "Davis version is in the key of",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
-            },
-            {
-              "symbol": "F>",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "symbol": "F7",
+              "normalised_symbol": "F7",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -208,6 +198,11 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 11
+    },
+    {
+      "type": "text_annotation",
+      "text": "Miles Davis version is in the key of F",
+      "bar_number": 12
     }
   ],
   "expanded_measures": [
@@ -248,7 +243,5 @@
       "F7"
     ]
   ],
-  "warnings": [
-    "Unsupported chord symbols: F7 <Miles, Davis version is in the key of, F>"
-  ]
+  "warnings": []
 }

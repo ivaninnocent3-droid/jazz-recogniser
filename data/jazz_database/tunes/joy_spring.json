@@ -137,7 +137,7 @@
       ]
     },
     {
-      "section_id": "B-2",
+      "section_id": "B-1",
       "label": "B",
       "bars": [
         {
@@ -264,7 +264,7 @@
       ]
     },
     {
-      "section_id": "C-3",
+      "section_id": "C-1",
       "label": "C",
       "bars": [
         {
@@ -386,7 +386,7 @@
       ]
     },
     {
-      "section_id": "A-4",
+      "section_id": "A-2",
       "label": "A",
       "bars": [
         {
@@ -517,6 +517,12 @@
   "source_record": "Joy Spring=Brown Clifford==Up Tempo Swing=F==1r34LbKcu77-GZL4F^7X-AZL7bE 7-bB|QXy7^FZL7C 7-G|Qy7 Ab74T[A*QyX7^F^7XybD 7-bA|QyX7^b[GB*] 7bD 7-bA|Q7LZGbZL7C 7^G[CE7LZB 7-A|QyX7^bGZLb7D 7-bAZL7A 7-bD7 ]* 7-B|7^bGZ-7 C77-bA|QyX7^bEZLb7B 7-F|QyX7^FZL Db7LG|QyX7-AZL-7 C7-bB|QyX7^FZL7C7 -G|QyX7^F[A*] 7 Eb7G|QyX Ab7LZG-7 C7LZF^7XyQ|G-7 C7 Z==0=0",
   "structural_events": [
     {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "[",
       "after_bar": 0
@@ -559,6 +565,12 @@
     {
       "type": "bar_delimiter",
       "symbol": "]",
+      "after_bar": 8
+    },
+    {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
       "after_bar": 8
     },
     {
@@ -607,6 +619,12 @@
       "after_bar": 16
     },
     {
+      "type": "section_start",
+      "symbol": "*C",
+      "section_id": "C-1",
+      "after_bar": 16
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "[",
       "after_bar": 16
@@ -649,6 +667,12 @@
     {
       "type": "bar_delimiter",
       "symbol": "]",
+      "after_bar": 24
+    },
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-2",
       "after_bar": 24
     },
     {
@@ -697,116 +721,97 @@
       "F^7"
     ],
     [
-      "G-7",
-      "C7"
+      "G-7C7"
     ],
     [
       "F^7"
     ],
     [
-      "Bb-7",
-      "Eb7"
+      "Bb-7Eb7"
     ],
     [
-      "A-7",
-      "Ab7"
+      "A-7Ab7"
     ],
     [
-      "G-7",
-      "C7"
+      "G-7C7"
     ],
     [
       "F^7"
     ],
     [
-      "Ab-7",
-      "Db7"
+      "Ab-7Db7"
     ],
     [
       "Gb^7"
     ],
     [
-      "Ab-7",
-      "Db7"
+      "Ab-7Db7"
     ],
     [
       "Gb^7"
     ],
     [
-      "B-7",
-      "E7"
+      "B-7E7"
     ],
     [
-      "Bb-7",
-      "A7"
+      "Bb-7A7"
     ],
     [
-      "Ab-7",
-      "Db7"
+      "Ab-7Db7"
     ],
     [
       "Gb^7"
     ],
     [
-      "A-7",
-      "D7"
+      "A-7D7"
     ],
     [
       "G^7"
     ],
     [
-      "G-7",
-      "C7"
+      "G-7C7"
     ],
     [
       "F^7"
     ],
     [
-      "F-7",
-      "Bb7"
+      "F-7Bb7"
     ],
     [
       "Eb^7"
     ],
     [
-      "Ab-7",
-      "Db7"
+      "Ab-7Db7"
     ],
     [
       "Gb^7"
     ],
     [
-      "G-7",
-      "C7"
+      "G-7C7"
     ],
     [
       "F^7"
     ],
     [
-      "G-7",
-      "C7"
+      "G-7C7"
     ],
     [
       "F^7"
     ],
     [
-      "Bb-7",
-      "Eb7"
+      "Bb-7Eb7"
     ],
     [
-      "A-7",
-      "Ab7"
+      "A-7Ab7"
     ],
     [
-      "G-7",
-      "C7"
+      "G-7C7"
     ],
     [
       "F^7"
     ],
     [
-      "G-7",
-      "C7"
+      "G-7C7"
     ]
   ],
   "warnings": []

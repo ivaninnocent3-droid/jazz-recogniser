@@ -112,7 +112,7 @@
       ]
     },
     {
-      "section_id": "B-2",
+      "section_id": "B-1",
       "label": "B",
       "bars": [
         {
@@ -214,7 +214,7 @@
       ]
     },
     {
-      "section_id": "A-3",
+      "section_id": "A-2",
       "label": "A",
       "bars": [
         {
@@ -320,6 +320,12 @@
   "source_record": "Nardis=Davis Miles==Medium Swing=E-==1r34LbKcu77^E|Q4E-7X|QyX7-A|QyX7^CQ|yX7B|QyX7^F|QyF^7Xy4T{A*G|QyX-7XyQyX7^F|QyX7-A|QXy7^F|QyX7-A[B*}Q|D-7E|QyXA|QyXC^7XyyX7B|QyX7^F|Qy7X-E[A*]QyX7^F|QQ|C^7|QyX7-7XyQ|F^7XyQ|E^7XyQ|E-7   Z==0=0",
   "structural_events": [
     {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "{",
       "after_bar": 0
@@ -365,6 +371,12 @@
       "after_bar": 8
     },
     {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
+      "after_bar": 8
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "[",
       "after_bar": 8
@@ -407,6 +419,12 @@
     {
       "type": "bar_delimiter",
       "symbol": "]",
+      "after_bar": 16
+    },
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-2",
       "after_bar": 16
     },
     {

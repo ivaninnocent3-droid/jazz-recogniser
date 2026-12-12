@@ -213,20 +213,14 @@
         },
         {
           "bar_number": 20,
-          "chords": [
-            {
-              "symbol": "Fine>",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
-            }
-          ],
+          "chords": [],
           "repeat_symbol": null,
           "raw_content": "x<Fine>"
         }
       ]
     },
     {
-      "section_id": "B-2",
+      "section_id": "B-1",
       "label": "B",
       "bars": [
         {
@@ -383,19 +377,9 @@
           "bar_number": 35,
           "chords": [
             {
-              "symbol": "C-7 <",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
-            },
-            {
-              "symbol": "D.",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
-            },
-            {
-              "symbol": "C. al 2nd ending>",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "symbol": "C-7",
+              "normalised_symbol": "Cm7",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -419,6 +403,12 @@
   "original_chart": "*A{T44Bb6 |x |F-7 |Bb7 |Eb^7 |x |Ab7 |x |Bb6 |x |C7 |x |N1C-7 |G7b9 |C-7 |F7#5 }|N2C-7 |F7 |Bb6 |x<Fine> ]*B[C#-7 |F#7 |B^7 |x |B-7 |E7 |A^7 |x |A-7 |D7 |G^7 |x |G-7 |C7 |C-7 <D.C. al 2nd ending> |F7#5 ]",
   "source_record": "Cherokee=Noble Ray==Up Tempo Swing=Bb==1r34LbKcu7yX7bA4Bb6XKQyX7^bE|QyX7b|BQyX7-FZL lcKQycl LZ4T{A*7-C|QLZBb6G|QyX7-C1NZL lKcQyX7CZL lcKQyX7b9Xy lcKQ[B*Y]7#5XyiF<lcKQyX6bB|QXy7F|QyX7-C2N|}Qne>  F|QyX lcKQyQ|F#|QyX7E|QyX7-BZ LlcKQyX7^B|QyX7A^7XyX7-#C .C.DXyQ|D|QyX7C|QyX7-GZ LlcKQyX7^G|QyX7C-7 <7-AZLal 2nd ending> LZF7#5   ]==0=0",
   "structural_events": [
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
     {
       "type": "bar_delimiter",
       "symbol": "{",
@@ -535,8 +525,19 @@
       "after_bar": 19
     },
     {
+      "type": "text_annotation",
+      "text": "Fine",
+      "bar_number": 20
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "]",
+      "after_bar": 20
+    },
+    {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
       "after_bar": 20
     },
     {
@@ -613,6 +614,11 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 34
+    },
+    {
+      "type": "text_annotation",
+      "text": "D.C. al 2nd ending",
+      "bar_number": 35
     },
     {
       "type": "bar_delimiter",
@@ -771,7 +777,5 @@
       "F7#5"
     ]
   ],
-  "warnings": [
-    "Unsupported chord symbols: Fine>, C-7 <, D., C. al 2nd ending>"
-  ]
+  "warnings": []
 }

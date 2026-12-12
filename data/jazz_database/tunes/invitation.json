@@ -160,7 +160,7 @@
       ]
     },
     {
-      "section_id": "B-2",
+      "section_id": "B-1",
       "label": "B",
       "bars": [
         {
@@ -185,8 +185,8 @@
             },
             {
               "symbol": "F#7alt",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "F#7alt",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -232,8 +232,8 @@
             },
             {
               "symbol": "E7alt",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "E7alt",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -279,8 +279,8 @@
             },
             {
               "symbol": "D7alt",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "D7alt",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -338,24 +338,9 @@
           "bar_number": 32,
           "chords": [
             {
-              "symbol": "D.",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
-            },
-            {
-              "symbol": "C. al",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
-            },
-            {
-              "symbol": "Coda>",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
-            },
-            {
               "symbol": "G7alt",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "G7alt",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -408,8 +393,8 @@
           "chords": [
             {
               "symbol": "Eb-^7",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Ebmmaj7",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -430,6 +415,12 @@
     {
       "type": "bar_delimiter",
       "symbol": "[",
+      "after_bar": 0
+    },
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
       "after_bar": 0
     },
     {
@@ -518,6 +509,12 @@
       "after_bar": 16
     },
     {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
+      "after_bar": 16
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 17
@@ -591,6 +588,11 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 31
+    },
+    {
+      "type": "text_annotation",
+      "text": "D.C. al Coda",
+      "bar_number": 32
     },
     {
       "type": "bar_delimiter",
@@ -691,8 +693,7 @@
       "C#-7"
     ],
     [
-      "F#7",
-      "F#7at"
+      "F#7F#7at"
     ],
     [
       "B-7"
@@ -704,8 +705,7 @@
       "B-7"
     ],
     [
-      "E7",
-      "E7at"
+      "E7E7at"
     ],
     [
       "A-7"
@@ -717,8 +717,7 @@
       "A-7"
     ],
     [
-      "D7",
-      "D7at"
+      "D7D7at"
     ],
     [
       "G-7"
@@ -780,15 +779,12 @@
     [
       "Bb7#9"
     ],
-    [
-      "Eb-^7"
-    ],
+    [],
     [
       "Eb-^7"
     ]
   ],
   "warnings": [
-    "Unsupported chord symbols: F#7alt, E7alt, D7alt, D., C. al, Coda>, G7alt, Eb-^7",
     "The chart contains U markers whose meaning is unresolved"
   ]
 }

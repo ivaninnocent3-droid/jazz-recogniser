@@ -18,8 +18,8 @@
           "chords": [
             {
               "symbol": "D-11",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Dm11",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -48,8 +48,8 @@
           "chords": [
             {
               "symbol": "D-11",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Dm11",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -72,14 +72,20 @@
           "chords": [],
           "repeat_symbol": "single_bar_repeat",
           "raw_content": "x"
-        },
+        }
+      ]
+    },
+    {
+      "section_id": "A-2",
+      "label": "A",
+      "bars": [
         {
           "bar_number": 9,
           "chords": [
             {
               "symbol": "D-11",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Dm11",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -108,8 +114,8 @@
           "chords": [
             {
               "symbol": "D-11",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Dm11",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -136,7 +142,7 @@
       ]
     },
     {
-      "section_id": "B-2",
+      "section_id": "B-1",
       "label": "B",
       "bars": [
         {
@@ -144,8 +150,8 @@
           "chords": [
             {
               "symbol": "Eb-11",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Ebm11",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -174,8 +180,8 @@
           "chords": [
             {
               "symbol": "Eb-11",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Ebm11",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -210,8 +216,8 @@
           "chords": [
             {
               "symbol": "D-11",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Dm11",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -240,8 +246,8 @@
           "chords": [
             {
               "symbol": "D-11",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Dm11",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -271,6 +277,12 @@
   "original_chart": "*A[T44D-11 |x |x |x |D-11 |x |x |x ]*A[D-11 |x |x |x |D-11 |x |x |x ]*B[Eb-11 |x |x |x |Eb-11 |x |x |x ]*A[D-11 |x |x |x |D-11 |x |x |x",
   "source_record": "Impressions=Coltrane John==Up Tempo Swing=D-==1r34LbKcu7 x ZL4D-11 lcKQyX11-DZL  xZL x ZL lcKQyXLZ x 4T[A*  x ZD-11XL lcKQyX11-DZLx  ZL x ZL lcKQyZ x L[A*]  x ZLb-11X lcKQyX11-bEZLx  ZL x ZL lcKQyLZ x E[B*] ]*A[D-11XyQKcl LZ x LZ x LZD-11XyQKcl LZ x LZ x  Z==0=0",
   "structural_events": [
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
     {
       "type": "bar_delimiter",
       "symbol": "[",
@@ -314,6 +326,12 @@
     {
       "type": "bar_delimiter",
       "symbol": "]",
+      "after_bar": 8
+    },
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-2",
       "after_bar": 8
     },
     {
@@ -362,6 +380,12 @@
       "after_bar": 16
     },
     {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
+      "after_bar": 16
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "[",
       "after_bar": 16
@@ -404,6 +428,12 @@
     {
       "type": "bar_delimiter",
       "symbol": "]",
+      "after_bar": 24
+    },
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-3",
       "after_bar": 24
     },
     {
@@ -545,7 +575,5 @@
       "D-11"
     ]
   ],
-  "warnings": [
-    "Unsupported chord symbols: D-11, D-11, D-11, D-11, Eb-11, Eb-11, D-11, D-11"
-  ]
+  "warnings": []
 }

@@ -106,7 +106,7 @@
       ]
     },
     {
-      "section_id": "B-2",
+      "section_id": "B-1",
       "label": "B",
       "bars": [
         {
@@ -270,7 +270,7 @@
       ]
     },
     {
-      "section_id": "A-3",
+      "section_id": "A-2",
       "label": "A",
       "bars": [
         {
@@ -366,7 +366,7 @@
       ]
     },
     {
-      "section_id": "C-4",
+      "section_id": "C-1",
       "label": "C",
       "bars": [
         {
@@ -487,6 +487,12 @@
       "after_bar": 0
     },
     {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 1
@@ -529,6 +535,12 @@
     {
       "type": "bar_delimiter",
       "symbol": "[",
+      "after_bar": 8
+    },
+    {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
       "after_bar": 8
     },
     {
@@ -597,6 +609,12 @@
       "after_bar": 20
     },
     {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-2",
+      "after_bar": 20
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 21
@@ -639,6 +657,12 @@
     {
       "type": "bar_delimiter",
       "symbol": "[",
+      "after_bar": 28
+    },
+    {
+      "type": "section_start",
+      "symbol": "*C",
+      "section_id": "C-1",
       "after_bar": 28
     },
     {
@@ -711,22 +735,19 @@
       "Db^7"
     ],
     [
-      "D-7",
-      "G7"
+      "D-7G7"
     ],
     [
       "C^7"
     ],
     [
-      "C#-7",
-      "F#7"
+      "C#-7F#7"
     ],
     [
       "B^7"
     ],
     [
-      "C-7",
-      "F7"
+      "C-7F7"
     ],
     [
       "Bb^7"
@@ -744,8 +765,7 @@
       "Ab^7"
     ],
     [
-      "Gh7",
-      "C7b9"
+      "Gh7C7b9"
     ],
     [
       "F-"
@@ -775,8 +795,7 @@
       "Db^7"
     ],
     [
-      "D-7",
-      "G7"
+      "D-7G7"
     ],
     [
       "Ch7"
@@ -790,12 +809,9 @@
     [
       "Eb7"
     ],
+    [],
     [
-      "Ab^7"
-    ],
-    [
-      "Gh7",
-      "C7b9"
+      "Gh7C7b9"
     ]
   ],
   "warnings": [

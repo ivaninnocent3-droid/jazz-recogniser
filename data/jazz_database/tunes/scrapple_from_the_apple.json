@@ -71,8 +71,8 @@
             },
             {
               "symbol": "F7/A",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "F7/A",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -88,8 +88,8 @@
             },
             {
               "symbol": "Bo7",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Bdim7",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -161,7 +161,7 @@
       ]
     },
     {
-      "section_id": "B-2",
+      "section_id": "B-1",
       "label": "B",
       "bars": [
         {
@@ -239,7 +239,7 @@
       ]
     },
     {
-      "section_id": "A-3",
+      "section_id": "A-2",
       "label": "A",
       "bars": [
         {
@@ -300,8 +300,8 @@
             },
             {
               "symbol": "F7/A",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "F7/A",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -317,8 +317,8 @@
             },
             {
               "symbol": "Bo7",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Bdim7",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -364,6 +364,12 @@
   "original_chart": "*A{T44G-7 |C7 |G-7 |C7 |F^7 F7/A|Bb^7 Bo7|N1F^7 G-7|A-7 D7 } |N2F^7 C7|F^7 ]*B[A7 |x |D7 |x |G7 |x |C7 |x ]*A[G-7 |C7 |G-7 |C7 |F^7 F7/A|Bb^7 Bo7|UF^7 G-7|A-7 D7",
   "source_record": "Scrapple From The Apple=Parker Charlie==Up Tempo Swing=F==1r34LbKcu77oB 74G-7XA/7F 7^F|QyX7CQ|yX7-G|QyX7C|QyLZBb^4T{A*[B*]Q^7 G-ZL7C 7^F2NZL QXyQyX} 7D 7-AZL7F^7XyF1NZL7-G[AKcl LcKQyX7CZL lcKQXy7GZL lcKQyX7DZl  ]*QyX7A-G 7^7XyQ|oB 7^bBZLA/7F ^7F|QyX7C|QyX7-G7LZUFC|QyX7LZA-7 D7 Z==0=0",
   "structural_events": [
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
     {
       "type": "bar_delimiter",
       "symbol": "{",
@@ -435,6 +441,12 @@
       "after_bar": 10
     },
     {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
+      "after_bar": 10
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "[",
       "after_bar": 10
@@ -477,6 +489,12 @@
     {
       "type": "bar_delimiter",
       "symbol": "]",
+      "after_bar": 18
+    },
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-2",
       "after_bar": 18
     },
     {
@@ -539,20 +557,16 @@
       "C7"
     ],
     [
-      "F^7",
-      "F7/A"
+      "F^7F7/A"
     ],
     [
-      "Bb^7",
-      "Bo7"
+      "Bb^7Bo7"
     ],
     [
-      "F^7",
-      "G-7"
+      "F^7G-7"
     ],
     [
-      "A-7",
-      "D7"
+      "A-7D7"
     ],
     [
       "G-7"
@@ -567,16 +581,13 @@
       "C7"
     ],
     [
-      "F^7",
-      "F7/A"
+      "F^7F7/A"
     ],
     [
-      "Bb^7",
-      "Bo7"
+      "Bb^7Bo7"
     ],
     [
-      "F^7",
-      "C7"
+      "F^7C7"
     ],
     [
       "F^7"
@@ -618,24 +629,17 @@
       "C7"
     ],
     [
-      "F^7",
-      "F7/A"
+      "F^7F7/A"
     ],
     [
-      "Bb^7",
-      "Bo7"
+      "Bb^7Bo7"
     ],
+    [],
     [
-      "F^7",
-      "G-7"
-    ],
-    [
-      "A-7",
-      "D7"
+      "A-7D7"
     ]
   ],
   "warnings": [
-    "Unsupported chord symbols: F7/A, Bo7, F7/A, Bo7",
     "The chart contains U markers whose meaning is unresolved"
   ]
 }

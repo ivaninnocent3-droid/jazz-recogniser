@@ -111,7 +111,7 @@
       ]
     },
     {
-      "section_id": "B-2",
+      "section_id": "B-1",
       "label": "B",
       "bars": [
         {
@@ -212,7 +212,7 @@
       ]
     },
     {
-      "section_id": "C-3",
+      "section_id": "C-1",
       "label": "C",
       "bars": [
         {
@@ -308,7 +308,7 @@
       ]
     },
     {
-      "section_id": "D-4",
+      "section_id": "D-1",
       "label": "D",
       "bars": [
         {
@@ -376,8 +376,8 @@
           "chords": [
             {
               "symbol": "Db-^7",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Dbmmaj7",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -400,8 +400,8 @@
           "chords": [
             {
               "symbol": "Bo7",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Bdim7",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -467,6 +467,12 @@
   "source_record": "All The Things You Are=Kern Jerome==Medium Up Swing=Ab==1r34LbKcu77G 7-4F-7X7^bD|QyX7^bA|QXy7bE|QyX7-bB|QyXyQ|D4T[A*7^bA|XyQKcbE|QyX7bB|QyX7F-|QyX7-C[B*]  l^7XyQ7^CZL lcKQ-7 D7|QyX7D|QyX7-A[*C]  lcKQyX7^GZLG^7XyA|QyXyX7-b7XyQ|7-F[D*]QyX31b7|CQyX7^E|QyX9b7BXyQ|Bh#FZLbB|QyXyQ|AQyX7-C|QyX7^-b|DQyX7^bD|QyX7^b|Bo7X7bE|Q-7XyQ|Eb7XyQ|UAb^7XyQ|Gh7 C7b9 Z==0=0",
   "structural_events": [
     {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "[",
       "after_bar": 0
@@ -509,6 +515,12 @@
     {
       "type": "bar_delimiter",
       "symbol": "]",
+      "after_bar": 8
+    },
+    {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
       "after_bar": 8
     },
     {
@@ -557,6 +569,12 @@
       "after_bar": 16
     },
     {
+      "type": "section_start",
+      "symbol": "*C",
+      "section_id": "C-1",
+      "after_bar": 16
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "[",
       "after_bar": 16
@@ -599,6 +617,12 @@
     {
       "type": "bar_delimiter",
       "symbol": "]",
+      "after_bar": 24
+    },
+    {
+      "type": "section_start",
+      "symbol": "*D",
+      "section_id": "D-1",
       "after_bar": 24
     },
     {
@@ -684,8 +708,7 @@
       "Db^7"
     ],
     [
-      "D-7",
-      "G7"
+      "D-7G7"
     ],
     [
       "C^7"
@@ -709,8 +732,7 @@
       "Ab^7"
     ],
     [
-      "A-7",
-      "D7"
+      "A-7D7"
     ],
     [
       "G^7"
@@ -772,16 +794,12 @@
     [
       "Eb7"
     ],
+    [],
     [
-      "Ab^7"
-    ],
-    [
-      "Gh7",
-      "C7b9"
+      "Gh7C7b9"
     ]
   ],
   "warnings": [
-    "Unsupported chord symbols: Db-^7, Bo7",
     "The chart contains U markers whose meaning is unresolved"
   ]
 }

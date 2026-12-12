@@ -18,8 +18,8 @@
           "chords": [
             {
               "symbol": "C7sus",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "C7sus4",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -48,8 +48,8 @@
           "chords": [
             {
               "symbol": "Eb7sus",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Eb7sus4",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -78,8 +78,8 @@
           "chords": [
             {
               "symbol": "Ab7sus",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Ab7sus4",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -120,8 +120,8 @@
           "chords": [
             {
               "symbol": "C7alt",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "C7alt",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -144,8 +144,8 @@
           "chords": [
             {
               "symbol": "Bb7alt",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Bb7alt",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -186,8 +186,8 @@
           "chords": [
             {
               "symbol": "G7alt",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "G7alt",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -354,9 +354,7 @@
     [
       "Bb7at"
     ],
-    [
-      "Eb^7"
-    ],
+    [],
     [
       "Eb^7"
     ],
@@ -368,7 +366,6 @@
     ]
   ],
   "warnings": [
-    "Unsupported chord symbols: C7sus, Eb7sus, Ab7sus, C7alt, Bb7alt, G7alt",
     "The chart contains U markers whose meaning is unresolved"
   ]
 }

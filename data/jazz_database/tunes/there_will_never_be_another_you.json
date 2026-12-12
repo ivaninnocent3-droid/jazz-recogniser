@@ -100,7 +100,7 @@
       ]
     },
     {
-      "section_id": "B-2",
+      "section_id": "B-1",
       "label": "B",
       "bars": [
         {
@@ -196,7 +196,7 @@
       ]
     },
     {
-      "section_id": "A-3",
+      "section_id": "A-2",
       "label": "A",
       "bars": [
         {
@@ -286,7 +286,7 @@
       ]
     },
     {
-      "section_id": "C-4",
+      "section_id": "C-1",
       "label": "C",
       "bars": [
         {
@@ -417,6 +417,12 @@
   "source_record": "There Will Never Be Another You=Warren Harry==Medium Up Swing=Eb==1r34LbKcu77-bBZ4Eb^7QyX7-C|QyX9b7GQ|yX7hDZL lcKQyXKcl L4T[A*X7F|Qb7XyQ|QyX7^bE|QyX117#bD|QyX7^bA[B*]C-7XyE|QyXX9b7G LZF-hDZL lcKQyX7^b[EA*]QyX7bB|QyX77XyQ|lcKQyQyX117XyQKQyX7^bA[C*]QyXb7E|QyX7-bBZL lc|Db7#-C|QybB 6bXyQ|AB 7-FZL7C 7-GZ7LbA 7^bEZL7D 7hb7LZE7^bE|7 Z==0=0",
   "structural_events": [
     {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "[",
       "after_bar": 0
@@ -459,6 +465,12 @@
     {
       "type": "bar_delimiter",
       "symbol": "]",
+      "after_bar": 8
+    },
+    {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
       "after_bar": 8
     },
     {
@@ -507,6 +519,12 @@
       "after_bar": 16
     },
     {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-2",
+      "after_bar": 16
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "[",
       "after_bar": 16
@@ -549,6 +567,12 @@
     {
       "type": "bar_delimiter",
       "symbol": "]",
+      "after_bar": 24
+    },
+    {
+      "type": "section_start",
+      "symbol": "*C",
+      "section_id": "C-1",
       "after_bar": 24
     },
     {
@@ -675,24 +699,19 @@
       "Eb^7"
     ],
     [
-      "Ah7",
-      "D7"
+      "Ah7D7"
     ],
     [
-      "Eb^7",
-      "Ab7"
+      "Eb^7Ab7"
     ],
     [
-      "G-7",
-      "C7"
+      "G-7C7"
     ],
     [
-      "F-7",
-      "Bb7"
+      "F-7Bb7"
     ],
     [
-      "Eb6",
-      "Bb7"
+      "Eb6Bb7"
     ]
   ],
   "warnings": []

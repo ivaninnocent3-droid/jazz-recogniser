@@ -276,7 +276,7 @@
       ]
     },
     {
-      "section_id": "B-2",
+      "section_id": "B-1",
       "label": "B",
       "bars": [
         {
@@ -370,24 +370,9 @@
           "bar_number": 27,
           "chords": [
             {
-              "symbol": "G-7 <",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
-            },
-            {
-              "symbol": "D.",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
-            },
-            {
-              "symbol": "C. al 3rd",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
-            },
-            {
-              "symbol": "Ending>",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "symbol": "G-7",
+              "normalised_symbol": "Gm7",
+              "parse_status": "supported"
             },
             {
               "symbol": "C7",
@@ -469,6 +454,12 @@
   "original_chart": "*A{T44Eb^7 |Eb7 |Ab^7 |Db7 |Eb^7 |Eb7 |Ab^7 |Db7 |Eb^7 |G-7 C7|F-7 |Bb7 |N1Eb6 |F-7 Bb7|G-7 C7|F-7 Bb7 }|N2Eb6 |Ab7 |Eb6 |Eb7 ]*B[Ab^7 |G-7 C7|F-7 Bb7|Eb^7 |G-7 |Ah7 D7b9|G-7 <D.C. al 3rd Ending>C7|F-7 Bb7 ]|N3Eb6 |C-7 |F-7 |Bb7",
   "source_record": "Without A Song=Youmans Vincent==Up Tempo Swing=Eb==1r34LbKcu7QyX7b4Eb^77^bE|QyX7bD|Qy7X^bA|QyX7bE|QyXXyQ|E4T{A*bE1N|XyQ|DB|QyX7-FZL7C 7G-|QyX7^bE|QyX7bb7XyQ7^bA|bE|QyF-7 BQyX6bE2N|} 7bB7 -FZL7C 7-GZL7b|Ab7X|QyX6-G|QyEb7XyZL7bB 7-FZL7C -7G|QyX7^bA[B*]QEb^7X|QyX67bB 7Ah7 DC>gnidnE dr3 l a.C.D< 7-GZL9b77LZF-|QyX7 ]Y|N3Eb6XyQ|C-7XyQ|F-7XyQ|Bb7   Z==0=0",
   "structural_events": [
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
     {
       "type": "bar_delimiter",
       "symbol": "{",
@@ -590,6 +581,12 @@
       "after_bar": 20
     },
     {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
+      "after_bar": 20
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "[",
       "after_bar": 20
@@ -623,6 +620,11 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 26
+    },
+    {
+      "type": "text_annotation",
+      "text": "D.C. al 3rd Ending",
+      "bar_number": 27
     },
     {
       "type": "bar_delimiter",
@@ -689,8 +691,7 @@
       "Eb^7"
     ],
     [
-      "G-7",
-      "C7"
+      "G-7C7"
     ],
     [
       "F-7"
@@ -702,16 +703,13 @@
       "Eb6"
     ],
     [
-      "F-7",
-      "Bb7"
+      "F-7Bb7"
     ],
     [
-      "G-7",
-      "C7"
+      "G-7C7"
     ],
     [
-      "F-7",
-      "Bb7"
+      "F-7Bb7"
     ],
     [
       "Eb^7"
@@ -741,8 +739,7 @@
       "Eb^7"
     ],
     [
-      "G-7",
-      "C7"
+      "G-7C7"
     ],
     [
       "F-7"
@@ -766,12 +763,10 @@
       "Ab^7"
     ],
     [
-      "G-7",
-      "C7"
+      "G-7C7"
     ],
     [
-      "F-7",
-      "Bb7"
+      "F-7Bb7"
     ],
     [
       "Eb^7"
@@ -780,16 +775,13 @@
       "G-7"
     ],
     [
-      "Ah7",
-      "D7b9"
+      "Ah7D7b9"
     ],
     [
-      "G-7",
-      "C7"
+      "G-7C7"
     ],
     [
-      "F-7",
-      "Bb7"
+      "F-7Bb7"
     ],
     [
       "Eb^7"
@@ -819,8 +811,7 @@
       "Eb^7"
     ],
     [
-      "G-7",
-      "C7"
+      "G-7C7"
     ],
     [
       "F-7"
@@ -841,7 +832,5 @@
       "Bb7"
     ]
   ],
-  "warnings": [
-    "Unsupported chord symbols: G-7 <, D., C. al 3rd, Ending>"
-  ]
+  "warnings": []
 }

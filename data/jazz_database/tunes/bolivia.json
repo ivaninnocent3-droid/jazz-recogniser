@@ -69,34 +69,23 @@
         },
         {
           "bar_number": 9,
-          "chords": [
-            {
-              "symbol": "E^)",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
-            }
-          ],
+          "chords": [],
           "repeat_symbol": null,
           "raw_content": "x (E^)"
         }
       ]
     },
     {
-      "section_id": "A-2",
+      "section_id": "A-1",
       "label": "A",
       "bars": [
         {
           "bar_number": 10,
           "chords": [
             {
-              "symbol": "Eb^7 (",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
-            },
-            {
-              "symbol": "Bb7sus)",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "symbol": "Eb^7",
+              "normalised_symbol": "Ebmaj7",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -107,8 +96,8 @@
           "chords": [
             {
               "symbol": "A13",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "A13",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -131,8 +120,8 @@
           "chords": [
             {
               "symbol": "Ab13b9",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Ab13b9",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -203,8 +192,8 @@
           "chords": [
             {
               "symbol": "B-7/A",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Bm7/A",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -290,7 +279,7 @@
       ]
     },
     {
-      "section_id": "B-3",
+      "section_id": "B-1",
       "label": "B",
       "bars": [
         {
@@ -343,13 +332,7 @@
         },
         {
           "bar_number": 33,
-          "chords": [
-            {
-              "symbol": "E^)",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
-            }
-          ],
+          "chords": [],
           "repeat_symbol": null,
           "raw_content": "x (E^)"
         }
@@ -402,6 +385,12 @@
     {
       "type": "bar_delimiter",
       "symbol": "}",
+      "after_bar": 9
+    },
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
       "after_bar": 9
     },
     {
@@ -487,6 +476,12 @@
     {
       "type": "bar_delimiter",
       "symbol": "]",
+      "after_bar": 25
+    },
+    {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
       "after_bar": 25
     },
     {
@@ -618,8 +613,7 @@
       "G#h7"
     ],
     [
-      "G-7",
-      "C7"
+      "G-7C7"
     ],
     [
       "F^7"
@@ -682,7 +676,5 @@
       "G7"
     ]
   ],
-  "warnings": [
-    "Unsupported chord symbols: E^), Eb^7 (, Bb7sus), A13, Ab13b9, B-7/A, E^)"
-  ]
+  "warnings": []
 }

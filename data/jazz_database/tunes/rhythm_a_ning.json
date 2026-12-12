@@ -91,8 +91,8 @@
             },
             {
               "symbol": "Bb7/D",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Bb7/D",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -108,8 +108,8 @@
             },
             {
               "symbol": "Eo7",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Edim7",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -120,8 +120,8 @@
           "chords": [
             {
               "symbol": "Bb7/F",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Bb7/F",
+              "parse_status": "supported"
             },
             {
               "symbol": "G7",
@@ -152,7 +152,7 @@
       ]
     },
     {
-      "section_id": "B-2",
+      "section_id": "B-1",
       "label": "B",
       "bars": [
         {
@@ -230,7 +230,7 @@
       ]
     },
     {
-      "section_id": "A-3",
+      "section_id": "A-2",
       "label": "A",
       "bars": [
         {
@@ -311,8 +311,8 @@
             },
             {
               "symbol": "Bb7/D",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Bb7/D",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -328,8 +328,8 @@
             },
             {
               "symbol": "Eo7",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Edim7",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -340,8 +340,8 @@
           "chords": [
             {
               "symbol": "Bb7/F",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Bb7/F",
+              "parse_status": "supported"
             },
             {
               "symbol": "G7",
@@ -378,6 +378,12 @@
     {
       "type": "bar_delimiter",
       "symbol": "{",
+      "after_bar": 0
+    },
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
       "after_bar": 0
     },
     {
@@ -426,6 +432,12 @@
       "after_bar": 8
     },
     {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
+      "after_bar": 8
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 9
@@ -471,6 +483,12 @@
       "after_bar": 16
     },
     {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-2",
+      "after_bar": 16
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 17
@@ -507,69 +525,45 @@
     }
   ],
   "expanded_measures": [
+    [],
     [
-      "Bb",
-      "G7"
+      "C-7F7"
+    ],
+    [],
+    [
+      "C-7F7"
     ],
     [
-      "C-7",
-      "F7"
+      "Bb7Bb7/D"
     ],
     [
-      "Bb",
-      "G7"
+      "Eb7Eo7"
     ],
     [
-      "C-7",
-      "F7"
+      "Bb7/FG7"
     ],
     [
-      "Bb7",
-      "Bb7/D"
+      "C-7F7"
+    ],
+    [],
+    [
+      "C-7F7"
+    ],
+    [],
+    [
+      "C-7F7"
     ],
     [
-      "Eb7",
-      "Eo7"
+      "Bb7Bb7/D"
     ],
     [
-      "Bb7/F",
-      "G7"
+      "Eb7Eo7"
     ],
     [
-      "C-7",
-      "F7"
+      "Bb7/FG7"
     ],
     [
-      "Bb",
-      "G7"
-    ],
-    [
-      "C-7",
-      "F7"
-    ],
-    [
-      "Bb",
-      "G7"
-    ],
-    [
-      "C-7",
-      "F7"
-    ],
-    [
-      "Bb7",
-      "Bb7/D"
-    ],
-    [
-      "Eb7",
-      "Eo7"
-    ],
-    [
-      "Bb7/F",
-      "G7"
-    ],
-    [
-      "C-7",
-      "F7"
+      "C-7F7"
     ],
     [
       "D7"
@@ -595,40 +589,26 @@
     [
       "F7"
     ],
+    [],
     [
-      "Bb",
-      "G7"
+      "C-7F7"
+    ],
+    [],
+    [
+      "C-7F7"
     ],
     [
-      "C-7",
-      "F7"
+      "Bb7Bb7/D"
     ],
     [
-      "Bb",
-      "G7"
+      "Eb7Eo7"
     ],
     [
-      "C-7",
-      "F7"
+      "Bb7/FG7"
     ],
     [
-      "Bb7",
-      "Bb7/D"
-    ],
-    [
-      "Eb7",
-      "Eo7"
-    ],
-    [
-      "Bb7/F",
-      "G7"
-    ],
-    [
-      "C-7",
-      "F7"
+      "C-7F7"
     ]
   ],
-  "warnings": [
-    "Unsupported chord symbols: Bb7/D, Eo7, Bb7/F, Bb7/D, Eo7, Bb7/F"
-  ]
+  "warnings": []
 }

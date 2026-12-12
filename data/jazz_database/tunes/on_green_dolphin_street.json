@@ -54,8 +54,8 @@
           "chords": [
             {
               "symbol": "F7/Eb",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "F7/Eb",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -66,8 +66,8 @@
           "chords": [
             {
               "symbol": "E^7/Eb",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Emaj7/Eb",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -100,7 +100,7 @@
       ]
     },
     {
-      "section_id": "B-2",
+      "section_id": "B-1",
       "label": "B",
       "bars": [
         {
@@ -120,8 +120,8 @@
           "chords": [
             {
               "symbol": "Bb7alt",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Bb7alt",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -162,8 +162,8 @@
           "chords": [
             {
               "symbol": "Db7alt",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Db7alt",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -201,7 +201,7 @@
       ]
     },
     {
-      "section_id": "A-3",
+      "section_id": "A-2",
       "label": "A",
       "bars": [
         {
@@ -245,8 +245,8 @@
           "chords": [
             {
               "symbol": "F7/Eb",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "F7/Eb",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -257,8 +257,8 @@
           "chords": [
             {
               "symbol": "E^7/Eb",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Emaj7/Eb",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -291,7 +291,7 @@
       ]
     },
     {
-      "section_id": "C-4",
+      "section_id": "C-1",
       "label": "C",
       "bars": [
         {
@@ -304,8 +304,8 @@
             },
             {
               "symbol": "F-7/Eb",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Fm7/Eb",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -338,8 +338,8 @@
             },
             {
               "symbol": "C-7/Bb",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Cm7/Bb",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -432,6 +432,12 @@
   "source_record": "On Green Dolphin Street=Kaper Bronislau==Up Tempo Swing=Eb==1r34LbKcu7QyXbE4Eb^7QyXbE/7FZL lcKyQX7-bEZL lcKQyX|E^7/4T[A*bAZL XyQ|CX7^bE|QyXtla7b|BQyX7-F[B*]QyX7yQKcl7^bE|EZL l|Db7a7^bE[A*] 7bB 7F-|QyX7^bG|QyXtlXyQKcQyX7--F[C*QKcl C|QyX7^bE|QyXb/E7^E|QyXbE/7FZL7XyQ]yX7-bZL7C /EbLZ9b7D 7hAZLbB/7C- 7-CZL9b7G 7hDLZG-77-F 7F-7 Bb7LZEb6XyQ|F-7 Bb7 Z==0=0",
   "structural_events": [
     {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "[",
       "after_bar": 0
@@ -474,6 +480,12 @@
     {
       "type": "bar_delimiter",
       "symbol": "]",
+      "after_bar": 8
+    },
+    {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
       "after_bar": 8
     },
     {
@@ -522,6 +534,12 @@
       "after_bar": 16
     },
     {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-2",
+      "after_bar": 16
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "[",
       "after_bar": 16
@@ -564,6 +582,12 @@
     {
       "type": "bar_delimiter",
       "symbol": "]",
+      "after_bar": 24
+    },
+    {
+      "type": "section_start",
+      "symbol": "*C",
+      "section_id": "C-1",
       "after_bar": 24
     },
     {
@@ -654,8 +678,7 @@
       "Gb^7"
     ],
     [
-      "F-7",
-      "Bb7"
+      "F-7Bb7"
     ],
     [
       "Eb^7"
@@ -682,38 +705,29 @@
       "C7"
     ],
     [
-      "F-7",
-      "F-7/Eb"
+      "F-7F-7/Eb"
     ],
     [
-      "Dh7",
-      "G7b9"
+      "Dh7G7b9"
     ],
     [
-      "C-7",
-      "C-7/Bb"
+      "C-7C-7/Bb"
     ],
     [
-      "Ah7",
-      "D7b9"
+      "Ah7D7b9"
     ],
     [
-      "G-7",
-      "C7"
+      "G-7C7"
     ],
     [
-      "F-7",
-      "Bb7"
+      "F-7Bb7"
     ],
     [
       "Eb6"
     ],
     [
-      "F-7",
-      "Bb7"
+      "F-7Bb7"
     ]
   ],
-  "warnings": [
-    "Unsupported chord symbols: F7/Eb, E^7/Eb, Bb7alt, Db7alt, F7/Eb, E^7/Eb, F-7/Eb, C-7/Bb"
-  ]
+  "warnings": []
 }

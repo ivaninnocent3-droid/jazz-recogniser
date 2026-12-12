@@ -100,7 +100,7 @@
       ]
     },
     {
-      "section_id": "B-2",
+      "section_id": "B-1",
       "label": "B",
       "bars": [
         {
@@ -108,8 +108,8 @@
           "chords": [
             {
               "symbol": "Eb^7/G",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Ebmaj7/G",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -161,8 +161,8 @@
           "chords": [
             {
               "symbol": "Eb^7/G",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Ebmaj7/G",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -212,7 +212,7 @@
       ]
     },
     {
-      "section_id": "A-3",
+      "section_id": "A-2",
       "label": "A",
       "bars": [
         {
@@ -302,7 +302,7 @@
       ]
     },
     {
-      "section_id": "C-4",
+      "section_id": "C-1",
       "label": "C",
       "bars": [
         {
@@ -310,8 +310,8 @@
           "chords": [
             {
               "symbol": "Eb^7/G",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Ebmaj7/G",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -417,6 +417,12 @@
   "source_record": "Four=Davis Miles==Up Tempo Swing=Eb==1r34LbKcu77-bAZ4Eb^7QyX7-F|QyX7bA|yQX7-bEZL lcKQyXKcl L4T[A*^bE|Qb7XyQ|QyX7-FZL7B 7-F#|QyXG/7^bE[B*]Bb7XyD|QyX7-bEZQ|F#-QyX7^bE[A*]QyXb7B|QyX7-FZL7B 7Kcl LyXG/7QyXG/b7XyQC*]QyX7bD|QyX7b-AZL lcKQyX7-F|[Eb^7A|QyXQyX7^ B7LZbB 7-FZL7-bG 7G-|QyX7bB|QyX7-F7LZEb7-#F|Kcl  Z==0=0",
   "structural_events": [
     {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "[",
       "after_bar": 0
@@ -459,6 +465,12 @@
     {
       "type": "bar_delimiter",
       "symbol": "]",
+      "after_bar": 8
+    },
+    {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
       "after_bar": 8
     },
     {
@@ -507,6 +519,12 @@
       "after_bar": 16
     },
     {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-2",
+      "after_bar": 16
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "[",
       "after_bar": 16
@@ -549,6 +567,12 @@
     {
       "type": "bar_delimiter",
       "symbol": "]",
+      "after_bar": 24
+    },
+    {
+      "type": "section_start",
+      "symbol": "*C",
+      "section_id": "C-1",
       "after_bar": 24
     },
     {
@@ -621,8 +645,7 @@
       "Eb^7/G"
     ],
     [
-      "F#-7",
-      "B7"
+      "F#-7B7"
     ],
     [
       "F-7"
@@ -634,8 +657,7 @@
       "Eb^7/G"
     ],
     [
-      "F#-7",
-      "B7"
+      "F#-7B7"
     ],
     [
       "F-7"
@@ -671,8 +693,7 @@
       "Eb^7/G"
     ],
     [
-      "F#-7",
-      "B7"
+      "F#-7B7"
     ],
     [
       "F-7"
@@ -681,12 +702,10 @@
       "Bb7"
     ],
     [
-      "G-7",
-      "Gb-7"
+      "G-7Gb-7"
     ],
     [
-      "F-7",
-      "Bb7"
+      "F-7Bb7"
     ],
     [
       "Eb^7"
@@ -695,7 +714,5 @@
       "Eb^7"
     ]
   ],
-  "warnings": [
-    "Unsupported chord symbols: Eb^7/G, Eb^7/G, Eb^7/G"
-  ]
+  "warnings": []
 }

@@ -42,8 +42,8 @@
           "chords": [
             {
               "symbol": "F-^7",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Fmmaj7",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -100,7 +100,7 @@
       ]
     },
     {
-      "section_id": "B-2",
+      "section_id": "B-1",
       "label": "B",
       "bars": [
         {
@@ -184,7 +184,7 @@
       ]
     },
     {
-      "section_id": "A-3",
+      "section_id": "A-2",
       "label": "A",
       "bars": [
         {
@@ -216,8 +216,8 @@
           "chords": [
             {
               "symbol": "F-^7",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Fmmaj7",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -278,6 +278,12 @@
   "source_record": "Hot House=Dameron Tadd==Up Tempo Swing=C==1r34LbKcu7C|QyX4Gh7XQyX7hDZL lcKQy7X^-F|QyX9b7C|Qy|G7b94T{A*QyX9bKcl   lcKQyX7^bB|Qy9Xb7F|QyX7-C[B*}LZAb7QyX7^ZL lcZG7b9^-F|QyX9b7C|Qy7XhG[A*]  lcKQyX7XyQKL lcKDh7XyQ|G7b9XyQ|C^7XyQKcl  Z==0=0",
   "structural_events": [
     {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "{",
       "after_bar": 0
@@ -323,6 +329,12 @@
       "after_bar": 8
     },
     {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
+      "after_bar": 8
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "[",
       "after_bar": 8
@@ -365,6 +377,12 @@
     {
       "type": "bar_delimiter",
       "symbol": "]",
+      "after_bar": 16
+    },
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-2",
       "after_bar": 16
     },
     {
@@ -506,7 +524,5 @@
       "C^7"
     ]
   ],
-  "warnings": [
-    "Unsupported chord symbols: F-^7, F-^7"
-  ]
+  "warnings": []
 }

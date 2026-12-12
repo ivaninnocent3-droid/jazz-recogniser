@@ -41,11 +41,13 @@ def main():
     print("Imported tunes:")
 
     for tune in report["tunes"]:
+
         print(
             f"- {tune['title']}: "
             f"{tune['sections']} sections, "
             f"{tune['bars']} bars, "
-            f"{tune['chords']} chords"
+            f"{tune['explicit_chords']} explicit chords, "
+            f"{tune['expanded_chord_events']} expanded chord events"
         )
 
         for warning in tune["warnings"]:

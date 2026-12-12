@@ -43,7 +43,6 @@ def test_parse_multiple_alterations():
     [
         "",
         "H7",
-        "C13",
         "C7xyz",
         "C7#7",
         "C##7",
@@ -57,3 +56,10 @@ def test_invalid_chord_symbols(symbol):
 def test_non_string_chord_symbol():
     with pytest.raises(ValueError):
         parse_chord_symbol(123)
+
+def test_dominant_thirteenth_chord():
+    chord = parse_chord_symbol("C13")
+
+    assert chord.root == "C"
+    assert chord.quality == "dominant7"
+    assert 13 in chord.extensions

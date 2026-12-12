@@ -161,7 +161,7 @@
       ]
     },
     {
-      "section_id": "B-2",
+      "section_id": "B-1",
       "label": "B",
       "bars": [
         {
@@ -278,7 +278,7 @@
       ]
     },
     {
-      "section_id": "A-3",
+      "section_id": "A-2",
       "label": "A",
       "bars": [
         {
@@ -399,6 +399,12 @@
   "source_record": "Yardbird Suite=Parker Charlie==Medium Up Swing=C==1r34LbKcu7E1N|Q4C6XyQyX7D|QyX7AZL7Bb 7CZL7bB 7-F|Q|G7Xy4T{A*X7-E[LZD-7b7B 7h#F|QyX6CN2ZL QyXQyX} 7G 9 ]*B7A 7--D|Qyh7 B77A 7hE|QyX7-D|yQX7A|QyX7-EZL9bLZD7X#F|Qy|QyX7]*A[C7D|QyX7AZL7bB C7ZL7bB 7-F|QyX6XyQ|G 7G 7C6XyQ|D-7 G7 Z==0=0",
   "structural_events": [
     {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "{",
       "after_bar": 0
@@ -469,6 +475,12 @@
       "after_bar": 10
     },
     {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
+      "after_bar": 10
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "[",
       "after_bar": 10
@@ -511,6 +523,12 @@
     {
       "type": "bar_delimiter",
       "symbol": "]",
+      "after_bar": 18
+    },
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-2",
       "after_bar": 18
     },
     {
@@ -559,12 +577,10 @@
       "C6"
     ],
     [
-      "F-7",
-      "Bb7"
+      "F-7Bb7"
     ],
     [
-      "C7",
-      "Bb7"
+      "C7Bb7"
     ],
     [
       "A7"
@@ -576,23 +592,19 @@
       "G7"
     ],
     [
-      "E-7",
-      "A7"
+      "E-7A7"
     ],
     [
-      "D-7",
-      "G7"
+      "D-7G7"
     ],
     [
       "C6"
     ],
     [
-      "F-7",
-      "Bb7"
+      "F-7Bb7"
     ],
     [
-      "C7",
-      "Bb7"
+      "C7Bb7"
     ],
     [
       "A7"
@@ -607,15 +619,13 @@
       "C6"
     ],
     [
-      "F#h7",
-      "B7b9"
+      "F#h7B7b9"
     ],
     [
       "E-7"
     ],
     [
-      "F#h7",
-      "B7b9"
+      "F#h7B7b9"
     ],
     [
       "E-7"
@@ -627,26 +637,22 @@
       "D-7"
     ],
     [
-      "Eh7",
-      "A7"
+      "Eh7A7"
     ],
     [
       "D7"
     ],
     [
-      "D-7",
-      "G7"
+      "D-7G7"
     ],
     [
       "C6"
     ],
     [
-      "F-7",
-      "Bb7"
+      "F-7Bb7"
     ],
     [
-      "C7",
-      "Bb7"
+      "C7Bb7"
     ],
     [
       "A7"
@@ -661,8 +667,7 @@
       "C6"
     ],
     [
-      "D-7",
-      "G7"
+      "D-7G7"
     ]
   ],
   "warnings": []

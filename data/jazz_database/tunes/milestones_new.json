@@ -66,7 +66,13 @@
           "chords": [],
           "repeat_symbol": "single_bar_repeat",
           "raw_content": "x"
-        },
+        }
+      ]
+    },
+    {
+      "section_id": "A-2",
+      "label": "A",
+      "bars": [
         {
           "bar_number": 9,
           "chords": [
@@ -124,7 +130,7 @@
       ]
     },
     {
-      "section_id": "B-2",
+      "section_id": "B-1",
       "label": "B",
       "bars": [
         {
@@ -296,6 +302,12 @@
   "source_record": "Milestones (New)=Davis Miles==Up Tempo Swing=G-==1r34LbKcu7ZLxZL4G-7LL7-G[A*Y] xZLxLZxZLxZLxZLxZLxZZxLZx4T[A*ZLxZLZxLZxLxZLxZLxZLxZLxLZxZLxZL-A[B*Y] ZxLZxLxZLxxLZxLZxLZxLZx ]Y*A[G-7LZxLZxLZxLZxLZxLZxLZx Z==0=0",
   "structural_events": [
     {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "[",
       "after_bar": 0
@@ -341,6 +353,12 @@
       "after_bar": 8
     },
     {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-2",
+      "after_bar": 8
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "[",
       "after_bar": 8
@@ -383,6 +401,12 @@
     {
       "type": "bar_delimiter",
       "symbol": "]",
+      "after_bar": 16
+    },
+    {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
       "after_bar": 16
     },
     {
@@ -468,6 +492,12 @@
     {
       "type": "bar_delimiter",
       "symbol": "]",
+      "after_bar": 32
+    },
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-3",
       "after_bar": 32
     },
     {

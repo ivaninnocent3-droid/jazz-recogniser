@@ -1,7 +1,12 @@
 from jazz_recogniser.harmony.pitch import note_to_pitch_class
 from jazz_recogniser.harmony.chord import Chord, chord_to_pitch_classes
 from jazz_recogniser.harmony.chord_qualities import CHORD_INTERVALS
-from jazz_recogniser.harmony.chord import ALTERATION_INTERVALS
+from jazz_recogniser.harmony.chord import (
+    Chord,
+    chord_to_pitch_classes,
+    ALTERATION_INTERVALS,
+    EXTENSION_INTERVALS,
+)
 from dataclasses import dataclass
 
 @dataclass(frozen=True)
@@ -29,6 +34,7 @@ CHORD_TONE_ROLES = {
     "half_diminished7": ("root", "third", "fifth", "seventh"),
     "diminished7": ("root", "third", "fifth", "seventh"),
     "minor_major7": ("root", "third", "fifth", "seventh"),
+    "dominant7sus4": ("root", "suspension", "fifth", "seventh"),
 }
 
 CHORD_TONE_ROLE_WEIGHTS = {
@@ -39,6 +45,7 @@ CHORD_TONE_ROLE_WEIGHTS = {
     "sixth": 2,
     "suspension": 3,
     "extension": 0.5,
+    "slash_bass": 2,
 }
 
 MAJOR_SCALE_INTERVALS = (0, 2, 4, 5, 7, 9, 11)
@@ -50,7 +57,7 @@ MINOR_SCALE_INTERVALS = {
 }
 
 def get_chord_tone_weights(chord: Chord) -> list[float]:
-    """Return the importance weight of each chord interval."""
+    """Return importance weights for chord tones and extensions."""
 
     roles = CHORD_TONE_ROLES[chord.quality]
 
@@ -60,13 +67,15 @@ def get_chord_tone_weights(chord: Chord) -> list[float]:
     ]
 
     for alteration in chord.alterations:
-        if alteration in ("b5", "#5"):
-            # An altered fifth replaces the original fifth.
-            # Its importance remains unchanged.
-            continue
+        if alteration not in ("b5", "#5"):
+            weights.append(CHORD_TONE_ROLE_WEIGHTS["extension"])
 
-        # Other alterations are additional chord tones.
-        weights.append(CHORD_TONE_ROLE_WEIGHTS["extension"])
+    weights.extend(
+        [CHORD_TONE_ROLE_WEIGHTS["extension"]] * len(chord.extensions)
+    )
+
+    if chord.bass is not None:
+        weights.append(CHORD_TONE_ROLE_WEIGHTS["slash_bass"])
 
     return weights
 
@@ -277,29 +286,48 @@ def chord_scale_compatibility(
     chord: Chord,
     scale_pitch_classes: tuple[int, ...],
 ) -> float:
-    """Return a weighted score for how well a chord fits a scale."""
+    """Weighted scale fit including extensions and slash bass."""
 
     intervals = list(CHORD_INTERVALS[chord.quality])
     weights = get_chord_tone_weights(chord)
 
-    # Alterations to the fifth replace the existing fifth.
     for alteration in chord.alterations:
+
         if alteration in ("b5", "#5"):
-            fifth_index = 2
-            intervals[fifth_index] = ALTERATION_INTERVALS[alteration]
+            intervals[2] = ALTERATION_INTERVALS[alteration]
+
         else:
             intervals.append(ALTERATION_INTERVALS[alteration])
+
+    for extension in chord.extensions:
+        intervals.append(EXTENSION_INTERVALS[extension])
+
+    if chord.bass is not None:
+
+        bass_interval = (
+            note_to_pitch_class(chord.bass)
+            - chord.root_pitch_class
+        ) % 12
+
+        intervals.append(bass_interval)
 
     total_weight = sum(weights)
     compatible_weight = 0
 
     for interval, weight in zip(intervals, weights):
-        pitch_class = (chord.root_pitch_class + interval) % 12
+
+        pitch_class = (
+            chord.root_pitch_class + interval
+        ) % 12
 
         if pitch_class in scale_pitch_classes:
             compatible_weight += weight
 
-    return compatible_weight / total_weight
+    return (
+        compatible_weight / total_weight
+        if total_weight
+        else 0.0
+    )
 
 
 ROMAN_NUMERALS = {
@@ -323,6 +351,7 @@ QUALITY_ROMAN_STYLE = {
     "half_diminished7": ("lower", "ø7"),
     "diminished7": ("lower", "°7"),
     "minor_major7": ("lower", "maj7"),
+    "dominant7sus4": ("upper", "7sus4"),
 }
 
 def build_roman_numeral(
