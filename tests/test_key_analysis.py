@@ -120,3 +120,33 @@ def test_duration_weighted_compatibility():
     assert result["duration_weighted_compatibility"] == pytest.approx(
         expected_score
     )
+
+def test_includes_harmonic_interpretations():
+    progression = {
+        "chart_id": "test-chart",
+        "progression": [
+            {"section_id": "A", "bar_number": 1, "beat": 1, "duration": 4, "symbol": "Dm7"},
+            {"section_id": "A", "bar_number": 2, "beat": 1, "duration": 4, "symbol": "A7"},
+        ],
+    }
+
+    result = score_progression_against_scale(
+        progression,
+        "C",
+        MAJOR_SCALE_INTERVALS,
+    )
+
+    dm7_interpretations = result["chords"][0]["interpretations"]
+    a7_interpretations = result["chords"][1]["interpretations"]
+
+    assert any(
+        interpretation["roman_numeral"] == "ii7"
+        and interpretation["interpretation_type"] == "diatonic"
+        for interpretation in dm7_interpretations
+    )
+
+    assert any(
+        interpretation["roman_numeral"] == "V7/ii"
+        and interpretation["interpretation_type"] == "secondary_dominant"
+        for interpretation in a7_interpretations
+    )

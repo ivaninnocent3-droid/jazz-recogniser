@@ -1,7 +1,10 @@
 from jazz_recogniser.harmony.chord import parse_chord_symbol
 from jazz_recogniser.harmony.roman_numerals import (
+    MAJOR_SCALE_INTERVALS,
     build_scale_pitch_classes,
     chord_scale_compatibility,
+    interpret_chord_in_key,
+    interpret_chord_in_minor_key,
 )
 
 def score_progression_against_scale(
@@ -26,6 +29,12 @@ def score_progression_against_scale(
             chord,
             scale_pitch_classes,
         )
+        interpretations = interpret_chord_in_key(
+            chord,
+            tonic,
+            scale_pitch_classes,
+            scale_name,
+        )
 
         scored_chords.append({
             "section_id": event["section_id"],
@@ -34,9 +43,17 @@ def score_progression_against_scale(
             "duration": event["duration"],
             "symbol": event["symbol"],
             "compatibility": compatibility,
+            "interpretations": [
+                {
+                    "roman_numeral": interpretation.roman_numeral,
+                    "scale_name": interpretation.scale_name,
+                    "interpretation_type": interpretation.interpretation_type,
+                }
+                for interpretation in interpretations
+            ],
         })
 
-        total_duration = sum(
+    total_duration = sum(
         chord["duration"] for chord in scored_chords
     )
 
