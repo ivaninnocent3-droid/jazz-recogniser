@@ -13,6 +13,7 @@ from jazz_recogniser.harmony.key_analysis import (
     CandidateKey,
     MAJOR_SCALE_INTERVALS,
     MINOR_SCALE_INTERVALS,
+    generate_candidate_keys,
     score_progression_against_keys,
 )
 from jazz_recogniser.harmony.roman_numerals import (
@@ -933,4 +934,52 @@ def score_preceding_harmony(
 
     return score, tuple(
         event.event_index for event in preceding_events
+    )
+
+def analyse_harmonic_map(
+    progression: dict,
+) -> HarmonicMap:
+    """Perform a complete harmonic analysis of an extracted progression."""
+
+    candidate_keys = generate_candidate_keys()
+
+    # Convert the extracted chords into harmonic events.
+    events = progression_to_harmonic_events(progression)
+
+    # Attach interpretations and key compatibility scores.
+    analysed_events = analyse_harmonic_events(
+        progression,
+        events,
+        candidate_keys,
+    )
+
+    # Identify persistent tonal regions.
+    tonal_regions = segment_tonal_regions(
+        analysed_events,
+        candidate_keys,
+    )
+
+    # Detect dominant resolutions and analyse what follows them.
+    dominant_resolutions = analyse_dominant_resolutions(
+        progression,
+    )
+
+    resolution_aftermath = analyse_dominant_aftermath(
+        progression,
+    )
+
+    # Identify possible tonicisations.
+    tonicisations = detect_tonicisations(
+        analysed_events,
+        resolution_aftermath,
+    )
+
+    return HarmonicMap(
+        chart_id=progression["chart_id"],
+        events=analysed_events,
+        tonicisations=tonicisations,
+        tonal_regions=tonal_regions,
+        modulations=(),
+        dominant_resolutions=dominant_resolutions,
+        resolution_aftermath=resolution_aftermath,
     )

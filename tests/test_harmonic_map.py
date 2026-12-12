@@ -11,6 +11,7 @@ from jazz_recogniser.harmony.harmonic_map import (
     analyse_modulation_context,
 )
 from jazz_recogniser.harmony.harmonic_map import segment_tonal_regions
+from jazz_recogniser.harmony.harmonic_map import analyse_harmonic_map
 
 
 import pytest
@@ -1205,3 +1206,44 @@ def test_segment_tonal_regions_rejects_invalid_parameters(
             candidate_keys=(),
             **kwargs,
         )
+
+def test_analyse_harmonic_map_builds_complete_analysis():
+    chart = {
+        "chart_id": "harmonic_map_integration_test",
+        "sections": [
+            {
+                "section_id": "A",
+                "bars": [
+                    {
+                        "bar_number": 1,
+                        "chords": [
+                            {"beat": 1, "duration": 4, "symbol": "Dm7"},
+                        ],
+                    },
+                ],
+            },
+        ],
+    }
+
+    progression = extract_chord_progression(chart)
+
+    harmonic_map = analyse_harmonic_map(progression)
+
+    assert harmonic_map.chart_id == "harmonic_map_integration_test"
+
+    assert len(harmonic_map.events) == 1
+    assert harmonic_map.events[0].symbol == "Dm7"
+
+    # Every event should have compatibility scores for all 24 keys.
+    assert len(harmonic_map.events[0].key_compatibilities) == 24
+
+    # A single chord should still produce a tonal region.
+    assert len(harmonic_map.tonal_regions) == 1
+
+    # No dominant resolution is present in this progression.
+    assert harmonic_map.dominant_resolutions == ()
+    assert harmonic_map.resolution_aftermath == ()
+    assert harmonic_map.tonicisations == ()
+
+    # Segmentation alone must not imply confirmed modulation.
+    assert harmonic_map.modulations == ()
