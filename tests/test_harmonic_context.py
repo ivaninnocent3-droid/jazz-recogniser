@@ -235,3 +235,57 @@ def test_aftermath_sums_different_repeated_chord_durations():
     assert aftermath[0]["target_event_count"] == 2
     assert aftermath[0]["dominant_duration"] == 1
     assert aftermath[0]["target_to_dominant_duration_ratio"] == 8
+
+def test_detects_tritone_substitution_resolution():
+    progression = {
+        "chart_id": "tritone-substitution",
+        "progression": [
+            {
+                "section_id": "A",
+                "bar_number": 1,
+                "beat": 1,
+                "duration": 4,
+                "symbol": "Db7",
+            },
+            {
+                "section_id": "A",
+                "bar_number": 2,
+                "beat": 1,
+                "duration": 4,
+                "symbol": "Cmaj7",
+            },
+        ],
+    }
+
+    resolutions = detect_dominant_resolutions(progression)
+
+    assert len(resolutions) == 1
+
+    assert resolutions[0]["from"]["symbol"] == "Db7"
+    assert resolutions[0]["to"]["symbol"] == "Cmaj7"
+    assert resolutions[0]["resolution_type"] == "major_tonic"
+
+def test_ignores_dominant_chord_without_both_guide_tones():
+    progression = {
+        "chart_id": "unresolved-dominant",
+        "progression": [
+            {
+                "section_id": "A",
+                "bar_number": 1,
+                "beat": 1,
+                "duration": 4,
+                "symbol": "F7",
+            },
+            {
+                "section_id": "A",
+                "bar_number": 2,
+                "beat": 1,
+                "duration": 4,
+                "symbol": "Cmaj7",
+            },
+        ],
+    }
+
+    resolutions = detect_dominant_resolutions(progression)
+
+    assert resolutions == []

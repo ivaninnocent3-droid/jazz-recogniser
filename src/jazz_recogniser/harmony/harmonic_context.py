@@ -1,4 +1,7 @@
-from jazz_recogniser.harmony.chord import parse_chord_symbol
+from jazz_recogniser.harmony.chord import (
+    chord_to_pitch_classes,
+    parse_chord_symbol,
+)
 
 def classify_resolution(target_chord) -> str:
     """Classify a dominant resolution by its target chord quality."""
@@ -15,7 +18,7 @@ def classify_resolution(target_chord) -> str:
     return "other"
 
 def detect_dominant_resolutions(progression: dict) -> list[dict]:
-    """Detect dominant seventh chords resolving up a perfect fourth."""
+    """Detect dominant chords resolving through their guide tones."""
 
     events = progression["progression"]
     resolutions = []
@@ -30,28 +33,43 @@ def detect_dominant_resolutions(progression: dict) -> list[dict]:
         if current_chord.quality != "dominant7":
             continue
 
-        # A dominant typically resolves to a root five semitones higher.
-        expected_root = (current_chord.root_pitch_class + 5) % 12
+        target_root = following_chord.root_pitch_class
 
-        if following_chord.root_pitch_class == expected_root:
-            resolutions.append({
-                "from": {
-                    "section_id": current["section_id"],
-                    "bar_number": current["bar_number"],
-                    "beat": current["beat"],
-                    "symbol": current["symbol"],
-                },
-                "to": {
-                    "section_id": following["section_id"],
-                    "bar_number": following["bar_number"],
-                    "beat": following["beat"],
-                    "symbol": following["symbol"],
-                },
-                "root_motion_semitones": 5,
-                "resolution_type": classify_resolution(following_chord),
-                "from_event_index": current_index,
-                "to_event_index": current_index + 1,
-            })
+        # The dominant third and seventh should be:
+        # one semitone below the target root, and five above it.
+        leading_tone = (target_root - 1) % 12
+        target_fourth = (target_root + 5) % 12
+
+        current_pitch_classes = chord_to_pitch_classes(current_chord)
+
+        if not {
+            leading_tone,
+            target_fourth,
+        }.issubset(current_pitch_classes):
+            continue
+
+        root_motion = (
+            target_root - current_chord.root_pitch_class
+        ) % 12
+
+        resolutions.append({
+            "from": {
+                "section_id": current["section_id"],
+                "bar_number": current["bar_number"],
+                "beat": current["beat"],
+                "symbol": current["symbol"],
+            },
+            "to": {
+                "section_id": following["section_id"],
+                "bar_number": following["bar_number"],
+                "beat": following["beat"],
+                "symbol": following["symbol"],
+            },
+            "root_motion_semitones": root_motion,
+            "resolution_type": classify_resolution(following_chord),
+            "from_event_index": current_index,
+            "to_event_index": current_index + 1,
+        })
 
     return resolutions
 
