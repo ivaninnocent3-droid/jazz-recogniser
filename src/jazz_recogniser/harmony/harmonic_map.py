@@ -88,6 +88,46 @@ class TonalRegion:
     end_event_index: int
     candidates: tuple[KeyHypothesis, ...]
 
+@dataclass(frozen=True)
+class RegionKeyComparison:
+    """Compare two candidate keys across consecutive tonal regions."""
+
+    previous_key: CandidateKey
+    next_key: CandidateKey
+    previous_key_before: float
+    previous_key_after: float
+    next_key_before: float
+    next_key_after: float
+
+@dataclass(frozen=True)
+class ModulationEvidence:
+    """Record how key compatibility changes between tonal regions."""
+
+    previous_key: CandidateKey
+    next_key: CandidateKey
+
+    previous_key_fit_change: float
+    next_key_fit_change: float
+
+    relative_advantage_before: float
+    relative_advantage_after: float
+    relative_advantage_change: float
+
+@dataclass(frozen=True)
+class ModulationContextEvidence:
+    """Record additional harmonic evidence for a possible modulation."""
+
+    compatibility: ModulationEvidence
+
+    dominant_resolution_indices: tuple[int, ...] = ()
+    tonicisation_indices: tuple[int, ...] = ()
+
+    early_previous_key_fit: float | None = None
+    early_next_key_fit: float | None = None
+
+    late_previous_key_fit: float | None = None
+    late_next_key_fit: float | None = None
+
 
 @dataclass(frozen=True)
 class Modulation:
@@ -501,6 +541,204 @@ def score_tonal_region(
             key=lambda hypothesis: hypothesis.score,
             reverse=True,
         )
+    )
+
+def compare_tonal_regions(
+    events: tuple[HarmonicEvent, ...],
+    previous_region: TonalRegion,
+    next_region: TonalRegion,
+) -> RegionKeyComparison | None:
+    """Compare the leading keys across two consecutive tonal regions."""
+
+    if not previous_region.candidates or not next_region.candidates:
+        return None
+
+    previous_events = events[
+        previous_region.start_event_index:
+        previous_region.end_event_index
+    ]
+
+    next_events = events[
+        next_region.start_event_index:
+        next_region.end_event_index
+    ]
+
+    previous_key = previous_region.candidates[0].key
+    next_key = next_region.candidates[0].key
+
+    previous_key_before = score_harmony_events(
+        previous_events, previous_key
+    )
+    previous_key_after = score_harmony_events(
+        next_events, previous_key
+    )
+
+    next_key_before = score_harmony_events(
+        previous_events, next_key
+    )
+    next_key_after = score_harmony_events(
+        next_events, next_key
+    )
+
+    scores = (
+        previous_key_before,
+        previous_key_after,
+        next_key_before,
+        next_key_after,
+    )
+
+    if any(score is None for score in scores):
+        return None
+
+    return RegionKeyComparison(
+        previous_key=previous_key,
+        next_key=next_key,
+        previous_key_before=previous_key_before,
+        previous_key_after=previous_key_after,
+        next_key_before=next_key_before,
+        next_key_after=next_key_after,
+    )
+
+def calculate_modulation_evidence(
+    comparison: RegionKeyComparison,
+) -> ModulationEvidence:
+    """Calculate changes in relative key compatibility between regions."""
+
+    previous_key_fit_change = (
+        comparison.previous_key_after
+        - comparison.previous_key_before
+    )
+
+    next_key_fit_change = (
+        comparison.next_key_after
+        - comparison.next_key_before
+    )
+
+    relative_advantage_before = (
+        comparison.next_key_before
+        - comparison.previous_key_before
+    )
+
+    relative_advantage_after = (
+        comparison.next_key_after
+        - comparison.previous_key_after
+    )
+
+    relative_advantage_change = (
+        relative_advantage_after
+        - relative_advantage_before
+    )
+
+    return ModulationEvidence(
+        previous_key=comparison.previous_key,
+        next_key=comparison.next_key,
+        previous_key_fit_change=previous_key_fit_change,
+        next_key_fit_change=next_key_fit_change,
+        relative_advantage_before=relative_advantage_before,
+        relative_advantage_after=relative_advantage_after,
+        relative_advantage_change=relative_advantage_change,
+    )
+
+def analyse_modulation_context(
+    events: tuple[HarmonicEvent, ...],
+    next_region: TonalRegion,
+    compatibility: ModulationEvidence,
+    dominant_resolutions: tuple[DominantResolution, ...],
+    tonicisations: tuple[Tonicisation, ...],
+) -> ModulationContextEvidence:
+    """Gather additional harmonic evidence for a possible modulation."""
+
+    region_events = events[
+        next_region.start_event_index:
+        next_region.end_event_index
+    ]
+
+    early_previous_fit = None
+    early_next_fit = None
+    late_previous_fit = None
+    late_next_fit = None
+
+    if len(region_events) >= 2:
+        total_duration = sum(
+            event.duration for event in region_events
+        )
+
+        if total_duration > 0:
+            cumulative_duration = 0.0
+            split_index = 1
+
+            split_index = min(
+                range(1, len(region_events)),
+                key=lambda index: abs(
+                    sum(
+                        event.duration
+                        for event in region_events[:index]
+                    )
+                    - total_duration / 2
+                ),
+            )
+
+            early_events = region_events[:split_index]
+            late_events = region_events[split_index:]
+
+            early_previous_fit = score_harmony_events(
+                early_events,
+                compatibility.previous_key,
+            )
+            early_next_fit = score_harmony_events(
+                early_events,
+                compatibility.next_key,
+            )
+
+            late_previous_fit = score_harmony_events(
+                late_events,
+                compatibility.previous_key,
+            )
+            late_next_fit = score_harmony_events(
+                late_events,
+                compatibility.next_key,
+            )
+
+    next_tonic_pitch_class = build_scale_pitch_classes(
+        compatibility.next_key.tonic,
+        (0,),
+    )[0]
+
+    relevant_resolutions = tuple(
+        resolution.from_event_index
+        for resolution in dominant_resolutions
+        if (
+            next_region.start_event_index
+            <= resolution.to_event_index
+            < next_region.end_event_index
+            and events[resolution.to_event_index].chord.root_pitch_class
+            == next_tonic_pitch_class
+        )
+    )
+
+    relevant_tonicisations = tuple(
+        tonicisation.resolution_event_index
+        for tonicisation in tonicisations
+        if (
+            tonicisation.target_key.mode == compatibility.next_key.mode
+            and build_scale_pitch_classes(
+                tonicisation.target_key.tonic,
+                (0,),
+            )[0] == next_tonic_pitch_class
+            and next_region.start_event_index
+            <= tonicisation.resolution_event_index
+            < next_region.end_event_index
+        )
+    )
+
+    return ModulationContextEvidence(
+        compatibility=compatibility,
+        dominant_resolution_indices=relevant_resolutions,
+        tonicisation_indices=relevant_tonicisations,
+        early_previous_key_fit=early_previous_fit,
+        early_next_key_fit=early_next_fit,
+        late_previous_key_fit=late_previous_fit,
+        late_next_key_fit=late_next_fit,
     )
 
 

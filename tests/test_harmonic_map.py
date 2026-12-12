@@ -5,6 +5,11 @@ from jazz_recogniser.harmony.key_analysis import CandidateKey
 from jazz_recogniser.harmony.progression import extract_chord_progression
 from jazz_recogniser.harmony.harmonic_map import detect_tonicisations
 from jazz_recogniser.harmony.harmonic_map import score_tonal_region
+from jazz_recogniser.harmony.harmonic_map import calculate_modulation_evidence
+from jazz_recogniser.harmony.harmonic_map import ModulationEvidence
+from jazz_recogniser.harmony.harmonic_map import (
+    analyse_modulation_context,
+)
 
 
 import pytest
@@ -22,6 +27,10 @@ from jazz_recogniser.harmony.harmonic_map import (
 from jazz_recogniser.harmony.key_analysis import CandidateKey
 from jazz_recogniser.harmony.harmonic_map import analyse_dominant_resolutions
 from jazz_recogniser.harmony.harmonic_map import analyse_dominant_aftermath
+from jazz_recogniser.harmony.harmonic_map import (
+    compare_tonal_regions,
+    RegionKeyComparison,
+)
 
 
 def test_harmonic_map_can_be_created():
@@ -671,3 +680,171 @@ def test_score_tonal_region_handles_empty_events():
     )
 
     assert hypotheses == ()
+
+def test_compare_tonal_regions_identifies_change_in_key_fit():
+    chart = {
+        "chart_id": "modulation_comparison_test",
+        "sections": [
+            {
+                "section_id": "A",
+                "bars": [
+                    {"bar_number": 1, "chords": [
+                        {"beat": 1, "duration": 4, "symbol": "Cmaj7"},
+                    ]},
+                    {"bar_number": 2, "chords": [
+                        {"beat": 1, "duration": 4, "symbol": "Dm7"},
+                    ]},
+                    {"bar_number": 3, "chords": [
+                        {"beat": 1, "duration": 4, "symbol": "G7"},
+                    ]},
+                    {"bar_number": 4, "chords": [
+                        {"beat": 1, "duration": 4, "symbol": "Gmaj7"},
+                    ]},
+                    {"bar_number": 5, "chords": [
+                        {"beat": 1, "duration": 4, "symbol": "Am7"},
+                    ]},
+                    {"bar_number": 6, "chords": [
+                        {"beat": 1, "duration": 4, "symbol": "D7"},
+                    ]},
+                ],
+            },
+        ],
+    }
+
+    progression = extract_chord_progression(chart)
+    events = progression_to_harmonic_events(progression)
+
+    c_major = CandidateKey("C", "major")
+    g_major = CandidateKey("G", "major")
+
+    previous_region = TonalRegion(
+        start_event_index=0,
+        end_event_index=3,
+        candidates=(KeyHypothesis(c_major, 1.0),),
+    )
+
+    next_region = TonalRegion(
+        start_event_index=3,
+        end_event_index=6,
+        candidates=(KeyHypothesis(g_major, 1.0),),
+    )
+
+    comparison = compare_tonal_regions(
+        events,
+        previous_region,
+        next_region,
+    )
+
+    assert isinstance(comparison, RegionKeyComparison)
+    assert comparison.previous_key == c_major
+    assert comparison.next_key == g_major
+
+    assert comparison.previous_key_before > comparison.previous_key_after
+    assert comparison.next_key_after > comparison.next_key_before
+
+
+def test_compare_tonal_regions_handles_missing_candidates():
+    _, events = make_test_progression()
+
+    previous_region = TonalRegion(
+        start_event_index=0,
+        end_event_index=1,
+        candidates=(),
+    )
+
+    next_region = TonalRegion(
+        start_event_index=0,
+        end_event_index=1,
+        candidates=(KeyHypothesis(CandidateKey("C", "major"), 1.0),),
+    )
+
+    assert compare_tonal_regions(
+        events,
+        previous_region,
+        next_region,
+    ) is None
+
+def test_calculate_modulation_evidence():
+    comparison = RegionKeyComparison(
+        previous_key=CandidateKey("C", "major"),
+        next_key=CandidateKey("G", "major"),
+        previous_key_before=0.95,
+        previous_key_after=0.65,
+        next_key_before=0.70,
+        next_key_after=0.95,
+    )
+
+    evidence = calculate_modulation_evidence(comparison)
+
+    assert isinstance(evidence, ModulationEvidence)
+
+    assert evidence.previous_key_fit_change == pytest.approx(-0.30)
+    assert evidence.next_key_fit_change == pytest.approx(0.25)
+
+    assert evidence.relative_advantage_before == pytest.approx(-0.25)
+    assert evidence.relative_advantage_after == pytest.approx(0.30)
+    assert evidence.relative_advantage_change == pytest.approx(0.55)
+
+def test_analyse_modulation_context_measures_early_and_late_fit():
+    chart = {
+        "chart_id": "context_evidence_test",
+        "sections": [
+            {
+                "section_id": "A",
+                "bars": [
+                    {"bar_number": 1, "chords": [
+                        {"beat": 1, "duration": 4, "symbol": "Gmaj7"},
+                    ]},
+                    {"bar_number": 2, "chords": [
+                        {"beat": 1, "duration": 4, "symbol": "D7"},
+                    ]},
+                    {"bar_number": 3, "chords": [
+                        {"beat": 1, "duration": 4, "symbol": "Gmaj7"},
+                    ]},
+                    {"bar_number": 4, "chords": [
+                        {"beat": 1, "duration": 4, "symbol": "Am7"},
+                    ]},
+                ],
+            },
+        ],
+    }
+
+    progression = extract_chord_progression(chart)
+    events = progression_to_harmonic_events(progression)
+
+    c_major = CandidateKey("C", "major")
+    g_major = CandidateKey("G", "major")
+
+    comparison = RegionKeyComparison(
+        previous_key=c_major,
+        next_key=g_major,
+        previous_key_before=0.9,
+        previous_key_after=0.5,
+        next_key_before=0.5,
+        next_key_after=0.9,
+    )
+
+    compatibility = calculate_modulation_evidence(comparison)
+
+    region = TonalRegion(
+        start_event_index=0,
+        end_event_index=4,
+        candidates=(KeyHypothesis(g_major, 0.9),),
+    )
+
+    evidence = analyse_modulation_context(
+        events,
+        region,
+        compatibility,
+        (),
+        (),
+    )
+
+    assert evidence.compatibility == compatibility
+    assert evidence.early_previous_key_fit is not None
+    assert evidence.early_next_key_fit is not None
+    assert evidence.late_previous_key_fit is not None
+    assert evidence.late_next_key_fit is not None
+
+    assert evidence.early_next_key_fit > evidence.early_previous_key_fit
+    assert evidence.late_next_key_fit > evidence.late_previous_key_fit
