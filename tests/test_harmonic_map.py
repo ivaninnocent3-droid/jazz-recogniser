@@ -7,11 +7,14 @@ from jazz_recogniser.harmony.harmonic_map import detect_tonicisations
 from jazz_recogniser.harmony.harmonic_map import score_tonal_region
 from jazz_recogniser.harmony.harmonic_map import calculate_modulation_evidence
 from jazz_recogniser.harmony.harmonic_map import ModulationEvidence
-from jazz_recogniser.harmony.harmonic_map import (
-    analyse_modulation_context,
-)
 from jazz_recogniser.harmony.harmonic_map import segment_tonal_regions
 from jazz_recogniser.harmony.harmonic_map import analyse_harmonic_map
+from jazz_recogniser.harmony.harmonic_map import (
+    ModulationContextEvidence,
+    assess_modulation_context,
+    analyse_modulation_assessments,
+    analyse_modulation_context,
+)
 
 
 import pytest
@@ -1247,3 +1250,197 @@ def test_analyse_harmonic_map_builds_complete_analysis():
 
     # Segmentation alone must not imply confirmed modulation.
     assert harmonic_map.modulations == ()
+    assert harmonic_map.modulation_assessments == ()
+
+def test_confirms_persistent_modulation_with_cadential_support():
+    c_major = CandidateKey("C", "major")
+    g_major = CandidateKey("G", "major")
+
+    previous_region = TonalRegion(
+        start_event_index=0,
+        end_event_index=4,
+        candidates=(KeyHypothesis(c_major, 0.9),),
+    )
+
+    next_region = TonalRegion(
+        start_event_index=4,
+        end_event_index=8,
+        candidates=(KeyHypothesis(g_major, 0.9),),
+    )
+
+    compatibility = ModulationEvidence(
+        previous_key=c_major,
+        next_key=g_major,
+        previous_key_fit_change=-0.20,
+        next_key_fit_change=0.20,
+        relative_advantage_before=-0.20,
+        relative_advantage_after=0.30,
+        relative_advantage_change=0.50,
+    )
+
+    context = ModulationContextEvidence(
+        compatibility=compatibility,
+        dominant_resolution_indices=(6,),
+        early_previous_key_fit=0.55,
+        early_next_key_fit=0.60,
+        late_previous_key_fit=0.35,
+        late_next_key_fit=0.85,
+    )
+
+    assessment = assess_modulation_context(
+        context,
+        previous_region,
+        next_region,
+    )
+
+    assert assessment.status == "confirmed"
+    assert assessment.previous_key == c_major
+    assert assessment.next_key == g_major
+
+    assert "previous_key_fit_declines" in assessment.evidence
+    assert "next_key_fit_improves" in assessment.evidence
+    assert "dominant_resolution_to_new_tonic" in assessment.evidence
+    assert (
+        "new_key_remains_supported_in_later_harmony"
+        in assessment.evidence
+    )
+
+def test_does_not_confirm_modulation_without_persistent_support():
+    c_major = CandidateKey("C", "major")
+    d_minor = CandidateKey("D", "minor")
+
+    previous_region = TonalRegion(
+        start_event_index=0,
+        end_event_index=4,
+        candidates=(KeyHypothesis(c_major, 0.9),),
+    )
+
+    next_region = TonalRegion(
+        start_event_index=4,
+        end_event_index=8,
+        candidates=(KeyHypothesis(d_minor, 0.9),),
+    )
+
+    compatibility = ModulationEvidence(
+        previous_key=c_major,
+        next_key=d_minor,
+        previous_key_fit_change=-0.20,
+        next_key_fit_change=0.20,
+        relative_advantage_before=-0.20,
+        relative_advantage_after=0.30,
+        relative_advantage_change=0.50,
+    )
+
+    context = ModulationContextEvidence(
+        compatibility=compatibility,
+        tonicisation_indices=(5,),
+    )
+
+    assessment = assess_modulation_context(
+        context,
+        previous_region,
+        next_region,
+    )
+
+    # There is a strong apparent key change, but no evidence that
+    # the new key persists into the later harmony.
+    assert assessment.status == "possible"
+    assert "tonicisation_towards_new_key" in assessment.evidence
+
+def test_ambiguous_key_candidates_prevent_modulation_confirmation():
+    c_major = CandidateKey("C", "major")
+    g_major = CandidateKey("G", "major")
+
+    previous_region = TonalRegion(
+        start_event_index=0,
+        end_event_index=4,
+        candidates=(
+            KeyHypothesis(c_major, 0.9),
+            KeyHypothesis(g_major, 0.88),
+        ),
+    )
+
+    next_region = TonalRegion(
+        start_event_index=4,
+        end_event_index=8,
+        candidates=(
+            KeyHypothesis(g_major, 0.9),
+            KeyHypothesis(c_major, 0.88),
+        ),
+    )
+
+    compatibility = ModulationEvidence(
+        previous_key=c_major,
+        next_key=g_major,
+        previous_key_fit_change=-0.20,
+        next_key_fit_change=0.20,
+        relative_advantage_before=-0.20,
+        relative_advantage_after=0.30,
+        relative_advantage_change=0.50,
+    )
+
+    context = ModulationContextEvidence(
+        compatibility=compatibility,
+        dominant_resolution_indices=(6,),
+        early_previous_key_fit=0.55,
+        early_next_key_fit=0.60,
+        late_previous_key_fit=0.35,
+        late_next_key_fit=0.85,
+    )
+
+    assessment = assess_modulation_context(
+        context,
+        previous_region,
+        next_region,
+    )
+
+    assert assessment.status == "possible"
+    assert "both_leading_keys_remain_plausible" in assessment.evidence
+
+def test_rejects_modulation_with_weak_compatibility_change():
+    c_major = CandidateKey("C", "major")
+    g_major = CandidateKey("G", "major")
+
+    previous_region = TonalRegion(
+        start_event_index=0,
+        end_event_index=4,
+        candidates=(KeyHypothesis(c_major, 0.9),),
+    )
+
+    next_region = TonalRegion(
+        start_event_index=4,
+        end_event_index=8,
+        candidates=(KeyHypothesis(g_major, 0.9),),
+    )
+
+    compatibility = ModulationEvidence(
+        previous_key=c_major,
+        next_key=g_major,
+        previous_key_fit_change=-0.01,
+        next_key_fit_change=0.01,
+        relative_advantage_before=-0.01,
+        relative_advantage_after=0.01,
+        relative_advantage_change=0.02,
+    )
+
+    context = ModulationContextEvidence(
+        compatibility=compatibility,
+    )
+
+    assessment = assess_modulation_context(
+        context,
+        previous_region,
+        next_region,
+    )
+
+    assert assessment.status == "not_modulation"
+
+def test_analyse_modulation_assessments_handles_no_regions():
+    assessments = analyse_modulation_assessments(
+        events=(),
+        tonal_regions=(),
+        dominant_resolutions=(),
+        tonicisations=(),
+    )
+
+    assert assessments == ()
