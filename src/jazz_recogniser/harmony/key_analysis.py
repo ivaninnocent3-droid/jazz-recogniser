@@ -7,6 +7,7 @@ from jazz_recogniser.harmony.roman_numerals import (
     interpret_chord_in_key,
 )
 from dataclasses import dataclass
+from jazz_recogniser.harmony.pitch import SHARP_NOTES
 
 @dataclass(frozen=True)
 class CandidateKey:
@@ -20,6 +21,15 @@ class CandidateKey:
             raise ValueError(
                 f"Unsupported key mode: {self.mode}"
             )
+
+def generate_candidate_keys() -> tuple[CandidateKey, ...]:
+    """Generate all 12 major and 12 minor candidate keys."""
+
+    return tuple(
+        CandidateKey(tonic=tonic, mode=mode)
+        for tonic in SHARP_NOTES
+        for mode in ("major", "minor")
+    )
 
 def score_progression_against_scale(
     progression: dict,

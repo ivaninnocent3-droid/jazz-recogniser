@@ -1,6 +1,8 @@
 
 from dataclasses import dataclass
 
+import math
+
 from jazz_recogniser.harmony.chord import Chord
 from jazz_recogniser.harmony.roman_numerals import ChordInterpretation
 from jazz_recogniser.harmony.harmonic_context import (
@@ -542,6 +544,163 @@ def score_tonal_region(
             reverse=True,
         )
     )
+
+
+def segment_tonal_regions(
+    events: tuple[HarmonicEvent, ...],
+    candidate_keys: tuple[CandidateKey, ...],
+    boundary_penalty: float = 2.0,
+    minimum_region_duration: float = 8.0,
+    candidate_score_tolerance: float = 0.05,
+) -> tuple[TonalRegion, ...]:
+    """Find the best contiguous segmentation into persistent tonal regions."""
+
+    if boundary_penalty < 0:
+        raise ValueError("boundary_penalty cannot be negative")
+
+    if minimum_region_duration <= 0:
+        raise ValueError("minimum_region_duration must be positive")
+
+    if candidate_score_tolerance < 0:
+        raise ValueError("candidate_score_tolerance cannot be negative")
+
+    if not events or not candidate_keys:
+        return ()
+
+    if any(
+        not math.isfinite(event.duration) or event.duration <= 0
+        for event in events
+    ):
+        raise ValueError("Event durations must be finite and positive")
+
+    event_count = len(events)
+
+    # Build cumulative duration and compatibility scores for each key.
+    duration_prefix = [0.0]
+    score_prefixes = [
+        [0.0] for _ in candidate_keys
+    ]
+
+    for event in events:
+        duration_prefix.append(
+            duration_prefix[-1] + event.duration
+        )
+
+        for key_index, candidate_key in enumerate(candidate_keys):
+            compatibility = score_harmony_events(
+                (event,),
+                candidate_key,
+            )
+
+            score_prefixes[key_index].append(
+                score_prefixes[key_index][-1]
+                + compatibility * event.duration
+            )
+
+    # Each entry stores the best objective score and its regions
+    # for the corresponding prefix of the progression.
+    best_paths: list[
+        tuple[float, tuple[TonalRegion, ...]] | None
+    ] = [None] * (event_count + 1)
+
+    best_paths[0] = (0.0, ())
+
+    for end in range(1, event_count + 1):
+        for start in range(end):
+            duration = (
+                duration_prefix[end] - duration_prefix[start]
+            )
+
+            is_whole_progression = (
+                start == 0 and end == event_count
+            )
+
+            if (
+                duration < minimum_region_duration
+                and not is_whole_progression
+            ):
+                continue
+
+            previous_path = best_paths[start]
+
+            if previous_path is None:
+                continue
+
+            hypotheses = []
+
+            for key_index, candidate_key in enumerate(candidate_keys):
+                score = (
+                    score_prefixes[key_index][end]
+                    - score_prefixes[key_index][start]
+                ) / duration
+
+                hypotheses.append(
+                    KeyHypothesis(
+                        key=candidate_key,
+                        score=score,
+                    )
+                )
+
+            hypotheses.sort(
+                key=lambda hypothesis: hypothesis.score,
+                reverse=True,
+            )
+
+            if not hypotheses:
+                continue
+
+            best_score = hypotheses[0].score
+
+            plausible_hypotheses = tuple(
+                hypothesis
+                for hypothesis in hypotheses
+                if best_score - hypothesis.score
+                <= candidate_score_tolerance
+            )
+
+            region = TonalRegion(
+                start_event_index=start,
+                end_event_index=end,
+                candidates=plausible_hypotheses,
+            )
+
+            # Convert average compatibility into accumulated fit.
+            region_fit = duration * best_score
+
+            # Every region after the first introduces a boundary.
+            penalty = boundary_penalty if start > 0 else 0.0
+
+            objective = (
+                previous_path[0] + region_fit - penalty
+            )
+
+            proposed_regions = previous_path[1] + (region,)
+            current_best = best_paths[end]
+
+            if (
+                current_best is None
+                or objective > current_best[0] + 1e-9
+                or (
+                    abs(objective - current_best[0]) <= 1e-9
+                    and (
+                        len(proposed_regions) < len(current_best[1])
+                        or (
+                            len(proposed_regions) == len(current_best[1])
+                            and proposed_regions[-1].start_event_index
+                            > current_best[1][-1].start_event_index
+                        )
+                    )
+                )
+            ):
+                best_paths[end] = (
+                    objective,
+                    proposed_regions,
+                )
+
+    final_path = best_paths[event_count]
+
+    return final_path[1] if final_path is not None else ()
+
 
 def compare_tonal_regions(
     events: tuple[HarmonicEvent, ...],

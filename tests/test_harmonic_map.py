@@ -10,6 +10,7 @@ from jazz_recogniser.harmony.harmonic_map import ModulationEvidence
 from jazz_recogniser.harmony.harmonic_map import (
     analyse_modulation_context,
 )
+from jazz_recogniser.harmony.harmonic_map import segment_tonal_regions
 
 
 import pytest
@@ -848,3 +849,359 @@ def test_analyse_modulation_context_measures_early_and_late_fit():
 
     assert evidence.early_next_key_fit > evidence.early_previous_key_fit
     assert evidence.late_next_key_fit > evidence.late_previous_key_fit
+
+def test_segments_progression_when_harmony_changes_key():
+    chart = {
+        "chart_id": "automatic_modulation_test",
+        "sections": [{
+            "section_id": "A",
+            "bars": [
+                {"bar_number": 1, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "Cmaj7"},
+                ]},
+                {"bar_number": 2, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "Dm7"},
+                ]},
+                {"bar_number": 3, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "G7"},
+                ]},
+                {"bar_number": 4, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "Cmaj7"},
+                ]},
+                {"bar_number": 5, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "Gmaj7"},
+                ]},
+                {"bar_number": 6, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "Am7"},
+                ]},
+                {"bar_number": 7, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "D7"},
+                ]},
+                {"bar_number": 8, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "Gmaj7"},
+                ]},
+            ],
+        }],
+    }
+
+    progression = extract_chord_progression(chart)
+    events = progression_to_harmonic_events(progression)
+
+    candidate_keys = (
+        CandidateKey("C", "major"),
+        CandidateKey("G", "major"),
+        CandidateKey("D", "major"),
+    )
+
+    regions = segment_tonal_regions(
+        events,
+        candidate_keys,
+        boundary_penalty=2.0,
+        minimum_region_duration=8.0,
+    )
+
+    assert len(regions) == 2
+
+    assert regions[0].start_event_index == 0
+    assert regions[0].end_event_index == 4
+    assert regions[0].candidates[0].key == CandidateKey("C", "major")
+
+    assert regions[1].start_event_index == 4
+    assert regions[1].end_event_index == 8
+    assert regions[1].candidates[0].key == CandidateKey("G", "major")
+
+def test_brief_chromatic_chord_does_not_create_new_region():
+    chart = {
+        "chart_id": "chromatic_chord_test",
+        "sections": [{
+            "section_id": "A",
+            "bars": [
+                {"bar_number": 1, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "Cmaj7"},
+                ]},
+                {"bar_number": 2, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "Dm7"},
+                ]},
+                {"bar_number": 3, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "Ab7"},
+                ]},
+                {"bar_number": 4, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "G7"},
+                ]},
+                {"bar_number": 5, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "Cmaj7"},
+                ]},
+            ],
+        }],
+    }
+
+    progression = extract_chord_progression(chart)
+    events = progression_to_harmonic_events(progression)
+
+    candidate_keys = (
+        CandidateKey("C", "major"),
+        CandidateKey("G", "major"),
+        CandidateKey("D", "major"),
+    )
+
+    regions = segment_tonal_regions(
+        events,
+        candidate_keys,
+        boundary_penalty=2.0,
+        minimum_region_duration=8.0,
+    )
+
+    assert len(regions) == 1
+    assert regions[0].start_event_index == 0
+    assert regions[0].end_event_index == 5
+    assert regions[0].candidates[0].key == CandidateKey("C", "major")
+
+def test_tonicisation_does_not_create_new_tonal_region():
+    chart = {
+        "chart_id": "tonicisation_test",
+        "sections": [{
+            "section_id": "A",
+            "bars": [
+                {"bar_number": 1, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "Cmaj7"},
+                ]},
+                {"bar_number": 2, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "A7"},
+                ]},
+                {"bar_number": 3, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "Dm7"},
+                ]},
+                {"bar_number": 4, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "G7"},
+                ]},
+                {"bar_number": 5, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "Cmaj7"},
+                ]},
+            ],
+        }],
+    }
+
+    progression = extract_chord_progression(chart)
+    events = progression_to_harmonic_events(progression)
+
+    candidate_keys = (
+        CandidateKey("C", "major"),
+        CandidateKey("G", "major"),
+        CandidateKey("D", "minor"),
+    )
+
+    regions = segment_tonal_regions(
+        events,
+        candidate_keys,
+        boundary_penalty=2.0,
+        minimum_region_duration=8.0,
+    )
+
+    assert len(regions) == 1
+    assert regions[0].start_event_index == 0
+    assert regions[0].end_event_index == 5
+    assert regions[0].candidates[0].key == CandidateKey("C", "major")
+
+def test_segments_progression_with_multiple_modulations():
+    chart = {
+        "chart_id": "multiple_modulations_test",
+        "sections": [{
+            "section_id": "A",
+            "bars": [
+                {"bar_number": 1, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "Cmaj7"},
+                ]},
+                {"bar_number": 2, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "Dm7"},
+                ]},
+                {"bar_number": 3, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "G7"},
+                ]},
+                {"bar_number": 4, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "Cmaj7"},
+                ]},
+                {"bar_number": 5, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "Gmaj7"},
+                ]},
+                {"bar_number": 6, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "Am7"},
+                ]},
+                {"bar_number": 7, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "D7"},
+                ]},
+                {"bar_number": 8, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "Gmaj7"},
+                ]},
+                {"bar_number": 9, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "Dmaj7"},
+                ]},
+                {"bar_number": 10, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "Em7"},
+                ]},
+                {"bar_number": 11, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "A7"},
+                ]},
+                {"bar_number": 12, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "Dmaj7"},
+                ]},
+            ],
+        }],
+    }
+
+    progression = extract_chord_progression(chart)
+    events = progression_to_harmonic_events(progression)
+
+    candidate_keys = (
+        CandidateKey("C", "major"),
+        CandidateKey("G", "major"),
+        CandidateKey("D", "major"),
+    )
+
+    regions = segment_tonal_regions(
+        events,
+        candidate_keys,
+        boundary_penalty=2.0,
+        minimum_region_duration=8.0,
+    )
+
+    assert len(regions) == 3
+
+    assert regions[0].start_event_index == 0
+    assert regions[0].end_event_index == 4
+    assert regions[0].candidates[0].key == CandidateKey("C", "major")
+
+    assert regions[1].start_event_index == 4
+    assert regions[1].end_event_index == 8
+    assert regions[1].candidates[0].key == CandidateKey("G", "major")
+
+    assert regions[2].start_event_index == 8
+    assert regions[2].end_event_index == 12
+    assert regions[2].candidates[0].key == CandidateKey("D", "major")
+
+def test_short_key_change_does_not_create_region():
+    chart = {
+        "chart_id": "short_key_change_test",
+        "sections": [{
+            "section_id": "A",
+            "bars": [
+                {"bar_number": 1, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "Cmaj7"},
+                ]},
+                {"bar_number": 2, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "Dm7"},
+                ]},
+                {"bar_number": 3, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "G7"},
+                ]},
+                {"bar_number": 4, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "Cmaj7"},
+                ]},
+                {"bar_number": 5, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "Dmaj7"},
+                ]},
+                {"bar_number": 6, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "Cmaj7"},
+                ]},
+                {"bar_number": 7, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "Dm7"},
+                ]},
+                {"bar_number": 8, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "G7"},
+                ]},
+                {"bar_number": 9, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "Cmaj7"},
+                ]},
+            ],
+        }],
+    }
+
+    progression = extract_chord_progression(chart)
+    events = progression_to_harmonic_events(progression)
+
+    candidate_keys = (
+        CandidateKey("C", "major"),
+        CandidateKey("D", "major"),
+    )
+
+    regions = segment_tonal_regions(
+        events,
+        candidate_keys,
+        boundary_penalty=2.0,
+        minimum_region_duration=8.0,
+    )
+
+    assert len(regions) == 1
+    assert regions[0].start_event_index == 0
+    assert regions[0].end_event_index == 9
+    assert regions[0].candidates[0].key == CandidateKey("C", "major")
+
+def test_retains_multiple_plausible_key_candidates():
+    chart = {
+        "chart_id": "ambiguous_key_test",
+        "sections": [{
+            "section_id": "A",
+            "bars": [
+                {"bar_number": 1, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "Cmaj7"},
+                ]},
+                {"bar_number": 2, "chords": [
+                    {"beat": 1, "duration": 4, "symbol": "Cmaj7"},
+                ]},
+            ],
+        }],
+    }
+
+    progression = extract_chord_progression(chart)
+    events = progression_to_harmonic_events(progression)
+
+    candidate_keys = (
+        CandidateKey("C", "major"),
+        CandidateKey("G", "major"),
+        CandidateKey("D", "major"),
+    )
+
+    regions = segment_tonal_regions(
+        events,
+        candidate_keys,
+        boundary_penalty=2.0,
+        minimum_region_duration=8.0,
+    )
+
+    assert len(regions) == 1
+
+    plausible_keys = {
+        hypothesis.key
+        for hypothesis in regions[0].candidates
+    }
+
+    assert CandidateKey("C", "major") in plausible_keys
+    assert CandidateKey("G", "major") in plausible_keys
+    assert CandidateKey("D", "major") not in plausible_keys
+
+@pytest.mark.parametrize(
+    ("kwargs", "error_message"),
+    [
+        (
+            {"boundary_penalty": -1.0},
+            "boundary_penalty cannot be negative",
+        ),
+        (
+            {"minimum_region_duration": 0.0},
+            "minimum_region_duration must be positive",
+        ),
+        (
+            {"candidate_score_tolerance": -0.1},
+            "candidate_score_tolerance cannot be negative",
+        ),
+    ],
+)
+def test_segment_tonal_regions_rejects_invalid_parameters(
+    kwargs,
+    error_message,
+):
+    with pytest.raises(ValueError, match=error_message):
+        segment_tonal_regions(
+            events=(),
+            candidate_keys=(),
+            **kwargs,
+        )

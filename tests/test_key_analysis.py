@@ -6,8 +6,10 @@ from jazz_recogniser.harmony.key_analysis import (
     score_progression_against_minor_key,
     score_progression_against_scale,
     score_progression_against_keys,
+    generate_candidate_keys,
 )
 from jazz_recogniser.harmony.roman_numerals import MAJOR_SCALE_INTERVALS
+
 
 
 def test_scores_each_chord_against_candidate_scale():
@@ -270,3 +272,20 @@ def test_scores_progression_against_mixed_candidate_keys():
     for result in results:
         assert result["chart_id"] == "mixed-test"
         assert len(result["chords"]) == 3
+
+def test_generates_all_major_and_minor_candidate_keys():
+    candidate_keys = generate_candidate_keys()
+
+    assert len(candidate_keys) == 24
+
+    assert sum(
+        key.mode == "major" for key in candidate_keys
+    ) == 12
+
+    assert sum(
+        key.mode == "minor" for key in candidate_keys
+    ) == 12
+
+    assert len({
+        (key.tonic, key.mode) for key in candidate_keys
+    }) == 24

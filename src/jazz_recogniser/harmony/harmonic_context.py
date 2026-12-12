@@ -150,16 +150,4 @@ def analyse_resolution_aftermath(
 
         aftermath.append(result)
 
-    # Combine consecutive repetitions of the dominant chord.
-    dominant_index = resolution["from_event_index"]
-    dominant_symbol = events[dominant_index]["symbol"]
-    dominant_duration = events[dominant_index]["duration"]
-
-    while (
-        dominant_index > 0
-        and events[dominant_index - 1]["symbol"] == dominant_symbol
-    ):
-        dominant_index -= 1
-        dominant_duration += events[dominant_index]["duration"]
-
     return aftermath
