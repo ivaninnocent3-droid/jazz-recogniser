@@ -170,21 +170,17 @@ def _functions_as_home_key_predominant(
     target_mode: str,
     home_root: int,
     home_mode: str,
+    minimum_occurrences: int = 1,
 ) -> bool:
     """
-    Detect when a proposed minor tonic is functioning as the
-    supertonic (ii) of the original major home key.
+    Detect when a proposed minor tonic repeatedly functions
+    as the supertonic (ii) of the original major home key.
 
-    The target chord must be followed locally by the home-key
-    dominant and a chord belonging to the home-key scale.
+    Requires at least two distinct occurrences of the target
+    chord followed by the home-key dominant and resolution.
 
-    For example, in G major:
-
-        Am7 -> D7 -> Gmaj7
-
-    This tests the actual context surrounding target_index.
-    Unrelated ii-V-I patterns elsewhere in the tune cannot
-    affect the result.
+    This avoids classifying an isolated secondary-dominant
+    resolution as ordinary home-key predominant function.
     """
 
     if home_mode != "major" or target_mode != "minor":
@@ -195,50 +191,71 @@ def _functions_as_home_key_predominant(
     if target_root != expected_supertonic:
         return False
 
-    if target_index < 0 or target_index + 2 >= len(progression):
+    if target_index < 0 or target_index >= len(progression):
         return False
 
-    target = progression[target_index]
-    home_dominant = progression[target_index + 1]
-    resolution = progression[target_index + 2]
-
-    if target.get("root_pitch_class") != target_root:
-        return False
-
-    if not _is_tonic_chord(target):
-        return False
-
-    if not _is_dominant_seventh(home_dominant):
-        return False
-
-    if (
-        home_dominant.get("root_pitch_class")
-        != (home_root + 7) % 12
-    ):
-        return False
-
+    home_dominant_root = (home_root + 7) % 12
     home_scale = _scale_for(home_root, home_mode)
 
-    if not _chord_fits_scale(resolution, home_scale):
-        return False
+    matching_bars = set()
 
-    # The chords must be locally continuous. Allow two chords
-    # in the same bar, or movement into the following bar.
-    target_bar = target.get("bar_number")
-    dominant_bar = home_dominant.get("bar_number")
-    resolution_bar = resolution.get("bar_number")
+    for index in range(len(progression) - 2):
+        target = progression[index]
+        home_dominant = progression[index + 1]
+        resolution = progression[index + 2]
 
-    if all(
-        isinstance(bar, int) and not isinstance(bar, bool)
-        for bar in (target_bar, dominant_bar, resolution_bar)
-    ):
-        if dominant_bar - target_bar not in (0, 1):
-            return False
+        if target.get("root_pitch_class") != target_root:
+            continue
 
-        if resolution_bar - dominant_bar not in (0, 1):
-            return False
+        if not _is_tonic_chord(target):
+            continue
 
-    return True
+        if not _is_dominant_seventh(home_dominant):
+            continue
+
+        if (
+            home_dominant.get("root_pitch_class")
+            != home_dominant_root
+        ):
+            continue
+
+        if not _chord_fits_scale(resolution, home_scale):
+            continue
+
+        target_bar = target.get("bar_number")
+        dominant_bar = home_dominant.get("bar_number")
+        resolution_bar = resolution.get("bar_number")
+
+        if all(
+            isinstance(bar, int) and not isinstance(bar, bool)
+            for bar in (target_bar, dominant_bar, resolution_bar)
+        ):
+            if dominant_bar - target_bar not in (0, 1):
+                continue
+
+            if resolution_bar - dominant_bar not in (0, 1):
+                continue
+
+            matching_bars.add(target_bar)
+        else:
+            matching_bars.add(index)
+
+    # The specific target event must itself participate in
+    # a home-key ii-V-I pattern.
+    target_bar = progression[target_index].get("bar_number")
+
+    target_is_matching = (
+        target_bar in matching_bars
+        if isinstance(target_bar, int)
+        and not isinstance(target_bar, bool)
+        else target_index in matching_bars
+    )
+
+    return (
+        target_is_matching
+        and len(matching_bars) >= minimum_occurrences
+    )
+
 
 def _chord_fits_scale(
     chord: dict[str, Any],
@@ -739,6 +756,7 @@ def _classify_resolution(
             target_mode=target_mode,
             home_root=home_root,
             home_mode=home_mode,
+            minimum_occurrences=2,
         )
     )
 
@@ -1138,6 +1156,8 @@ def analyse_tonal_journey(
             "strength": round(strength, 4),
             "dominant_symbol": dominant.get("symbol"),
             "resolution_symbol": target.get("symbol"),
+            "section_label": target.get("section_label"),
+            "section_position": target.get("section_position"),
             **evidence,
         })
 

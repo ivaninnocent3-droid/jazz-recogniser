@@ -1079,3 +1079,53 @@ def test_home_key_predominant_rejects_unrelated_following_chords():
     )
 
     assert result is False
+
+def test_tonal_event_preserves_section_metadata_in_episode():
+    progression = [
+        make_chord("Cmaj7", 1),
+        make_chord("D7", 2),
+        make_chord("Gmaj7", 2),
+        make_chord("Gmaj7", 3),
+        make_chord("Em7", 3),
+        make_chord("Am7", 4),
+        make_chord("D7", 4),
+        make_chord("Gmaj7", 5),
+    ]
+
+    # Mark the first G major tonic chord as belonging to section B.
+    progression[2]["section_label"] = "B"
+    progression[2]["section_position"] = 0.25
+
+    result = analyse_tonal_journey(
+        progression,
+        home_key="C",
+        bar_count=5,
+    )
+
+    # Find the modulation event resolving to G major in bar 2.
+    event = next(
+        event
+        for event in result["events"]
+        if (
+            event["target_pitch_class"] == 7
+            and event["bar_number"] == 2
+        )
+    )
+
+    # Check that the event retained its section metadata.
+    assert event["section_label"] == "B"
+    assert event["section_position"] == 0.25
+
+    # Check that episode extraction retained it too.
+    episode = next(
+        episode
+        for episode in result["episodes"]
+        if episode["target_pitch_class"] == 7
+    )
+
+    assert episode["section_visits"] == [
+        {
+            "section_label": "B",
+            "section_position": 0.25,
+        }
+    ]
