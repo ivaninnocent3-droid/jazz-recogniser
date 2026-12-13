@@ -20,6 +20,10 @@ entries = coverage["tunes"]
 
 # Three named examples with no detected events.
 named_examples = [
+    "Zhivago",
+    "Chega De Saudade",
+    "Reincarnation Of A Lovebird",
+    "Jeannine",
     "All Blues",
     "Afro Blue",
     "Bemsha Swing",
@@ -93,6 +97,28 @@ for entry in selected:
 
     print(f'Analysis status: {result["status"]}')
     print(f'Inferred/provided key: {result["home_key"]}')
+
+    print("\nWINDOW ANALYSIS")
+
+for window in result["window_analysis"]["windows"]:
+    best = window["best_candidate"]
+
+    print(
+        f'Bars {window["start_bar"]:>3}-{window["end_bar"]:<3} '
+        f'Best: {best["note"]} {best["mode"]:<5} '
+        f'Score: {best["score"]:.3f} '
+        f'Margin: {window["margin"]:.3f} '
+        f'Home margin: {window["home_margin"]:.3f} '
+        f'Accepted: {window["accepted"]}'
+    )
+
+    for candidate in window["top_candidates"]:
+        print(
+            f'    {candidate["note"]} {candidate["mode"]:<5} '
+            f'score={candidate["score"]:.3f}, '
+            f'tonics={candidate["tonic_bars"]}, '
+            f'fit={candidate["scale_fit"]:.3f}'
+        )
 
     for bar in bars:
         symbols = [c["symbol"] for c in bar["chords"]]
