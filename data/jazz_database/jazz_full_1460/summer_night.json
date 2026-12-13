@@ -392,18 +392,13 @@
           "bar_number": 30,
           "chords": [
             {
-              "symbol": "f",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
-            },
-            {
               "symbol": "Eb6",
               "normalised_symbol": "Eb6",
               "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "f Eb6"
+          "raw_content": "Eb6"
         }
       ]
     }
@@ -607,7 +602,12 @@
     {
       "type": "chart_end",
       "symbol": "U",
-      "after_bar": 29
+      "before_bar": 30
+    },
+    {
+      "type": "dynamic_marking",
+      "symbol": "f",
+      "before_bar": 30
     }
   ],
   "expanded_measures": [
@@ -839,7 +839,5 @@
     ],
     []
   ],
-  "warnings": [
-    "Unsupported chord symbols: f"
-  ]
+  "warnings": []
 }

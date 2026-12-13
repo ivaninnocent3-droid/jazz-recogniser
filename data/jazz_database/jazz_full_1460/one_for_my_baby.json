@@ -641,9 +641,15 @@
         },
         {
           "bar_number": 47,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "G6",
+              "normalised_symbol": "G6",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "fG6"
+          "raw_content": "G6"
         }
       ]
     }
@@ -928,6 +934,11 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 46
+    },
+    {
+      "type": "dynamic_marking",
+      "symbol": "f",
+      "before_bar": 47
     }
   ],
   "expanded_measures": [

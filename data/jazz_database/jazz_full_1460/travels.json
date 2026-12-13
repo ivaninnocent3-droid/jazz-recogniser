@@ -89,8 +89,8 @@
             },
             {
               "symbol": "Dsus",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Dsus4",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -233,8 +233,8 @@
           "chords": [
             {
               "symbol": "Dsus",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Dsus4",
+              "parse_status": "supported"
             },
             {
               "symbol": "D",
@@ -407,9 +407,15 @@
         },
         {
           "bar_number": 32,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "G^7",
+              "normalised_symbol": "Gmaj7",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "fUG^7"
+          "raw_content": "G^7"
         }
       ]
     }
@@ -639,6 +645,16 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 31
+    },
+    {
+      "type": "dynamic_marking",
+      "symbol": "f",
+      "before_bar": 32
+    },
+    {
+      "type": "chart_end",
+      "symbol": "U",
+      "before_bar": 32
     }
   ],
   "expanded_measures": [
@@ -858,7 +874,5 @@
     ],
     []
   ],
-  "warnings": [
-    "Unsupported chord symbols: Dsus, Dsus"
-  ]
+  "warnings": []
 }

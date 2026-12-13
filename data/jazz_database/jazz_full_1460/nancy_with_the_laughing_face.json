@@ -639,7 +639,7 @@
     {
       "type": "chart_end",
       "symbol": "U",
-      "after_bar": 25
+      "before_bar": 26
     }
   ],
   "expanded_measures": [

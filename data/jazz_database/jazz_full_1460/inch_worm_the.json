@@ -283,7 +283,7 @@
     {
       "type": "chart_end",
       "symbol": "U",
-      "after_bar": 13
+      "before_bar": 14
     },
     {
       "type": "text_annotation",

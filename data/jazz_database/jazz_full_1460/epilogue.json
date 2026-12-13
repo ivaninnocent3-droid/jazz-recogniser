@@ -100,8 +100,8 @@
           "chords": [
             {
               "symbol": "Csus",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Csus4",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -166,8 +166,8 @@
           "chords": [
             {
               "symbol": "Csus",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Csus4",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -310,7 +310,5 @@
       "Csus"
     ]
   ],
-  "warnings": [
-    "Unsupported chord symbols: Csus, Csus"
-  ]
+  "warnings": []
 }

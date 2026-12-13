@@ -144,8 +144,8 @@
           "chords": [
             {
               "symbol": "Asus",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Asus4",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -288,8 +288,8 @@
           "chords": [
             {
               "symbol": "Asus",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Asus4",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -420,8 +420,8 @@
           "chords": [
             {
               "symbol": "Asus",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Asus4",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -893,7 +893,5 @@
       "Bb^9"
     ]
   ],
-  "warnings": [
-    "Unsupported chord symbols: Asus, Asus, Asus"
-  ]
+  "warnings": []
 }

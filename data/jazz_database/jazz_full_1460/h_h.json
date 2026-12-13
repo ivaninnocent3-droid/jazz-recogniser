@@ -426,9 +426,15 @@
         },
         {
           "bar_number": 29,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "D",
+              "normalised_symbol": "D",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "fD"
+          "raw_content": "D"
         }
       ]
     }
@@ -617,6 +623,11 @@
       "type": "bar_delimiter",
       "symbol": "}",
       "after_bar": 28
+    },
+    {
+      "type": "dynamic_marking",
+      "symbol": "f",
+      "before_bar": 29
     }
   ],
   "expanded_measures": [

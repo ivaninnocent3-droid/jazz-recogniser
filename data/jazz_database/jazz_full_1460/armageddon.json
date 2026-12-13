@@ -402,9 +402,15 @@
         },
         {
           "bar_number": 32,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "B7",
+              "normalised_symbol": "B7",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "fB7"
+          "raw_content": "B7"
         }
       ]
     }
@@ -596,7 +602,12 @@
     {
       "type": "chart_end",
       "symbol": "U",
-      "after_bar": 31
+      "before_bar": 32
+    },
+    {
+      "type": "dynamic_marking",
+      "symbol": "f",
+      "before_bar": 32
     }
   ],
   "expanded_measures": [

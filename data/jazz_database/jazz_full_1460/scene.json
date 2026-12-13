@@ -695,7 +695,7 @@
     {
       "type": "chart_end",
       "symbol": "U",
-      "after_bar": 37
+      "before_bar": 38
     }
   ],
   "expanded_measures": [

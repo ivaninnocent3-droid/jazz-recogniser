@@ -529,7 +529,7 @@
           "bar_number": 35,
           "chords": [],
           "repeat_symbol": null,
-          "raw_content": "flEb^7#11<*44 #9>"
+          "raw_content": "lEb^7#11<*44 #9>"
         }
       ]
     }
@@ -773,6 +773,11 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 34
+    },
+    {
+      "type": "dynamic_marking",
+      "symbol": "f",
+      "before_bar": 35
     },
     {
       "type": "text_annotation",

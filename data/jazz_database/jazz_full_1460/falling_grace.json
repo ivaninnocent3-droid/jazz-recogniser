@@ -340,9 +340,15 @@
         },
         {
           "bar_number": 26,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "Db^7",
+              "normalised_symbol": "Dbmaj7",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "fDb^7"
+          "raw_content": "Db^7"
         }
       ]
     }
@@ -491,6 +497,11 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 25
+    },
+    {
+      "type": "dynamic_marking",
+      "symbol": "f",
+      "before_bar": 26
     }
   ],
   "expanded_measures": [

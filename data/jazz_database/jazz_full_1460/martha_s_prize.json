@@ -18,8 +18,8 @@
           "chords": [
             {
               "symbol": "Bbsus",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Bbsus4",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -48,8 +48,8 @@
           "chords": [
             {
               "symbol": "Bbsus",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Bbsus4",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -839,7 +839,5 @@
     ],
     []
   ],
-  "warnings": [
-    "Unsupported chord symbols: Bbsus, Bbsus"
-  ]
+  "warnings": []
 }

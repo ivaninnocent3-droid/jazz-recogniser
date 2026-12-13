@@ -691,7 +691,7 @@
     {
       "type": "chart_end",
       "symbol": "U",
-      "after_bar": 38
+      "before_bar": 39
     },
     {
       "type": "no_chord",

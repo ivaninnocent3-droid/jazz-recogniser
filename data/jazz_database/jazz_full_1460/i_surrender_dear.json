@@ -572,7 +572,7 @@
     {
       "type": "chart_end",
       "symbol": "U",
-      "after_bar": 24
+      "before_bar": 25
     }
   ],
   "expanded_measures": [

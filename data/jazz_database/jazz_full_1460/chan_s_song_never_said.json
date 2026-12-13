@@ -311,11 +311,6 @@
               "symbol": "Eb^7",
               "normalised_symbol": "Ebmaj7",
               "parse_status": "supported"
-            },
-            {
-              "symbol": "f",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
             }
           ],
           "repeat_symbol": null,
@@ -472,12 +467,17 @@
     {
       "type": "chart_end",
       "symbol": "U",
-      "after_bar": 24
+      "before_bar": 25
     },
     {
       "type": "unresolved_or_structural_marker",
       "symbol": "Q",
       "before_bar": 25
+    },
+    {
+      "type": "text_annotation",
+      "text": "dynamic marking: forte",
+      "bar_number": 25
     }
   ],
   "expanded_measures": [
@@ -633,7 +633,5 @@
       "Eb^7"
     ]
   ],
-  "warnings": [
-    "Unsupported chord symbols: f"
-  ]
+  "warnings": []
 }

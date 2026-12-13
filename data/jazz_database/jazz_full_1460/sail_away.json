@@ -354,8 +354,8 @@
           "chords": [
             {
               "symbol": "Bsus",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Bsus4",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -706,18 +706,13 @@
           "bar_number": 65,
           "chords": [
             {
-              "symbol": "f",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
-            },
-            {
               "symbol": "C-9",
               "normalised_symbol": "Cm9",
               "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "f C-9"
+          "raw_content": "C-9"
         }
       ]
     }
@@ -1086,7 +1081,12 @@
     {
       "type": "chart_end",
       "symbol": "U",
-      "after_bar": 64
+      "before_bar": 65
+    },
+    {
+      "type": "dynamic_marking",
+      "symbol": "f",
+      "before_bar": 65
     }
   ],
   "expanded_measures": [
@@ -1418,7 +1418,5 @@
     [],
     []
   ],
-  "warnings": [
-    "Unsupported chord symbols: Bsus, f"
-  ]
+  "warnings": []
 }

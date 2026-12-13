@@ -18,8 +18,8 @@
           "chords": [
             {
               "symbol": "F#7susadd3",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "F#7sus4add3",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -66,8 +66,8 @@
           "chords": [
             {
               "symbol": "F#7susadd3",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "F#7sus4add3",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -167,8 +167,8 @@
           "chords": [
             {
               "symbol": "F#7susadd3",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "F#7sus4add3",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -349,7 +349,5 @@
       "C^7/B"
     ]
   ],
-  "warnings": [
-    "Unsupported chord symbols: F#7susadd3, F#7susadd3, F#7susadd3"
-  ]
+  "warnings": []
 }

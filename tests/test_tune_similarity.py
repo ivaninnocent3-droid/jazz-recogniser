@@ -1,0 +1,515 @@
+
+import json
+
+import pytest
+
+from jazz_recogniser.matching.tune_similarity import (
+    extract_tune_features,
+    compare_tune_features,
+    analyse_tune_database,
+    _bar_similarity,
+    _bar_progression_alignment,
+)
+
+
+def make_tune(
+    tune_id,
+    title,
+    chords,
+    time_signature=(4, 4),
+    style="Medium Swing",
+    bpm=None,
+):
+    bars = []
+
+    for index, symbol in enumerate(chords, start=1):
+        bars.append({
+            "bar_number": index,
+            "chords": [{
+                "symbol": symbol,
+                "normalised_symbol": symbol,
+                "parse_status": "supported",
+            }],
+            "repeat_symbol": None,
+        })
+
+    tune = {
+        "tune_id": tune_id,
+        "title": title,
+        "composer": "Test Composer",
+        "style": style,
+        "key": "C",
+        "time_signature": list(time_signature),
+        "sections": [{
+            "section_id": "A-1",
+            "label": "A",
+            "bars": bars,
+        }],
+    }
+
+    if bpm is not None:
+        tune["tempo_bpm"] = bpm
+
+    return tune
+
+
+def test_transposed_progressions_are_highly_similar():
+    tune_a = make_tune(
+        "tune_a",
+        "Tune A",
+        ["Cm7", "F7", "Bbmaj7", "Ebmaj7"],
+    )
+
+    tune_b = make_tune(
+        "tune_b",
+        "Tune B",
+        ["Dm7", "G7", "Cmaj7", "Fmaj7"],
+    )
+
+    a = extract_tune_features(tune_a)
+    b = extract_tune_features(tune_b)
+
+    result = compare_tune_features(a, b)
+
+    assert result["components"]["harmony"] == pytest.approx(1.0)
+    assert result["overall"] == pytest.approx(1.0)
+
+
+def test_different_time_signatures_reduce_similarity():
+    tune_a = make_tune(
+        "tune_a",
+        "Tune A",
+        ["Cm7", "F7", "Bbmaj7", "Ebmaj7"],
+        time_signature=(4, 4),
+    )
+
+    tune_b = make_tune(
+        "tune_b",
+        "Tune B",
+        ["Cm7", "F7", "Bbmaj7", "Ebmaj7"],
+        time_signature=(3, 4),
+    )
+
+    result = compare_tune_features(
+        extract_tune_features(tune_a),
+        extract_tune_features(tune_b),
+    )
+
+    assert result["components"]["time_signature"] == 0.0
+    assert result["overall"] < 1.0
+
+
+def test_same_bpm_produces_perfect_tempo_similarity():
+    tune_a = make_tune(
+        "a", "A",
+        ["Cm7", "F7"],
+        bpm=120,
+    )
+
+    tune_b = make_tune(
+        "b", "B",
+        ["Dm7", "G7"],
+        bpm=120,
+    )
+
+    result = compare_tune_features(
+        extract_tune_features(tune_a),
+        extract_tune_features(tune_b),
+    )
+
+    assert result["components"]["tempo"] == pytest.approx(1.0)
+    assert result["tempo_basis"] == "numerical_bpm"
+
+
+def test_similar_bpm_scores_higher_than_very_different_bpm():
+    reference = extract_tune_features(
+        make_tune("a", "A", ["Cm7", "F7"], bpm=120)
+    )
+
+    similar = extract_tune_features(
+        make_tune("b", "B", ["Cm7", "F7"], bpm=125)
+    )
+
+    different = extract_tune_features(
+        make_tune("c", "C", ["Cm7", "F7"], bpm=220)
+    )
+
+    similar_result = compare_tune_features(reference, similar)
+    different_result = compare_tune_features(reference, different)
+
+    assert (
+        similar_result["components"]["tempo"]
+        > different_result["components"]["tempo"]
+    )
+
+
+def test_style_descriptor_is_used_when_bpm_is_missing():
+    tune_a = extract_tune_features(
+        make_tune(
+            "a", "A",
+            ["Cm7", "F7"],
+            style="Medium Up Swing",
+        )
+    )
+
+    tune_b = extract_tune_features(
+        make_tune(
+            "b", "B",
+            ["Dm7", "G7"],
+            style="Medium Up Swing",
+        )
+    )
+
+    result = compare_tune_features(tune_a, tune_b)
+
+    assert result["components"]["tempo"] == 1.0
+    assert result["tempo_basis"] == "style_descriptor"
+
+
+def test_unknown_tempo_is_not_treated_as_a_mismatch():
+    tune_a = extract_tune_features(
+        make_tune(
+            "a", "A",
+            ["Cm7", "F7"],
+            style="Latin",
+        )
+    )
+
+    tune_b = extract_tune_features(
+        make_tune(
+            "b", "B",
+            ["Dm7", "G7"],
+            style="Bossa Nova",
+        )
+    )
+
+    result = compare_tune_features(tune_a, tune_b)
+
+    assert result["components"]["tempo"] is None
+    assert result["tempo_basis"] is None
+
+
+def test_feature_extraction_counts_bars_and_chords():
+    tune = make_tune(
+        "test",
+        "Test Tune",
+        ["Cm7", "F7", "Bbmaj7"],
+    )
+
+    features = extract_tune_features(tune)
+
+    assert features["bar_count"] == 3
+    assert len(features["progression"]) == 3
+    assert features["sections"] == ("A",)
+
+
+def test_database_analysis_writes_report(tmp_path):
+    database = tmp_path / "database"
+    database.mkdir()
+
+    tunes = [
+        make_tune(
+            "tune_a",
+            "Tune A",
+            ["Cm7", "F7", "Bbmaj7", "Ebmaj7"],
+        ),
+        make_tune(
+            "tune_b",
+            "Tune B",
+            ["Dm7", "G7", "Cmaj7", "Fmaj7"],
+        ),
+        make_tune(
+            "tune_c",
+            "Tune C",
+            ["Cmaj7", "A7", "Dm7", "G7"],
+            time_signature=(3, 4),
+            style="Ballad",
+        ),
+    ]
+
+    for tune in tunes:
+        path = database / f"{tune['tune_id']}.json"
+        path.write_text(
+            json.dumps(tune),
+            encoding="utf-8",
+        )
+
+    output = tmp_path / "report.json"
+
+    report = analyse_tune_database(
+        database,
+        output_path=output,
+        candidate_pool=2,
+        threshold=0.5,
+    )
+
+    assert output.exists()
+    assert report["summary"]["tunes_analysed"] == 3
+    assert report["summary"]["candidate_pairs_scored"] == 3
+    assert len(report["tunes"]) == 3
+    assert "components" in report["pairs"][0]["similarity"]
+
+
+def test_repeat_bar_is_expanded():
+    tune = make_tune(
+        "repeat",
+        "Repeat Tune",
+        ["Cm7", "F7"],
+    )
+
+    tune["sections"][0]["bars"].append({
+        "bar_number": 3,
+        "chords": [],
+        "repeat_symbol": "single_bar_repeat",
+    })
+
+    features = extract_tune_features(tune)
+
+    assert len(features["progression"]) == 3
+    assert features["progression"][-1]["symbol"] == "F7"
+
+    assert features["bar_progression"][-1]["bar_number"] == 3
+
+    assert [
+        chord["symbol"]
+        for chord in features["bar_progression"][-1]["chords"]
+    ] == ["F7"]
+
+
+def test_bar_progression_preserves_empty_bars_and_chord_grouping():
+    tune = make_tune(
+        "bar_test",
+        "Bar Test",
+        ["Cm7", "F7", "Bbmaj7"],
+    )
+
+    bars = tune["sections"][0]["bars"]
+
+    # Put two chords in the first bar.
+    bars[0]["chords"].append({
+        "symbol": "F7",
+        "normalised_symbol": "F7",
+        "parse_status": "supported",
+    })
+
+    # Make the second bar empty.
+    bars[1]["chords"] = []
+
+    features = extract_tune_features(tune)
+
+    assert len(features["bar_progression"]) == 3
+
+    assert [
+        chord["symbol"]
+        for chord in features["bar_progression"][0]["chords"]
+    ] == ["Cm7", "F7"]
+
+    assert features["bar_progression"][1]["chords"] == []
+
+    assert [
+        chord["symbol"]
+        for chord in features["bar_progression"][2]["chords"]
+    ] == ["Bbmaj7"]
+
+
+
+def test_tune_without_chords_has_no_similarity_score():
+    chordless = extract_tune_features(
+        make_tune("training", "Training", [])
+    )
+    chorded = extract_tune_features(
+        make_tune("tune_a", "Tune A", ["Cm7", "F7", "Bbmaj7"])
+    )
+
+    result = compare_tune_features(chordless, chorded)
+
+    assert result["overall"] is None
+    assert result["components"]["harmony"] is None
+    assert result["components"]["chord_vocabulary"] is None
+
+
+def test_database_analysis_excludes_chordless_tunes(tmp_path):
+    database = tmp_path / "database"
+    database.mkdir()
+
+    tunes = [
+        make_tune("tune_a", "Tune A", ["Cm7", "F7", "Bbmaj7"]),
+        make_tune("tune_b", "Tune B", ["Dm7", "G7", "Cmaj7"]),
+        make_tune("training", "Training", []),
+    ]
+
+    for tune in tunes:
+        path = database / f"{tune['tune_id']}.json"
+        path.write_text(json.dumps(tune), encoding="utf-8")
+
+    report = analyse_tune_database(
+        database,
+        candidate_pool=2,
+        threshold=0.5,
+    )
+
+    assert report["summary"]["candidate_pairs_scored"] == 1
+
+    training = next(
+        tune for tune in report["tunes"]
+        if tune["tune_id"] == "training"
+    )
+
+    assert training["chord_count"] == 0
+    assert training["nearest_neighbours"] == []
+
+
+def test_bar_similarity_is_transposition_independent():
+    tune_a = make_tune("bar_a", "Bar A", ["Cm7"])
+    tune_b = make_tune("bar_b", "Bar B", ["Dm7"])
+
+    tune_a["sections"][0]["bars"][0]["chords"].append({
+        "symbol": "F7",
+        "normalised_symbol": "F7",
+        "parse_status": "supported",
+    })
+
+    tune_b["sections"][0]["bars"][0]["chords"].append({
+        "symbol": "G7",
+        "normalised_symbol": "G7",
+        "parse_status": "supported",
+    })
+
+    features_a = extract_tune_features(tune_a)
+    features_b = extract_tune_features(tune_b)
+
+    assert _bar_similarity(
+        features_a["bar_progression"][0],
+        features_b["bar_progression"][0],
+    ) == pytest.approx(1.0)
+
+
+def test_empty_bars_are_compared_correctly():
+    tune = make_tune(
+        "empty_bar",
+        "Empty Bar",
+        ["Cm7", "F7"],
+    )
+
+    tune["sections"][0]["bars"][0]["chords"] = []
+
+    features = extract_tune_features(tune)
+    bars = features["bar_progression"]
+
+    assert _bar_similarity(bars[0], bars[0]) == 1.0
+    assert _bar_similarity(bars[0], bars[1]) == 0.0
+
+
+def test_bar_alignment_penalises_inserted_bars():
+    tune_a = make_tune(
+        "alignment_a",
+        "Alignment A",
+        ["Cm7", "F7"],
+    )
+
+    tune_b = make_tune(
+        "alignment_b",
+        "Alignment B",
+        ["Cm7", "Dbmaj7", "F7"],
+    )
+
+    features_a = extract_tune_features(tune_a)
+    features_b = extract_tune_features(tune_b)
+
+    score = _bar_progression_alignment(
+        features_a["bar_progression"],
+        features_b["bar_progression"],
+    )
+
+    assert score == pytest.approx(2 / 3)
+
+
+def test_bar_harmony_detects_different_chord_distribution():
+    tune_a = make_tune(
+        "distribution_a",
+        "Distribution A",
+        ["Cm7", "Bbmaj7"],
+    )
+
+    # Put F7 into the first bar.
+    tune_a["sections"][0]["bars"][0]["chords"].append({
+        "symbol": "F7",
+        "normalised_symbol": "F7",
+        "parse_status": "supported",
+    })
+
+    tune_b = make_tune(
+        "distribution_b",
+        "Distribution B",
+        ["Cm7", "F7", "Bbmaj7"],
+    )
+
+    features_a = extract_tune_features(tune_a)
+    features_b = extract_tune_features(tune_b)
+
+    result = compare_tune_features(
+        features_a,
+        features_b,
+    )
+
+    # The flattened chord sequences are identical.
+    assert result["components"]["harmony"] == pytest.approx(1.0)
+
+    # But their bar distributions differ.
+    assert result["diagnostics"]["bar_harmony"] < 1.0
+
+
+def test_bar_alignment_scores_are_always_bounded():
+    tune_a = make_tune(
+        "short",
+        "Short",
+        ["Cm7"],
+    )
+
+    tune_b = make_tune(
+        "long",
+        "Long",
+        ["Cm7"] + ["F7"] * 31,
+    )
+
+    features_a = extract_tune_features(tune_a)
+    features_b = extract_tune_features(tune_b)
+
+    score = _bar_progression_alignment(
+        features_a["bar_progression"],
+        features_b["bar_progression"],
+    )
+
+    assert 0.0 <= score <= 1.0
+    assert score == pytest.approx(1 / 32)
+
+
+def test_bar_similarity_scores_are_always_bounded():
+    tune_a = make_tune(
+        "short_chords",
+        "Short Chords",
+        ["Cm7"],
+    )
+
+    tune_b = make_tune(
+        "long_chords",
+        "Long Chords",
+        ["Cm7", "F7", "Bbmaj7", "Ebmaj7"],
+    )
+
+    features_a = extract_tune_features(tune_a)
+    features_b = extract_tune_features(tune_b)
+
+    score = _bar_similarity(
+        features_a["bar_progression"][0],
+        {
+            "chords": (
+                features_b["bar_progression"][0]["chords"]
+                + features_b["bar_progression"][1]["chords"]
+                + features_b["bar_progression"][2]["chords"]
+                + features_b["bar_progression"][3]["chords"]
+            )
+        },
+    )
+
+    assert 0.0 <= score <= 1.0

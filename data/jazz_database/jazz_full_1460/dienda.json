@@ -484,7 +484,7 @@
           "bar_number": 44,
           "chords": [],
           "repeat_symbol": null,
-          "raw_content": "fF/Db"
+          "raw_content": "F/Db"
         }
       ]
     }
@@ -738,6 +738,11 @@
       "type": "bar_delimiter",
       "symbol": "}",
       "after_bar": 43
+    },
+    {
+      "type": "dynamic_marking",
+      "symbol": "f",
+      "before_bar": 44
     }
   ],
   "expanded_measures": [

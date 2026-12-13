@@ -294,9 +294,15 @@
         },
         {
           "bar_number": 24,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "F-6",
+              "normalised_symbol": "Fm6",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "fF-6"
+          "raw_content": "F-6"
         }
       ]
     }
@@ -455,7 +461,12 @@
     {
       "type": "chart_end",
       "symbol": "U",
-      "after_bar": 23
+      "before_bar": 24
+    },
+    {
+      "type": "dynamic_marking",
+      "symbol": "f",
+      "before_bar": 24
     }
   ],
   "expanded_measures": [

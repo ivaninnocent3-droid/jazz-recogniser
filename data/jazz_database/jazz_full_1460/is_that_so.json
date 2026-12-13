@@ -458,9 +458,15 @@
         },
         {
           "bar_number": 32,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "D^7",
+              "normalised_symbol": "Dmaj7",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "fD^7 UfF^7#11"
+          "raw_content": "D^7 UfF^7#11"
         }
       ]
     }
@@ -643,6 +649,11 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 31
+    },
+    {
+      "type": "dynamic_marking",
+      "symbol": "f",
+      "before_bar": 32
     }
   ],
   "expanded_measures": [

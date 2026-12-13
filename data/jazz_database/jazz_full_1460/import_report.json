@@ -920,8 +920,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\armageddon.json",
       "sections": 2,
       "bars": 32,
-      "chords": 33,
-      "explicit_chords": 33,
+      "chords": 34,
+      "explicit_chords": 34,
       "expanded_chord_events": 76,
       "warnings": []
     },
@@ -1190,8 +1190,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\bat_the.json",
       "sections": 3,
       "bars": 20,
-      "chords": 24,
-      "explicit_chords": 24,
+      "chords": 25,
+      "explicit_chords": 25,
       "expanded_chord_events": 48,
       "warnings": []
     },
@@ -1223,9 +1223,7 @@
       "chords": 37,
       "explicit_chords": 37,
       "expanded_chord_events": 38,
-      "warnings": [
-        "Unsupported chord symbols: Gsus, Gsus"
-      ]
+      "warnings": []
     },
     {
       "title": "Be-Bop",
@@ -1382,8 +1380,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\best_is_yet_to_come_page_2_the.json",
       "sections": 4,
       "bars": 32,
-      "chords": 43,
-      "explicit_chords": 43,
+      "chords": 44,
+      "explicit_chords": 44,
       "expanded_chord_events": 46,
       "warnings": []
     },
@@ -1712,8 +1710,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\blue_daniel.json",
       "sections": 1,
       "bars": 19,
-      "chords": 19,
-      "explicit_chords": 19,
+      "chords": 20,
+      "explicit_chords": 20,
       "expanded_chord_events": 34,
       "warnings": []
     },
@@ -1722,8 +1720,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\blue_in_green.json",
       "sections": 1,
       "bars": 14,
-      "chords": 15,
-      "explicit_chords": 15,
+      "chords": 16,
+      "explicit_chords": 16,
       "expanded_chord_events": 28,
       "warnings": []
     },
@@ -2092,8 +2090,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\bright_boy.json",
       "sections": 3,
       "bars": 32,
-      "chords": 38,
-      "explicit_chords": 38,
+      "chords": 39,
+      "explicit_chords": 39,
       "expanded_chord_events": 89,
       "warnings": []
     },
@@ -2142,8 +2140,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\brother_can_you_spare_a_dime.json",
       "sections": 4,
       "bars": 36,
-      "chords": 51,
-      "explicit_chords": 51,
+      "chords": 52,
+      "explicit_chords": 52,
       "expanded_chord_events": 78,
       "warnings": []
     },
@@ -2162,12 +2160,10 @@
       "path": "data\\jazz_database\\jazz_full_1460\\bud_powell.json",
       "sections": 4,
       "bars": 43,
-      "chords": 62,
-      "explicit_chords": 62,
+      "chords": 61,
+      "explicit_chords": 61,
       "expanded_chord_events": 185,
-      "warnings": [
-        "Unsupported chord symbols: f"
-      ]
+      "warnings": []
     },
     {
       "title": "Budo",
@@ -2224,12 +2220,10 @@
       "path": "data\\jazz_database\\jazz_full_1460\\butterfly.json",
       "sections": 3,
       "bars": 35,
-      "chords": 18,
-      "explicit_chords": 18,
+      "chords": 17,
+      "explicit_chords": 17,
       "expanded_chord_events": 82,
-      "warnings": [
-        "Unsupported chord symbols: f"
-      ]
+      "warnings": []
     },
     {
       "title": "Butterfly Dreams",
@@ -2486,12 +2480,10 @@
       "path": "data\\jazz_database\\jazz_full_1460\\chan_s_song_never_said.json",
       "sections": 2,
       "bars": 25,
-      "chords": 26,
-      "explicit_chords": 26,
+      "chords": 25,
+      "explicit_chords": 25,
       "expanded_chord_events": 56,
-      "warnings": [
-        "Unsupported chord symbols: f"
-      ]
+      "warnings": []
     },
     {
       "title": "Change Of Heart",
@@ -2908,8 +2900,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\countdown.json",
       "sections": 1,
       "bars": 24,
-      "chords": 39,
-      "explicit_chords": 39,
+      "chords": 40,
+      "explicit_chords": 40,
       "expanded_chord_events": 65,
       "warnings": []
     },
@@ -3338,8 +3330,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\desert_air.json",
       "sections": 1,
       "bars": 56,
-      "chords": 38,
-      "explicit_chords": 38,
+      "chords": 39,
+      "explicit_chords": 39,
       "expanded_chord_events": 86,
       "warnings": []
     },
@@ -3741,9 +3733,7 @@
       "chords": 39,
       "explicit_chords": 39,
       "expanded_chord_events": 77,
-      "warnings": [
-        "Unsupported chord symbols: Ebsus"
-      ]
+      "warnings": []
     },
     {
       "title": "E.S.P.",
@@ -3963,9 +3953,7 @@
       "chords": 12,
       "explicit_chords": 12,
       "expanded_chord_events": 15,
-      "warnings": [
-        "Unsupported chord symbols: Csus, Csus"
-      ]
+      "warnings": []
     },
     {
       "title": "Epistrophy",
@@ -4115,17 +4103,15 @@
       "chords": 17,
       "explicit_chords": 17,
       "expanded_chord_events": 19,
-      "warnings": [
-        "Unsupported chord symbols: F#7susadd3, F#7susadd3, F#7susadd3"
-      ]
+      "warnings": []
     },
     {
       "title": "Falling Grace",
       "path": "data\\jazz_database\\jazz_full_1460\\falling_grace.json",
       "sections": 2,
       "bars": 26,
-      "chords": 29,
-      "explicit_chords": 29,
+      "chords": 30,
+      "explicit_chords": 30,
       "expanded_chord_events": 61,
       "warnings": []
     },
@@ -4167,9 +4153,7 @@
       "chords": 38,
       "explicit_chords": 38,
       "expanded_chord_events": 93,
-      "warnings": [
-        "Unsupported chord symbols: Gsus, Csus, Csus, Csus, Csus, Csus"
-      ]
+      "warnings": []
     },
     {
       "title": "Fascinating Rhythm",
@@ -4236,8 +4220,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\fever.json",
       "sections": 1,
       "bars": 23,
-      "chords": 11,
-      "explicit_chords": 11,
+      "chords": 12,
+      "explicit_chords": 12,
       "expanded_chord_events": 37,
       "warnings": []
     },
@@ -4876,8 +4860,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\goodbye_pork_pie_hat.json",
       "sections": 2,
       "bars": 27,
-      "chords": 39,
-      "explicit_chords": 39,
+      "chords": 40,
+      "explicit_chords": 40,
       "expanded_chord_events": 125,
       "warnings": []
     },
@@ -4946,8 +4930,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\h_h.json",
       "sections": 2,
       "bars": 29,
-      "chords": 42,
-      "explicit_chords": 42,
+      "chords": 43,
+      "explicit_chords": 43,
       "expanded_chord_events": 39,
       "warnings": []
     },
@@ -5156,8 +5140,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\here_s_to_life.json",
       "sections": 5,
       "bars": 44,
-      "chords": 44,
-      "explicit_chords": 44,
+      "chords": 45,
+      "explicit_chords": 45,
       "expanded_chord_events": 74,
       "warnings": []
     },
@@ -6766,8 +6750,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\is_that_so.json",
       "sections": 2,
       "bars": 32,
-      "chords": 44,
-      "explicit_chords": 44,
+      "chords": 45,
+      "explicit_chords": 45,
       "expanded_chord_events": 57,
       "warnings": []
     },
@@ -7109,9 +7093,7 @@
       "chords": 25,
       "explicit_chords": 25,
       "expanded_chord_events": 60,
-      "warnings": [
-        "Unsupported chord symbols: Gsus"
-      ]
+      "warnings": []
     },
     {
       "title": "James",
@@ -7518,8 +7500,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\lady_sings_the_blues.json",
       "sections": 3,
       "bars": 24,
-      "chords": 22,
-      "explicit_chords": 22,
+      "chords": 23,
+      "explicit_chords": 23,
       "expanded_chord_events": 41,
       "warnings": []
     },
@@ -7958,12 +7940,10 @@
       "path": "data\\jazz_database\\jazz_full_1460\\little_dancer.json",
       "sections": 4,
       "bars": 37,
-      "chords": 33,
-      "explicit_chords": 33,
+      "chords": 32,
+      "explicit_chords": 32,
       "expanded_chord_events": 101,
-      "warnings": [
-        "Unsupported chord symbols: f"
-      ]
+      "warnings": []
     },
     {
       "title": "Little Girl Blue",
@@ -8050,12 +8030,10 @@
       "path": "data\\jazz_database\\jazz_full_1460\\locomotion.json",
       "sections": 3,
       "bars": 45,
-      "chords": 18,
-      "explicit_chords": 18,
+      "chords": 22,
+      "explicit_chords": 22,
       "expanded_chord_events": 98,
-      "warnings": [
-        "Unsupported chord symbols: f"
-      ]
+      "warnings": []
     },
     {
       "title": "Lone Jack (Page 1)",
@@ -8482,8 +8460,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\manha_de_carnaval_black_orpheus.json",
       "sections": 2,
       "bars": 37,
-      "chords": 46,
-      "explicit_chords": 46,
+      "chords": 47,
+      "explicit_chords": 47,
       "expanded_chord_events": 88,
       "warnings": []
     },
@@ -8525,9 +8503,7 @@
       "chords": 42,
       "explicit_chords": 42,
       "expanded_chord_events": 69,
-      "warnings": [
-        "Unsupported chord symbols: Bbsus, Bbsus"
-      ]
+      "warnings": []
     },
     {
       "title": "Mas Que Nada",
@@ -8684,8 +8660,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\midnight_voyage.json",
       "sections": 5,
       "bars": 44,
-      "chords": 41,
-      "explicit_chords": 41,
+      "chords": 42,
+      "explicit_chords": 42,
       "expanded_chord_events": 84,
       "warnings": []
     },
@@ -8817,9 +8793,7 @@
       "chords": 29,
       "explicit_chords": 29,
       "expanded_chord_events": 80,
-      "warnings": [
-        "Unsupported chord symbols: Asus, Asus, Asus"
-      ]
+      "warnings": []
     },
     {
       "title": "Mirror, Mirror",
@@ -8956,8 +8930,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\moon_mist.json",
       "sections": 3,
       "bars": 29,
-      "chords": 51,
-      "explicit_chords": 51,
+      "chords": 52,
+      "explicit_chords": 52,
       "expanded_chord_events": 128,
       "warnings": []
     },
@@ -9406,8 +9380,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\naima.json",
       "sections": 3,
       "bars": 25,
-      "chords": 32,
-      "explicit_chords": 32,
+      "chords": 33,
+      "explicit_chords": 33,
       "expanded_chord_events": 61,
       "warnings": []
     },
@@ -10026,8 +10000,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\one_for_my_baby.json",
       "sections": 3,
       "bars": 47,
-      "chords": 61,
-      "explicit_chords": 61,
+      "chords": 62,
+      "explicit_chords": 62,
       "expanded_chord_events": 121,
       "warnings": []
     },
@@ -10709,17 +10683,15 @@
       "chords": 57,
       "explicit_chords": 57,
       "expanded_chord_events": 78,
-      "warnings": [
-        "Unsupported chord symbols: Gsus"
-      ]
+      "warnings": []
     },
     {
       "title": "Radio",
       "path": "data\\jazz_database\\jazz_full_1460\\radio.json",
       "sections": 1,
       "bars": 31,
-      "chords": 39,
-      "explicit_chords": 39,
+      "chords": 42,
+      "explicit_chords": 42,
       "expanded_chord_events": 62,
       "warnings": []
     },
@@ -10998,12 +10970,10 @@
       "path": "data\\jazz_database\\jazz_full_1460\\sail_away.json",
       "sections": 3,
       "bars": 65,
-      "chords": 51,
-      "explicit_chords": 51,
+      "chords": 50,
+      "explicit_chords": 50,
       "expanded_chord_events": 111,
-      "warnings": [
-        "Unsupported chord symbols: Bsus, f"
-      ]
+      "warnings": []
     },
     {
       "title": "Salt Peanuts",
@@ -11390,8 +11360,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\silver_s_serenade.json",
       "sections": 2,
       "bars": 19,
-      "chords": 13,
-      "explicit_chords": 13,
+      "chords": 15,
+      "explicit_chords": 15,
       "expanded_chord_events": 42,
       "warnings": []
     },
@@ -11980,12 +11950,10 @@
       "path": "data\\jazz_database\\jazz_full_1460\\st_vitus_dance_the.json",
       "sections": 3,
       "bars": 30,
-      "chords": 40,
-      "explicit_chords": 40,
+      "chords": 39,
+      "explicit_chords": 39,
       "expanded_chord_events": 96,
-      "warnings": [
-        "Unsupported chord symbols: f, F-^9"
-      ]
+      "warnings": []
     },
     {
       "title": "Stablemates",
@@ -12272,12 +12240,10 @@
       "path": "data\\jazz_database\\jazz_full_1460\\summer_night.json",
       "sections": 3,
       "bars": 30,
-      "chords": 34,
-      "explicit_chords": 34,
+      "chords": 33,
+      "explicit_chords": 33,
       "expanded_chord_events": 82,
-      "warnings": [
-        "Unsupported chord symbols: f"
-      ]
+      "warnings": []
     },
     {
       "title": "Summer Serenade",
@@ -12577,9 +12543,7 @@
       "chords": 23,
       "explicit_chords": 23,
       "expanded_chord_events": 18,
-      "warnings": [
-        "Unsupported chord symbols: Bbsus/F, Bbsus/F, Absus"
-      ]
+      "warnings": []
     },
     {
       "title": "Thanks For The Memory",
@@ -12676,8 +12640,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\theme_for_ernie.json",
       "sections": 3,
       "bars": 30,
-      "chords": 51,
-      "explicit_chords": 51,
+      "chords": 52,
+      "explicit_chords": 52,
       "expanded_chord_events": 104,
       "warnings": []
     },
@@ -12966,8 +12930,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\three_flowers.json",
       "sections": 1,
       "bars": 27,
-      "chords": 24,
-      "explicit_chords": 24,
+      "chords": 25,
+      "explicit_chords": 25,
       "expanded_chord_events": 32,
       "warnings": []
     },
@@ -13256,12 +13220,10 @@
       "path": "data\\jazz_database\\jazz_full_1460\\travels.json",
       "sections": 3,
       "bars": 32,
-      "chords": 34,
-      "explicit_chords": 34,
+      "chords": 35,
+      "explicit_chords": 35,
       "expanded_chord_events": 97,
-      "warnings": [
-        "Unsupported chord symbols: Dsus, Dsus"
-      ]
+      "warnings": []
     },
     {
       "title": "Tricotism",
@@ -13358,8 +13320,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\twisted_blues.json",
       "sections": 1,
       "bars": 19,
-      "chords": 25,
-      "explicit_chords": 25,
+      "chords": 26,
+      "explicit_chords": 26,
       "expanded_chord_events": 39,
       "warnings": []
     },
@@ -13491,9 +13453,7 @@
       "chords": 41,
       "explicit_chords": 41,
       "expanded_chord_events": 40,
-      "warnings": [
-        "Unsupported chord symbols: B7susadd3"
-      ]
+      "warnings": []
     },
     {
       "title": "Up Jumped Spring",
@@ -14280,8 +14240,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\yesterday_s_gardenias.json",
       "sections": 4,
       "bars": 33,
-      "chords": 61,
-      "explicit_chords": 61,
+      "chords": 62,
+      "explicit_chords": 62,
       "expanded_chord_events": 123,
       "warnings": []
     },
@@ -14400,8 +14360,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\you_know_i_care.json",
       "sections": 3,
       "bars": 31,
-      "chords": 49,
-      "explicit_chords": 49,
+      "chords": 50,
+      "explicit_chords": 50,
       "expanded_chord_events": 54,
       "warnings": []
     },
@@ -14613,9 +14573,7 @@
       "chords": 81,
       "explicit_chords": 81,
       "expanded_chord_events": 110,
-      "warnings": [
-        "Unsupported chord symbols: Ebsus, Ebsus, Ebsus, Ebsus"
-      ]
+      "warnings": []
     },
     {
       "title": "Zing Went The Strings Of My Heart",

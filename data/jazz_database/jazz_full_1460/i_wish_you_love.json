@@ -829,7 +829,7 @@
     {
       "type": "chart_end",
       "symbol": "U",
-      "after_bar": 36
+      "before_bar": 37
     },
     {
       "type": "bar_delimiter",

@@ -413,7 +413,7 @@
     {
       "type": "chart_end",
       "symbol": "U",
-      "after_bar": 10
+      "before_bar": 11
     },
     {
       "type": "bar_delimiter",

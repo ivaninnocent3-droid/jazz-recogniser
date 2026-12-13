@@ -484,9 +484,15 @@
         },
         {
           "bar_number": 30,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "Db9#11",
+              "normalised_symbol": "Db9#11",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "fDb9#11"
+          "raw_content": "Db9#11"
         }
       ]
     }
@@ -695,7 +701,12 @@
     {
       "type": "chart_end",
       "symbol": "U",
-      "after_bar": 29
+      "before_bar": 30
+    },
+    {
+      "type": "dynamic_marking",
+      "symbol": "f",
+      "before_bar": 30
     }
   ],
   "expanded_measures": [

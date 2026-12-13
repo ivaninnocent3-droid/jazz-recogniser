@@ -259,8 +259,8 @@
             },
             {
               "symbol": "Ebsus",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Ebsus4",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -685,7 +685,5 @@
       "C^7"
     ]
   ],
-  "warnings": [
-    "Unsupported chord symbols: Ebsus"
-  ]
+  "warnings": []
 }

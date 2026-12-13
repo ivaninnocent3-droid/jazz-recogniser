@@ -406,21 +406,39 @@
         },
         {
           "bar_number": 29,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "Eb9",
+              "normalised_symbol": "Eb9",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "fEb9"
+          "raw_content": "Eb9"
         },
         {
           "bar_number": 30,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "D^7#11",
+              "normalised_symbol": "Dmaj7#11",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "fD^7#11"
+          "raw_content": "D^7#11"
         },
         {
           "bar_number": 31,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "Db9#11",
+              "normalised_symbol": "Db9#11",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "fDb9#11"
+          "raw_content": "Db9#11"
         }
       ]
     }
@@ -579,14 +597,29 @@
       "after_bar": 28
     },
     {
+      "type": "dynamic_marking",
+      "symbol": "f",
+      "before_bar": 29
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 29
     },
     {
+      "type": "dynamic_marking",
+      "symbol": "f",
+      "before_bar": 30
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 30
+    },
+    {
+      "type": "dynamic_marking",
+      "symbol": "f",
+      "before_bar": 31
     },
     {
       "type": "bar_delimiter",

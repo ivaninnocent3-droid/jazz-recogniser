@@ -971,7 +971,7 @@
     {
       "type": "chart_end",
       "symbol": "U",
-      "after_bar": 41
+      "before_bar": 42
     }
   ],
   "expanded_measures": [

@@ -329,18 +329,13 @@
           "bar_number": 35,
           "chords": [
             {
-              "symbol": "f",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
-            },
-            {
               "symbol": "A^7#11",
               "normalised_symbol": "Amaj7#11",
               "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "f<D.C. al Fine>A^7#11"
+          "raw_content": "<D.C. al Fine>A^7#11"
         }
       ]
     }
@@ -621,6 +616,11 @@
       "after_bar": 34
     },
     {
+      "type": "dynamic_marking",
+      "symbol": "f",
+      "before_bar": 35
+    },
+    {
       "type": "text_annotation",
       "text": "D.C. al Fine",
       "bar_number": 35
@@ -848,7 +848,5 @@
     ],
     []
   ],
-  "warnings": [
-    "Unsupported chord symbols: f"
-  ]
+  "warnings": []
 }

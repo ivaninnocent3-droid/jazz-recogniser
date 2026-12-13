@@ -389,13 +389,19 @@
           "bar_number": 26,
           "chords": [],
           "repeat_symbol": null,
-          "raw_content": "flEb7#9 fE^7"
+          "raw_content": "lEb7#9 fE^7"
         },
         {
           "bar_number": 27,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "Eb-^7",
+              "normalised_symbol": "Ebmmaj7",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "fEb-^7"
+          "raw_content": "Eb-^7"
         }
       ]
     }
@@ -570,9 +576,19 @@
       "after_bar": 25
     },
     {
+      "type": "dynamic_marking",
+      "symbol": "f",
+      "before_bar": 26
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 26
+    },
+    {
+      "type": "dynamic_marking",
+      "symbol": "f",
+      "before_bar": 27
     }
   ],
   "expanded_measures": [

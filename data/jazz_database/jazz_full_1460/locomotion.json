@@ -320,11 +320,6 @@
               "symbol": "Bb7b5",
               "normalised_symbol": "Bb7b5",
               "parse_status": "supported"
-            },
-            {
-              "symbol": "f",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
             }
           ],
           "repeat_symbol": null,
@@ -338,9 +333,15 @@
         },
         {
           "bar_number": 35,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "Ab7b5",
+              "normalised_symbol": "Ab7b5",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "fAb7b5"
+          "raw_content": "Ab7b5"
         },
         {
           "bar_number": 36,
@@ -350,9 +351,15 @@
         },
         {
           "bar_number": 37,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "Gb7b5",
+              "normalised_symbol": "Gb7b5",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "fGb7b5"
+          "raw_content": "Gb7b5"
         },
         {
           "bar_number": 38,
@@ -362,9 +369,15 @@
         },
         {
           "bar_number": 39,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "D7b5",
+              "normalised_symbol": "D7b5",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "fD7b5"
+          "raw_content": "D7b5"
         },
         {
           "bar_number": 40,
@@ -374,9 +387,15 @@
         },
         {
           "bar_number": 41,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "C7b5",
+              "normalised_symbol": "C7b5",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "fC7b5"
+          "raw_content": "C7b5"
         },
         {
           "bar_number": 42,
@@ -386,9 +405,15 @@
         },
         {
           "bar_number": 43,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "B7/F",
+              "normalised_symbol": "B7/F",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "fB7/F"
+          "raw_content": "B7/F"
         },
         {
           "bar_number": 44,
@@ -612,6 +637,11 @@
       "before_bar": 33
     },
     {
+      "type": "text_annotation",
+      "text": "dynamic marking: forte",
+      "bar_number": 33
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 33
@@ -620,6 +650,11 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 34
+    },
+    {
+      "type": "dynamic_marking",
+      "symbol": "f",
+      "before_bar": 35
     },
     {
       "type": "bar_delimiter",
@@ -632,6 +667,11 @@
       "after_bar": 36
     },
     {
+      "type": "dynamic_marking",
+      "symbol": "f",
+      "before_bar": 37
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 37
@@ -640,6 +680,11 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 38
+    },
+    {
+      "type": "dynamic_marking",
+      "symbol": "f",
+      "before_bar": 39
     },
     {
       "type": "bar_delimiter",
@@ -652,6 +697,11 @@
       "after_bar": 40
     },
     {
+      "type": "dynamic_marking",
+      "symbol": "f",
+      "before_bar": 41
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 41
@@ -660,6 +710,11 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 42
+    },
+    {
+      "type": "dynamic_marking",
+      "symbol": "f",
+      "before_bar": 43
     },
     {
       "type": "bar_delimiter",
@@ -974,7 +1029,5 @@
     ],
     []
   ],
-  "warnings": [
-    "Unsupported chord symbols: f"
-  ]
+  "warnings": []
 }

@@ -272,9 +272,15 @@
         },
         {
           "bar_number": 20,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "Eb",
+              "normalised_symbol": "Eb",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "fEb"
+          "raw_content": "Eb"
         }
       ]
     }
@@ -417,7 +423,12 @@
     {
       "type": "chart_end",
       "symbol": "U",
-      "after_bar": 19
+      "before_bar": 20
+    },
+    {
+      "type": "dynamic_marking",
+      "symbol": "f",
+      "before_bar": 20
     }
   ],
   "expanded_measures": [

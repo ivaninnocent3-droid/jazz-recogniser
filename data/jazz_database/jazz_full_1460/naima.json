@@ -355,9 +355,15 @@
         },
         {
           "bar_number": 25,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "Ab^7",
+              "normalised_symbol": "Abmaj7",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "fAb^7"
+          "raw_content": "Ab^7"
         }
       ]
     }
@@ -522,6 +528,11 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 24
+    },
+    {
+      "type": "dynamic_marking",
+      "symbol": "f",
+      "before_bar": 25
     }
   ],
   "expanded_measures": [

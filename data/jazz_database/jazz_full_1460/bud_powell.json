@@ -628,18 +628,13 @@
           "bar_number": 43,
           "chords": [
             {
-              "symbol": "f",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
-            },
-            {
               "symbol": "F7#11",
               "normalised_symbol": "F7#11",
               "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "f<Fine>F7#11"
+          "raw_content": "<Fine>F7#11"
         }
       ]
     }
@@ -895,6 +890,11 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 42
+    },
+    {
+      "type": "dynamic_marking",
+      "symbol": "f",
+      "before_bar": 43
     },
     {
       "type": "text_annotation",
@@ -1305,7 +1305,5 @@
       "F7#11"
     ]
   ],
-  "warnings": [
-    "Unsupported chord symbols: f"
-  ]
+  "warnings": []
 }

@@ -508,7 +508,7 @@
     {
       "type": "chart_end",
       "symbol": "U",
-      "after_bar": 14
+      "before_bar": 15
     },
     {
       "type": "unresolved_or_structural_marker",

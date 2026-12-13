@@ -573,9 +573,15 @@
         },
         {
           "bar_number": 56,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "Fsus",
+              "normalised_symbol": "Fsus4",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "fFsus"
+          "raw_content": "Fsus"
         }
       ]
     }
@@ -897,7 +903,12 @@
     {
       "type": "chart_end",
       "symbol": "U",
-      "after_bar": 55
+      "before_bar": 56
+    },
+    {
+      "type": "dynamic_marking",
+      "symbol": "f",
+      "before_bar": 56
     }
   ],
   "expanded_measures": [

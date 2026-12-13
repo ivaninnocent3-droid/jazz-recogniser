@@ -111,8 +111,8 @@
           "chords": [
             {
               "symbol": "Gsus",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Gsus4",
+              "parse_status": "supported"
             },
             {
               "symbol": "G",
@@ -133,8 +133,8 @@
           "chords": [
             {
               "symbol": "Csus",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Csus4",
+              "parse_status": "supported"
             },
             {
               "symbol": "C",
@@ -297,8 +297,8 @@
           "chords": [
             {
               "symbol": "Csus",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Csus4",
+              "parse_status": "supported"
             },
             {
               "symbol": "C",
@@ -326,8 +326,8 @@
           "chords": [
             {
               "symbol": "Csus",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Csus4",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -350,8 +350,8 @@
           "chords": [
             {
               "symbol": "Csus",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Csus4",
+              "parse_status": "supported"
             },
             {
               "symbol": "C",
@@ -379,8 +379,8 @@
           "chords": [
             {
               "symbol": "Csus",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Csus4",
+              "parse_status": "supported"
             },
             {
               "symbol": "C",
@@ -765,7 +765,5 @@
       "C"
     ]
   ],
-  "warnings": [
-    "Unsupported chord symbols: Gsus, Csus, Csus, Csus, Csus, Csus"
-  ]
+  "warnings": []
 }

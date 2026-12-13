@@ -437,11 +437,6 @@
               "symbol": "D^7#11",
               "normalised_symbol": "Dmaj7#11",
               "parse_status": "supported"
-            },
-            {
-              "symbol": "f",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
             }
           ],
           "repeat_symbol": null,
@@ -720,6 +715,11 @@
       "type": "bar_delimiter",
       "symbol": "}",
       "after_bar": 36
+    },
+    {
+      "type": "text_annotation",
+      "text": "dynamic marking: forte",
+      "bar_number": 37
     }
   ],
   "expanded_measures": [
@@ -1015,7 +1015,5 @@
       "D^7#11"
     ]
   ],
-  "warnings": [
-    "Unsupported chord symbols: f"
-  ]
+  "warnings": []
 }

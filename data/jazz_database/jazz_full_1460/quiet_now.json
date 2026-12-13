@@ -491,8 +491,8 @@
             },
             {
               "symbol": "Gsus",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "Gsus4",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -917,7 +917,5 @@
       "C^9"
     ]
   ],
-  "warnings": [
-    "Unsupported chord symbols: Gsus"
-  ]
+  "warnings": []
 }

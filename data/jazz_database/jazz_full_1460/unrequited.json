@@ -445,8 +445,8 @@
           "chords": [
             {
               "symbol": "B7susadd3",
-              "normalised_symbol": null,
-              "parse_status": "unsupported"
+              "normalised_symbol": "B7sus4add3",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -720,7 +720,7 @@
     {
       "type": "chart_end",
       "symbol": "U",
-      "after_bar": 38
+      "before_bar": 39
     }
   ],
   "expanded_measures": [
@@ -839,7 +839,5 @@
     ],
     []
   ],
-  "warnings": [
-    "Unsupported chord symbols: B7susadd3"
-  ]
+  "warnings": []
 }
