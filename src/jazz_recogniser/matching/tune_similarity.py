@@ -966,13 +966,16 @@ def _harmony_similarity(a: dict, b: dict) -> float | None:
 # ---------------------------------------------------------------------
 
 
+
+
+
 def _tonal_journey_similarity(
     a: dict,
     b: dict,
     episode_field: str = "episodes",
 ) -> float | None:
     """
-    Compare the ordered modulation episodes of two tunes.
+    Compare the ordered tonal episodes of two tunes.
 
     The comparison is transposition-independent:
     - Relative destination interval must match for an episode match.
@@ -980,7 +983,7 @@ def _tonal_journey_similarity(
     - Similar positions receive additional credit.
 
     Unmatched episodes receive no credit. If neither tune has
-    detected modulation episodes, the result is unknown (None).
+    detected episodes, the result is unknown (None).
     """
 
     journey_a = a.get("tonal_journey", {})
@@ -1036,8 +1039,7 @@ def _tonal_journey_similarity(
             )
 
             # A position difference of 0.25 or greater earns
-            # no position credit. This is a deliberately broad
-            # initial tolerance for different arrangements.
+            # no position credit.
             position_score = max(
                 0.0,
                 1.0 - position_difference / 0.25,
@@ -1060,6 +1062,133 @@ def _tonal_journey_similarity(
     return previous[columns] / max(rows, columns)
 
 
+def _tonal_persistence_similarity(
+    a: dict,
+    b: dict,
+    episode_field: str = "episodes",
+) -> float | None:
+    """
+    Compare supporting spans of corresponding tonal episodes.
+
+    Only episodes with matching relative destinations and modes,
+    and sufficiently similar positions, are compared.
+
+    The score measures agreement in detected supporting spans,
+    not the actual duration of a tonal centre.
+    """
+
+    journey_a = a.get("tonal_journey", {})
+    journey_b = b.get("tonal_journey", {})
+
+    if (
+        journey_a.get("status") != "analysed"
+        or journey_b.get("status") != "analysed"
+    ):
+        return None
+
+    episodes_a = journey_a.get(episode_field, [])
+    episodes_b = journey_b.get(episode_field, [])
+
+    if not episodes_a or not episodes_b:
+        return None
+
+    rows = len(episodes_a)
+    columns = len(episodes_b)
+
+    # Each cell stores:
+    # (destination alignment score, matched span count, persistence sum)
+    previous = [(0.0, 0, 0.0)] * (columns + 1)
+
+    for i in range(1, rows + 1):
+        current = [(0.0, 0, 0.0)] * (columns + 1)
+        episode_a = episodes_a[i - 1]
+
+        for j in range(1, columns + 1):
+            episode_b = episodes_b[j - 1]
+
+            interval_matches = (
+                episode_a["relative_interval"]
+                == episode_b["relative_interval"]
+            )
+
+            mode_matches = (
+                episode_a["target_mode"]
+                == episode_b["target_mode"]
+            )
+
+            position_difference = abs(
+                episode_a["positions"][0]
+                - episode_b["positions"][0]
+            )
+
+            position_score = max(
+                0.0,
+                1.0 - position_difference / 0.25,
+            )
+
+            destination_score = (
+                0.50 * float(interval_matches)
+                + 0.25 * float(mode_matches)
+                + 0.25 * position_score
+            )
+
+            # Only compare persistence when the episodes
+            # represent the same destination and mode,
+            # at approximately the same point in the tune.
+            persistence_score = 0.0
+            persistence_count = 0
+
+            start_a = episode_a.get("start_bar")
+            end_a = episode_a.get("end_bar")
+            start_b = episode_b.get("start_bar")
+            end_b = episode_b.get("end_bar")
+
+            valid_spans = all(
+                isinstance(value, int) and not isinstance(value, bool)
+                for value in (start_a, end_a, start_b, end_b)
+            ) and end_a >= start_a and end_b >= start_b
+
+            if (
+                interval_matches
+                and mode_matches
+                and position_score > 0.0
+                and valid_spans
+            ):
+                span_a = end_a - start_a + 1
+                span_b = end_b - start_b + 1
+
+                persistence_score = (
+                    min(span_a, span_b)
+                    / max(span_a, span_b)
+                )
+                persistence_count = 1
+
+            previous_cell = previous[j]
+            current_cell = current[j - 1]
+            diagonal = previous[j - 1]
+
+            match_cell = (
+                diagonal[0] + destination_score,
+                diagonal[1] + persistence_count,
+                diagonal[2] + persistence_score,
+            )
+
+            current[j] = max(
+                previous_cell,
+                current_cell,
+                match_cell,
+            )
+
+        previous = current
+
+    _, matched_count, persistence_total = previous[columns]
+
+    if matched_count == 0:
+        return None
+
+    return persistence_total / matched_count
+
+
 def compare_tune_features(a: dict, b: dict) -> dict:
     """Compare two tunes and return an explainable similarity score."""
 
@@ -1072,6 +1201,18 @@ def compare_tune_features(a: dict, b: dict) -> dict:
     )
 
     tonicisation_journey = _tonal_journey_similarity(
+        a,
+        b,
+        "tonicisation_episodes",
+    )
+
+    modulation_persistence = _tonal_persistence_similarity(
+        a,
+        b,
+        "episodes",
+    )
+
+    tonicisation_persistence = _tonal_persistence_similarity(
         a,
         b,
         "tonicisation_episodes",
@@ -1169,6 +1310,16 @@ def compare_tune_features(a: dict, b: dict) -> dict:
             "tonicisation_journey": (
                 round(tonicisation_journey, 4)
                 if tonicisation_journey is not None
+                else None
+            ),
+            "modulation_persistence": (
+                round(modulation_persistence, 4)
+                if modulation_persistence is not None
+                else None
+            ),
+            "tonicisation_persistence": (
+                round(tonicisation_persistence, 4)
+                if tonicisation_persistence is not None
                 else None
             ),
         },

@@ -4,12 +4,14 @@ import json
 import pytest
 
 from jazz_recogniser.matching.tune_similarity import (
+    _tonal_persistence_similarity,
     extract_tune_features,
     compare_tune_features,
     analyse_tune_database,
     _bar_similarity,
     _bar_progression_alignment,
     _cached_progression_alignment,
+    _tonal_journey_similarity,
 )
 
 
@@ -793,3 +795,220 @@ def test_bar_progression_two_bar_repeat_without_history_stays_empty():
         [],
         ["G7"],
     ]
+
+
+def make_tonal_journey(episodes):
+    return {
+        "tonal_journey": {
+            "status": "analysed",
+            "episodes": episodes,
+            "tonicisation_episodes": episodes,
+        }
+    }
+
+
+def make_tonal_episode(
+    relative_interval=7,
+    target_mode="major",
+    start_bar=5,
+    end_bar=5,
+    position=0.25,
+):
+    return {
+        "relative_interval": relative_interval,
+        "target_mode": target_mode,
+        "start_bar": start_bar,
+        "end_bar": end_bar,
+        "positions": [position],
+    }
+
+
+def test_identical_tonal_journeys_score_one():
+    episode = make_tonal_episode(
+        relative_interval=7,
+        target_mode="major",
+        start_bar=5,
+        end_bar=8,
+        position=0.25,
+    )
+
+    tune_a = make_tonal_journey([episode])
+    tune_b = make_tonal_journey([episode.copy()])
+
+    score = _tonal_journey_similarity(
+        tune_a,
+        tune_b,
+        "episodes",
+    )
+
+    assert score == pytest.approx(1.0)
+
+
+def test_sustained_episode_has_more_weight_than_brief_episode():
+    sustained = make_tonal_episode(
+        start_bar=5,
+        end_bar=9,
+    )
+
+    brief = make_tonal_episode(
+        start_bar=5,
+        end_bar=5,
+    )
+
+    tune_a = make_tonal_journey([sustained])
+    tune_b = make_tonal_journey([brief])
+
+    score = _tonal_journey_similarity(
+        tune_a,
+        tune_b,
+        "episodes",
+    )
+
+    # Sustained episode weight = 1.6.
+    # Brief episode weight = 1.0.
+    assert score == pytest.approx(1.0)
+
+
+def test_tonal_journey_remains_transposition_independent():
+    episode_a = make_tonal_episode(
+        relative_interval=7,
+        target_mode="major",
+    )
+
+    episode_b = make_tonal_episode(
+        relative_interval=7,
+        target_mode="major",
+    )
+
+    # Absolute destination pitch is deliberately not compared.
+    episode_a["target_pitch_class"] = 2
+    episode_b["target_pitch_class"] = 9
+
+    score = _tonal_journey_similarity(
+        make_tonal_journey([episode_a]),
+        make_tonal_journey([episode_b]),
+        "episodes",
+    )
+
+    assert score == pytest.approx(1.0)
+
+
+def test_different_tonal_destinations_reduce_similarity():
+    episode_a = make_tonal_episode(relative_interval=7)
+    episode_b = make_tonal_episode(relative_interval=5)
+
+    score = _tonal_journey_similarity(
+        make_tonal_journey([episode_a]),
+        make_tonal_journey([episode_b]),
+        "episodes",
+    )
+
+    assert score < 1.0
+
+
+def test_tonal_journey_similarity_is_bounded():
+    episode_a = make_tonal_episode(
+        start_bar=1,
+        end_bar=20,
+    )
+
+    episode_b = make_tonal_episode(
+        start_bar=1,
+        end_bar=1,
+    )
+
+    score = _tonal_journey_similarity(
+        make_tonal_journey([episode_a]),
+        make_tonal_journey([episode_b]),
+        "episodes",
+    )
+
+    assert 0.0 <= score <= 1.0
+
+
+def test_no_tonal_episodes_returns_none():
+    tune_a = make_tonal_journey([])
+    tune_b = make_tonal_journey([])
+
+    assert _tonal_journey_similarity(
+        tune_a,
+        tune_b,
+        "episodes",
+    ) is None
+
+
+def _make_persistence_tune(episodes):
+    return {
+        "tonal_journey": {
+            "status": "analysed",
+            "episodes": episodes,
+            "tonicisation_episodes": episodes,
+        }
+    }
+
+
+def _make_persistence_episode(
+    start_bar,
+    end_bar,
+    relative_interval=2,
+    target_mode="minor",
+    position=0.5,
+):
+    return {
+        "start_bar": start_bar,
+        "end_bar": end_bar,
+        "relative_interval": relative_interval,
+        "target_mode": target_mode,
+        "positions": [position],
+    }
+
+
+def test_identical_tonal_persistence_scores_one():
+    episode = _make_persistence_episode(5, 9)
+
+    a = _make_persistence_tune([episode])
+    b = _make_persistence_tune([episode])
+
+    assert _tonal_persistence_similarity(a, b) == 1.0
+
+
+def test_different_supporting_spans_reduce_persistence_similarity():
+    brief = _make_persistence_episode(5, 5)
+    sustained = _make_persistence_episode(5, 9)
+
+    a = _make_persistence_tune([brief])
+    b = _make_persistence_tune([sustained])
+
+    assert _tonal_persistence_similarity(a, b) == 0.2
+
+
+def test_persistence_requires_matching_relative_destination():
+    episode_a = _make_persistence_episode(
+        5, 9, relative_interval=2
+    )
+    episode_b = _make_persistence_episode(
+        5, 9, relative_interval=7
+    )
+
+    a = _make_persistence_tune([episode_a])
+    b = _make_persistence_tune([episode_b])
+
+    assert _tonal_persistence_similarity(a, b) is None
+
+
+def test_persistence_requires_episodes_at_similar_positions():
+    episode_a = _make_persistence_episode(5, 9, position=0.1)
+    episode_b = _make_persistence_episode(5, 9, position=0.5)
+
+    a = _make_persistence_tune([episode_a])
+    b = _make_persistence_tune([episode_b])
+
+    assert _tonal_persistence_similarity(a, b) is None
+
+
+def test_persistence_returns_none_when_both_tunes_have_no_episodes():
+    a = _make_persistence_tune([])
+    b = _make_persistence_tune([])
+
+    assert _tonal_persistence_similarity(a, b) is None
+
