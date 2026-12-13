@@ -79,3 +79,22 @@ def test_empty_progression_does_not_match_non_empty():
 
     assert align_progressions(empty, non_empty) == 0.0
     assert align_progressions(non_empty, empty) == 0.0
+
+
+def test_alignment_scores_are_always_bounded():
+    short = make_progression([
+        make_chord(0, (0, 3, 7, 10)),
+    ])
+
+    long = make_progression([
+        make_chord(0, (0, 3, 7, 10)),
+        *[
+            make_chord(5, (5, 9, 0, 3))
+            for _ in range(31)
+        ],
+    ])
+
+    score = align_progressions(short, long)
+
+    assert 0.0 <= score <= 1.0
+    assert score == 1 / 32

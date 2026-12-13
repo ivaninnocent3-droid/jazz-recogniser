@@ -9,6 +9,7 @@ from jazz_recogniser.matching.tune_similarity import (
     analyse_tune_database,
     _bar_similarity,
     _bar_progression_alignment,
+    _cached_progression_alignment,
 )
 
 
@@ -513,3 +514,282 @@ def test_bar_similarity_scores_are_always_bounded():
     )
 
     assert 0.0 <= score <= 1.0
+
+
+def test_progression_alignment_scores_are_always_bounded():
+    short = extract_tune_features(
+        make_tune("short", "Short", ["Cm7"])
+    )
+
+    long = extract_tune_features(
+        make_tune(
+            "long",
+            "Long",
+            ["Cm7"] + ["F7"] * 31,
+        )
+    )
+
+    score = _cached_progression_alignment(
+        short["progression"],
+        long["progression"],
+    )
+
+    assert 0.0 <= score <= 1.0
+    assert score == pytest.approx(1 / 32)
+
+
+def test_progression_alignment_is_transposition_independent():
+    tune_a = extract_tune_features(
+        make_tune(
+            "original",
+            "Original",
+            ["Cm7", "F7", "Bbmaj7"],
+        )
+    )
+
+    tune_b = extract_tune_features(
+        make_tune(
+            "transposed",
+            "Transposed",
+            ["Dm7", "G7", "Cmaj7"],
+        )
+    )
+
+    score = _cached_progression_alignment(
+        tune_a["progression"],
+        tune_b["progression"],
+    )
+
+    assert score == pytest.approx(1.0)
+
+
+def test_progression_alignment_penalises_inserted_chords():
+    tune_a = extract_tune_features(
+        make_tune(
+            "original",
+            "Original",
+            ["Cm7", "F7"],
+        )
+    )
+
+    tune_b = extract_tune_features(
+        make_tune(
+            "extra",
+            "Extra",
+            ["Cm7", "Dbmaj7", "F7"],
+        )
+    )
+
+    score = _cached_progression_alignment(
+        tune_a["progression"],
+        tune_b["progression"],
+    )
+
+    assert score == pytest.approx(2 / 3)
+
+
+def test_bar_progression_expands_two_bar_repeat_as_two_bars():
+    from jazz_recogniser.matching.tune_similarity import (
+        _extract_bar_progression,
+    )
+
+    sections = [{
+        "section_id": "A-1",
+        "label": "A",
+        "bars": [
+            {
+                "bar_number": 1,
+                "chords": [{"symbol": "C7"}],
+            },
+            {
+                "bar_number": 2,
+                "chords": [{"symbol": "D7"}],
+            },
+            {
+                "bar_number": 3,
+                "chords": [],
+                "repeat_symbol": "two_bar_repeat",
+            },
+            {
+                "bar_number": 4,
+                "chords": [{"symbol": "G7"}],
+            },
+        ],
+    }]
+
+    result = _extract_bar_progression(sections)
+
+    assert [
+        [chord["symbol"] for chord in bar["chords"]]
+        for bar in result
+    ] == [
+        ["C7"],
+        ["D7"],
+        ["C7"],
+        ["D7"],
+    ]
+
+
+def test_bar_progression_two_bar_repeat_preserves_chord_grouping():
+    from jazz_recogniser.matching.tune_similarity import (
+        _extract_bar_progression,
+    )
+
+    sections = [{
+        "section_id": "A-1",
+        "label": "A",
+        "bars": [
+            {
+                "bar_number": 1,
+                "chords": [
+                    {"symbol": "C7"},
+                    {"symbol": "A7"},
+                ],
+            },
+            {
+                "bar_number": 2,
+                "chords": [
+                    {"symbol": "D7"},
+                    {"symbol": "G7"},
+                ],
+            },
+            {
+                "bar_number": 3,
+                "chords": [],
+                "repeat_symbol": "two_bar_repeat",
+            },
+            {
+                "bar_number": 4,
+                "chords": [{"symbol": "F7"}],
+            },
+        ],
+    }]
+
+    result = _extract_bar_progression(sections)
+
+    assert [
+        [chord["symbol"] for chord in bar["chords"]]
+        for bar in result
+    ] == [
+        ["C7", "A7"],
+        ["D7", "G7"],
+        ["C7", "A7"],
+        ["D7", "G7"],
+    ]
+
+
+def test_bar_progression_two_bar_repeat_can_cross_section_boundary():
+    from jazz_recogniser.matching.tune_similarity import (
+        _extract_bar_progression,
+    )
+
+    sections = [
+        {
+            "section_id": "A-1",
+            "label": "A",
+            "bars": [
+                {
+                    "bar_number": 1,
+                    "chords": [{"symbol": "C7"}],
+                },
+                {
+                    "bar_number": 2,
+                    "chords": [{"symbol": "D7"}],
+                },
+            ],
+        },
+        {
+            "section_id": "B-1",
+            "label": "B",
+            "bars": [
+                {
+                    "bar_number": 3,
+                    "chords": [],
+                    "repeat_symbol": "two_bar_repeat",
+                },
+                {
+                    "bar_number": 4,
+                    "chords": [{"symbol": "G7"}],
+                },
+            ],
+        },
+    ]
+
+    result = _extract_bar_progression(sections)
+
+    assert [
+        [chord["symbol"] for chord in bar["chords"]]
+        for bar in result
+    ] == [
+        ["C7"],
+        ["D7"],
+        ["C7"],
+        ["D7"],
+    ]
+
+    assert result[2]["section_id"] == "B-1"
+    assert result[3]["section_id"] == "B-1"
+
+
+def test_bar_progression_single_bar_repeat_still_works():
+    from jazz_recogniser.matching.tune_similarity import (
+        _extract_bar_progression,
+    )
+
+    sections = [{
+        "section_id": "A-1",
+        "label": "A",
+        "bars": [
+            {
+                "bar_number": 1,
+                "chords": [{"symbol": "C7"}],
+            },
+            {
+                "bar_number": 2,
+                "chords": [],
+                "repeat_symbol": "single_bar_repeat",
+            },
+        ],
+    }]
+
+    result = _extract_bar_progression(sections)
+
+    assert [
+        [chord["symbol"] for chord in bar["chords"]]
+        for bar in result
+    ] == [
+        ["C7"],
+        ["C7"],
+    ]
+
+
+def test_bar_progression_two_bar_repeat_without_history_stays_empty():
+    from jazz_recogniser.matching.tune_similarity import (
+        _extract_bar_progression,
+    )
+
+    sections = [{
+        "section_id": "A-1",
+        "label": "A",
+        "bars": [
+            {
+                "bar_number": 1,
+                "chords": [],
+                "repeat_symbol": "two_bar_repeat",
+            },
+            {
+                "bar_number": 2,
+                "chords": [{"symbol": "G7"}],
+            },
+        ],
+    }]
+
+    result = _extract_bar_progression(sections)
+
+    assert [
+        [chord["symbol"] for chord in bar["chords"]]
+        for bar in result
+    ] == [
+        [],
+        ["G7"],
+    ]

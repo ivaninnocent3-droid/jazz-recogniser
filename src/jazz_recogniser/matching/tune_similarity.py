@@ -327,6 +327,99 @@ def _extract_chord_progression(
     )
 
 
+def _extract_bar_progression(sections: list[dict]) -> list[dict]:
+    """
+    Extract a bar-aware chord progression with repeat expansion.
+
+    A single-bar repeat copies the previous measure.
+
+    A two-bar repeat copies the previous two measures into the
+    current measure and the following measure, respectively.
+
+    Repeat history is retained across section boundaries to match
+    the chronological, flattened measure sequence.
+    """
+
+    bar_progression = []
+    previous_bars = []
+    pending_two_bar_repeat = None
+    bar_count = 0
+
+    for section in sections:
+        section_id = section.get("section_id", "")
+
+        for bar in section.get("bars", []):
+            bar_count += 1
+
+            bar_number = bar.get("bar_number", bar_count)
+            chord_events = bar.get("chords", [])
+            repeat_symbol = bar.get("repeat_symbol")
+
+            # A two-bar repeat also replaces the following measure,
+            # even if that measure contains explicitly parsed chords.
+            if pending_two_bar_repeat is not None:
+                chord_events = pending_two_bar_repeat
+                pending_two_bar_repeat = None
+
+            elif not chord_events and repeat_symbol == "single_bar_repeat":
+                chord_events = (
+                    previous_bars[-1]
+                    if previous_bars
+                    else []
+                )
+
+            elif not chord_events and repeat_symbol == "two_bar_repeat":
+                if len(previous_bars) >= 2:
+                    chord_events = previous_bars[-2]
+                    pending_two_bar_repeat = previous_bars[-1]
+                else:
+                    chord_events = []
+
+            current_bar_chords = []
+
+            for event in chord_events:
+                if isinstance(event, str):
+                    symbol = event
+                else:
+                    symbol = (
+                        event.get("normalised_symbol")
+                        or event.get("symbol")
+                    )
+
+                if not isinstance(symbol, str):
+                    continue
+
+                if symbol.lower() in {"n", "nn"}:
+                    continue
+
+                try:
+                    chord = parse_chord_symbol(symbol)
+                    pitch_classes = chord_to_pitch_classes(chord)
+
+                except ValueError:
+                    continue
+
+                current_bar_chords.append({
+                    "symbol": symbol,
+                    "root_pitch_class": chord.root_pitch_class,
+                    "pitch_classes": pitch_classes,
+                    "quality": chord.quality,
+                    "bar_number": bar_number,
+                    "section_id": section_id,
+                })
+
+            bar_progression.append({
+                "section_id": section_id,
+                "bar_number": bar_number,
+                "chords": current_bar_chords,
+            })
+
+            previous_bars.append(chord_events)
+
+    return bar_progression
+
+
+
 def extract_tune_features(
     tune: dict,
     fallback_id: str | None = None,
@@ -342,8 +435,10 @@ def extract_tune_features(
         bar_count,
         section_labels,
         unsupported,
-        bar_progression,
+        _,
     ) = _extract_chord_progression(sections)
+
+    bar_progression = _extract_bar_progression(sections)
 
     shapes = []
 
@@ -533,16 +628,20 @@ def _get_chord_shape(chord: dict) -> tuple[int, ...]:
     ))
 
 
+
 def _cached_progression_alignment(
     progression_a: list[dict],
     progression_b: list[dict],
-    gap_penalty: float = 0.4,
 ) -> float:
     """
-    Dynamic sequence alignment using cached chord-shape comparisons.
+    Compare chord progressions using weighted longest-common-subsequence
+    alignment.
 
-    Uses rolling rows to reduce memory usage.
-    The scoring and normalisation match align_progressions().
+    Chord matches contribute their transposition-independent shape
+    similarity. Unmatched chords contribute zero.
+
+    Normalising by the longer progression ensures the result is
+    always between 0 and 1 and penalises additional or missing chords.
     """
 
     shapes_a = tuple(
@@ -561,13 +660,10 @@ def _cached_progression_alignment(
     if rows == 0 or columns == 0:
         return 1.0 if rows == columns else 0.0
 
-    previous = [
-        -j * gap_penalty
-        for j in range(columns + 1)
-    ]
+    previous = [0.0] * (columns + 1)
 
     for i in range(1, rows + 1):
-        current = [-i * gap_penalty]
+        current = [0.0]
 
         for j in range(1, columns + 1):
             match = (
@@ -578,14 +674,15 @@ def _cached_progression_alignment(
                 )
             )
 
-            skip_a = previous[j] - gap_penalty
-            skip_b = current[j - 1] - gap_penalty
+            skip_a = previous[j]
+            skip_b = current[j - 1]
 
             current.append(max(match, skip_a, skip_b))
 
         previous = current
 
-    return previous[-1] / min(rows, columns)
+    return previous[-1] / max(rows, columns)
+
 
 
 @lru_cache(maxsize=32768)
