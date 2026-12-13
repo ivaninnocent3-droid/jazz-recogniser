@@ -1,0 +1,275 @@
+{
+  "tune_id": "freddie_freeloader",
+  "title": "Freddie Freeloader",
+  "composer": "Davis Miles",
+  "style": "Medium Swing",
+  "key": "Bb",
+  "time_signature": [
+    4,
+    4
+  ],
+  "sections": [
+    {
+      "section_id": "Unlabelled-1",
+      "label": "Unlabelled",
+      "bars": [
+        {
+          "bar_number": 1,
+          "chords": [
+            {
+              "symbol": "Bb7",
+              "normalised_symbol": "Bb7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb7"
+        },
+        {
+          "bar_number": 2,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 3,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 4,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 5,
+          "chords": [
+            {
+              "symbol": "Eb7",
+              "normalised_symbol": "Eb7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eb7"
+        },
+        {
+          "bar_number": 6,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 7,
+          "chords": [
+            {
+              "symbol": "Bb7",
+              "normalised_symbol": "Bb7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb7"
+        },
+        {
+          "bar_number": 8,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 9,
+          "chords": [
+            {
+              "symbol": "F7",
+              "normalised_symbol": "F7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F7"
+        },
+        {
+          "bar_number": 10,
+          "chords": [
+            {
+              "symbol": "Eb7",
+              "normalised_symbol": "Eb7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eb7"
+        },
+        {
+          "bar_number": 11,
+          "chords": [
+            {
+              "symbol": "Ab7",
+              "normalised_symbol": "Ab7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Ab7"
+        },
+        {
+          "bar_number": 12,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 13,
+          "chords": [
+            {
+              "symbol": "Bb7",
+              "normalised_symbol": "Bb7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb7"
+        },
+        {
+          "bar_number": 14,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        }
+      ]
+    }
+  ],
+  "original_chart": "[T44Bb7 |x |x |x |Eb7 |x |Bb7 |x |F7 |Eb7 |N1Ab7 |x } |N2Bb7 |x",
+  "source_record": "Freddie Freeloader=Davis Miles==Medium Swing=Bb==1r34LbKcu7ZL lcb7XyQbBZL lcKQyX7bELZ x ZL x ZL lcK7XyQKB44T[F7XyQ|Eb7XyQ|N1Ab7XyQKcl  }XyQXyQ LZN2Bb7XyQKcl  Z==0=0",
+  "structural_events": [
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 0
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 1
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 2
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 3
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 4
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 5
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 6
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 7
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 9
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 10
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "N1",
+      "before_bar": 11
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 11
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "}",
+      "after_bar": 12
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 12
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "N2",
+      "before_bar": 13
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 13
+    }
+  ],
+  "expanded_measures": [
+    [
+      "Bb7"
+    ],
+    [
+      "Bb7"
+    ],
+    [
+      "Bb7"
+    ],
+    [
+      "Bb7"
+    ],
+    [
+      "Eb7"
+    ],
+    [
+      "Eb7"
+    ],
+    [
+      "Bb7"
+    ],
+    [
+      "Bb7"
+    ],
+    [
+      "F7"
+    ],
+    [
+      "Eb7"
+    ],
+    [],
+    [
+      "Ab7"
+    ],
+    [],
+    [
+      "Bb7"
+    ]
+  ],
+  "warnings": []
+}

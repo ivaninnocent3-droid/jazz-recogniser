@@ -1,0 +1,568 @@
+{
+  "tune_id": "lady_sings_the_blues",
+  "title": "Lady Sings The Blues",
+  "composer": "Nichols-Holiday",
+  "style": "Ballad",
+  "key": "F-",
+  "time_signature": [
+    4,
+    4
+  ],
+  "sections": [
+    {
+      "section_id": "A-1",
+      "label": "A",
+      "bars": [
+        {
+          "bar_number": 1,
+          "chords": [
+            {
+              "symbol": "F-",
+              "normalised_symbol": "Fm",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F-"
+        },
+        {
+          "bar_number": 2,
+          "chords": [
+            {
+              "symbol": "F-#5",
+              "normalised_symbol": "Fm#5",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F-#5"
+        },
+        {
+          "bar_number": 3,
+          "chords": [
+            {
+              "symbol": "F-6",
+              "normalised_symbol": "Fm6",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F-6"
+        },
+        {
+          "bar_number": 4,
+          "chords": [
+            {
+              "symbol": "F-7",
+              "normalised_symbol": "Fm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F-7"
+        },
+        {
+          "bar_number": 5,
+          "chords": [
+            {
+              "symbol": "F^7",
+              "normalised_symbol": "Fmaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F^7"
+        },
+        {
+          "bar_number": 6,
+          "chords": [
+            {
+              "symbol": "Bb^7",
+              "normalised_symbol": "Bbmaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb^7"
+        },
+        {
+          "bar_number": 7,
+          "chords": [
+            {
+              "symbol": "Eb7",
+              "normalised_symbol": "Eb7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "sF^7 Eb7 lD7"
+        },
+        {
+          "bar_number": 8,
+          "chords": [
+            {
+              "symbol": "G-7",
+              "normalised_symbol": "Gm7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "C7b9",
+              "normalised_symbol": "C7b9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "G-7 C7b9"
+        }
+      ]
+    },
+    {
+      "section_id": "B-1",
+      "label": "B",
+      "bars": [
+        {
+          "bar_number": 9,
+          "chords": [
+            {
+              "symbol": "F7",
+              "normalised_symbol": "F7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F7"
+        },
+        {
+          "bar_number": 10,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 11,
+          "chords": [],
+          "repeat_symbol": "two_bar_repeat",
+          "raw_content": "r"
+        },
+        {
+          "bar_number": 12,
+          "chords": [
+            {
+              "symbol": "G7",
+              "normalised_symbol": "G7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "G7"
+        },
+        {
+          "bar_number": 13,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 14,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 15,
+          "chords": [
+            {
+              "symbol": "G7sus",
+              "normalised_symbol": "G7sus4",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "C7b9",
+              "normalised_symbol": "C7b9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "G7sus C7b9"
+        }
+      ]
+    },
+    {
+      "section_id": "A-2",
+      "label": "A",
+      "bars": [
+        {
+          "bar_number": 16,
+          "chords": [
+            {
+              "symbol": "F-",
+              "normalised_symbol": "Fm",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F-"
+        },
+        {
+          "bar_number": 17,
+          "chords": [
+            {
+              "symbol": "F-#5",
+              "normalised_symbol": "Fm#5",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F-#5"
+        },
+        {
+          "bar_number": 18,
+          "chords": [
+            {
+              "symbol": "F-6",
+              "normalised_symbol": "Fm6",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F-6"
+        },
+        {
+          "bar_number": 19,
+          "chords": [
+            {
+              "symbol": "F-7",
+              "normalised_symbol": "Fm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F-7"
+        },
+        {
+          "bar_number": 20,
+          "chords": [
+            {
+              "symbol": "F^7",
+              "normalised_symbol": "Fmaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F^7"
+        },
+        {
+          "bar_number": 21,
+          "chords": [
+            {
+              "symbol": "Bb^7",
+              "normalised_symbol": "Bbmaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb^7"
+        },
+        {
+          "bar_number": 22,
+          "chords": [
+            {
+              "symbol": "Eb7",
+              "normalised_symbol": "Eb7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "sF^7 Eb7 lD7"
+        },
+        {
+          "bar_number": 23,
+          "chords": [
+            {
+              "symbol": "G-7",
+              "normalised_symbol": "Gm7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "C7b9",
+              "normalised_symbol": "C7b9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "G-7 C7b9 Q"
+        },
+        {
+          "bar_number": 24,
+          "chords": [],
+          "repeat_symbol": null,
+          "raw_content": "fF-6"
+        }
+      ]
+    }
+  ],
+  "original_chart": "{*AT44F- |F-#5 |F-6 |F-7 |F^7 |Bb^7 |sF^7 Eb7 lD7|G-7 C7b9 }[*BF7 |x |r|G7 |x |x |G7sus C7b9 ][*AF- |F-#5 |F-6 |F-7 |F^7 |Bb^7 |sF^7 Eb7 lD7 |G-7 C7b9 Q|UfF-6",
+  "source_record": "Lady Sings The Blues=Nichols-Holiday==Ballad=F-==1r34LbKcu7s|QyX4F-XyQyX7^F|QyX7-F|yQX6-F|QyX5#-F|Q|Bb^74TA*{X7GZLb7,lDQyXZL lcKQyX7F*B[} 9b7C 7-GZL7r|XyQE,7^FF|QyX LZ xyX5#-F|QyX-FA*][ 9b7C sus7GZL Q|F-6lcKQyQyXZ ||F^77-GZL,7Dl,7bE,^7Fs|QyX7^bB|QyX C7b9QyX7-XyQXyQ  YQLZUfF-6XyQZ ==0=0",
+  "structural_events": [
+    {
+      "type": "bar_delimiter",
+      "symbol": "{",
+      "after_bar": 0
+    },
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 1
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 2
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 3
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 4
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 5
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 6
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 7
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "}",
+      "after_bar": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 8
+    },
+    {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
+      "after_bar": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 9
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 10
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 11
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 12
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 13
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 14
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "]",
+      "after_bar": 15
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 15
+    },
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-2",
+      "after_bar": 15
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 16
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 17
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 18
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 19
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 20
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 21
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 22
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 23
+    },
+    {
+      "type": "chart_end",
+      "symbol": "U",
+      "after_bar": 23
+    }
+  ],
+  "expanded_measures": [
+    [
+      "F-"
+    ],
+    [
+      "F-#5"
+    ],
+    [
+      "F-6"
+    ],
+    [
+      "F-7"
+    ],
+    [
+      "F^7"
+    ],
+    [
+      "Bb^7"
+    ],
+    [
+      "F^7",
+      "Eb7",
+      "D7"
+    ],
+    [
+      "G-7",
+      "C7b9"
+    ],
+    [
+      "F-"
+    ],
+    [
+      "F-#5"
+    ],
+    [
+      "F-6"
+    ],
+    [
+      "F-7"
+    ],
+    [
+      "F^7"
+    ],
+    [
+      "Bb^7"
+    ],
+    [
+      "F^7",
+      "Eb7",
+      "D7"
+    ],
+    [
+      "G-7",
+      "C7b9"
+    ],
+    [
+      "F7"
+    ],
+    [
+      "F7"
+    ],
+    [
+      "F7"
+    ],
+    [
+      "F7"
+    ],
+    [
+      "G7"
+    ],
+    [
+      "G7"
+    ],
+    [
+      "G7sus",
+      "C7b9"
+    ],
+    [
+      "F-"
+    ],
+    [
+      "F-#5"
+    ],
+    [
+      "F-6"
+    ],
+    [
+      "F-7"
+    ],
+    [
+      "F^7"
+    ],
+    [
+      "Bb^7"
+    ],
+    [
+      "F^7",
+      "Eb7",
+      "D7"
+    ],
+    [
+      "G-7",
+      "C7b9"
+    ],
+    []
+  ],
+  "warnings": []
+}

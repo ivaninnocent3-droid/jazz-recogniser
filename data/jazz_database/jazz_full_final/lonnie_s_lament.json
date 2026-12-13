@@ -1,0 +1,467 @@
+{
+  "tune_id": "lonnie_s_lament",
+  "title": "Lonnie's Lament",
+  "composer": "Coltrane John",
+  "style": "Slow Swing",
+  "key": "C-",
+  "time_signature": [
+    4,
+    4
+  ],
+  "sections": [
+    {
+      "section_id": "A-1",
+      "label": "A",
+      "bars": [
+        {
+          "bar_number": 1,
+          "chords": [
+            {
+              "symbol": "C-7",
+              "normalised_symbol": "Cm7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "D-7",
+              "normalised_symbol": "Dm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C-7 D-7"
+        },
+        {
+          "bar_number": 2,
+          "chords": [
+            {
+              "symbol": "Eb^7",
+              "normalised_symbol": "Ebmaj7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "D-7",
+              "normalised_symbol": "Dm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eb^7 D-7"
+        },
+        {
+          "bar_number": 3,
+          "chords": [
+            {
+              "symbol": "C-7",
+              "normalised_symbol": "Cm7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "D-7",
+              "normalised_symbol": "Dm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C-7 D-7"
+        },
+        {
+          "bar_number": 4,
+          "chords": [
+            {
+              "symbol": "Eb^7",
+              "normalised_symbol": "Ebmaj7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "D-7",
+              "normalised_symbol": "Dm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eb^7 D-7"
+        },
+        {
+          "bar_number": 5,
+          "chords": [
+            {
+              "symbol": "C-7",
+              "normalised_symbol": "Cm7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "D-7",
+              "normalised_symbol": "Dm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C-7 D-7"
+        },
+        {
+          "bar_number": 6,
+          "chords": [
+            {
+              "symbol": "Eb^7",
+              "normalised_symbol": "Ebmaj7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "D-7",
+              "normalised_symbol": "Dm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eb^7 D-7"
+        },
+        {
+          "bar_number": 7,
+          "chords": [
+            {
+              "symbol": "C-7",
+              "normalised_symbol": "Cm7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "D-7",
+              "normalised_symbol": "Dm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C-7 D-7"
+        },
+        {
+          "bar_number": 8,
+          "chords": [
+            {
+              "symbol": "Eb^7",
+              "normalised_symbol": "Ebmaj7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "D-7",
+              "normalised_symbol": "Dm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eb^7 D-7"
+        }
+      ]
+    },
+    {
+      "section_id": "B-1",
+      "label": "B",
+      "bars": [
+        {
+          "bar_number": 9,
+          "chords": [
+            {
+              "symbol": "C-7",
+              "normalised_symbol": "Cm7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Bb7",
+              "normalised_symbol": "Bb7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C-7 Bb7"
+        },
+        {
+          "bar_number": 10,
+          "chords": [
+            {
+              "symbol": "Eb^7",
+              "normalised_symbol": "Ebmaj7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Ab^7",
+              "normalised_symbol": "Abmaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eb^7 Ab^7"
+        },
+        {
+          "bar_number": 11,
+          "chords": [
+            {
+              "symbol": "Ab7",
+              "normalised_symbol": "Ab7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "A7",
+              "normalised_symbol": "A7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Ab7 A7"
+        },
+        {
+          "bar_number": 12,
+          "chords": [
+            {
+              "symbol": "Ab7",
+              "normalised_symbol": "Ab7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "G7b9",
+              "normalised_symbol": "G7b9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Ab7 G7b9"
+        },
+        {
+          "bar_number": 13,
+          "chords": [
+            {
+              "symbol": "C-7",
+              "normalised_symbol": "Cm7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "D-7",
+              "normalised_symbol": "Dm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C-7 D-7"
+        },
+        {
+          "bar_number": 14,
+          "chords": [
+            {
+              "symbol": "Eb^7",
+              "normalised_symbol": "Ebmaj7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "G7#9",
+              "normalised_symbol": "G7#9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eb^7 G7#9"
+        },
+        {
+          "bar_number": 15,
+          "chords": [
+            {
+              "symbol": "C-7",
+              "normalised_symbol": "Cm7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "D-7",
+              "normalised_symbol": "Dm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C-7 D-7"
+        },
+        {
+          "bar_number": 16,
+          "chords": [
+            {
+              "symbol": "Eb^7",
+              "normalised_symbol": "Ebmaj7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "D-7",
+              "normalised_symbol": "Dm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eb^7 D-7"
+        }
+      ]
+    }
+  ],
+  "original_chart": "*A[T44C-7 D-7|Eb^7 D-7|C-7 D-7|Eb^7 D-7|C-7 D-7|Eb^7 D-7|C-7 D-7|Eb^7 D-7 ]*B[C-7 Bb7|Eb^7 Ab^7|Ab7 A7|Ab7 G7b9|C-7 D-7|Eb^7 G7#9|UC-7 D-7|Eb^7 D-7",
+  "source_record": "Lonnie's Lament=Coltrane John==Slow Swing=C-==1r34LbKcu7-D 7-4C-7 D 7^bEZL7-D 7-ZCL7-D 7^bEZL7-D-7LZC4T[A*A 7^b^7 D-B 7-C[B*] 7-D ^7bEZL7-D 7-CZL7b7LZEbEZL7-D 7-Ab7 A#7G 7^bEZL7-D -7CZL9b7G 7bAZL79LZUCZL7^b7LZEb^7 D-7 Z==0=0",
+  "structural_events": [
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 0
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 1
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 2
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 3
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 4
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 5
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 6
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 7
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "]",
+      "after_bar": 8
+    },
+    {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
+      "after_bar": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 9
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 10
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 11
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 12
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 13
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 14
+    },
+    {
+      "type": "chart_end",
+      "symbol": "U",
+      "after_bar": 14
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 15
+    }
+  ],
+  "expanded_measures": [
+    [
+      "C-7",
+      "D-7"
+    ],
+    [
+      "Eb^7",
+      "D-7"
+    ],
+    [
+      "C-7",
+      "D-7"
+    ],
+    [
+      "Eb^7",
+      "D-7"
+    ],
+    [
+      "C-7",
+      "D-7"
+    ],
+    [
+      "Eb^7",
+      "D-7"
+    ],
+    [
+      "C-7",
+      "D-7"
+    ],
+    [
+      "Eb^7",
+      "D-7"
+    ],
+    [
+      "C-7",
+      "Bb7"
+    ],
+    [
+      "Eb^7",
+      "Ab^7"
+    ],
+    [
+      "Ab7",
+      "A7"
+    ],
+    [
+      "Ab7",
+      "G7b9"
+    ],
+    [
+      "C-7",
+      "D-7"
+    ],
+    [
+      "Eb^7",
+      "G7#9"
+    ],
+    [],
+    [
+      "Eb^7",
+      "D-7"
+    ]
+  ],
+  "warnings": []
+}

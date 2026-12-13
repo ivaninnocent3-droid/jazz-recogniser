@@ -1,0 +1,899 @@
+{
+  "tune_id": "minuano_six_eight",
+  "title": "Minuano (Six Eight)",
+  "composer": "Pat Metheny - Lyle Mays",
+  "style": "Even 8ths",
+  "key": "A",
+  "time_signature": [
+    3,
+    4
+  ],
+  "sections": [
+    {
+      "section_id": "A-1",
+      "label": "A",
+      "bars": [
+        {
+          "bar_number": 1,
+          "chords": [
+            {
+              "symbol": "B-7",
+              "normalised_symbol": "Bm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "B-7"
+        },
+        {
+          "bar_number": 2,
+          "chords": [
+            {
+              "symbol": "F#-9",
+              "normalised_symbol": "F#m9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F#-9"
+        },
+        {
+          "bar_number": 3,
+          "chords": [],
+          "repeat_symbol": "two_bar_repeat",
+          "raw_content": "r"
+        },
+        {
+          "bar_number": 4,
+          "chords": [
+            {
+              "symbol": "B-7",
+              "normalised_symbol": "Bm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "B-7"
+        },
+        {
+          "bar_number": 5,
+          "chords": [
+            {
+              "symbol": "F#-9",
+              "normalised_symbol": "F#m9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F#-9"
+        },
+        {
+          "bar_number": 6,
+          "chords": [
+            {
+              "symbol": "F^7",
+              "normalised_symbol": "Fmaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F^7(D-7)"
+        },
+        {
+          "bar_number": 7,
+          "chords": [
+            {
+              "symbol": "G",
+              "normalised_symbol": "G",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "G(E-7)"
+        },
+        {
+          "bar_number": 8,
+          "chords": [
+            {
+              "symbol": "F^7",
+              "normalised_symbol": "Fmaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F^7"
+        },
+        {
+          "bar_number": 9,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        }
+      ]
+    },
+    {
+      "section_id": "B-1",
+      "label": "B",
+      "bars": [
+        {
+          "bar_number": 10,
+          "chords": [
+            {
+              "symbol": "D-7",
+              "normalised_symbol": "Dm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D-7"
+        },
+        {
+          "bar_number": 11,
+          "chords": [
+            {
+              "symbol": "E-7",
+              "normalised_symbol": "Em7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "E-7"
+        },
+        {
+          "bar_number": 12,
+          "chords": [
+            {
+              "symbol": "Asus",
+              "normalised_symbol": null,
+              "parse_status": "unsupported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Asus"
+        },
+        {
+          "bar_number": 13,
+          "chords": [
+            {
+              "symbol": "A7",
+              "normalised_symbol": "A7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "A7"
+        },
+        {
+          "bar_number": 14,
+          "chords": [
+            {
+              "symbol": "D-7",
+              "normalised_symbol": "Dm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D-7"
+        },
+        {
+          "bar_number": 15,
+          "chords": [
+            {
+              "symbol": "E-7",
+              "normalised_symbol": "Em7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "E-7"
+        },
+        {
+          "bar_number": 16,
+          "chords": [
+            {
+              "symbol": "A-11",
+              "normalised_symbol": "Am11",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "A-11"
+        },
+        {
+          "bar_number": 17,
+          "chords": [
+            {
+              "symbol": "A-7",
+              "normalised_symbol": "Am7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "A-7"
+        },
+        {
+          "bar_number": 18,
+          "chords": [
+            {
+              "symbol": "D-7",
+              "normalised_symbol": "Dm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D-7"
+        },
+        {
+          "bar_number": 19,
+          "chords": [
+            {
+              "symbol": "E-7",
+              "normalised_symbol": "Em7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "E-7"
+        },
+        {
+          "bar_number": 20,
+          "chords": [
+            {
+              "symbol": "A-7",
+              "normalised_symbol": "Am7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "A-7"
+        },
+        {
+          "bar_number": 21,
+          "chords": [
+            {
+              "symbol": "F#h7",
+              "normalised_symbol": "F#m7b5",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F#h7"
+        },
+        {
+          "bar_number": 22,
+          "chords": [
+            {
+              "symbol": "D-7",
+              "normalised_symbol": "Dm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D-7"
+        },
+        {
+          "bar_number": 23,
+          "chords": [
+            {
+              "symbol": "E-7",
+              "normalised_symbol": "Em7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "E-7 Q"
+        },
+        {
+          "bar_number": 24,
+          "chords": [
+            {
+              "symbol": "Asus",
+              "normalised_symbol": null,
+              "parse_status": "unsupported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Asus"
+        },
+        {
+          "bar_number": 25,
+          "chords": [
+            {
+              "symbol": "A",
+              "normalised_symbol": "A",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "A"
+        },
+        {
+          "bar_number": 26,
+          "chords": [
+            {
+              "symbol": "F#-7",
+              "normalised_symbol": "F#m7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F#-7"
+        },
+        {
+          "bar_number": 27,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 28,
+          "chords": [],
+          "repeat_symbol": "two_bar_repeat",
+          "raw_content": "r"
+        },
+        {
+          "bar_number": 29,
+          "chords": [
+            {
+              "symbol": "F^7",
+              "normalised_symbol": "Fmaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F^7"
+        },
+        {
+          "bar_number": 30,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 31,
+          "chords": [
+            {
+              "symbol": "D-7",
+              "normalised_symbol": "Dm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D-7"
+        },
+        {
+          "bar_number": 32,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 33,
+          "chords": [
+            {
+              "symbol": "G^7/B",
+              "normalised_symbol": "Gmaj7/B",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "G^7/B"
+        },
+        {
+          "bar_number": 34,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 35,
+          "chords": [],
+          "repeat_symbol": "two_bar_repeat",
+          "raw_content": "r"
+        },
+        {
+          "bar_number": 36,
+          "chords": [
+            {
+              "symbol": "Bb^9",
+              "normalised_symbol": "Bbmaj9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb^9"
+        },
+        {
+          "bar_number": 37,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 38,
+          "chords": [],
+          "repeat_symbol": "two_bar_repeat",
+          "raw_content": "r"
+        },
+        {
+          "bar_number": 39,
+          "chords": [
+            {
+              "symbol": "Asus",
+              "normalised_symbol": null,
+              "parse_status": "unsupported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Asus"
+        }
+      ]
+    }
+  ],
+  "original_chart": "{*AT34B-7 |F#-9 |r|B-7 |F#-9 |F^7(D-7) |G(E-7) |F^7 |x } [*BD-7 |E-7 |Asus |A7 |D-7 |E-7 |A-11 |A-7 |D-7 |E-7 |A-7 |F#h7 |D-7 |E-7 Q|Asus |A [QF#-7 |x |r|F^7 |x |D-7 |x |G^7/B |x |r|Bb^9 |x |r|Asus",
+  "source_record": "Minuano (Six Eight)=Pat Metheny - Lyle Mays==Even 8ths=A==1r34LbKcu7(7^F|4B-7X#F|QyX7-BZLQyXr|QyX|QyX9-#F|Qy-9XyQ3TA*{-E|QyyQ|G(*[  QyXQyX}  lKcQyX7^F|QyX)7-EBD-7XX)7-D-D|QyAsusXQyX11-A|QyX7-EQ|yX7-D|QyX7A|Qy|A-7X|QyX7|QyXsE-7XyQ  7-E|QyX7-D|yQX7h#F|QyX7-A|QLZAsu|QyX7KQyX7Y[QF#lcKQyX7^FZLQyXr|QyXZL lcKQyX7- LZD-ZQyXAQyX|rG^7/B lcKQyX9^bBZLQXy|rQyXZL lcKQyXLZXyQZL lcLZAsusXyQZ ==0=0",
+  "structural_events": [
+    {
+      "type": "bar_delimiter",
+      "symbol": "{",
+      "after_bar": 0
+    },
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 1
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 2
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 3
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 4
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 5
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 6
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 7
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "}",
+      "after_bar": 9
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 9
+    },
+    {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
+      "after_bar": 9
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 10
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 11
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 12
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 13
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 14
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 15
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 16
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 17
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 18
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 19
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 20
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 21
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 22
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 23
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 24
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 25
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "Q",
+      "before_bar": 26
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 26
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 27
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 28
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 29
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 30
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 31
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 32
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 33
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 34
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 35
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 36
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 37
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 38
+    }
+  ],
+  "expanded_measures": [
+    [
+      "B-7"
+    ],
+    [
+      "F#-9"
+    ],
+    [
+      "B-7"
+    ],
+    [
+      "F#-9"
+    ],
+    [
+      "F#-9"
+    ],
+    [
+      "F^7"
+    ],
+    [
+      "G"
+    ],
+    [
+      "F^7"
+    ],
+    [
+      "F^7"
+    ],
+    [
+      "B-7"
+    ],
+    [
+      "F#-9"
+    ],
+    [
+      "B-7"
+    ],
+    [
+      "F#-9"
+    ],
+    [
+      "F#-9"
+    ],
+    [
+      "F^7"
+    ],
+    [
+      "G"
+    ],
+    [
+      "F^7"
+    ],
+    [
+      "F^7"
+    ],
+    [
+      "D-7"
+    ],
+    [
+      "E-7"
+    ],
+    [
+      "Asus"
+    ],
+    [
+      "A7"
+    ],
+    [
+      "D-7"
+    ],
+    [
+      "E-7"
+    ],
+    [
+      "A-11"
+    ],
+    [
+      "A-7"
+    ],
+    [
+      "D-7"
+    ],
+    [
+      "E-7"
+    ],
+    [
+      "A-7"
+    ],
+    [
+      "F#h7"
+    ],
+    [
+      "D-7"
+    ],
+    [
+      "E-7"
+    ],
+    [
+      "Asus"
+    ],
+    [
+      "A"
+    ],
+    [
+      "B-7"
+    ],
+    [
+      "F#-9"
+    ],
+    [
+      "B-7"
+    ],
+    [
+      "F#-9"
+    ],
+    [
+      "F#-9"
+    ],
+    [
+      "F^7"
+    ],
+    [
+      "G"
+    ],
+    [
+      "F^7"
+    ],
+    [
+      "F^7"
+    ],
+    [
+      "B-7"
+    ],
+    [
+      "F#-9"
+    ],
+    [
+      "B-7"
+    ],
+    [
+      "F#-9"
+    ],
+    [
+      "F#-9"
+    ],
+    [
+      "F^7"
+    ],
+    [
+      "G"
+    ],
+    [
+      "F^7"
+    ],
+    [
+      "F^7"
+    ],
+    [
+      "D-7"
+    ],
+    [
+      "E-7"
+    ],
+    [
+      "Asus"
+    ],
+    [
+      "A7"
+    ],
+    [
+      "D-7"
+    ],
+    [
+      "E-7"
+    ],
+    [
+      "A-11"
+    ],
+    [
+      "A-7"
+    ],
+    [
+      "D-7"
+    ],
+    [
+      "E-7"
+    ],
+    [
+      "A-7"
+    ],
+    [
+      "F#h7"
+    ],
+    [
+      "D-7"
+    ],
+    [
+      "E-7"
+    ],
+    [
+      "F#-7"
+    ],
+    [
+      "F#-7"
+    ],
+    [
+      "F#-7"
+    ],
+    [
+      "F#-7"
+    ],
+    [
+      "F^7"
+    ],
+    [
+      "D-7"
+    ],
+    [
+      "D-7"
+    ],
+    [
+      "G^7/B"
+    ],
+    [
+      "G^7/B"
+    ],
+    [
+      "G^7/B"
+    ],
+    [
+      "G^7/B"
+    ],
+    [
+      "Bb^9"
+    ],
+    [
+      "G^7/B"
+    ],
+    [
+      "Bb^9"
+    ]
+  ],
+  "warnings": [
+    "Unsupported chord symbols: Asus, Asus, Asus"
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "tune_id": "interplay",
+  "title": "Interplay",
+  "composer": "Evans Bill",
+  "style": "Medium Swing",
+  "key": "F-",
+  "time_signature": [
+    4,
+    4
+  ],
+  "sections": [
+    {
+      "section_id": "Unlabelled-1",
+      "label": "Unlabelled",
+      "bars": [
+        {
+          "bar_number": 1,
+          "chords": [
+            {
+              "symbol": "F-6",
+              "normalised_symbol": "Fm6",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F-6"
+        },
+        {
+          "bar_number": 2,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 3,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 4,
+          "chords": [],
+          "repeat_symbol": null,
+          "raw_content": "ppF7b9"
+        },
+        {
+          "bar_number": 5,
+          "chords": [
+            {
+              "symbol": "Bb-7",
+              "normalised_symbol": "Bbm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb-7"
+        },
+        {
+          "bar_number": 6,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 7,
+          "chords": [
+            {
+              "symbol": "F-6",
+              "normalised_symbol": "Fm6",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F-6"
+        },
+        {
+          "bar_number": 8,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 9,
+          "chords": [
+            {
+              "symbol": "Db7",
+              "normalised_symbol": "Db7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Db7"
+        },
+        {
+          "bar_number": 10,
+          "chords": [
+            {
+              "symbol": "C7b9",
+              "normalised_symbol": "C7b9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C7b9"
+        },
+        {
+          "bar_number": 11,
+          "chords": [
+            {
+              "symbol": "F-6",
+              "normalised_symbol": "Fm6",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F-6"
+        },
+        {
+          "bar_number": 12,
+          "chords": [
+            {
+              "symbol": "Gh7",
+              "normalised_symbol": "Gm7b5",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "C7b9",
+              "normalised_symbol": "C7b9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Gh7 C7b9"
+        }
+      ]
+    }
+  ],
+  "original_chart": "[T44F-6 |x |x |ppF7b9|Bb-7 |x |F-6 |x |Db7 |C7b9 |F-6 |Gh7 C7b9",
+  "source_record": "Interplay=Evans Bill==Medium Swing=F-==1r34LbKcu7cKQyX-6XyQ lcKQyX7-bBZL97bFppZL x ZL lcKLZF-6F44T[l LZDb7XyQ|C7b9XyQ|F-6XyQ|Gh7 C7b9 Z==0=0",
+  "structural_events": [
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 0
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 1
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 2
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 3
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 4
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 5
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 6
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 7
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 9
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 10
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 11
+    }
+  ],
+  "expanded_measures": [
+    [
+      "F-6"
+    ],
+    [
+      "F-6"
+    ],
+    [
+      "F-6"
+    ],
+    [
+      "F-6",
+      "F-6",
+      "F7b9"
+    ],
+    [
+      "Bb-7"
+    ],
+    [
+      "Bb-7"
+    ],
+    [
+      "F-6"
+    ],
+    [
+      "F-6"
+    ],
+    [
+      "Db7"
+    ],
+    [
+      "C7b9"
+    ],
+    [
+      "F-6"
+    ],
+    [
+      "Gh7",
+      "C7b9"
+    ]
+  ],
+  "warnings": []
+}

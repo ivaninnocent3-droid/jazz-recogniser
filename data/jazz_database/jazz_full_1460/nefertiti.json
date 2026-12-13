@@ -1,0 +1,346 @@
+{
+  "tune_id": "nefertiti",
+  "title": "Nefertiti",
+  "composer": "Shorter Wayne",
+  "style": "Slow Swing",
+  "key": "Ab",
+  "time_signature": [
+    4,
+    4
+  ],
+  "sections": [
+    {
+      "section_id": "Unlabelled-1",
+      "label": "Unlabelled",
+      "bars": [
+        {
+          "bar_number": 1,
+          "chords": [
+            {
+              "symbol": "Ab^7",
+              "normalised_symbol": "Abmaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Ab^7"
+        },
+        {
+          "bar_number": 2,
+          "chords": [
+            {
+              "symbol": "Db^7",
+              "normalised_symbol": "Dbmaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Db^7(Db7sus)"
+        },
+        {
+          "bar_number": 3,
+          "chords": [
+            {
+              "symbol": "Gh7",
+              "normalised_symbol": "Gm7b5",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Gh7"
+        },
+        {
+          "bar_number": 4,
+          "chords": [
+            {
+              "symbol": "C7b9",
+              "normalised_symbol": "C7b9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C7b9"
+        },
+        {
+          "bar_number": 5,
+          "chords": [
+            {
+              "symbol": "B^7",
+              "normalised_symbol": "Bmaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "B^7"
+        },
+        {
+          "bar_number": 6,
+          "chords": [
+            {
+              "symbol": "B^7#11",
+              "normalised_symbol": "Bmaj7#11",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "B^7#11"
+        },
+        {
+          "bar_number": 7,
+          "chords": [
+            {
+              "symbol": "Bbh7",
+              "normalised_symbol": "Bbm7b5",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bbh7"
+        },
+        {
+          "bar_number": 8,
+          "chords": [
+            {
+              "symbol": "Eb7b9#11",
+              "normalised_symbol": "Eb7b9#11",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eb7b9#11"
+        },
+        {
+          "bar_number": 9,
+          "chords": [
+            {
+              "symbol": "E^7",
+              "normalised_symbol": "Emaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "E^7"
+        },
+        {
+          "bar_number": 10,
+          "chords": [
+            {
+              "symbol": "A9sus",
+              "normalised_symbol": "A7sus49",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "A9sus"
+        },
+        {
+          "bar_number": 11,
+          "chords": [
+            {
+              "symbol": "D7alt/Bb",
+              "normalised_symbol": "D7alt/Bb",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D7alt/Bb"
+        },
+        {
+          "bar_number": 12,
+          "chords": [
+            {
+              "symbol": "Gb9sus",
+              "normalised_symbol": "Gb7sus49",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Gb9sus"
+        },
+        {
+          "bar_number": 13,
+          "chords": [
+            {
+              "symbol": "E9sus",
+              "normalised_symbol": "E7sus49",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "E9sus"
+        },
+        {
+          "bar_number": 14,
+          "chords": [
+            {
+              "symbol": "Eb7#11",
+              "normalised_symbol": "Eb7#11",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eb7#11"
+        },
+        {
+          "bar_number": 15,
+          "chords": [
+            {
+              "symbol": "Bb-^7",
+              "normalised_symbol": "Bbmmaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb-^7"
+        },
+        {
+          "bar_number": 16,
+          "chords": [
+            {
+              "symbol": "Eb7#11",
+              "normalised_symbol": "Eb7#11",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eb7#11"
+        }
+      ]
+    }
+  ],
+  "original_chart": "[T44Ab^7 |Db^7(Db7sus) |Gh7 |C7b9 |B^7 |B^7#11 |Bbh7 |Eb7b9#11 |E^7 |A9sus |D7alt/Bb |Gb9sus |E9sus |Eb7#11 |Bb-^7 |Eb7#11",
+  "source_record": "Nefertiti=Shorter Wayne==Slow Swing=Ab==1r34LbKcu7|QyX7b^7XyX9b7C|QyX7hG|QXy)sus7bD(7^bD|QyQ|B^A44T[la7D|1XyQ|s9A|QyX7^E|QyX11#9b7bE|QyX7hbBusXyQ1#7^B#7bE|yQ|Gb-bB|QyX11#7bE|yQXsus9E|QyXsus9^7XyQXbB/t11   Z==0=0",
+  "structural_events": [
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 0
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 1
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 2
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 3
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 4
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 5
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 6
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 7
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 9
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 10
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 11
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 12
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 13
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 14
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 15
+    }
+  ],
+  "expanded_measures": [
+    [
+      "Ab^7"
+    ],
+    [
+      "Db^7"
+    ],
+    [
+      "Gh7"
+    ],
+    [
+      "C7b9"
+    ],
+    [
+      "B^7"
+    ],
+    [
+      "B^7#11"
+    ],
+    [
+      "Bbh7"
+    ],
+    [
+      "Eb7b9#11"
+    ],
+    [
+      "E^7"
+    ],
+    [
+      "A9sus"
+    ],
+    [
+      "D7at/Bb"
+    ],
+    [
+      "Gb9sus"
+    ],
+    [
+      "E9sus"
+    ],
+    [
+      "Eb7#11"
+    ],
+    [
+      "Bb-^7"
+    ],
+    [
+      "Eb7#11"
+    ]
+  ],
+  "warnings": []
+}

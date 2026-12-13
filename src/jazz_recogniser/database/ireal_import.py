@@ -112,6 +112,29 @@ def extract_tune_records(ireal_url: str) -> list[str]:
         if CHORDS_PREFIX in record
     ]
 
+def parse_ireal_tune(record: str) -> Tune:
+    """Parse an iReal record, working around pyRealParser's transpose bug."""
+
+    parts = re.split(r"=+", record)
+
+    # Normal record: chart data is in parts[4].
+    if len(parts) > 4 and parts[4].startswith(CHORDS_PREFIX):
+        return Tune(record)
+
+    # Transposed record: transpose is in parts[4], chart in parts[5].
+    if len(parts) > 5 and parts[5].startswith(CHORDS_PREFIX):
+        transpose = int(parts[4])
+
+        # Remove the transpose field so pyRealParser can parse the record.
+        adjusted_record = "=".join(parts[:4] + parts[5:])
+
+        tune = Tune(adjusted_record)
+        tune.transpose = transpose
+
+        return tune
+
+    raise ValueError("Could not locate chart data in iReal record")
+
 
 def decode_tune_records(records: list[str]):
 
@@ -121,7 +144,7 @@ def decode_tune_records(records: list[str]):
     for index, record in enumerate(records, start=1):
 
         try:
-            decoded.append((record, Tune(record)))
+            decoded.append((record, parse_ireal_tune(record)))
 
         except Exception as error:
             failures.append({
@@ -136,6 +159,8 @@ def decode_tune_records(records: list[str]):
 # ---------------------------------------------------------------------
 # Chord normalisation
 # ---------------------------------------------------------------------
+
+
 
 def normalise_ireal_chord_symbol(symbol: str) -> str:
     """Convert iReal chord notation into the project's notation."""
@@ -160,9 +185,24 @@ def normalise_ireal_chord_symbol(symbol: str) -> str:
 
     root, suffix = match.groups()
 
-    if suffix.startswith("-^"):
+    # iReal suspended dominant notation.
+    if suffix.startswith("7b13sus"):
+        suffix = "7sus4b13" + suffix[len("7b13sus"):]
+
+    elif suffix.startswith("7b9sus"):
+        suffix = "7sus4b9" + suffix[len("7b9sus"):]
+
+    elif suffix.startswith("13sus"):
+        suffix = "7sus413" + suffix[len("13sus"):]
+
+    elif suffix.startswith("9sus"):
+        suffix = "7sus49" + suffix[len("9sus"):]
+
+    # iReal minor-major notation.
+    elif suffix.startswith("-^"):
         suffix = "mmaj" + suffix[2:]
 
+    # Other iReal chord notation.
     elif suffix.startswith("-"):
         suffix = "m" + suffix[1:]
 
@@ -184,8 +224,22 @@ def normalise_ireal_chord_symbol(symbol: str) -> str:
     elif suffix.startswith("+"):
         suffix = "aug" + suffix[1:]
 
-    if suffix.startswith("7sus") and not suffix.startswith("7sus4"):
+    # Suspended dominant with an added third.
+    if suffix.startswith("7susadd3"):
+        suffix = "7sus4add3" + suffix[len("7susadd3"):]
+
+    # Ordinary suspended dominants.
+    elif suffix.startswith("7sus") and not suffix.startswith("7sus4"):
         suffix = "7sus4" + suffix[4:]
+
+    # Bare sus means sus4.
+    elif suffix == "sus":
+        suffix = "sus4"
+
+    elif suffix.startswith("sus") and not suffix.startswith(
+        ("sus2", "sus4")
+    ):
+        suffix = "sus4" + suffix[3:]
 
     result = root + suffix
 
@@ -193,6 +247,8 @@ def normalise_ireal_chord_symbol(symbol: str) -> str:
         result += "/" + bass
 
     return result
+
+
 
 
 def inspect_chord_symbol(symbol: str) -> ImportedChord:
@@ -250,6 +306,7 @@ CHORD_SUFFIX_STARTS = (
 )
 
 
+
 def _looks_like_chord_token(token: str) -> bool:
     """Reject ordinary text such as Fine>, D.C. and C. al."""
 
@@ -260,10 +317,16 @@ def _looks_like_chord_token(token: str) -> bool:
 
     suffix = match.group(2)
 
+    # A diminished chord can begin with 'o', but ordinary
+    # words such as 'for' must not be interpreted as chords.
+    if suffix.startswith("o") and suffix not in {"o", "o7"}:
+        return False
+
     return (
         not suffix
         or suffix.startswith(CHORD_SUFFIX_STARTS)
     )
+
 
 
 def _split_chart_tokens(content: str):
@@ -314,6 +377,7 @@ def _split_chart_tokens(content: str):
     return tokens, annotations
 
 
+
 def extract_chord_symbols(content: str):
 
     tokens, annotations = _split_chart_tokens(content)
@@ -322,7 +386,11 @@ def extract_chord_symbols(content: str):
 
     for token in tokens:
 
-        if token.lower() in {"n", "nn"}:
+        # Lowercase f is a dynamic marking, not an F chord.
+        if token == "f":
+            annotations.append("dynamic marking: forte")
+
+        elif token.lower() in {"n", "nn"}:
             symbols.append(token)
 
         elif _looks_like_chord_token(token):
@@ -331,9 +399,11 @@ def extract_chord_symbols(content: str):
     return symbols, annotations
 
 
+
 # ---------------------------------------------------------------------
 # Structural markers
 # ---------------------------------------------------------------------
+
 
 def extract_prefix_markers(content: str):
 
@@ -342,7 +412,7 @@ def extract_prefix_markers(content: str):
 
     while True:
 
-        match = re.match(r"^(U|S|Q|N\d)", content)
+        match = re.match(r"^(U|S|Q|N\d|f)", content)
 
         if not match:
             break
@@ -354,6 +424,7 @@ def extract_prefix_markers(content: str):
         content = content[len(marker):].lstrip()
 
     return content, markers
+
 
 
 # ---------------------------------------------------------------------
@@ -440,13 +511,24 @@ def parse_chart_string(chart_string: str):
         # Prefix markers.
         content, markers = extract_prefix_markers(content)
 
+
         for marker in markers:
 
+            if marker == "U":
+                event_type = "chart_end"
+
+            elif marker == "f":
+                event_type = "dynamic_marking"
+
+            else:
+                event_type = "unresolved_or_structural_marker"
+
             structural_events.append({
-                "type": "unresolved_or_structural_marker",
+                "type": event_type,
                 "symbol": marker,
                 "before_bar": bar_number + 1,
             })
+
 
         content = content.strip()
 
@@ -626,16 +708,6 @@ def import_tune(record: str, tune: Tune):
         warnings.append(
             "Unsupported chord symbols: "
             + ", ".join(unsupported)
-        )
-
-    if any(
-        event["type"] == "unresolved_or_structural_marker"
-        and event["symbol"] == "U"
-        for event in structural_events
-    ):
-
-        warnings.append(
-            "The chart contains U markers whose meaning is unresolved"
         )
 
     return ImportedTune(

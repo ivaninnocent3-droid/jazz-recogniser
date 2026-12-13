@@ -1,7 +1,10 @@
 
 import pytest
 
-from jazz_recogniser.harmony.chord import parse_chord_symbol
+from jazz_recogniser.harmony.chord import (
+    parse_chord_symbol,
+    chord_to_pitch_classes,
+)
 
 
 @pytest.mark.parametrize(
@@ -63,3 +66,63 @@ def test_dominant_thirteenth_chord():
     assert chord.root == "C"
     assert chord.quality == "dominant7"
     assert 13 in chord.extensions
+
+
+
+@pytest.mark.parametrize(
+    "symbol, quality, alterations, extensions",
+    [
+        ("C7sus49", "dominant7sus4", (), (9,)),
+        ("C7sus413", "dominant7sus4", (), (9, 13)),
+        ("C7sus4b9", "dominant7sus4", ("b9",), ()),
+        ("C7sus4b13", "dominant7sus4", ("b13",), ()),
+        ("Cmb6", "minor", ("b6",), ()),
+        ("Cm7b6", "minor7", ("b6",), ()),
+    ],
+)
+def test_parse_suspended_and_flat_sixth_chords(
+    symbol, quality, alterations, extensions
+):
+    chord = parse_chord_symbol(symbol)
+
+    assert chord.quality == quality
+    assert chord.alterations == alterations
+    assert chord.extensions == extensions
+
+
+def test_parse_dominant_sus_add3():
+
+    chord = parse_chord_symbol("F#7sus4add3")
+
+    assert chord.quality == "dominant7sus4add3"
+
+    intervals = chord_to_pitch_classes(chord)
+
+    assert intervals == (6, 10, 11, 1, 4)
+
+
+def test_parse_minor_major_ninth():
+
+    chord = parse_chord_symbol("Fmmaj9")
+
+    assert chord.quality == "minor_major7"
+    assert chord.extensions == (9,)
+
+    intervals = chord_to_pitch_classes(chord)
+
+    assert intervals == (5, 8, 0, 4, 7)
+
+
+def test_parse_minor_major_seventh_still_works():
+
+    chord = parse_chord_symbol("Dbmmaj7")
+
+    assert chord.quality == "minor_major7"
+    assert chord.extensions == ()
+
+
+def test_parse_flat_sixth():
+
+    chord = parse_chord_symbol("Cm7b6")
+
+    assert chord.alterations == ("b6",)

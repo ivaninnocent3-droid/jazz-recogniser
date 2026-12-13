@@ -1,0 +1,461 @@
+{
+  "tune_id": "lazy_river",
+  "title": "Lazy River",
+  "composer": "Carmichael Hoagy",
+  "style": "Slow Swing",
+  "key": "F",
+  "time_signature": [
+    4,
+    4
+  ],
+  "sections": [
+    {
+      "section_id": "A-1",
+      "label": "A",
+      "bars": [
+        {
+          "bar_number": 1,
+          "chords": [
+            {
+              "symbol": "D7",
+              "normalised_symbol": "D7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D7"
+        },
+        {
+          "bar_number": 2,
+          "chords": [
+            {
+              "symbol": "Db7",
+              "normalised_symbol": "Db7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "C7",
+              "normalised_symbol": "C7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "F#o",
+              "normalised_symbol": "F#dim",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "sD7 Db7 C7 F#o"
+        },
+        {
+          "bar_number": 3,
+          "chords": [],
+          "repeat_symbol": null,
+          "raw_content": "lG7"
+        },
+        {
+          "bar_number": 4,
+          "chords": [
+            {
+              "symbol": "Ab7",
+              "normalised_symbol": "Ab7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "sG7 Ab7 lG7"
+        },
+        {
+          "bar_number": 5,
+          "chords": [],
+          "repeat_symbol": null,
+          "raw_content": "lC7"
+        },
+        {
+          "bar_number": 6,
+          "chords": [
+            {
+              "symbol": "Db7",
+              "normalised_symbol": "Db7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "sC7 Db7 lC7"
+        },
+        {
+          "bar_number": 7,
+          "chords": [
+            {
+              "symbol": "F6",
+              "normalised_symbol": "F6",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "C7",
+              "normalised_symbol": "C7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F6 C7"
+        },
+        {
+          "bar_number": 8,
+          "chords": [],
+          "repeat_symbol": null,
+          "raw_content": "lF6"
+        }
+      ]
+    },
+    {
+      "section_id": "B-1",
+      "label": "B",
+      "bars": [
+        {
+          "bar_number": 9,
+          "chords": [
+            {
+              "symbol": "D7",
+              "normalised_symbol": "D7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D7"
+        },
+        {
+          "bar_number": 10,
+          "chords": [
+            {
+              "symbol": "Db7",
+              "normalised_symbol": "Db7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "C7",
+              "normalised_symbol": "C7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "F#o",
+              "normalised_symbol": "F#dim",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "sD7 Db7 C7 F#o"
+        },
+        {
+          "bar_number": 11,
+          "chords": [],
+          "repeat_symbol": null,
+          "raw_content": "lG7"
+        },
+        {
+          "bar_number": 12,
+          "chords": [
+            {
+              "symbol": "Ab7",
+              "normalised_symbol": "Ab7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "sG7 Ab7 lG7"
+        },
+        {
+          "bar_number": 13,
+          "chords": [
+            {
+              "symbol": "Bb6",
+              "normalised_symbol": "Bb6",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Bo7",
+              "normalised_symbol": "Bdim7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb6 Bo7"
+        },
+        {
+          "bar_number": 14,
+          "chords": [
+            {
+              "symbol": "F6/C",
+              "normalised_symbol": "F6/C",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "D7",
+              "normalised_symbol": "D7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F6/C D7"
+        },
+        {
+          "bar_number": 15,
+          "chords": [
+            {
+              "symbol": "G7",
+              "normalised_symbol": "G7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "C7",
+              "normalised_symbol": "C7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "G7 C7"
+        },
+        {
+          "bar_number": 16,
+          "chords": [
+            {
+              "symbol": "F6",
+              "normalised_symbol": "F6",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "D7",
+              "normalised_symbol": "D7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F6 D7"
+        },
+        {
+          "bar_number": 17,
+          "chords": [
+            {
+              "symbol": "G7",
+              "normalised_symbol": "G7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "C7",
+              "normalised_symbol": "C7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "G7 C7"
+        },
+        {
+          "bar_number": 18,
+          "chords": [
+            {
+              "symbol": "F6",
+              "normalised_symbol": "F6",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "A7",
+              "normalised_symbol": "A7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F6 A7"
+        }
+      ]
+    }
+  ],
+  "original_chart": "*A[T44D7 |sD7 Db7 C7 F#o |lG7 |sG7 Ab7 lG7|lC7 |sC7 Db7 lC7|F6 C7|lF6 ]*B[D7 |sD7 Db7 C7 F#o |lG7 |sG7 Ab7 lG7|Bb6 Bo7|F6/C D7|G7 C7|F6 D7|G7 C7|UF6 A7",
+  "source_record": "Lazy River=Carmichael Hoagy==Slow Swing=F==1r34LbKcu7ClZL74D7XyA,7Gs|QyX7Gl|,#oF,7C,7bD,7Ds|Qb7,lG4T[A*C,7bDsC7,DQyX7D[B*]QyX6FZlL7C 6FZL7Cl,7b|sD7,|QyX77C 7G,|lG7C/6FZL7oB 6bBZ7LGl,7bA,7Gs|QyX D7LZo#F,7LZF6 D7LZG7 C7LZUF6 A7 Z ==0=0",
+  "structural_events": [
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 0
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 1
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 2
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 3
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 4
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 5
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 6
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 7
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "]",
+      "after_bar": 8
+    },
+    {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
+      "after_bar": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 9
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 10
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 11
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 12
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 13
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 14
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 15
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 16
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 17
+    },
+    {
+      "type": "chart_end",
+      "symbol": "U",
+      "after_bar": 17
+    }
+  ],
+  "expanded_measures": [
+    [
+      "D7"
+    ],
+    [
+      "D7",
+      "Db7",
+      "C7",
+      "F#o"
+    ],
+    [
+      "G7"
+    ],
+    [
+      "G7",
+      "Ab7",
+      "G7"
+    ],
+    [
+      "C7"
+    ],
+    [
+      "C7",
+      "Db7",
+      "C7"
+    ],
+    [
+      "F6",
+      "C7"
+    ],
+    [
+      "F6"
+    ],
+    [
+      "D7"
+    ],
+    [
+      "D7",
+      "Db7",
+      "C7",
+      "F#o"
+    ],
+    [
+      "G7"
+    ],
+    [
+      "G7",
+      "Ab7",
+      "G7"
+    ],
+    [
+      "Bb6",
+      "Bo7"
+    ],
+    [
+      "F6/C",
+      "D7"
+    ],
+    [
+      "G7",
+      "C7"
+    ],
+    [
+      "F6",
+      "D7"
+    ],
+    [
+      "G7",
+      "C7"
+    ],
+    []
+  ],
+  "warnings": []
+}

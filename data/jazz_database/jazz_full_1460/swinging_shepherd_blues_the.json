@@ -1,0 +1,266 @@
+{
+  "tune_id": "swinging_shepherd_blues_the",
+  "title": "Swinging Shepherd Blues, The",
+  "composer": "Koffman-Roberts-Jacobson",
+  "style": "Slow Swing",
+  "key": "Bb",
+  "time_signature": [
+    4,
+    4
+  ],
+  "sections": [
+    {
+      "section_id": "A-1",
+      "label": "A",
+      "bars": [
+        {
+          "bar_number": 1,
+          "chords": [
+            {
+              "symbol": "Bb6",
+              "normalised_symbol": "Bb6",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb6"
+        },
+        {
+          "bar_number": 2,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 3,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 4,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 5,
+          "chords": [
+            {
+              "symbol": "Eb7",
+              "normalised_symbol": "Eb7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eb7"
+        },
+        {
+          "bar_number": 6,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 7,
+          "chords": [
+            {
+              "symbol": "Bb7",
+              "normalised_symbol": "Bb7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "C#o",
+              "normalised_symbol": "C#dim",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb7 sC-7 C#o"
+        },
+        {
+          "bar_number": 8,
+          "chords": [
+            {
+              "symbol": "G7#9",
+              "normalised_symbol": "G7#9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "lBb/D G7#9"
+        },
+        {
+          "bar_number": 9,
+          "chords": [
+            {
+              "symbol": "C-7",
+              "normalised_symbol": "Cm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C-7"
+        },
+        {
+          "bar_number": 10,
+          "chords": [
+            {
+              "symbol": "F7",
+              "normalised_symbol": "F7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F7"
+        },
+        {
+          "bar_number": 11,
+          "chords": [
+            {
+              "symbol": "Bb7",
+              "normalised_symbol": "Bb7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Gb7/E",
+              "normalised_symbol": "Gb7/E",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb7 sEb7 Gb7/E"
+        },
+        {
+          "bar_number": 12,
+          "chords": [
+            {
+              "symbol": "Bb7",
+              "normalised_symbol": "Bb7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "lF7 Bb7 <Solos on Bb blues>"
+        }
+      ]
+    }
+  ],
+  "original_chart": "[*AT44Bb6 |x |x |x |Eb7 |x |Bb7 sC-7 C#o |lBb/D G7#9|C-7 |F7 |Bb7 sEb7 Gb7/E |lF7 Bb7 <Solos on Bb blues>",
+  "source_record": "Swinging Shepherd Blues, The=Koffman-Roberts-Jacobson==Slow Swing=Bb==1r34LbKcu7C,7-C4Bb6XZL lcKQyX7bEZLx  ZL x ZL lcKQyBb7 s4TA*[B 7FlBb/D bG,7bEs 7bB|Qy7XF|QyX7-CZL9#7G7/E,|l|,o#b7 Z <Solos on Bb blues> ==0=0",
+  "structural_events": [
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 0
+    },
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 1
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 2
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 3
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 4
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 5
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 6
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 7
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 9
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 10
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 11
+    },
+    {
+      "type": "text_annotation",
+      "text": "Solos on Bb blues",
+      "bar_number": 12
+    }
+  ],
+  "expanded_measures": [
+    [
+      "Bb6"
+    ],
+    [
+      "Bb6"
+    ],
+    [
+      "Bb6"
+    ],
+    [
+      "Bb6"
+    ],
+    [
+      "Eb7"
+    ],
+    [
+      "Eb7"
+    ],
+    [
+      "Bb7",
+      "C-7",
+      "C#o"
+    ],
+    [],
+    [
+      "C-7"
+    ],
+    [
+      "F7"
+    ],
+    [
+      "Bb7",
+      "Eb7",
+      "Gb7/E"
+    ],
+    [
+      "F7",
+      "Bb7"
+    ]
+  ],
+  "warnings": []
+}

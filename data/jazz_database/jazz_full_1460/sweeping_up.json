@@ -1,0 +1,172 @@
+{
+  "tune_id": "sweeping_up",
+  "title": "Sweeping Up",
+  "composer": "Swallow Steve",
+  "style": "Ballad",
+  "key": "G",
+  "time_signature": [
+    3,
+    4
+  ],
+  "sections": [
+    {
+      "section_id": "A-1",
+      "label": "A",
+      "bars": [
+        {
+          "bar_number": 1,
+          "chords": [
+            {
+              "symbol": "D7",
+              "normalised_symbol": "D7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D7"
+        },
+        {
+          "bar_number": 2,
+          "chords": [
+            {
+              "symbol": "G^7",
+              "normalised_symbol": "Gmaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "G^7"
+        },
+        {
+          "bar_number": 3,
+          "chords": [
+            {
+              "symbol": "F#-7",
+              "normalised_symbol": "F#m7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F#-7"
+        },
+        {
+          "bar_number": 4,
+          "chords": [
+            {
+              "symbol": "B-",
+              "normalised_symbol": "Bm",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "B-"
+        },
+        {
+          "bar_number": 5,
+          "chords": [
+            {
+              "symbol": "E-7",
+              "normalised_symbol": "Em7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "E-7"
+        },
+        {
+          "bar_number": 6,
+          "chords": [
+            {
+              "symbol": "B-",
+              "normalised_symbol": "Bm",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "B-"
+        },
+        {
+          "bar_number": 7,
+          "chords": [
+            {
+              "symbol": "A-7",
+              "normalised_symbol": "Am7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "A-7"
+        }
+      ]
+    }
+  ],
+  "original_chart": "[*AT34D7 |G^7 |F#-7 |B- |E-7 |B- |A-7",
+  "source_record": "Sweeping Up=Swallow Steve==Ballad=G==1r34LbKcu7X7-A|4D7Xy|QyX7-E|QyX-B|yQX7-#F|QyX7^G|QB-XyQ3TA*[yQZ ==0=0",
+  "structural_events": [
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 0
+    },
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 1
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 2
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 3
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 4
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 5
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 6
+    }
+  ],
+  "expanded_measures": [
+    [
+      "D7"
+    ],
+    [
+      "G^7"
+    ],
+    [
+      "F#-7"
+    ],
+    [
+      "B-"
+    ],
+    [
+      "E-7"
+    ],
+    [
+      "B-"
+    ],
+    [
+      "A-7"
+    ]
+  ],
+  "warnings": []
+}

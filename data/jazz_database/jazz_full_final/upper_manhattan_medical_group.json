@@ -1,0 +1,614 @@
+{
+  "tune_id": "upper_manhattan_medical_group",
+  "title": "Upper Manhattan Medical Group",
+  "composer": "Strayhorn Billy",
+  "style": "Medium Up Swing",
+  "key": "Db",
+  "time_signature": [
+    4,
+    4
+  ],
+  "sections": [
+    {
+      "section_id": "A-1",
+      "label": "A",
+      "bars": [
+        {
+          "bar_number": 1,
+          "chords": [
+            {
+              "symbol": "Fh7",
+              "normalised_symbol": "Fm7b5",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Fh7"
+        },
+        {
+          "bar_number": 2,
+          "chords": [
+            {
+              "symbol": "Bb7b9",
+              "normalised_symbol": "Bb7b9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb7b9"
+        },
+        {
+          "bar_number": 3,
+          "chords": [
+            {
+              "symbol": "Eb-7",
+              "normalised_symbol": "Ebm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eb-7"
+        },
+        {
+          "bar_number": 4,
+          "chords": [
+            {
+              "symbol": "Ab7",
+              "normalised_symbol": "Ab7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Ab7"
+        },
+        {
+          "bar_number": 5,
+          "chords": [
+            {
+              "symbol": "Dbo7",
+              "normalised_symbol": "Dbdim7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Db6",
+              "normalised_symbol": "Db6",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Dbo7 Db6"
+        },
+        {
+          "bar_number": 6,
+          "chords": [
+            {
+              "symbol": "Db^7",
+              "normalised_symbol": "Dbmaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Db^7"
+        },
+        {
+          "bar_number": 7,
+          "chords": [
+            {
+              "symbol": "Db-7",
+              "normalised_symbol": "Dbm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Db-7"
+        },
+        {
+          "bar_number": 8,
+          "chords": [
+            {
+              "symbol": "Gb7",
+              "normalised_symbol": "Gb7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Gb7"
+        },
+        {
+          "bar_number": 9,
+          "chords": [
+            {
+              "symbol": "Ab-7",
+              "normalised_symbol": "Abm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Ab-7"
+        },
+        {
+          "bar_number": 10,
+          "chords": [
+            {
+              "symbol": "Db7",
+              "normalised_symbol": "Db7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Db7"
+        }
+      ]
+    },
+    {
+      "section_id": "B-1",
+      "label": "B",
+      "bars": [
+        {
+          "bar_number": 11,
+          "chords": [
+            {
+              "symbol": "Gh7",
+              "normalised_symbol": "Gm7b5",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Gh7"
+        },
+        {
+          "bar_number": 12,
+          "chords": [
+            {
+              "symbol": "C7b13",
+              "normalised_symbol": "C7b13",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C7b13"
+        },
+        {
+          "bar_number": 13,
+          "chords": [
+            {
+              "symbol": "F^7",
+              "normalised_symbol": "Fmaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F^7"
+        },
+        {
+          "bar_number": 14,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 15,
+          "chords": [
+            {
+              "symbol": "Abh7",
+              "normalised_symbol": "Abm7b5",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Abh7"
+        },
+        {
+          "bar_number": 16,
+          "chords": [
+            {
+              "symbol": "Db7b13",
+              "normalised_symbol": "Db7b13",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Db7b13"
+        },
+        {
+          "bar_number": 17,
+          "chords": [
+            {
+              "symbol": "Gb-",
+              "normalised_symbol": "Gbm",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Gb-"
+        },
+        {
+          "bar_number": 18,
+          "chords": [
+            {
+              "symbol": "Ab7",
+              "normalised_symbol": "Ab7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Ab7"
+        }
+      ]
+    },
+    {
+      "section_id": "A-2",
+      "label": "A",
+      "bars": [
+        {
+          "bar_number": 19,
+          "chords": [
+            {
+              "symbol": "Fh7",
+              "normalised_symbol": "Fm7b5",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Fh7"
+        },
+        {
+          "bar_number": 20,
+          "chords": [
+            {
+              "symbol": "Bb7b9",
+              "normalised_symbol": "Bb7b9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb7b9"
+        },
+        {
+          "bar_number": 21,
+          "chords": [
+            {
+              "symbol": "Eb-7",
+              "normalised_symbol": "Ebm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eb-7"
+        },
+        {
+          "bar_number": 22,
+          "chords": [
+            {
+              "symbol": "Ab7",
+              "normalised_symbol": "Ab7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Ab7"
+        },
+        {
+          "bar_number": 23,
+          "chords": [
+            {
+              "symbol": "Dbo7",
+              "normalised_symbol": "Dbdim7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Dbo7"
+        },
+        {
+          "bar_number": 24,
+          "chords": [
+            {
+              "symbol": "Db6",
+              "normalised_symbol": "Db6",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Db6"
+        },
+        {
+          "bar_number": 25,
+          "chords": [
+            {
+              "symbol": "Dbo7",
+              "normalised_symbol": "Dbdim7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Dbo7"
+        },
+        {
+          "bar_number": 26,
+          "chords": [
+            {
+              "symbol": "Db6",
+              "normalised_symbol": "Db6",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Db6"
+        }
+      ]
+    }
+  ],
+  "original_chart": "*A{T44Fh7 |Bb7b9 |Eb-7 |Ab7 |Dbo7 Db6|Db^7 |N1Db-7 |Gb7 } |N2Ab-7 |Db7 ]*B[Gh7 |C7b13 |F^7 |x |Abh7 |Db7b13 |Gb- |Ab7 ]*A[Fh7 |Bb7b9 |Eb-7 |Ab7 |Dbo7 |Db6 |Dbo7 |Db6",
+  "source_record": "Upper Manhattan Medical Group=Strayhorn Billy==Medium Up Swing=Db==1r34LbKcu7^bDZL4Fh7XobD|QyX7bA|QyX-7bE|QyX9b7bB|Qy7 Db64T{A*B*]QyN1Db-QyX7-bA2NZL QyQXyX}QyX7bG|QyX7|Db7X|QyX7-bG|QyQ|C77bD|QyX7hbAZL clKQyX7^F|QyX31bb13XyX7hG[X7obDb7XyQbA|QyX7-bE|QyXb97bB|QyX7hF[A*]7XyQ|A|QyXyQ|Db6XyQ|Dbo7XyQ|Db6   Z==0=0",
+  "structural_events": [
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "{",
+      "after_bar": 0
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 1
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 2
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 3
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 4
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 5
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 6
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "N1",
+      "before_bar": 7
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 7
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "}",
+      "after_bar": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 8
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "N2",
+      "before_bar": 9
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 9
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "]",
+      "after_bar": 10
+    },
+    {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
+      "after_bar": 10
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 10
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 11
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 12
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 13
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 14
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 15
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 16
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 17
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "]",
+      "after_bar": 18
+    },
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-2",
+      "after_bar": 18
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 18
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 19
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 20
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 21
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 22
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 23
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 24
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 25
+    }
+  ],
+  "expanded_measures": [
+    [
+      "Fh7"
+    ],
+    [
+      "Bb7b9"
+    ],
+    [
+      "Eb-7"
+    ],
+    [
+      "Ab7"
+    ],
+    [],
+    [
+      "Db^7"
+    ],
+    [
+      "Db-7"
+    ],
+    [
+      "Gb7"
+    ],
+    [
+      "Fh7"
+    ],
+    [
+      "Bb7b9"
+    ],
+    [
+      "Eb-7"
+    ],
+    [
+      "Ab7"
+    ],
+    [],
+    [
+      "Db^7"
+    ],
+    [
+      "Ab-7"
+    ],
+    [
+      "Db7"
+    ],
+    [
+      "Gh7"
+    ],
+    [
+      "C7b13"
+    ],
+    [
+      "F^7"
+    ],
+    [
+      "F^7"
+    ],
+    [
+      "Abh7"
+    ],
+    [
+      "Db7b13"
+    ],
+    [
+      "Gb-"
+    ],
+    [
+      "Ab7"
+    ],
+    [
+      "Fh7"
+    ],
+    [
+      "Bb7b9"
+    ],
+    [
+      "Eb-7"
+    ],
+    [
+      "Ab7"
+    ],
+    [
+      "Dbo7"
+    ],
+    [
+      "Db6"
+    ],
+    [
+      "Dbo7"
+    ],
+    [
+      "Db6"
+    ]
+  ],
+  "warnings": []
+}

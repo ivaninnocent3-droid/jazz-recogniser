@@ -11,6 +11,7 @@ from jazz_recogniser.database.ireal_import import (
     save_imported_tune,
     ImportedTune,
 )
+from jazz_recogniser.harmony.chord import parse_chord_symbol
 from types import SimpleNamespace
 from pyRealParser import Tune
 
@@ -357,3 +358,201 @@ def test_expanded_measure_retains_unsupported_symbol():
     assert expanded == [
         ["C7xyz"]
     ]
+
+def test_expanded_first_and_second_endings():
+
+    chart = "{C^7 | D-7 | N1 G7} | N2 C7"
+
+    measures = Tune._get_measures(chart)
+
+    tune = SimpleNamespace(
+        measures_as_strings=measures
+    )
+
+    expanded = extract_expanded_measures(tune)
+
+    assert expanded == [
+        ["C^7"],
+        ["D-7"],
+        ["G7"],
+        ["C^7"],
+        ["D-7"],
+        ["C7"],
+    ]
+
+def test_expanded_first_second_and_third_endings():
+
+    chart = "{C^7 | D-7 | N1 G7} | N2 C7 | N3 F7"
+
+    measures = Tune._get_measures(chart)
+
+    tune = SimpleNamespace(measures_as_strings=measures)
+
+    expanded = extract_expanded_measures(tune)
+
+    assert expanded == [
+        ["C^7"], ["D-7"], ["G7"],
+        ["C^7"], ["D-7"], ["C7"],
+        ["C^7"], ["D-7"], ["F7"],
+    ]
+
+
+def test_n0_no_text_ending_is_preserved_in_expansion():
+
+    chart = "{C^7 | D-7 | N0 G7} | N1 C7"
+
+    measures = Tune._get_measures(chart)
+
+    tune = SimpleNamespace(measures_as_strings=measures)
+
+    expanded = extract_expanded_measures(tune)
+
+    assert expanded == [
+        ["C^7"], ["D-7"], ["G7"],
+        ["C^7"], ["D-7"], ["C7"],
+    ]
+
+
+import pytest
+
+
+@pytest.mark.parametrize(
+    "original, expected",
+    [
+        ("D9sus", "D7sus49"),
+        ("E13sus", "E7sus413"),
+        ("G7b9sus", "G7sus4b9"),
+        ("Bb7b13sus", "Bb7sus4b13"),
+        ("C-b6", "Cmb6"),
+        ("Db-b6", "Dbmb6"),
+        ("G-b6", "Gmb6"),
+    ],
+)
+def test_normalise_previously_unsupported_chords(original, expected):
+
+    assert normalise_ireal_chord_symbol(original) == expected
+
+    inspected = inspect_chord_symbol(original)
+
+    assert inspected.parse_status == "supported"
+
+
+def test_word_for_is_not_recognised_as_a_chord():
+
+    symbols, _ = extract_chord_symbols("for C7")
+
+    assert symbols == ["C7"]
+
+
+def test_u_marker_is_recorded_as_chart_end():
+
+    chart = "*AT44F- |UAb^7"
+
+    sections, _, events = parse_chart_string(chart)
+
+    u_events = [
+        event
+        for event in events
+        if event.get("symbol") == "U"
+    ]
+
+    assert len(u_events) == 1
+    assert u_events[0]["type"] == "chart_end"
+
+    assert sections[0].bars[-1].chords[0].symbol == "Ab^7"
+
+
+# ---------------------------------------------------------------------
+# Additional iReal notation regression tests
+# ---------------------------------------------------------------------
+
+@pytest.mark.parametrize(
+    "symbol, expected",
+    [
+        ("Gsus", "Gsus4"),
+        ("Csus", "Csus4"),
+        ("Bbsus", "Bbsus4"),
+        ("Dsus", "Dsus4"),
+        ("Asus", "Asus4"),
+        ("Bbsus/F", "Bbsus4/F"),
+        ("F#7susadd3", "F#7sus4add3"),
+        ("B7susadd3", "B7sus4add3"),
+        ("F-^9", "Fmmaj9"),
+    ],
+)
+def test_normalise_new_ireal_chord_symbols(symbol, expected):
+
+    assert normalise_ireal_chord_symbol(symbol) == expected
+
+    inspected = inspect_chord_symbol(symbol)
+
+    assert inspected.parse_status == "supported"
+
+
+def test_bare_sus_has_suspended_fourth_pitch_classes():
+
+    chord = parse_chord_symbol(
+        normalise_ireal_chord_symbol("Gsus")
+    )
+
+    from jazz_recogniser.harmony.chord import chord_to_pitch_classes
+
+    assert chord.quality == "sus4"
+    assert chord_to_pitch_classes(chord) == (7, 0, 2)
+
+
+def test_sus_add3_preserves_both_third_and_fourth():
+
+    chord = parse_chord_symbol(
+        normalise_ireal_chord_symbol("B7susadd3")
+    )
+
+    from jazz_recogniser.harmony.chord import chord_to_pitch_classes
+
+    assert chord.quality == "dominant7sus4add3"
+
+    assert chord_to_pitch_classes(chord) == (
+        11, 3, 4, 6, 9
+    )
+
+
+def test_lowercase_f_is_recognised_as_prefix_marker():
+
+    content, markers = extract_prefix_markers("fUG^7")
+
+    assert content == "G^7"
+    assert markers == ["f", "U"]
+
+
+def test_lowercase_f_is_not_parsed_as_an_f_chord():
+
+    symbols, annotations = extract_chord_symbols("f")
+
+    assert symbols == []
+    assert annotations == ["dynamic marking: forte"]
+
+
+def test_uppercase_f_remains_a_valid_chord():
+
+    inspected = inspect_chord_symbol("F")
+
+    assert inspected.parse_status == "supported"
+    assert inspected.normalised_symbol == "F"
+
+
+def test_f_prefix_does_not_discard_following_chord():
+
+    sections, _, events = parse_chart_string(
+        "*AT44fAb7b5|D-7 f"
+    )
+
+    assert sections[0].bars[0].chords[0].symbol == "Ab7b5"
+
+    assert [
+        chord.symbol for chord in sections[0].bars[1].chords
+    ] == ["D-7"]
+
+    assert any(
+        event["type"] == "dynamic_marking"
+        for event in events
+    )

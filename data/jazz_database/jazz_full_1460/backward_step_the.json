@@ -1,0 +1,232 @@
+{
+  "tune_id": "backward_step_the",
+  "title": "Backward Step, The",
+  "composer": "Payton Nicholas",
+  "style": "Even 8ths",
+  "key": "Bb-",
+  "time_signature": [
+    4,
+    4
+  ],
+  "sections": [
+    {
+      "section_id": "Unlabelled-1",
+      "label": "Unlabelled",
+      "bars": [
+        {
+          "bar_number": 1,
+          "chords": [
+            {
+              "symbol": "G7sus",
+              "normalised_symbol": "G7sus4",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "G7sus"
+        },
+        {
+          "bar_number": 2,
+          "chords": [
+            {
+              "symbol": "Eb7sus",
+              "normalised_symbol": "Eb7sus4",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eb7sus"
+        },
+        {
+          "bar_number": 3,
+          "chords": [
+            {
+              "symbol": "G7sus",
+              "normalised_symbol": "G7sus4",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "G7sus"
+        },
+        {
+          "bar_number": 4,
+          "chords": [
+            {
+              "symbol": "Eb7sus",
+              "normalised_symbol": "Eb7sus4",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eb7sus"
+        },
+        {
+          "bar_number": 5,
+          "chords": [
+            {
+              "symbol": "G7sus",
+              "normalised_symbol": "G7sus4",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "E7sus",
+              "normalised_symbol": "E7sus4",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "G7sus E7sus"
+        },
+        {
+          "bar_number": 6,
+          "chords": [
+            {
+              "symbol": "Eb7sus",
+              "normalised_symbol": "Eb7sus4",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eb7sus"
+        },
+        {
+          "bar_number": 7,
+          "chords": [
+            {
+              "symbol": "D7#9",
+              "normalised_symbol": "D7#9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D7#9"
+        },
+        {
+          "bar_number": 8,
+          "chords": [
+            {
+              "symbol": "Eb7sus",
+              "normalised_symbol": "Eb7sus4",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eb7sus"
+        },
+        {
+          "bar_number": 9,
+          "chords": [
+            {
+              "symbol": "D7#9",
+              "normalised_symbol": "D7#9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D7#9"
+        },
+        {
+          "bar_number": 10,
+          "chords": [
+            {
+              "symbol": "Eb7sus",
+              "normalised_symbol": "Eb7sus4",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eb7sus"
+        }
+      ]
+    }
+  ],
+  "original_chart": "[T44G7sus |Eb7sus |G7sus |Eb7sus |G7sus E7sus|Eb7sus |D7#9 |Eb7sus |D7#9 |Eb7sus",
+  "source_record": "Backward Step, The=Payton Nicholas==Even 8ths=Bb-==1r34LbKcu77E su7susXyXsus7bE|QyXsu7sG|QyXsus7bE|QyQ|G7sG44T[QyXsuEb7suQyX9#7D|QyXsusb7E|QyX9#7D|QyXs|Eb7sZLsusZ ==0=0",
+  "structural_events": [
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 0
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 1
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 2
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 3
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 4
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 5
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 6
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 7
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 9
+    }
+  ],
+  "expanded_measures": [
+    [
+      "G7sus"
+    ],
+    [
+      "Eb7sus"
+    ],
+    [
+      "G7sus"
+    ],
+    [
+      "Eb7sus"
+    ],
+    [
+      "G7sus",
+      "E7sus"
+    ],
+    [
+      "Eb7sus"
+    ],
+    [
+      "D7#9"
+    ],
+    [
+      "Eb7sus"
+    ],
+    [
+      "D7#9"
+    ],
+    [
+      "Eb7sus"
+    ]
+  ],
+  "warnings": []
+}

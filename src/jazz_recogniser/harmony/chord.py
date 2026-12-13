@@ -20,8 +20,10 @@ class Chord:
 QUALITY_SUFFIXES = {
     "m7b5": "half_diminished7",
     "mmaj7": "minor_major7",
+    "mmaj": "minor_major7",
     "maj7": "major7",
     "maj": "major7",
+    "7sus4add3": "dominant7sus4add3",
     "7sus4": "dominant7sus4",
     "7sus": "dominant7sus4",
     "dim7": "diminished7",
@@ -37,7 +39,7 @@ QUALITY_SUFFIXES = {
     "": "major",
 }
 
-ALTERATION_PATTERN = re.compile(r"(b|#)(5|9|11|13)")
+ALTERATION_PATTERN = re.compile(r"(b|#)(5|6|9|11|13)")
 
 EXTENSION_INTERVALS = {
     9: 14,
@@ -165,6 +167,7 @@ def parse_chord_symbol(symbol: str) -> Chord:
 ALTERATION_INTERVALS = {
     "b5": 6,
     "#5": 8,
+    "b6": 8,
     "b9": 13,
     "#9": 15,
     "#11": 18,

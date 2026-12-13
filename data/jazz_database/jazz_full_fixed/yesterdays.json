@@ -1,0 +1,364 @@
+{
+  "tune_id": "yesterdays",
+  "title": "Yesterdays",
+  "composer": "Kern Jerome",
+  "style": "Medium Up Swing",
+  "key": "D-",
+  "time_signature": [
+    4,
+    4
+  ],
+  "sections": [
+    {
+      "section_id": "Unlabelled-1",
+      "label": "Unlabelled",
+      "bars": [
+        {
+          "bar_number": 1,
+          "chords": [
+            {
+              "symbol": "D-",
+              "normalised_symbol": "Dm",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D-"
+        },
+        {
+          "bar_number": 2,
+          "chords": [
+            {
+              "symbol": "Eh7",
+              "normalised_symbol": "Em7b5",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "A7b9",
+              "normalised_symbol": "A7b9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eh7 A7b9"
+        },
+        {
+          "bar_number": 3,
+          "chords": [
+            {
+              "symbol": "D-",
+              "normalised_symbol": "Dm",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D-"
+        },
+        {
+          "bar_number": 4,
+          "chords": [
+            {
+              "symbol": "Eh7",
+              "normalised_symbol": "Em7b5",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "A7b9",
+              "normalised_symbol": "A7b9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eh7 A7b9"
+        },
+        {
+          "bar_number": 5,
+          "chords": [
+            {
+              "symbol": "D-",
+              "normalised_symbol": "Dm",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "D-^7/C#",
+              "normalised_symbol": "Dmmaj7/C#",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D- D-^7/C#"
+        },
+        {
+          "bar_number": 6,
+          "chords": [
+            {
+              "symbol": "D-7/C",
+              "normalised_symbol": "Dm7/C",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D-7/C"
+        },
+        {
+          "bar_number": 7,
+          "chords": [
+            {
+              "symbol": "Bh7",
+              "normalised_symbol": "Bm7b5",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bh7"
+        },
+        {
+          "bar_number": 8,
+          "chords": [
+            {
+              "symbol": "E7",
+              "normalised_symbol": "E7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "E7"
+        },
+        {
+          "bar_number": 9,
+          "chords": [
+            {
+              "symbol": "A7#5",
+              "normalised_symbol": "A7#5",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "A7#5"
+        },
+        {
+          "bar_number": 10,
+          "chords": [
+            {
+              "symbol": "D9",
+              "normalised_symbol": "D9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D9"
+        },
+        {
+          "bar_number": 11,
+          "chords": [
+            {
+              "symbol": "G13",
+              "normalised_symbol": "G13",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "G13"
+        },
+        {
+          "bar_number": 12,
+          "chords": [
+            {
+              "symbol": "C9",
+              "normalised_symbol": "C9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C9"
+        },
+        {
+          "bar_number": 13,
+          "chords": [
+            {
+              "symbol": "F13",
+              "normalised_symbol": "F13",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F13"
+        },
+        {
+          "bar_number": 14,
+          "chords": [
+            {
+              "symbol": "Bb^7",
+              "normalised_symbol": "Bbmaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb^7"
+        },
+        {
+          "bar_number": 15,
+          "chords": [
+            {
+              "symbol": "Eh7",
+              "normalised_symbol": "Em7b5",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eh7"
+        },
+        {
+          "bar_number": 16,
+          "chords": [
+            {
+              "symbol": "A7b9",
+              "normalised_symbol": "A7b9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "A7b9"
+        }
+      ]
+    }
+  ],
+  "original_chart": "[T44D- |Eh7 A7b9|D- |Eh7 A7b9|D- D-^7/C#|D-7/C |Bh7 |E7 |A7#5 |D9 |G13 |C9 |F13 |Bb^7 |Eh7 |A7b9",
+  "source_record": "Yesterdays=Kern Jerome==Medium Up Swing=D-==1r34LbKcu7-DZL#-XyQ|D -DZL9b7A 7hEQ|yX-DZL9b7A 7hE-^7/CD44T[31F|QQ|Bh7QyX31G|QyX9D|QXy5#7A|QyX7E|QyX|C9XyyXC/7XyQ|Bb^7XyQ|Eh7XyQ|A7b9   Z==0=0",
+  "structural_events": [
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 0
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 1
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 2
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 3
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 4
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 5
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 6
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 7
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 9
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 10
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 11
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 12
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 13
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 14
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 15
+    }
+  ],
+  "expanded_measures": [
+    [
+      "D-"
+    ],
+    [
+      "Eh7",
+      "A7b9"
+    ],
+    [
+      "D-"
+    ],
+    [
+      "Eh7",
+      "A7b9"
+    ],
+    [
+      "D-",
+      "D-^7/C#"
+    ],
+    [
+      "D-7/C"
+    ],
+    [
+      "Bh7"
+    ],
+    [
+      "E7"
+    ],
+    [
+      "A7#5"
+    ],
+    [
+      "D9"
+    ],
+    [
+      "G13"
+    ],
+    [
+      "C9"
+    ],
+    [
+      "F13"
+    ],
+    [
+      "Bb^7"
+    ],
+    [
+      "Eh7"
+    ],
+    [
+      "A7b9"
+    ]
+  ],
+  "warnings": []
+}

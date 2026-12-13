@@ -1,0 +1,353 @@
+{
+  "tune_id": "boo_boo_s_birthday",
+  "title": "Boo Boo's Birthday",
+  "composer": "Monk Thelonious",
+  "style": "Medium Swing",
+  "key": "C",
+  "time_signature": [
+    4,
+    4
+  ],
+  "sections": [
+    {
+      "section_id": "A-1",
+      "label": "A",
+      "bars": [
+        {
+          "bar_number": 1,
+          "chords": [
+            {
+              "symbol": "C^7",
+              "normalised_symbol": "Cmaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C^7"
+        },
+        {
+          "bar_number": 2,
+          "chords": [
+            {
+              "symbol": "B7",
+              "normalised_symbol": "B7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "B7"
+        },
+        {
+          "bar_number": 3,
+          "chords": [
+            {
+              "symbol": "E7b9",
+              "normalised_symbol": "E7b9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "E7b9"
+        },
+        {
+          "bar_number": 4,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 5,
+          "chords": [
+            {
+              "symbol": "F7#11",
+              "normalised_symbol": "F7#11",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "E7#11",
+              "normalised_symbol": "E7#11",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F7#11 E7#11"
+        },
+        {
+          "bar_number": 6,
+          "chords": [
+            {
+              "symbol": "Eb7#11",
+              "normalised_symbol": "Eb7#11",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "D7#11",
+              "normalised_symbol": "D7#11",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eb7#11 D7#11"
+        },
+        {
+          "bar_number": 7,
+          "chords": [
+            {
+              "symbol": "Db^7#11",
+              "normalised_symbol": "Dbmaj7#11",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Db^7#11"
+        },
+        {
+          "bar_number": 8,
+          "chords": [
+            {
+              "symbol": "Db7",
+              "normalised_symbol": "Db7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Db7"
+        }
+      ]
+    },
+    {
+      "section_id": "B-1",
+      "label": "B",
+      "bars": [
+        {
+          "bar_number": 9,
+          "chords": [
+            {
+              "symbol": "G-7",
+              "normalised_symbol": "Gm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "G-7"
+        },
+        {
+          "bar_number": 10,
+          "chords": [
+            {
+              "symbol": "Db7",
+              "normalised_symbol": "Db7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Gb7",
+              "normalised_symbol": "Gb7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Db7 Gb7"
+        },
+        {
+          "bar_number": 11,
+          "chords": [
+            {
+              "symbol": "F^7",
+              "normalised_symbol": "Fmaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F^7"
+        },
+        {
+          "bar_number": 12,
+          "chords": [
+            {
+              "symbol": "C^7",
+              "normalised_symbol": "Cmaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C^7"
+        },
+        {
+          "bar_number": 13,
+          "chords": [
+            {
+              "symbol": "F^7#11",
+              "normalised_symbol": "Fmaj7#11",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "C^7",
+              "normalised_symbol": "Cmaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F^7#11 C^7"
+        }
+      ]
+    }
+  ],
+  "original_chart": "*A{T44C^7 |B7 |E7b9 |x |F7#11 E7#11|Eb7#11 D7#11|Db^7#11 |Db7 }*B[G-7 |Db7 Gb7|F^7 |C^7 |F^7#11 C^7",
+  "source_record": "Boo Boo's Birthday=Monk Thelonious==Medium Swing=C==1r34LbKcu71#7bE4C^7X7E 11#7FZL lcKyQX9b7E|QyX7B|Qy#11LZ4T{A*X7^FZ11LZD7bD|QyX7-G[B*}yQX7bD|QyX11#7^b Gb7L#7D 1yQ|C^7XyQ|F^7#11 C^7 Z==0=0",
+  "structural_events": [
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "{",
+      "after_bar": 0
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 1
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 2
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 3
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 4
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 5
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 6
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 7
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "}",
+      "after_bar": 8
+    },
+    {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
+      "after_bar": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 9
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 10
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 11
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 12
+    }
+  ],
+  "expanded_measures": [
+    [
+      "C^7"
+    ],
+    [
+      "B7"
+    ],
+    [
+      "E7b9"
+    ],
+    [
+      "E7b9"
+    ],
+    [
+      "F7#11",
+      "E7#11"
+    ],
+    [
+      "Eb7#11",
+      "D7#11"
+    ],
+    [
+      "Db^7#11"
+    ],
+    [
+      "Db7"
+    ],
+    [
+      "C^7"
+    ],
+    [
+      "B7"
+    ],
+    [
+      "E7b9"
+    ],
+    [
+      "E7b9"
+    ],
+    [
+      "F7#11",
+      "E7#11"
+    ],
+    [
+      "Eb7#11",
+      "D7#11"
+    ],
+    [
+      "Db^7#11"
+    ],
+    [
+      "Db7"
+    ],
+    [
+      "G-7"
+    ],
+    [
+      "Db7",
+      "Gb7"
+    ],
+    [
+      "F^7"
+    ],
+    [
+      "C^7"
+    ],
+    [
+      "F^7#11",
+      "C^7"
+    ]
+  ],
+  "warnings": []
+}

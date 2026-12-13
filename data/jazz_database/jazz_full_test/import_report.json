@@ -1,0 +1,3389 @@
+{
+  "source": "data\\ireal_exports\\Jazz_full.html",
+  "records_found": 339,
+  "tunes_imported": 313,
+  "decode_failures": [
+    {
+      "record_number": 8,
+      "error": "substring not found",
+      "record": "Agua De Beber=Jobim Antonio-Carlos==Bossa Nova=D-=2=1r34LbKcu7QyX7-4D-7Xb7A 9#7E|QyX7-ZDL31b7A 9#7E|Qy13LZD4Ti*{7G|QyXyQ|DQyXtla7A|QyX9bE7A*[}  lcKQyX7-|D-7X7^bB|/7FZL-7XyQ7-DZL7bE 7EZL clKQyX7^F|QyX7C| Dbo7G|QyXB*[]QE7#9/D|QyX7-D|QyXsu7sA|QyX9b7E|QyXB7b9Xy|QyXC7A|Qy|G-7XQyX7-G|QyX7G|QXy9b7D|QyX7-D|Qy|D-7XQyX7G-DZL3Q][*C9#7E|QyX7-DZL3b17A 9#7E|QyX7-D A7b1yX31b7XyQ|Bb^7XyQ|D-7XyQKcl  Z ==0=0"
+    },
+    {
+      "record_number": 16,
+      "error": "substring not found",
+      "record": "All The Things You Are=Kern Jerome==Medium Up Swing=Ab=1=1r34LbKcu77G 7-4F-7X7^bD|QyX7^bA|QXy7bE|QyX7-bB|QyXyQ|D4T[A*7^bA|XyQKcbE|QyX7bB|QyX7F-|QyX7-C[B*]  l^7XyQ7^CZL lcKQ-7 D7|QyX7D|QyX7-A[*C]  lcKQyX7^GZLG^7XyA|QyXyX7-b7XyQ|7-F[D*]QyX31b7|CQyX7^E|QyX9b7BXyQ|Bh#FZLbB|QyXyQ|AQyX7-C|QyX7^-b|DQyX7^bD|QyX7^b|Bo7X7bE|Q-7XyQ|Eb7XyQ|UAb^7XyQ|Gh7 C7b9 Z==62=0"
+    },
+    {
+      "record_number": 20,
+      "error": "substring not found",
+      "record": "Angel Eyes=Dennis Matt==Ballad=C-=5=1r34LbKcu7CZL9b4C- sDZL7hA -CZL7bA- Cl|,)7G(7bD,7Dh7 G74T{A*})7G(,Db7(  -CZL9b7G 7bALZtla7A -Cl|,)7G(Dh) 7Ds -^GZL7-7 Eb|QyX7^bAZL7bE -7bBZL7F 7^bAZL7A-7 DbB[B*L7bA C#-7 )7G(7bD,7Ds -CA[*] 7G 7-DZL7#F,|lC-|QyX7 7bAZh7LZDA -Cl|,)7G(7bD7,Ds -CZL9b7G 7h7altLA -CZG7b9LZC-  (Dh) (G7)Z==0=0"
+    },
+    {
+      "record_number": 31,
+      "error": "substring not found",
+      "record": "Beautiful Love=Young Victor==Medium Swing=D-=8=1r34LbKcu7F|QyX4Eh7XX7-GZL x)7D( |yQX-D|QyX9b7A|QyyQ|C74TA*{-D|Qy|Eh7 |QyX7bB|QyX7-GQ|yX-D1NB*ZL9b7AA7b9XQyX7^X7bB|7#11XG|QyX-D2NC*|}QXy9b7A|QyX7hE|Qy-7XyQG|QyXyQ|A7b9XyQ|D- B7LZBb7#11 A7b9LZD-XyQKcl  Z==0=0"
+    },
+    {
+      "record_number": 35,
+      "error": "substring not found",
+      "record": "Beyond The Sea=Trenet Charles==Medium Swing=F=0=1r34LbKcu7C 7-D4F6 D6FZL7C 7-GZL7- D6FZL7C 7-GZL7- A7LZ4TA*{X7C|Q D-7LNZL7^bB 7-DZL7 C7-GZLA/7D 6bBZ1G7Xy6FZL7AZL7EQXyQ L7-#F 6AB*[] 7 E6FZL7C 7-G2NZLZB-7 yX}QyA 6CZ7LZB--DZL7-A 6CZL7G7 -D|QyX6AZL7E 77 G7L-#F 6-D 6F-7 G77-GZL7-D 6FA*[ ]7C 7-G|QyX6CZL C7LZDZL7-7C 7-7 C7L7D 6bBZL7-D 6FLZ7C 7-DZL7A 6FZ/ALZG-GZL7LZD-7 Bb7LZG-7 C7LZF6XyQZ ==0=0"
+    },
+    {
+      "record_number": 37,
+      "error": "substring not found",
+      "record": "Birk's Works=Gillespie Dizzy==Up Tempo Swing=F-=3=1r34LbKcu7L lcK-6XyQbBZL9b7F 7hC|QXy6-FZL9b7C 7hG|-7XyQF44T[ZF-6XyQKcl LZAb-7 Db7LZGh7 C7b9LZF-6XyQKcl  Z==0=0"
+    },
+    {
+      "record_number": 43,
+      "error": "substring not found",
+      "record": "Blue Moon=Rodgers Richard==Medium Swing=Eb=10=1r34LbKcu77C 7b4Eb^7B 7-FZL7-C 7^bZEL7bB 7-FZL7-C b7LZD4T{A*7bA 7Bb7LZZL QyXQyX} 7bB7 -FZL7-C 7^bE1NN2Eb^ 7BZL1#7A  C7b97bB 7-FZL7-C 6EbZL7bB 7-F[B*] LZEb67hGZL7-C 7-7 Db*] 7bB 7-FZL7FF /bB|QyX7^bGZL7A[Eb^bAZL17^bEZ Bb7L7BZL7C 7bDZL7b B7-FZL7-C 7^bEZ Bb7L7-FZL C-7LZF-7 Bb7 Z==0=0"
+    },
+    {
+      "record_number": 55,
+      "error": "substring not found",
+      "record": "Can't We Be Friends=Swift-James==Medium Swing=Eb=8=1r34LbKcu7|QyX74F7Xy-bG,-Gs ,7-CZLB7 7^bE|QyX7bB|Q,|lF-4TA*{ 7bE Q|Eb^2N|QyXQyXQyXQy}XQyX,7oE1N|QyX7Bb-7,yX7bB 7-A|b7XyQE|QyX7-bBZL lcQKyX6bE|QyX,7oA|b7XyQAB*[]|,-bG-7 C77-CZL7B 7^bE|QXy7bB|QyX7FA*[]  sG-,GZL7DlF-7XyQ|Bb7XyQ|UEb^7XyQ|Eo7,XyQZ ==0=0"
+    },
+    {
+      "record_number": 69,
+      "error": "substring not found",
+      "record": "Come Fly With Me=Van-Heusen Jimmy==Medium Up Swing=C=5=1r34LbKcu7C 7-G4C^7 7^C|QyX7G|QyX7D-ZL7obE 7-EZL6C C6LZ4T{A*X} 7G7XyQ|9b7A 7E|QyX7F1ZNL6C 7^C|QyX7bBLZD7 ^FZL7bD|Qy2F7 GQyXbA[B*]QyX6CLZsus7G 6CZLsus7|Ab+XNZLQybAZLs|Db6X 7-bB|QyX6bA|QXy7bE|QyX7-bB|QyEb7suQyX7^a .C.ZAb6X|QyX7D|QyX7-AZ7L-Epp|QyX7^G|QyG7 <DL+bA 7bB 7 EndiX7F3N|Y QyX] 97bG 7GZLsus7G>gnyQ|Ehdr3 lLZA7b9XyQ|D7XyQ|D-7 G7LZC6XyQ|D-7 G7 Z==0=0"
+    },
+    {
+      "record_number": 75,
+      "error": "substring not found",
+      "record": "Cry Me A River=Hamilton Arthur==Ballad=Eb=11=1r34LbKcu77C 7h4C- C7G 7^bEZL7bB 7F-ZL7-C 6-CZL6b-b9LZG4T{A*2N|Qy9XyQ|yXQyX} 31b7G 6Eb1NZLsus7bB 7-FQXyQXFZL9bb7D 1Ah,D7ZL7hE -GZL9b7D6 -C|QyX-Gl[B*],Eb7#1s 6bE-CZL6 Eh7LC[A*] 7G 7-D|QXy7^GZL9b7D 7hAZ- C-b-GZL97bB 7LZF-7X9FZL9b7C 7hGZ9Lb7G 7^bEZL7bB yQ|F-7-C 6susLZUEb6 G7b13 Z==0=0"
+    },
+    {
+      "record_number": 77,
+      "error": "substring not found",
+      "record": "Cute=Hefti Neal==Medium Swing=F=0=1r34LbKcu7As 6b4Bb6  ZL n l|,6F,7C s7-Gl|,7bA,7-Asx LZB4T{i* |-bB7,|lG7-A,6bBsZL x Z Ln l|,7F,7Cs 7-,G-7,bA,7-,7Es sF^,BhB,C/-Ds 6-D1NZlL n |7-D,7A,6b|lB-7ZL nlL n l n LZ7Cs 7-Gl|,7bA,-7As 6bB2N|}  x ,F6,|l|,^A-G|Qy]Y*A{yX7-A|QyX7C|Qy7X-G>:soloS 07*<Q|D7X  x ZX7-D|C7XyQA|QyX7bE|QyX7^Bb|QyX7F|QyX7-C|-7XyQ|QyX7us7C|Bh7XyG2N|} 7bA 7hA|yQX7^A|QyX9b7E|Q-7XyQ1N|Qys C7b9LZUF^7 G-7LZA-7 D7b9 Z==0=0"
+    },
+    {
+      "record_number": 87,
+      "error": "substring not found",
+      "record": "Don't Get Around Much Anymore=Ellington Duke==Medium Swing=C=5=1r34LbKcu77G|Qy4C6Xy|QyX7G|QyX7DZLl cKQyX7AZL lcKQN1C6X4TA*{X7^C|yQXyQ#F|QyX6FB*[] 7 C7-G|QyX6C2NZL o7XyQX}QyXX6CA*XyQ|F 7-DZL7obE 7-ELZ9b7B 7h#F|QyX6G7 ][7C|QyyQKcl LZA7XyQKcl LZD7XyQ|G7XyQ|C6XyQ|G7XyQZ ==0=0"
+    },
+    {
+      "record_number": 88,
+      "error": "substring not found",
+      "record": "Don't Know Why=Harris Jesse==Ballad=Bb=4=1r34LbKcu7^bB[A4Bb^7B sus7FZL7C 7-ZGL9D 9^bEZL7bB b ]Y*4T[i*D 9^bLZEb^B 7^bBZLbB susF7ZL7C 7-GZL9D 9b7LZE7bB 7L7C 77 C7LD 9^bEZL7bB 7^Bb{A*} bB sus7FZ9LZG--G{ 9B*] bs BbL7FZL7C 7-GZL9D9 ^bEZL7bB 7^bBZsus Bus7FZbBZLbyQ|C77F|QyX7C|QyX7-ZGL lcKQyX7F|QyX F7/EX7-G[BZLbB/C }*FZL7C 7-GZL9D ^9bEZL7bB 7^bB{A7sus 7F D/sus7Fb7LZE7-G|} bB sus7FLZ7C 7-GZL9D 9^b C7LZB 7^b sBb,Bb7/F,|lG-7 C7LZF7sus Bb Z ==0=0"
+    },
+    {
+      "record_number": 101,
+      "error": "substring not found",
+      "record": "Fantasy in D (or Ugetsu)=Walton Cedar==Medium Up Swing=D=9=1r34LbKcu7A/7-E4D^9/^DZL |r ZL |r LZ |r ZLA/7-EZLA9/ALZ4Ti*[QyX9^ LZ r9^D|QyX9^C|QyX^9DA*{]  |r ZL |XyQ|C|r ZLX9^C|yQ|Ab-BZL,9b7#F 7h#|CQyX7^G|QyX11#7^7XyQX9^D|LA/7--7,E79^DlB*{},7bE,7,E^F,7bGsZL7^Gl,/ALZEBs|Qy9^D|QLZ r||QyX>soloS47*<^9DA*{Y}  |r ZL C^9Xy |r Z-BZL,^9XyQ 7h#C|QyX7^G|QXy11#7bA|QyX9^D|F#7b9C|QyXr ZLA|C^9XLA/9^DB*[} 7bE7 -bBZL7E 7-B|QyZE-7/QyX7^| LZ r| LZ r| LZD^9/ALZE-7/ALZ r| LZ r| LZ r|  Z ==0=0"
+    },
+    {
+      "record_number": 102,
+      "error": "substring not found",
+      "record": "Fascinating Rhythm=Gershwin George==Medium Up Swing=F=8=1r34LbKcu7G/7C,4F- Fs 7bBZL7oB C/-ZFL7bD 7hDZLbE/-F-/Ab4T[v*ZLbB/ F-/E|QyX6FZL31b7C /C-FZL7bD 7hDZLbC- C--F|l,7hAZLb7LZC -C|l,D/7G,bE/C-s 7FZL7o#F G/-C-/BbA 7hA ZL xbLZG7 ZL)7C(  )7-G(C7{A*Y]QyX7C|QyXx LZ A/-F C 7-G7(C-7bB1NB*ZL x ZL  xZL x ZL)7F(  )6XyQ|FZL x2NC*|XyQ|EC|QyX7-G|QyX7GQ|yX7-DZL9b7A 7h7XyQ}6FZL7G(7CZQ|Eh7  )7-G(7-G|QyXG7|QyX7-DZL9b7A (C7)LyX6bB-7)  (C7)LZF6XyQKcl  Z==0=0"
+    },
+    {
+      "record_number": 104,
+      "error": "substring not found",
+      "record": "Fine And Mellow=Holiday Billie==Slow Swing=F=4=1r34LbKcu7L lcK7XyQ|ZL lcKQyX7bBZLl cKQyX7F|QyX7bBF7XyQF[44TZC7XyQ|Db7 C7LZF7XyQ|C7XyQZ ==0=0"
+    },
+    {
+      "record_number": 107,
+      "error": "substring not found",
+      "record": "Flintstones=Curtain Hoyt==Up Tempo Swing=Bb=3=1r34LbKcu7NZL7b4Bb^7|QyX7bBZLQyX|ryQXZL7F 7-CZL7G Eb7 A4TA*{lcKQyyQ|C-[]  lcKQyX6bB2ZNL QyXQyX} 7F 7*BD7XX6bB1-CZL7XyQKcBA*[]  lcKQyX7ZFL lcKQyX7CZL lb^7 G7GZL 7 F7LZXyQr|XyQLZBb7XyQ|Eb7 Ab7LZUBb6XyQ|C-7 F7 Z ==0=0"
+    },
+    {
+      "record_number": 113,
+      "error": "substring not found",
+      "record": "Georgia On My Mind=Carmichael Hoagy==Slow Swing=F=0=1r34LbKcu7-Al|,4F^7X-bBs B/GZLC/-D- DZL9b7A 7hE|Qy7,Eb74TA*{QyX6FZG-7 QyXQyX} 5#7C 7G-ZL7D 7-A1NZL7C LZN2L7D 7ZL)6-A7b9 A -DZL7bB -DZL6)-G(9b7A -DB*[]7b9(G 7hE| 7C 7/BLZDD 7-Al|,7E,hBs- DZL)6-G(9b7A -7LZG-7G -D 7-Al^7XyQ,7-bBs B/GZLC/D- -DZL9b7A 7hE|Eb7,|FA*[]D7LZG-7 C7LZF6XyQ|G-7 C7 Z ==0=0"
+    },
+    {
+      "record_number": 123,
+      "error": "substring not found",
+      "record": "Heart And Soul=Carmichael Hoagy==Medium Swing=F=0=1r34LbKcu7-GZL74F6 DAZL7C 7-GZL7-D7 ^FZL7C 7-GZL7--7 D-4TA*{^Fl|,ZN1F6Gs 6F2NZL QyXQXy} 7C 7-GZL7-D -7,C7L7C 77^bBZ7,F7,bBZL7F 7CZL7G D7ZL7A 7^bBlB*[]7 A7L-Cs 7 7^FZD7 G7-GZL7-D 6FA*[]7 C 7bBZL7F 7CZL7 C7LZL7A -D 6FG-7 C7-GZL7D 7AZL7C7 -GZL7-D 7-AZL7 C7LZZL7-D7LZG-7 C7 Z ==0=0"
+    },
+    {
+      "record_number": 124,
+      "error": "substring not found",
+      "record": "Home Cookin'=Silver Horace==Medium Swing=F=1=1r34LbKcu7GZL7D4F6 GL7bE 7-bBZL7-A7 GZL7-D 7-AZL7-ZA-7 4TA*{]QyX6LZN1A 7-G2NZL QyXQy}X 7C 7-GZL7D 7-C7LZF7C 7-QyX6C-7 Eb7-D|QyX6bAZL7b E7-bB|QyX6bAZL7 G7LZbBB*[-GZL7D7) GAZL7-G 6FA*[] 7)C(  )7-G(6CZL7-7 D-(7-D|7 A-7LZBb-7 Eb7LZA-7 D7LZG-7 C7LZG-7 C7LZF6XyQZ ==0=0"
+    },
+    {
+      "record_number": 128,
+      "error": "substring not found",
+      "record": "How High The Moon=Lewis Morgan==Medium Swing=G=5=1r34LbKcu7|QyX74G^7XlcKQyX7^F|QyX7|CQyX7-GZL lcKQy LZF-4TA*[yX7^GQ][*BD 7hA|QyX7-GZLb97D 7hA|QyX7^bE7b9LZyX7bB7C|Qy D7LZL lcKQyX7^GA*[ ]7D 7-AZL7E 7-BZG-7X7-A|QL9b7D^7XyQQyX7^bEC*[]QyXb7B|QyX7-FZL lcK|Ah7 F|QyXZG^7XyQ|A-7 D7LZB-7 E7LZA-7 D7LZG6XyQ|A-7 D7 Z ==0=0"
+    },
+    {
+      "record_number": 136,
+      "error": "substring not found",
+      "record": "I Love You=Porter Cole==Medium Up Swing=F=0=1r34LbKcu7X7^F|4Gh7X|QyX7-GZL lcKQXy7^F|QyX9b7C|QyC7XyQ4T[A*E 7-B LZGh^AZL7E 7-B|QyX^7F|QyX9b7C|QyX77XyQ|lcKQy|QyX77XyQKlcKQyX7^F|QyX7|CQyX7-G[B*]  lc LZAh^AZL7b7D 7yQ|G-X7^F|QyX9b7C|QXy7hG|QyX7C|QyX7yQ|AhX9b7D9LZG7XyQ|C7XyQ|F6XyQKcl  Z==0=0"
+    },
+    {
+      "record_number": 143,
+      "error": "substring not found",
+      "record": "I'm Confessin' (That I Love You)=Daugherty-Neiberg-Reynolds==Medium Swing=G=0=1r34LbKcu7AZL7A4G^7 L7E 7-B|QyX7^GLZ5#7D 7^GZL5#7DZE-7 4TA*{*[]QyLZN1G6-C 6G2NZL QyXyQX} 7D 7-A|QyX6LZG6X7D 7-7D 7-yQ|G77A|QyX7-EZL7B C6ZL5#7G 7^C|QyXXyQ|AX7-DB-EZL7 D7 ]|QyX7^GZL5#7D ^7GZL5#7D 7^GA*[B-7 E7-AZL7 A7LZA-7 D7LZG6XyQ|A-7 D7 Z ==0=0"
+    },
+    {
+      "record_number": 146,
+      "error": "substring not found",
+      "record": "If I Should Lose You=Rainger Ralph==Medium Swing=Bb=8=1r34LbKcu7yX7^b4G-7XB 7-FZL)7bG(  -7GZL9b7D 7hA|Qyb7LZE4T[A*hA|Qy Bb7L|QyX7F|QyX7-C[*B]  lcKQyX7^bEZBb^7X7-F|QhA|Qy9LZG-A*] 9b7D 7hA|QXy7-C|QyX7C|QyX7[G-7Xb7D 77^bEZ9LZG-7-F|QyX7^bEZL7Bb 7-FZL)7bG(  7 Bb7Lb7D 7QyX7Fl  ]*-C|QyX7G|QyX7-|DQyX7F|QyX7-C[C7XyQ|cKQyX|UBb6XyQ|Ah7 D7b9 Z==0=0"
+    },
+    {
+      "record_number": 159,
+      "error": "substring not found",
+      "record": "It Don't Mean A Thing=Ellington Duke==Medium Up Swing=Bb=5=1r34LbKcu7ZL7D 4G-(G7bEZLE/7C )7^-(GF/-GZL#F/-G )-(G-7)4T{A*7F|Qy|N1C7|}QyX5b7D|QyXD6/bB|QyX7o#C|QyXN2C7XQyX-GyX7-Gb6XyQKQyX6bE|QyX7bBQ|yX7-F[B*]  lcKcl LZB|QyX7C )7yQ|F7/-GZL#F/-G )-G-(G[A*]QyX7D|QyXF(G-^X7C|Q/ELZEb7(G-7) D7LZG-XyQ|C7XyQ|C#o7XyQ|Bb6XyQKcl  Z==0=0"
+    },
+    {
+      "record_number": 160,
+      "error": "substring not found",
+      "record": "It Had To Be You=Jones Isham==Medium Swing=G=0=1r34LbKcu7E 7AZ4G^7 7A|QyX7EZL7-B E7ZL7F 7^GZL5#7D E-7L4T[A*-EZL97 E-7-EZL9b7B 7h#F|yQX7D[B*]QyX7AZL7 B7bAZL7-#7D 7#11LZ] 5#7D 7D|QyX7A-|QyX7AZL7-E 7A*A[G^7bB 7AZL7-7 F7LL7-E 7AZL7-E 7|AQyX7EZL7-B 7EZZA7 E^GZL57DZL77,G7,-EZL9b7B 7^G|QXy7F|QyX7^C[C*]l7 Bbo-Ds 7/A Abo7LZD7/A D7LZG6 E7LZA-7 D7 Z==0=0"
+    }
+  ],
+  "export_failures": [],
+  "tunes": [
+    {
+      "title": "26-2",
+      "path": "data\\jazz_database\\jazz_full_test\\26_2.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 58,
+      "explicit_chords": 58,
+      "expanded_chord_events": 58,
+      "warnings": []
+    },
+    {
+      "title": "500 Miles High",
+      "path": "data\\jazz_database\\jazz_full_test\\500_miles_high.json",
+      "sections": 1,
+      "bars": 22,
+      "chords": 12,
+      "explicit_chords": 12,
+      "expanded_chord_events": 40,
+      "warnings": []
+    },
+    {
+      "title": "A Foggy Day",
+      "path": "data\\jazz_database\\jazz_full_test\\a_foggy_day.json",
+      "sections": 4,
+      "bars": 42,
+      "chords": 54,
+      "explicit_chords": 54,
+      "expanded_chord_events": 63,
+      "warnings": []
+    },
+    {
+      "title": "A Night In Tunisia",
+      "path": "data\\jazz_database\\jazz_full_test\\a_night_in_tunisia.json",
+      "sections": 3,
+      "bars": 40,
+      "chords": 36,
+      "explicit_chords": 36,
+      "expanded_chord_events": 88,
+      "warnings": []
+    },
+    {
+      "title": "Afro Blue",
+      "path": "data\\jazz_database\\jazz_full_test\\afro_blue.json",
+      "sections": 1,
+      "bars": 16,
+      "chords": 16,
+      "explicit_chords": 16,
+      "expanded_chord_events": 16,
+      "warnings": []
+    },
+    {
+      "title": "After You've Gone",
+      "path": "data\\jazz_database\\jazz_full_test\\after_you_ve_gone.json",
+      "sections": 4,
+      "bars": 40,
+      "chords": 35,
+      "explicit_chords": 35,
+      "expanded_chord_events": 42,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Afternoon In Paris",
+      "path": "data\\jazz_database\\jazz_full_test\\afternoon_in_paris.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 34,
+      "explicit_chords": 34,
+      "expanded_chord_events": 44,
+      "warnings": []
+    },
+    {
+      "title": "Ah Leu Cha",
+      "path": "data\\jazz_database\\jazz_full_test\\ah_leu_cha.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 21,
+      "explicit_chords": 21,
+      "expanded_chord_events": 34,
+      "warnings": []
+    },
+    {
+      "title": "Airegin",
+      "path": "data\\jazz_database\\jazz_full_test\\airegin.json",
+      "sections": 4,
+      "bars": 36,
+      "chords": 39,
+      "explicit_chords": 39,
+      "expanded_chord_events": 41,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Alice In Wonderland",
+      "path": "data\\jazz_database\\jazz_full_test\\alice_in_wonderland.json",
+      "sections": 2,
+      "bars": 34,
+      "chords": 33,
+      "explicit_chords": 33,
+      "expanded_chord_events": 48,
+      "warnings": []
+    },
+    {
+      "title": "All Blues",
+      "path": "data\\jazz_database\\jazz_full_test\\all_blues.json",
+      "sections": 1,
+      "bars": 24,
+      "chords": 8,
+      "explicit_chords": 8,
+      "expanded_chord_events": 24,
+      "warnings": []
+    },
+    {
+      "title": "All God's Chillun Got Rhythm",
+      "path": "data\\jazz_database\\jazz_full_test\\all_god_s_chillun_got_rhythm.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 50,
+      "explicit_chords": 50,
+      "expanded_chord_events": 51,
+      "warnings": []
+    },
+    {
+      "title": "All Of Me",
+      "path": "data\\jazz_database\\jazz_full_test\\all_of_me.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 23,
+      "explicit_chords": 23,
+      "expanded_chord_events": 34,
+      "warnings": []
+    },
+    {
+      "title": "All Of You",
+      "path": "data\\jazz_database\\jazz_full_test\\all_of_you.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 34,
+      "explicit_chords": 34,
+      "expanded_chord_events": 35,
+      "warnings": []
+    },
+    {
+      "title": "Almost Like Being In Love",
+      "path": "data\\jazz_database\\jazz_full_test\\almost_like_being_in_love.json",
+      "sections": 3,
+      "bars": 30,
+      "chords": 32,
+      "explicit_chords": 32,
+      "expanded_chord_events": 40,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Alone Together",
+      "path": "data\\jazz_database\\jazz_full_test\\alone_together.json",
+      "sections": 3,
+      "bars": 32,
+      "chords": 39,
+      "explicit_chords": 39,
+      "expanded_chord_events": 41,
+      "warnings": []
+    },
+    {
+      "title": "Along Came Betty",
+      "path": "data\\jazz_database\\jazz_full_test\\along_came_betty.json",
+      "sections": 3,
+      "bars": 34,
+      "chords": 43,
+      "explicit_chords": 43,
+      "expanded_chord_events": 42,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Anthropology",
+      "path": "data\\jazz_database\\jazz_full_test\\anthropology.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 38,
+      "explicit_chords": 38,
+      "expanded_chord_events": 54,
+      "warnings": []
+    },
+    {
+      "title": "April In Paris",
+      "path": "data\\jazz_database\\jazz_full_test\\april_in_paris.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 39,
+      "explicit_chords": 39,
+      "expanded_chord_events": 43,
+      "warnings": [
+        "Unsupported chord symbols: G7b9sus"
+      ]
+    },
+    {
+      "title": "Armageddon",
+      "path": "data\\jazz_database\\jazz_full_test\\armageddon.json",
+      "sections": 2,
+      "bars": 32,
+      "chords": 33,
+      "explicit_chords": 33,
+      "expanded_chord_events": 76,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Ask Me Now",
+      "path": "data\\jazz_database\\jazz_full_test\\ask_me_now.json",
+      "sections": 3,
+      "bars": 25,
+      "chords": 46,
+      "explicit_chords": 46,
+      "expanded_chord_events": 71,
+      "warnings": []
+    },
+    {
+      "title": "Au Privave",
+      "path": "data\\jazz_database\\jazz_full_test\\au_privave.json",
+      "sections": 1,
+      "bars": 12,
+      "chords": 16,
+      "explicit_chords": 16,
+      "expanded_chord_events": 16,
+      "warnings": []
+    },
+    {
+      "title": "Autumn In New York",
+      "path": "data\\jazz_database\\jazz_full_test\\autumn_in_new_york.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 55,
+      "explicit_chords": 55,
+      "expanded_chord_events": 61,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Autumn Leaves",
+      "path": "data\\jazz_database\\jazz_full_test\\autumn_leaves.json",
+      "sections": 3,
+      "bars": 24,
+      "chords": 23,
+      "explicit_chords": 23,
+      "expanded_chord_events": 34,
+      "warnings": []
+    },
+    {
+      "title": "Bags' Groove",
+      "path": "data\\jazz_database\\jazz_full_test\\bags_groove.json",
+      "sections": 1,
+      "bars": 12,
+      "chords": 13,
+      "explicit_chords": 13,
+      "expanded_chord_events": 15,
+      "warnings": []
+    },
+    {
+      "title": "Baubles, Bangles and Beads",
+      "path": "data\\jazz_database\\jazz_full_test\\baubles_bangles_and_beads.json",
+      "sections": 4,
+      "bars": 36,
+      "chords": 32,
+      "explicit_chords": 32,
+      "expanded_chord_events": 36,
+      "warnings": []
+    },
+    {
+      "title": "Beatrice",
+      "path": "data\\jazz_database\\jazz_full_test\\beatrice.json",
+      "sections": 1,
+      "bars": 16,
+      "chords": 18,
+      "explicit_chords": 18,
+      "expanded_chord_events": 18,
+      "warnings": []
+    },
+    {
+      "title": "Beauty And The Beast",
+      "path": "data\\jazz_database\\jazz_full_test\\beauty_and_the_beast.json",
+      "sections": 2,
+      "bars": 28,
+      "chords": 24,
+      "explicit_chords": 24,
+      "expanded_chord_events": 46,
+      "warnings": []
+    },
+    {
+      "title": "Bemsha Swing",
+      "path": "data\\jazz_database\\jazz_full_test\\bemsha_swing.json",
+      "sections": 1,
+      "bars": 16,
+      "chords": 31,
+      "explicit_chords": 31,
+      "expanded_chord_events": 15,
+      "warnings": []
+    },
+    {
+      "title": "Bessie's Blues",
+      "path": "data\\jazz_database\\jazz_full_test\\bessie_s_blues.json",
+      "sections": 1,
+      "bars": 12,
+      "chords": 9,
+      "explicit_chords": 9,
+      "expanded_chord_events": 12,
+      "warnings": []
+    },
+    {
+      "title": "Billie's Bounce",
+      "path": "data\\jazz_database\\jazz_full_test\\billie_s_bounce.json",
+      "sections": 1,
+      "bars": 12,
+      "chords": 16,
+      "explicit_chords": 16,
+      "expanded_chord_events": 16,
+      "warnings": []
+    },
+    {
+      "title": "Black Narcissus",
+      "path": "data\\jazz_database\\jazz_full_test\\black_narcissus.json",
+      "sections": 3,
+      "bars": 24,
+      "chords": 25,
+      "explicit_chords": 25,
+      "expanded_chord_events": 27,
+      "warnings": []
+    },
+    {
+      "title": "Black Nile",
+      "path": "data\\jazz_database\\jazz_full_test\\black_nile.json",
+      "sections": 4,
+      "bars": 35,
+      "chords": 42,
+      "explicit_chords": 42,
+      "expanded_chord_events": 49,
+      "warnings": []
+    },
+    {
+      "title": "Blue Bossa",
+      "path": "data\\jazz_database\\jazz_full_test\\blue_bossa.json",
+      "sections": 1,
+      "bars": 16,
+      "chords": 13,
+      "explicit_chords": 13,
+      "expanded_chord_events": 17,
+      "warnings": []
+    },
+    {
+      "title": "Blue In Green",
+      "path": "data\\jazz_database\\jazz_full_test\\blue_in_green.json",
+      "sections": 1,
+      "bars": 14,
+      "chords": 15,
+      "explicit_chords": 15,
+      "expanded_chord_events": 28,
+      "warnings": []
+    },
+    {
+      "title": "Blue Monk",
+      "path": "data\\jazz_database\\jazz_full_test\\blue_monk.json",
+      "sections": 1,
+      "bars": 12,
+      "chords": 7,
+      "explicit_chords": 7,
+      "expanded_chord_events": 12,
+      "warnings": []
+    },
+    {
+      "title": "Blue Skies",
+      "path": "data\\jazz_database\\jazz_full_test\\blue_skies.json",
+      "sections": 3,
+      "bars": 28,
+      "chords": 41,
+      "explicit_chords": 41,
+      "expanded_chord_events": 45,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Blues For Alice",
+      "path": "data\\jazz_database\\jazz_full_test\\blues_for_alice.json",
+      "sections": 1,
+      "bars": 12,
+      "chords": 20,
+      "explicit_chords": 20,
+      "expanded_chord_events": 20,
+      "warnings": []
+    },
+    {
+      "title": "Body And Soul",
+      "path": "data\\jazz_database\\jazz_full_test\\body_and_soul.json",
+      "sections": 3,
+      "bars": 25,
+      "chords": 50,
+      "explicit_chords": 50,
+      "expanded_chord_events": 71,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Bolivia",
+      "path": "data\\jazz_database\\jazz_full_test\\bolivia.json",
+      "sections": 3,
+      "bars": 33,
+      "chords": 19,
+      "explicit_chords": 19,
+      "expanded_chord_events": 49,
+      "warnings": []
+    },
+    {
+      "title": "Boplicity",
+      "path": "data\\jazz_database\\jazz_full_test\\boplicity.json",
+      "sections": 3,
+      "bars": 24,
+      "chords": 37,
+      "explicit_chords": 37,
+      "expanded_chord_events": 50,
+      "warnings": []
+    },
+    {
+      "title": "Bright Size Life",
+      "path": "data\\jazz_database\\jazz_full_test\\bright_size_life.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 14,
+      "explicit_chords": 14,
+      "expanded_chord_events": 21,
+      "warnings": []
+    },
+    {
+      "title": "But Beautiful",
+      "path": "data\\jazz_database\\jazz_full_test\\but_beautiful.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 46,
+      "explicit_chords": 46,
+      "expanded_chord_events": 50,
+      "warnings": []
+    },
+    {
+      "title": "But Not For Me",
+      "path": "data\\jazz_database\\jazz_full_test\\but_not_for_me.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 38,
+      "explicit_chords": 38,
+      "expanded_chord_events": 40,
+      "warnings": []
+    },
+    {
+      "title": "Bye Bye Blackbird",
+      "path": "data\\jazz_database\\jazz_full_test\\bye_bye_blackbird.json",
+      "sections": 2,
+      "bars": 32,
+      "chords": 36,
+      "explicit_chords": 36,
+      "expanded_chord_events": 38,
+      "warnings": []
+    },
+    {
+      "title": "C-Jam Blues",
+      "path": "data\\jazz_database\\jazz_full_test\\c_jam_blues.json",
+      "sections": 1,
+      "bars": 12,
+      "chords": 5,
+      "explicit_chords": 5,
+      "expanded_chord_events": 12,
+      "warnings": []
+    },
+    {
+      "title": "C.T.A.",
+      "path": "data\\jazz_database\\jazz_full_test\\c_t_a.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 38,
+      "explicit_chords": 38,
+      "expanded_chord_events": 54,
+      "warnings": []
+    },
+    {
+      "title": "Captain Marvel",
+      "path": "data\\jazz_database\\jazz_full_test\\captain_marvel.json",
+      "sections": 2,
+      "bars": 55,
+      "chords": 42,
+      "explicit_chords": 42,
+      "expanded_chord_events": 98,
+      "warnings": []
+    },
+    {
+      "title": "Caravan",
+      "path": "data\\jazz_database\\jazz_full_test\\caravan.json",
+      "sections": 2,
+      "bars": 32,
+      "chords": 10,
+      "explicit_chords": 10,
+      "expanded_chord_events": 48,
+      "warnings": []
+    },
+    {
+      "title": "Celia",
+      "path": "data\\jazz_database\\jazz_full_test\\celia.json",
+      "sections": 5,
+      "bars": 38,
+      "chords": 42,
+      "explicit_chords": 42,
+      "expanded_chord_events": 60,
+      "warnings": []
+    },
+    {
+      "title": "Central Park West",
+      "path": "data\\jazz_database\\jazz_full_test\\central_park_west.json",
+      "sections": 1,
+      "bars": 10,
+      "chords": 24,
+      "explicit_chords": 24,
+      "expanded_chord_events": 24,
+      "warnings": []
+    },
+    {
+      "title": "Ceora",
+      "path": "data\\jazz_database\\jazz_full_test\\ceora.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 41,
+      "explicit_chords": 41,
+      "expanded_chord_events": 41,
+      "warnings": []
+    },
+    {
+      "title": "Chameleon",
+      "path": "data\\jazz_database\\jazz_full_test\\chameleon.json",
+      "sections": 3,
+      "bars": 12,
+      "chords": 12,
+      "explicit_chords": 12,
+      "expanded_chord_events": 20,
+      "warnings": []
+    },
+    {
+      "title": "Cheek To Cheek",
+      "path": "data\\jazz_database\\jazz_full_test\\cheek_to_cheek.json",
+      "sections": 3,
+      "bars": 34,
+      "chords": 52,
+      "explicit_chords": 52,
+      "expanded_chord_events": 77,
+      "warnings": []
+    },
+    {
+      "title": "Chega De Saudade (No More Blues)",
+      "path": "data\\jazz_database\\jazz_full_test\\chega_de_saudade_no_more_blues.json",
+      "sections": 5,
+      "bars": 76,
+      "chords": 61,
+      "explicit_chords": 61,
+      "expanded_chord_events": 81,
+      "warnings": []
+    },
+    {
+      "title": "Chelsea Bridge",
+      "path": "data\\jazz_database\\jazz_full_test\\chelsea_bridge.json",
+      "sections": 3,
+      "bars": 24,
+      "chords": 32,
+      "explicit_chords": 32,
+      "expanded_chord_events": 49,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Cherokee",
+      "path": "data\\jazz_database\\jazz_full_test\\cherokee.json",
+      "sections": 2,
+      "bars": 36,
+      "chords": 27,
+      "explicit_chords": 27,
+      "expanded_chord_events": 48,
+      "warnings": []
+    },
+    {
+      "title": "Cheryl",
+      "path": "data\\jazz_database\\jazz_full_test\\cheryl.json",
+      "sections": 1,
+      "bars": 12,
+      "chords": 15,
+      "explicit_chords": 15,
+      "expanded_chord_events": 19,
+      "warnings": []
+    },
+    {
+      "title": "Chicken, The",
+      "path": "data\\jazz_database\\jazz_full_test\\chicken_the.json",
+      "sections": 2,
+      "bars": 20,
+      "chords": 9,
+      "explicit_chords": 9,
+      "expanded_chord_events": 35,
+      "warnings": []
+    },
+    {
+      "title": "Cold Duck Time",
+      "path": "data\\jazz_database\\jazz_full_test\\cold_duck_time.json",
+      "sections": 1,
+      "bars": 10,
+      "chords": 5,
+      "explicit_chords": 5,
+      "expanded_chord_events": 14,
+      "warnings": []
+    },
+    {
+      "title": "Come Rain Or Come Shine",
+      "path": "data\\jazz_database\\jazz_full_test\\come_rain_or_come_shine.json",
+      "sections": 2,
+      "bars": 32,
+      "chords": 40,
+      "explicit_chords": 40,
+      "expanded_chord_events": 44,
+      "warnings": []
+    },
+    {
+      "title": "Con Alma",
+      "path": "data\\jazz_database\\jazz_full_test\\con_alma.json",
+      "sections": 3,
+      "bars": 24,
+      "chords": 31,
+      "explicit_chords": 31,
+      "expanded_chord_events": 50,
+      "warnings": []
+    },
+    {
+      "title": "Corcovado",
+      "path": "data\\jazz_database\\jazz_full_test\\corcovado.json",
+      "sections": 4,
+      "bars": 35,
+      "chords": 32,
+      "explicit_chords": 32,
+      "expanded_chord_events": 73,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Countdown",
+      "path": "data\\jazz_database\\jazz_full_test\\countdown.json",
+      "sections": 1,
+      "bars": 24,
+      "chords": 39,
+      "explicit_chords": 39,
+      "expanded_chord_events": 65,
+      "warnings": []
+    },
+    {
+      "title": "Criss Cross",
+      "path": "data\\jazz_database\\jazz_full_test\\criss_cross.json",
+      "sections": 3,
+      "bars": 22,
+      "chords": 18,
+      "explicit_chords": 18,
+      "expanded_chord_events": 30,
+      "warnings": []
+    },
+    {
+      "title": "Crystal Silence",
+      "path": "data\\jazz_database\\jazz_full_test\\crystal_silence.json",
+      "sections": 3,
+      "bars": 34,
+      "chords": 36,
+      "explicit_chords": 36,
+      "expanded_chord_events": 47,
+      "warnings": []
+    },
+    {
+      "title": "Daahoud",
+      "path": "data\\jazz_database\\jazz_full_test\\daahoud.json",
+      "sections": 3,
+      "bars": 28,
+      "chords": 36,
+      "explicit_chords": 36,
+      "expanded_chord_events": 93,
+      "warnings": []
+    },
+    {
+      "title": "Dancing On The Ceiling",
+      "path": "data\\jazz_database\\jazz_full_test\\dancing_on_the_ceiling.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 41,
+      "explicit_chords": 41,
+      "expanded_chord_events": 52,
+      "warnings": []
+    },
+    {
+      "title": "Day By Day",
+      "path": "data\\jazz_database\\jazz_full_test\\day_by_day.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 32,
+      "explicit_chords": 32,
+      "expanded_chord_events": 35,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Days Of Wine And Roses",
+      "path": "data\\jazz_database\\jazz_full_test\\days_of_wine_and_roses.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 34,
+      "explicit_chords": 34,
+      "expanded_chord_events": 38,
+      "warnings": []
+    },
+    {
+      "title": "Dear John",
+      "path": "data\\jazz_database\\jazz_full_test\\dear_john.json",
+      "sections": 2,
+      "bars": 32,
+      "chords": 47,
+      "explicit_chords": 47,
+      "expanded_chord_events": 118,
+      "warnings": []
+    },
+    {
+      "title": "Del Sasser",
+      "path": "data\\jazz_database\\jazz_full_test\\del_sasser.json",
+      "sections": 2,
+      "bars": 32,
+      "chords": 30,
+      "explicit_chords": 30,
+      "expanded_chord_events": 56,
+      "warnings": []
+    },
+    {
+      "title": "Desafinado",
+      "path": "data\\jazz_database\\jazz_full_test\\desafinado.json",
+      "sections": 4,
+      "bars": 68,
+      "chords": 57,
+      "explicit_chords": 57,
+      "expanded_chord_events": 69,
+      "warnings": []
+    },
+    {
+      "title": "Desafinado (Original)",
+      "path": "data\\jazz_database\\jazz_full_test\\desafinado_original.json",
+      "sections": 4,
+      "bars": 68,
+      "chords": 57,
+      "explicit_chords": 57,
+      "expanded_chord_events": 69,
+      "warnings": []
+    },
+    {
+      "title": "Dolphin Dance",
+      "path": "data\\jazz_database\\jazz_full_test\\dolphin_dance.json",
+      "sections": 5,
+      "bars": 38,
+      "chords": 39,
+      "explicit_chords": 39,
+      "expanded_chord_events": 44,
+      "warnings": []
+    },
+    {
+      "title": "Donna Lee",
+      "path": "data\\jazz_database\\jazz_full_test\\donna_lee.json",
+      "sections": 2,
+      "bars": 32,
+      "chords": 33,
+      "explicit_chords": 33,
+      "expanded_chord_events": 36,
+      "warnings": []
+    },
+    {
+      "title": "Down By The Riverside",
+      "path": "data\\jazz_database\\jazz_full_test\\down_by_the_riverside.json",
+      "sections": 2,
+      "bars": 32,
+      "chords": 15,
+      "explicit_chords": 15,
+      "expanded_chord_events": 32,
+      "warnings": []
+    },
+    {
+      "title": "Doxy",
+      "path": "data\\jazz_database\\jazz_full_test\\doxy.json",
+      "sections": 1,
+      "bars": 16,
+      "chords": 21,
+      "explicit_chords": 21,
+      "expanded_chord_events": 22,
+      "warnings": []
+    },
+    {
+      "title": "E.S.P.",
+      "path": "data\\jazz_database\\jazz_full_test\\e_s_p.json",
+      "sections": 1,
+      "bars": 20,
+      "chords": 18,
+      "explicit_chords": 18,
+      "expanded_chord_events": 35,
+      "warnings": []
+    },
+    {
+      "title": "East Of The Sun",
+      "path": "data\\jazz_database\\jazz_full_test\\east_of_the_sun.json",
+      "sections": 4,
+      "bars": 36,
+      "chords": 35,
+      "explicit_chords": 35,
+      "expanded_chord_events": 40,
+      "warnings": []
+    },
+    {
+      "title": "Easy To Love",
+      "path": "data\\jazz_database\\jazz_full_test\\easy_to_love.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 42,
+      "explicit_chords": 42,
+      "expanded_chord_events": 41,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Embraceable You",
+      "path": "data\\jazz_database\\jazz_full_test\\embraceable_you.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 45,
+      "explicit_chords": 45,
+      "expanded_chord_events": 45,
+      "warnings": []
+    },
+    {
+      "title": "Epistrophy",
+      "path": "data\\jazz_database\\jazz_full_test\\epistrophy.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 16,
+      "explicit_chords": 16,
+      "expanded_chord_events": 56,
+      "warnings": []
+    },
+    {
+      "title": "Equinox",
+      "path": "data\\jazz_database\\jazz_full_test\\equinox.json",
+      "sections": 1,
+      "bars": 12,
+      "chords": 6,
+      "explicit_chords": 6,
+      "expanded_chord_events": 12,
+      "warnings": []
+    },
+    {
+      "title": "Eternal Triangle",
+      "path": "data\\jazz_database\\jazz_full_test\\eternal_triangle.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 45,
+      "explicit_chords": 45,
+      "expanded_chord_events": 62,
+      "warnings": []
+    },
+    {
+      "title": "Everything Happens To Me",
+      "path": "data\\jazz_database\\jazz_full_test\\everything_happens_to_me.json",
+      "sections": 3,
+      "bars": 25,
+      "chords": 46,
+      "explicit_chords": 46,
+      "expanded_chord_events": 66,
+      "warnings": []
+    },
+    {
+      "title": "Evidence",
+      "path": "data\\jazz_database\\jazz_full_test\\evidence.json",
+      "sections": 3,
+      "bars": 24,
+      "chords": 28,
+      "explicit_chords": 28,
+      "expanded_chord_events": 38,
+      "warnings": []
+    },
+    {
+      "title": "Fee-Fi-Fo-Fum",
+      "path": "data\\jazz_database\\jazz_full_test\\fee_fi_fo_fum.json",
+      "sections": 3,
+      "bars": 24,
+      "chords": 35,
+      "explicit_chords": 35,
+      "expanded_chord_events": 39,
+      "warnings": []
+    },
+    {
+      "title": "Firm Roots",
+      "path": "data\\jazz_database\\jazz_full_test\\firm_roots.json",
+      "sections": 2,
+      "bars": 28,
+      "chords": 18,
+      "explicit_chords": 18,
+      "expanded_chord_events": 44,
+      "warnings": []
+    },
+    {
+      "title": "Flamenco Sketches",
+      "path": "data\\jazz_database\\jazz_full_test\\flamenco_sketches.json",
+      "sections": 2,
+      "bars": 21,
+      "chords": 8,
+      "explicit_chords": 8,
+      "expanded_chord_events": 15,
+      "warnings": []
+    },
+    {
+      "title": "Fly Me To The Moon",
+      "path": "data\\jazz_database\\jazz_full_test\\fly_me_to_the_moon.json",
+      "sections": 2,
+      "bars": 32,
+      "chords": 38,
+      "explicit_chords": 38,
+      "expanded_chord_events": 37,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Footprints",
+      "path": "data\\jazz_database\\jazz_full_test\\footprints.json",
+      "sections": 1,
+      "bars": 24,
+      "chords": 9,
+      "explicit_chords": 9,
+      "expanded_chord_events": 24,
+      "warnings": []
+    },
+    {
+      "title": "For All We Know",
+      "path": "data\\jazz_database\\jazz_full_test\\for_all_we_know.json",
+      "sections": 2,
+      "bars": 32,
+      "chords": 47,
+      "explicit_chords": 47,
+      "expanded_chord_events": 47,
+      "warnings": []
+    },
+    {
+      "title": "Four",
+      "path": "data\\jazz_database\\jazz_full_test\\four.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 32,
+      "explicit_chords": 32,
+      "expanded_chord_events": 37,
+      "warnings": []
+    },
+    {
+      "title": "Freddie Freeloader",
+      "path": "data\\jazz_database\\jazz_full_test\\freddie_freeloader.json",
+      "sections": 1,
+      "bars": 14,
+      "chords": 7,
+      "explicit_chords": 7,
+      "expanded_chord_events": 12,
+      "warnings": []
+    },
+    {
+      "title": "Giant Steps",
+      "path": "data\\jazz_database\\jazz_full_test\\giant_steps.json",
+      "sections": 1,
+      "bars": 16,
+      "chords": 26,
+      "explicit_chords": 26,
+      "expanded_chord_events": 25,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Girl From Ipanema, The",
+      "path": "data\\jazz_database\\jazz_full_test\\girl_from_ipanema_the.json",
+      "sections": 3,
+      "bars": 34,
+      "chords": 23,
+      "explicit_chords": 23,
+      "expanded_chord_events": 40,
+      "warnings": []
+    },
+    {
+      "title": "Good Bait",
+      "path": "data\\jazz_database\\jazz_full_test\\good_bait.json",
+      "sections": 3,
+      "bars": 25,
+      "chords": 50,
+      "explicit_chords": 50,
+      "expanded_chord_events": 72,
+      "warnings": []
+    },
+    {
+      "title": "Goodbye Pork Pie Hat",
+      "path": "data\\jazz_database\\jazz_full_test\\goodbye_pork_pie_hat.json",
+      "sections": 2,
+      "bars": 27,
+      "chords": 39,
+      "explicit_chords": 39,
+      "expanded_chord_events": 125,
+      "warnings": [
+        "Unsupported chord symbols: Db9sus, Db9sus"
+      ]
+    },
+    {
+      "title": "Grand Central",
+      "path": "data\\jazz_database\\jazz_full_test\\grand_central.json",
+      "sections": 3,
+      "bars": 30,
+      "chords": 32,
+      "explicit_chords": 32,
+      "expanded_chord_events": 53,
+      "warnings": []
+    },
+    {
+      "title": "Green Chimneys",
+      "path": "data\\jazz_database\\jazz_full_test\\green_chimneys.json",
+      "sections": 3,
+      "bars": 20,
+      "chords": 16,
+      "explicit_chords": 16,
+      "expanded_chord_events": 29,
+      "warnings": []
+    },
+    {
+      "title": "Groovin' High",
+      "path": "data\\jazz_database\\jazz_full_test\\groovin_high.json",
+      "sections": 1,
+      "bars": 20,
+      "chords": 19,
+      "explicit_chords": 19,
+      "expanded_chord_events": 34,
+      "warnings": []
+    },
+    {
+      "title": "Half Nelson",
+      "path": "data\\jazz_database\\jazz_full_test\\half_nelson.json",
+      "sections": 1,
+      "bars": 16,
+      "chords": 17,
+      "explicit_chords": 17,
+      "expanded_chord_events": 18,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Have You Met Miss Jones?",
+      "path": "data\\jazz_database\\jazz_full_test\\have_you_met_miss_jones.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 35,
+      "explicit_chords": 35,
+      "expanded_chord_events": 41,
+      "warnings": []
+    },
+    {
+      "title": "Honeysuckle Rose",
+      "path": "data\\jazz_database\\jazz_full_test\\honeysuckle_rose.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 37,
+      "explicit_chords": 37,
+      "expanded_chord_events": 52,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Hot House",
+      "path": "data\\jazz_database\\jazz_full_test\\hot_house.json",
+      "sections": 3,
+      "bars": 24,
+      "chords": 17,
+      "explicit_chords": 17,
+      "expanded_chord_events": 32,
+      "warnings": []
+    },
+    {
+      "title": "How Deep Is The Ocean",
+      "path": "data\\jazz_database\\jazz_full_test\\how_deep_is_the_ocean.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 46,
+      "explicit_chords": 46,
+      "expanded_chord_events": 47,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "How Insensitive",
+      "path": "data\\jazz_database\\jazz_full_test\\how_insensitive.json",
+      "sections": 2,
+      "bars": 32,
+      "chords": 22,
+      "explicit_chords": 22,
+      "expanded_chord_events": 37,
+      "warnings": []
+    },
+    {
+      "title": "Humpty Dumpty",
+      "path": "data\\jazz_database\\jazz_full_test\\humpty_dumpty.json",
+      "sections": 1,
+      "bars": 26,
+      "chords": 23,
+      "explicit_chords": 23,
+      "expanded_chord_events": 47,
+      "warnings": []
+    },
+    {
+      "title": "I Can't Get Started",
+      "path": "data\\jazz_database\\jazz_full_test\\i_can_t_get_started.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 53,
+      "explicit_chords": 53,
+      "expanded_chord_events": 75,
+      "warnings": []
+    },
+    {
+      "title": "I Could Write A Book",
+      "path": "data\\jazz_database\\jazz_full_test\\i_could_write_a_book.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 54,
+      "explicit_chords": 54,
+      "expanded_chord_events": 54,
+      "warnings": []
+    },
+    {
+      "title": "I Fall In Love Too Easily",
+      "path": "data\\jazz_database\\jazz_full_test\\i_fall_in_love_too_easily.json",
+      "sections": 1,
+      "bars": 16,
+      "chords": 31,
+      "explicit_chords": 31,
+      "expanded_chord_events": 30,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "I Got Rhythm",
+      "path": "data\\jazz_database\\jazz_full_test\\i_got_rhythm.json",
+      "sections": 3,
+      "bars": 29,
+      "chords": 44,
+      "explicit_chords": 44,
+      "expanded_chord_events": 113,
+      "warnings": []
+    },
+    {
+      "title": "I Hear A Rhapsody",
+      "path": "data\\jazz_database\\jazz_full_test\\i_hear_a_rhapsody.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 42,
+      "explicit_chords": 42,
+      "expanded_chord_events": 52,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "I Mean You",
+      "path": "data\\jazz_database\\jazz_full_test\\i_mean_you.json",
+      "sections": 4,
+      "bars": 35,
+      "chords": 20,
+      "explicit_chords": 20,
+      "expanded_chord_events": 76,
+      "warnings": []
+    },
+    {
+      "title": "I Remember Clifford",
+      "path": "data\\jazz_database\\jazz_full_test\\i_remember_clifford.json",
+      "sections": 4,
+      "bars": 34,
+      "chords": 62,
+      "explicit_chords": 62,
+      "expanded_chord_events": 76,
+      "warnings": []
+    },
+    {
+      "title": "I Remember You",
+      "path": "data\\jazz_database\\jazz_full_test\\i_remember_you.json",
+      "sections": 3,
+      "bars": 31,
+      "chords": 50,
+      "explicit_chords": 50,
+      "expanded_chord_events": 57,
+      "warnings": []
+    },
+    {
+      "title": "I Should Care",
+      "path": "data\\jazz_database\\jazz_full_test\\i_should_care.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 48,
+      "explicit_chords": 48,
+      "expanded_chord_events": 46,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "I Thought About You",
+      "path": "data\\jazz_database\\jazz_full_test\\i_thought_about_you.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 58,
+      "explicit_chords": 58,
+      "expanded_chord_events": 58,
+      "warnings": []
+    },
+    {
+      "title": "I'll Remember April",
+      "path": "data\\jazz_database\\jazz_full_test\\i_ll_remember_april.json",
+      "sections": 2,
+      "bars": 32,
+      "chords": 30,
+      "explicit_chords": 30,
+      "expanded_chord_events": 33,
+      "warnings": []
+    },
+    {
+      "title": "I'm Old Fashioned",
+      "path": "data\\jazz_database\\jazz_full_test\\i_m_old_fashioned.json",
+      "sections": 3,
+      "bars": 36,
+      "chords": 59,
+      "explicit_chords": 59,
+      "expanded_chord_events": 60,
+      "warnings": []
+    },
+    {
+      "title": "I've Never Been In Love Before",
+      "path": "data\\jazz_database\\jazz_full_test\\i_ve_never_been_in_love_before.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 43,
+      "explicit_chords": 43,
+      "expanded_chord_events": 53,
+      "warnings": []
+    },
+    {
+      "title": "If I Were A Bell",
+      "path": "data\\jazz_database\\jazz_full_test\\if_i_were_a_bell.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 41,
+      "explicit_chords": 41,
+      "expanded_chord_events": 42,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Impressions",
+      "path": "data\\jazz_database\\jazz_full_test\\impressions.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 8,
+      "explicit_chords": 8,
+      "expanded_chord_events": 32,
+      "warnings": []
+    },
+    {
+      "title": "In A Mellow Tone (In A Mellotone)",
+      "path": "data\\jazz_database\\jazz_full_test\\in_a_mellow_tone_in_a_mellotone.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 27,
+      "explicit_chords": 27,
+      "expanded_chord_events": 31,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "In a Sentimental Mood",
+      "path": "data\\jazz_database\\jazz_full_test\\in_a_sentimental_mood.json",
+      "sections": 3,
+      "bars": 25,
+      "chords": 40,
+      "explicit_chords": 40,
+      "expanded_chord_events": 62,
+      "warnings": []
+    },
+    {
+      "title": "In Walked Bud",
+      "path": "data\\jazz_database\\jazz_full_test\\in_walked_bud.json",
+      "sections": 3,
+      "bars": 25,
+      "chords": 29,
+      "explicit_chords": 29,
+      "expanded_chord_events": 42,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "In Your Own Sweet Way",
+      "path": "data\\jazz_database\\jazz_full_test\\in_your_own_sweet_way.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 45,
+      "explicit_chords": 45,
+      "expanded_chord_events": 66,
+      "warnings": []
+    },
+    {
+      "title": "Indiana (Back Home Again In)",
+      "path": "data\\jazz_database\\jazz_full_test\\indiana_back_home_again_in.json",
+      "sections": 2,
+      "bars": 32,
+      "chords": 40,
+      "explicit_chords": 40,
+      "expanded_chord_events": 43,
+      "warnings": []
+    },
+    {
+      "title": "Infant Eyes",
+      "path": "data\\jazz_database\\jazz_full_test\\infant_eyes.json",
+      "sections": 3,
+      "bars": 27,
+      "chords": 26,
+      "explicit_chords": 26,
+      "expanded_chord_events": 27,
+      "warnings": []
+    },
+    {
+      "title": "Inner Urge",
+      "path": "data\\jazz_database\\jazz_full_test\\inner_urge.json",
+      "sections": 1,
+      "bars": 24,
+      "chords": 12,
+      "explicit_chords": 12,
+      "expanded_chord_events": 24,
+      "warnings": []
+    },
+    {
+      "title": "Iris",
+      "path": "data\\jazz_database\\jazz_full_test\\iris.json",
+      "sections": 1,
+      "bars": 16,
+      "chords": 12,
+      "explicit_chords": 12,
+      "expanded_chord_events": 16,
+      "warnings": [
+        "Unsupported chord symbols: Db-b6"
+      ]
+    },
+    {
+      "title": "Isfahan",
+      "path": "data\\jazz_database\\jazz_full_test\\isfahan.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 36,
+      "explicit_chords": 36,
+      "expanded_chord_events": 40,
+      "warnings": []
+    },
+    {
+      "title": "It Could Happen To You",
+      "path": "data\\jazz_database\\jazz_full_test\\it_could_happen_to_you.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 37,
+      "explicit_chords": 37,
+      "expanded_chord_events": 37,
+      "warnings": []
+    },
+    {
+      "title": "It's You Or No One",
+      "path": "data\\jazz_database\\jazz_full_test\\it_s_you_or_no_one.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 40,
+      "explicit_chords": 40,
+      "expanded_chord_events": 41,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Jim (Sarah Vaughan)",
+      "path": "data\\jazz_database\\jazz_full_test\\jim_sarah_vaughan.json",
+      "sections": 4,
+      "bars": 30,
+      "chords": 47,
+      "explicit_chords": 47,
+      "expanded_chord_events": 59,
+      "warnings": []
+    },
+    {
+      "title": "Jitterbug Waltz",
+      "path": "data\\jazz_database\\jazz_full_test\\jitterbug_waltz.json",
+      "sections": 2,
+      "bars": 36,
+      "chords": 20,
+      "explicit_chords": 20,
+      "expanded_chord_events": 64,
+      "warnings": []
+    },
+    {
+      "title": "Jody Grind, The",
+      "path": "data\\jazz_database\\jazz_full_test\\jody_grind_the.json",
+      "sections": 1,
+      "bars": 12,
+      "chords": 6,
+      "explicit_chords": 6,
+      "expanded_chord_events": 12,
+      "warnings": []
+    },
+    {
+      "title": "Jordu",
+      "path": "data\\jazz_database\\jazz_full_test\\jordu.json",
+      "sections": 3,
+      "bars": 24,
+      "chords": 34,
+      "explicit_chords": 34,
+      "expanded_chord_events": 47,
+      "warnings": []
+    },
+    {
+      "title": "Joy Spring",
+      "path": "data\\jazz_database\\jazz_full_test\\joy_spring.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 51,
+      "explicit_chords": 51,
+      "expanded_chord_events": 51,
+      "warnings": []
+    },
+    {
+      "title": "Juju",
+      "path": "data\\jazz_database\\jazz_full_test\\juju.json",
+      "sections": 1,
+      "bars": 24,
+      "chords": 10,
+      "explicit_chords": 10,
+      "expanded_chord_events": 24,
+      "warnings": []
+    },
+    {
+      "title": "Just Friends",
+      "path": "data\\jazz_database\\jazz_full_test\\just_friends.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 32,
+      "explicit_chords": 32,
+      "expanded_chord_events": 36,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Just In Time",
+      "path": "data\\jazz_database\\jazz_full_test\\just_in_time.json",
+      "sections": 2,
+      "bars": 32,
+      "chords": 29,
+      "explicit_chords": 29,
+      "expanded_chord_events": 36,
+      "warnings": []
+    },
+    {
+      "title": "Just One Of Those Things",
+      "path": "data\\jazz_database\\jazz_full_test\\just_one_of_those_things.json",
+      "sections": 2,
+      "bars": 40,
+      "chords": 39,
+      "explicit_chords": 39,
+      "expanded_chord_events": 67,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Just Squeeze Me",
+      "path": "data\\jazz_database\\jazz_full_test\\just_squeeze_me.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 34,
+      "explicit_chords": 34,
+      "expanded_chord_events": 48,
+      "warnings": []
+    },
+    {
+      "title": "Killer Joe",
+      "path": "data\\jazz_database\\jazz_full_test\\killer_joe.json",
+      "sections": 3,
+      "bars": 18,
+      "chords": 12,
+      "explicit_chords": 12,
+      "expanded_chord_events": 22,
+      "warnings": []
+    },
+    {
+      "title": "La Vie En Rose",
+      "path": "data\\jazz_database\\jazz_full_test\\la_vie_en_rose.json",
+      "sections": 3,
+      "bars": 20,
+      "chords": 28,
+      "explicit_chords": 28,
+      "expanded_chord_events": 24,
+      "warnings": []
+    },
+    {
+      "title": "Lady Bird",
+      "path": "data\\jazz_database\\jazz_full_test\\lady_bird.json",
+      "sections": 1,
+      "bars": 16,
+      "chords": 15,
+      "explicit_chords": 15,
+      "expanded_chord_events": 16,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Lady is a Tramp, The",
+      "path": "data\\jazz_database\\jazz_full_test\\lady_is_a_tramp_the.json",
+      "sections": 3,
+      "bars": 34,
+      "chords": 40,
+      "explicit_chords": 40,
+      "expanded_chord_events": 59,
+      "warnings": []
+    },
+    {
+      "title": "Lamp Is Low, The",
+      "path": "data\\jazz_database\\jazz_full_test\\lamp_is_low_the.json",
+      "sections": 4,
+      "bars": 34,
+      "chords": 32,
+      "explicit_chords": 32,
+      "expanded_chord_events": 34,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Laura",
+      "path": "data\\jazz_database\\jazz_full_test\\laura.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 34,
+      "explicit_chords": 34,
+      "expanded_chord_events": 40,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Lazy Bird",
+      "path": "data\\jazz_database\\jazz_full_test\\lazy_bird.json",
+      "sections": 3,
+      "bars": 37,
+      "chords": 44,
+      "explicit_chords": 44,
+      "expanded_chord_events": 94,
+      "warnings": []
+    },
+    {
+      "title": "Little Sunflower",
+      "path": "data\\jazz_database\\jazz_full_test\\little_sunflower.json",
+      "sections": 3,
+      "bars": 24,
+      "chords": 4,
+      "explicit_chords": 4,
+      "expanded_chord_events": 48,
+      "warnings": []
+    },
+    {
+      "title": "Lonnie's Lament",
+      "path": "data\\jazz_database\\jazz_full_test\\lonnie_s_lament.json",
+      "sections": 2,
+      "bars": 16,
+      "chords": 32,
+      "explicit_chords": 32,
+      "expanded_chord_events": 30,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Love For Sale",
+      "path": "data\\jazz_database\\jazz_full_test\\love_for_sale.json",
+      "sections": 2,
+      "bars": 32,
+      "chords": 30,
+      "explicit_chords": 30,
+      "expanded_chord_events": 53,
+      "warnings": []
+    },
+    {
+      "title": "Lover, Come Back To Me",
+      "path": "data\\jazz_database\\jazz_full_test\\lover_come_back_to_me.json",
+      "sections": 2,
+      "bars": 38,
+      "chords": 44,
+      "explicit_chords": 44,
+      "expanded_chord_events": 77,
+      "warnings": []
+    },
+    {
+      "title": "Lullaby Of Birdland",
+      "path": "data\\jazz_database\\jazz_full_test\\lullaby_of_birdland.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 45,
+      "explicit_chords": 45,
+      "expanded_chord_events": 54,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Lush Life",
+      "path": "data\\jazz_database\\jazz_full_test\\lush_life.json",
+      "sections": 3,
+      "bars": 48,
+      "chords": 66,
+      "explicit_chords": 66,
+      "expanded_chord_events": 93,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Mack The Knife",
+      "path": "data\\jazz_database\\jazz_full_test\\mack_the_knife.json",
+      "sections": 1,
+      "bars": 16,
+      "chords": 10,
+      "explicit_chords": 10,
+      "expanded_chord_events": 17,
+      "warnings": []
+    },
+    {
+      "title": "Maiden Voyage",
+      "path": "data\\jazz_database\\jazz_full_test\\maiden_voyage.json",
+      "sections": 3,
+      "bars": 24,
+      "chords": 6,
+      "explicit_chords": 6,
+      "expanded_chord_events": 32,
+      "warnings": [
+        "Unsupported chord symbols: D9sus, F9sus, Eb9sus, D9sus, F9sus"
+      ]
+    },
+    {
+      "title": "Mark Time",
+      "path": "data\\jazz_database\\jazz_full_test\\mark_time.json",
+      "sections": 1,
+      "bars": 16,
+      "chords": 32,
+      "explicit_chords": 32,
+      "expanded_chord_events": 32,
+      "warnings": []
+    },
+    {
+      "title": "Mercy Mercy Mercy",
+      "path": "data\\jazz_database\\jazz_full_test\\mercy_mercy_mercy.json",
+      "sections": 2,
+      "bars": 20,
+      "chords": 21,
+      "explicit_chords": 21,
+      "expanded_chord_events": 21,
+      "warnings": []
+    },
+    {
+      "title": "Milestones (New)",
+      "path": "data\\jazz_database\\jazz_full_test\\milestones_new.json",
+      "sections": 4,
+      "bars": 40,
+      "chords": 4,
+      "explicit_chords": 4,
+      "expanded_chord_events": 40,
+      "warnings": []
+    },
+    {
+      "title": "Milestones (Old)",
+      "path": "data\\jazz_database\\jazz_full_test\\milestones_old.json",
+      "sections": 4,
+      "bars": 33,
+      "chords": 48,
+      "explicit_chords": 48,
+      "expanded_chord_events": 61,
+      "warnings": []
+    },
+    {
+      "title": "Minority",
+      "path": "data\\jazz_database\\jazz_full_test\\minority.json",
+      "sections": 1,
+      "bars": 16,
+      "chords": 16,
+      "explicit_chords": 16,
+      "expanded_chord_events": 16,
+      "warnings": []
+    },
+    {
+      "title": "Misty",
+      "path": "data\\jazz_database\\jazz_full_test\\misty.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 38,
+      "explicit_chords": 38,
+      "expanded_chord_events": 50,
+      "warnings": []
+    },
+    {
+      "title": "Moanin'",
+      "path": "data\\jazz_database\\jazz_full_test\\moanin.json",
+      "sections": 4,
+      "bars": 28,
+      "chords": 30,
+      "explicit_chords": 30,
+      "expanded_chord_events": 40,
+      "warnings": []
+    },
+    {
+      "title": "Moment's Notice",
+      "path": "data\\jazz_database\\jazz_full_test\\moment_s_notice.json",
+      "sections": 1,
+      "bars": 26,
+      "chords": 41,
+      "explicit_chords": 41,
+      "expanded_chord_events": 62,
+      "warnings": []
+    },
+    {
+      "title": "Monk's Dream",
+      "path": "data\\jazz_database\\jazz_full_test\\monk_s_dream.json",
+      "sections": 3,
+      "bars": 24,
+      "chords": 28,
+      "explicit_chords": 28,
+      "expanded_chord_events": 47,
+      "warnings": []
+    },
+    {
+      "title": "Moonlight In Vermont",
+      "path": "data\\jazz_database\\jazz_full_test\\moonlight_in_vermont.json",
+      "sections": 3,
+      "bars": 22,
+      "chords": 37,
+      "explicit_chords": 37,
+      "expanded_chord_events": 49,
+      "warnings": []
+    },
+    {
+      "title": "Mr. P.C.",
+      "path": "data\\jazz_database\\jazz_full_test\\mr_p_c.json",
+      "sections": 1,
+      "bars": 12,
+      "chords": 6,
+      "explicit_chords": 6,
+      "expanded_chord_events": 12,
+      "warnings": []
+    },
+    {
+      "title": "My Favorite Things",
+      "path": "data\\jazz_database\\jazz_full_test\\my_favorite_things.json",
+      "sections": 4,
+      "bars": 54,
+      "chords": 40,
+      "explicit_chords": 40,
+      "expanded_chord_events": 69,
+      "warnings": []
+    },
+    {
+      "title": "My Foolish Heart",
+      "path": "data\\jazz_database\\jazz_full_test\\my_foolish_heart.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 56,
+      "explicit_chords": 56,
+      "expanded_chord_events": 56,
+      "warnings": []
+    },
+    {
+      "title": "My Funny Valentine",
+      "path": "data\\jazz_database\\jazz_full_test\\my_funny_valentine.json",
+      "sections": 4,
+      "bars": 36,
+      "chords": 52,
+      "explicit_chords": 52,
+      "expanded_chord_events": 52,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "My Ideal",
+      "path": "data\\jazz_database\\jazz_full_test\\my_ideal.json",
+      "sections": 2,
+      "bars": 16,
+      "chords": 27,
+      "explicit_chords": 27,
+      "expanded_chord_events": 29,
+      "warnings": []
+    },
+    {
+      "title": "My Little Suede Shoes",
+      "path": "data\\jazz_database\\jazz_full_test\\my_little_suede_shoes.json",
+      "sections": 3,
+      "bars": 24,
+      "chords": 38,
+      "explicit_chords": 38,
+      "expanded_chord_events": 51,
+      "warnings": []
+    },
+    {
+      "title": "My One And Only Love",
+      "path": "data\\jazz_database\\jazz_full_test\\my_one_and_only_love.json",
+      "sections": 3,
+      "bars": 25,
+      "chords": 49,
+      "explicit_chords": 49,
+      "expanded_chord_events": 71,
+      "warnings": []
+    },
+    {
+      "title": "My Shining Hour",
+      "path": "data\\jazz_database\\jazz_full_test\\my_shining_hour.json",
+      "sections": 2,
+      "bars": 32,
+      "chords": 34,
+      "explicit_chords": 34,
+      "expanded_chord_events": 37,
+      "warnings": []
+    },
+    {
+      "title": "My Ship",
+      "path": "data\\jazz_database\\jazz_full_test\\my_ship.json",
+      "sections": 3,
+      "bars": 32,
+      "chords": 62,
+      "explicit_chords": 62,
+      "expanded_chord_events": 78,
+      "warnings": []
+    },
+    {
+      "title": "Nardis",
+      "path": "data\\jazz_database\\jazz_full_test\\nardis.json",
+      "sections": 3,
+      "bars": 24,
+      "chords": 24,
+      "explicit_chords": 24,
+      "expanded_chord_events": 32,
+      "warnings": []
+    },
+    {
+      "title": "Nature Boy",
+      "path": "data\\jazz_database\\jazz_full_test\\nature_boy.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 38,
+      "explicit_chords": 38,
+      "expanded_chord_events": 43,
+      "warnings": []
+    },
+    {
+      "title": "Nearness Of You, The",
+      "path": "data\\jazz_database\\jazz_full_test\\nearness_of_you_the.json",
+      "sections": 2,
+      "bars": 24,
+      "chords": 35,
+      "explicit_chords": 35,
+      "expanded_chord_events": 53,
+      "warnings": []
+    },
+    {
+      "title": "Nefertiti",
+      "path": "data\\jazz_database\\jazz_full_test\\nefertiti.json",
+      "sections": 1,
+      "bars": 16,
+      "chords": 16,
+      "explicit_chords": 16,
+      "expanded_chord_events": 16,
+      "warnings": [
+        "Unsupported chord symbols: A9sus, Gb9sus, E9sus"
+      ]
+    },
+    {
+      "title": "Nica's Dream",
+      "path": "data\\jazz_database\\jazz_full_test\\nica_s_dream.json",
+      "sections": 2,
+      "bars": 40,
+      "chords": 33,
+      "explicit_chords": 33,
+      "expanded_chord_events": 72,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Night And Day",
+      "path": "data\\jazz_database\\jazz_full_test\\night_and_day.json",
+      "sections": 2,
+      "bars": 34,
+      "chords": 26,
+      "explicit_chords": 26,
+      "expanded_chord_events": 48,
+      "warnings": []
+    },
+    {
+      "title": "Night Dreamer",
+      "path": "data\\jazz_database\\jazz_full_test\\night_dreamer.json",
+      "sections": 1,
+      "bars": 16,
+      "chords": 24,
+      "explicit_chords": 24,
+      "expanded_chord_events": 26,
+      "warnings": [
+        "Unsupported chord symbols: E13sus, F13sus"
+      ]
+    },
+    {
+      "title": "Night Has A Thousand Eyes (Coltrane Changes), The",
+      "path": "data\\jazz_database\\jazz_full_test\\night_has_a_thousand_eyes_coltrane_changes_the.json",
+      "sections": 2,
+      "bars": 37,
+      "chords": 31,
+      "explicit_chords": 31,
+      "expanded_chord_events": 52,
+      "warnings": []
+    },
+    {
+      "title": "Night Has A Thousand Eyes, The",
+      "path": "data\\jazz_database\\jazz_full_test\\night_has_a_thousand_eyes_the.json",
+      "sections": 2,
+      "bars": 33,
+      "chords": 27,
+      "explicit_chords": 27,
+      "expanded_chord_events": 46,
+      "warnings": []
+    },
+    {
+      "title": "No Moon At All",
+      "path": "data\\jazz_database\\jazz_full_test\\no_moon_at_all.json",
+      "sections": 3,
+      "bars": 24,
+      "chords": 24,
+      "explicit_chords": 24,
+      "expanded_chord_events": 42,
+      "warnings": []
+    },
+    {
+      "title": "Now's The Time",
+      "path": "data\\jazz_database\\jazz_full_test\\now_s_the_time.json",
+      "sections": 1,
+      "bars": 12,
+      "chords": 16,
+      "explicit_chords": 16,
+      "expanded_chord_events": 16,
+      "warnings": []
+    },
+    {
+      "title": "Nutville",
+      "path": "data\\jazz_database\\jazz_full_test\\nutville.json",
+      "sections": 2,
+      "bars": 29,
+      "chords": 16,
+      "explicit_chords": 16,
+      "expanded_chord_events": 49,
+      "warnings": []
+    },
+    {
+      "title": "Off Minor",
+      "path": "data\\jazz_database\\jazz_full_test\\off_minor.json",
+      "sections": 3,
+      "bars": 24,
+      "chords": 30,
+      "explicit_chords": 30,
+      "expanded_chord_events": 44,
+      "warnings": []
+    },
+    {
+      "title": "Oh, What A Beautiful Mornin'",
+      "path": "data\\jazz_database\\jazz_full_test\\oh_what_a_beautiful_mornin.json",
+      "sections": 2,
+      "bars": 38,
+      "chords": 37,
+      "explicit_chords": 37,
+      "expanded_chord_events": 72,
+      "warnings": []
+    },
+    {
+      "title": "Old Folks",
+      "path": "data\\jazz_database\\jazz_full_test\\old_folks.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 44,
+      "explicit_chords": 44,
+      "expanded_chord_events": 68,
+      "warnings": []
+    },
+    {
+      "title": "Oleo",
+      "path": "data\\jazz_database\\jazz_full_test\\oleo.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 38,
+      "explicit_chords": 38,
+      "expanded_chord_events": 54,
+      "warnings": []
+    },
+    {
+      "title": "On Green Dolphin Street",
+      "path": "data\\jazz_database\\jazz_full_test\\on_green_dolphin_street.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 35,
+      "explicit_chords": 35,
+      "expanded_chord_events": 40,
+      "warnings": []
+    },
+    {
+      "title": "On The Street Where You Live",
+      "path": "data\\jazz_database\\jazz_full_test\\on_the_street_where_you_live.json",
+      "sections": 3,
+      "bars": 48,
+      "chords": 39,
+      "explicit_chords": 39,
+      "expanded_chord_events": 71,
+      "warnings": []
+    },
+    {
+      "title": "On The Sunny Side Of The Street",
+      "path": "data\\jazz_database\\jazz_full_test\\on_the_sunny_side_of_the_street.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 33,
+      "explicit_chords": 33,
+      "expanded_chord_events": 42,
+      "warnings": []
+    },
+    {
+      "title": "One Finger Snap",
+      "path": "data\\jazz_database\\jazz_full_test\\one_finger_snap.json",
+      "sections": 1,
+      "bars": 20,
+      "chords": 10,
+      "explicit_chords": 10,
+      "expanded_chord_events": 19,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "One Note Samba",
+      "path": "data\\jazz_database\\jazz_full_test\\one_note_samba.json",
+      "sections": 3,
+      "bars": 40,
+      "chords": 41,
+      "explicit_chords": 41,
+      "expanded_chord_events": 42,
+      "warnings": []
+    },
+    {
+      "title": "Orange Colored Sky",
+      "path": "data\\jazz_database\\jazz_full_test\\orange_colored_sky.json",
+      "sections": 3,
+      "bars": 25,
+      "chords": 39,
+      "explicit_chords": 39,
+      "expanded_chord_events": 46,
+      "warnings": [
+        "Unsupported chord symbols: G-b6"
+      ]
+    },
+    {
+      "title": "Ornithology",
+      "path": "data\\jazz_database\\jazz_full_test\\ornithology.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 35,
+      "explicit_chords": 35,
+      "expanded_chord_events": 39,
+      "warnings": []
+    },
+    {
+      "title": "Out Of Nowhere",
+      "path": "data\\jazz_database\\jazz_full_test\\out_of_nowhere.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 29,
+      "explicit_chords": 29,
+      "expanded_chord_events": 35,
+      "warnings": []
+    },
+    {
+      "title": "Over The Rainbow (Somewhere)",
+      "path": "data\\jazz_database\\jazz_full_test\\over_the_rainbow_somewhere.json",
+      "sections": 4,
+      "bars": 44,
+      "chords": 78,
+      "explicit_chords": 78,
+      "expanded_chord_events": 95,
+      "warnings": []
+    },
+    {
+      "title": "Passion Dance",
+      "path": "data\\jazz_database\\jazz_full_test\\passion_dance.json",
+      "sections": 2,
+      "bars": 24,
+      "chords": 8,
+      "explicit_chords": 8,
+      "expanded_chord_events": 30,
+      "warnings": [
+        "Unsupported chord symbols: Bb7b13sus, Bb7b13sus",
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Peace",
+      "path": "data\\jazz_database\\jazz_full_test\\peace.json",
+      "sections": 1,
+      "bars": 10,
+      "chords": 17,
+      "explicit_chords": 17,
+      "expanded_chord_events": 18,
+      "warnings": []
+    },
+    {
+      "title": "Pensativa",
+      "path": "data\\jazz_database\\jazz_full_test\\pensativa.json",
+      "sections": 2,
+      "bars": 35,
+      "chords": 39,
+      "explicit_chords": 39,
+      "expanded_chord_events": 54,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Pent Up House",
+      "path": "data\\jazz_database\\jazz_full_test\\pent_up_house.json",
+      "sections": 1,
+      "bars": 16,
+      "chords": 13,
+      "explicit_chords": 13,
+      "expanded_chord_events": 16,
+      "warnings": []
+    },
+    {
+      "title": "People Will Say We're In Love",
+      "path": "data\\jazz_database\\jazz_full_test\\people_will_say_we_re_in_love.json",
+      "sections": 3,
+      "bars": 35,
+      "chords": 40,
+      "explicit_chords": 40,
+      "expanded_chord_events": 60,
+      "warnings": []
+    },
+    {
+      "title": "Perdido",
+      "path": "data\\jazz_database\\jazz_full_test\\perdido.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 25,
+      "explicit_chords": 25,
+      "expanded_chord_events": 36,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Pfrancing (No Blues)",
+      "path": "data\\jazz_database\\jazz_full_test\\pfrancing_no_blues.json",
+      "sections": 1,
+      "bars": 12,
+      "chords": 16,
+      "explicit_chords": 16,
+      "expanded_chord_events": 16,
+      "warnings": []
+    },
+    {
+      "title": "Polkadots And Moonbeams",
+      "path": "data\\jazz_database\\jazz_full_test\\polkadots_and_moonbeams.json",
+      "sections": 3,
+      "bars": 25,
+      "chords": 49,
+      "explicit_chords": 49,
+      "expanded_chord_events": 65,
+      "warnings": []
+    },
+    {
+      "title": "Prelude To A Kiss",
+      "path": "data\\jazz_database\\jazz_full_test\\prelude_to_a_kiss.json",
+      "sections": 3,
+      "bars": 25,
+      "chords": 51,
+      "explicit_chords": 51,
+      "expanded_chord_events": 69,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Pure Imagination",
+      "path": "data\\jazz_database\\jazz_full_test\\pure_imagination.json",
+      "sections": 3,
+      "bars": 29,
+      "chords": 36,
+      "explicit_chords": 36,
+      "expanded_chord_events": 51,
+      "warnings": [
+        "Unsupported chord symbols: Bb9sus, Bb9sus, Bb9sus, Bb9sus, Bb9sus"
+      ]
+    },
+    {
+      "title": "Recordame",
+      "path": "data\\jazz_database\\jazz_full_test\\recordame.json",
+      "sections": 1,
+      "bars": 16,
+      "chords": 15,
+      "explicit_chords": 15,
+      "expanded_chord_events": 20,
+      "warnings": []
+    },
+    {
+      "title": "Red Clay",
+      "path": "data\\jazz_database\\jazz_full_test\\red_clay.json",
+      "sections": 1,
+      "bars": 9,
+      "chords": 12,
+      "explicit_chords": 12,
+      "expanded_chord_events": 24,
+      "warnings": [
+        "Unsupported chord symbols: for"
+      ]
+    },
+    {
+      "title": "Rhythm-a-ning",
+      "path": "data\\jazz_database\\jazz_full_test\\rhythm_a_ning.json",
+      "sections": 3,
+      "bars": 24,
+      "chords": 36,
+      "explicit_chords": 36,
+      "expanded_chord_events": 44,
+      "warnings": []
+    },
+    {
+      "title": "Robbin's Nest",
+      "path": "data\\jazz_database\\jazz_full_test\\robbin_s_nest.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 26,
+      "explicit_chords": 26,
+      "expanded_chord_events": 42,
+      "warnings": []
+    },
+    {
+      "title": "Round Midnight",
+      "path": "data\\jazz_database\\jazz_full_test\\round_midnight.json",
+      "sections": 3,
+      "bars": 35,
+      "chords": 53,
+      "explicit_chords": 53,
+      "expanded_chord_events": 82,
+      "warnings": []
+    },
+    {
+      "title": "Ruby, My Dear",
+      "path": "data\\jazz_database\\jazz_full_test\\ruby_my_dear.json",
+      "sections": 3,
+      "bars": 29,
+      "chords": 48,
+      "explicit_chords": 48,
+      "expanded_chord_events": 96,
+      "warnings": []
+    },
+    {
+      "title": "S' Wonderful",
+      "path": "data\\jazz_database\\jazz_full_test\\s_wonderful.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 32,
+      "explicit_chords": 32,
+      "expanded_chord_events": 42,
+      "warnings": []
+    },
+    {
+      "title": "Salt Peanuts",
+      "path": "data\\jazz_database\\jazz_full_test\\salt_peanuts.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 38,
+      "explicit_chords": 38,
+      "expanded_chord_events": 54,
+      "warnings": []
+    },
+    {
+      "title": "Sandu",
+      "path": "data\\jazz_database\\jazz_full_test\\sandu.json",
+      "sections": 1,
+      "bars": 12,
+      "chords": 13,
+      "explicit_chords": 13,
+      "expanded_chord_events": 15,
+      "warnings": []
+    },
+    {
+      "title": "Satin Doll",
+      "path": "data\\jazz_database\\jazz_full_test\\satin_doll.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 43,
+      "explicit_chords": 43,
+      "expanded_chord_events": 56,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Scrapple From The Apple",
+      "path": "data\\jazz_database\\jazz_full_test\\scrapple_from_the_apple.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 31,
+      "explicit_chords": 31,
+      "expanded_chord_events": 41,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Secret Love",
+      "path": "data\\jazz_database\\jazz_full_test\\secret_love.json",
+      "sections": 3,
+      "bars": 17,
+      "chords": 34,
+      "explicit_chords": 34,
+      "expanded_chord_events": 52,
+      "warnings": []
+    },
+    {
+      "title": "Señor Blues",
+      "path": "data\\jazz_database\\jazz_full_test\\se_or_blues.json",
+      "sections": 1,
+      "bars": 12,
+      "chords": 6,
+      "explicit_chords": 6,
+      "expanded_chord_events": 12,
+      "warnings": []
+    },
+    {
+      "title": "September In The Rain",
+      "path": "data\\jazz_database\\jazz_full_test\\september_in_the_rain.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 34,
+      "explicit_chords": 34,
+      "expanded_chord_events": 46,
+      "warnings": []
+    },
+    {
+      "title": "Serenity",
+      "path": "data\\jazz_database\\jazz_full_test\\serenity.json",
+      "sections": 1,
+      "bars": 14,
+      "chords": 21,
+      "explicit_chords": 21,
+      "expanded_chord_events": 22,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Seven Steps To Heaven",
+      "path": "data\\jazz_database\\jazz_full_test\\seven_steps_to_heaven.json",
+      "sections": 4,
+      "bars": 33,
+      "chords": 42,
+      "explicit_chords": 42,
+      "expanded_chord_events": 55,
+      "warnings": []
+    },
+    {
+      "title": "Shadow Of Your Smile, The",
+      "path": "data\\jazz_database\\jazz_full_test\\shadow_of_your_smile_the.json",
+      "sections": 2,
+      "bars": 32,
+      "chords": 33,
+      "explicit_chords": 33,
+      "expanded_chord_events": 34,
+      "warnings": []
+    },
+    {
+      "title": "Shiny Stockings",
+      "path": "data\\jazz_database\\jazz_full_test\\shiny_stockings.json",
+      "sections": 4,
+      "bars": 30,
+      "chords": 31,
+      "explicit_chords": 31,
+      "expanded_chord_events": 34,
+      "warnings": []
+    },
+    {
+      "title": "Short Story",
+      "path": "data\\jazz_database\\jazz_full_test\\short_story.json",
+      "sections": 2,
+      "bars": 16,
+      "chords": 9,
+      "explicit_chords": 9,
+      "expanded_chord_events": 16,
+      "warnings": []
+    },
+    {
+      "title": "Skylark",
+      "path": "data\\jazz_database\\jazz_full_test\\skylark.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 45,
+      "explicit_chords": 45,
+      "expanded_chord_events": 65,
+      "warnings": []
+    },
+    {
+      "title": "Smoke Gets In Your Eyes",
+      "path": "data\\jazz_database\\jazz_full_test\\smoke_gets_in_your_eyes.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 48,
+      "explicit_chords": 48,
+      "expanded_chord_events": 60,
+      "warnings": []
+    },
+    {
+      "title": "So What",
+      "path": "data\\jazz_database\\jazz_full_test\\so_what.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 8,
+      "explicit_chords": 8,
+      "expanded_chord_events": 32,
+      "warnings": []
+    },
+    {
+      "title": "Softly, As In A Morning Sunrise",
+      "path": "data\\jazz_database\\jazz_full_test\\softly_as_in_a_morning_sunrise.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 33,
+      "explicit_chords": 33,
+      "expanded_chord_events": 44,
+      "warnings": []
+    },
+    {
+      "title": "Solar",
+      "path": "data\\jazz_database\\jazz_full_test\\solar.json",
+      "sections": 1,
+      "bars": 12,
+      "chords": 12,
+      "explicit_chords": 12,
+      "expanded_chord_events": 14,
+      "warnings": []
+    },
+    {
+      "title": "Someday My Prince Will Come",
+      "path": "data\\jazz_database\\jazz_full_test\\someday_my_prince_will_come.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 32,
+      "explicit_chords": 32,
+      "expanded_chord_events": 32,
+      "warnings": []
+    },
+    {
+      "title": "Song For My Father",
+      "path": "data\\jazz_database\\jazz_full_test\\song_for_my_father.json",
+      "sections": 2,
+      "bars": 16,
+      "chords": 11,
+      "explicit_chords": 11,
+      "expanded_chord_events": 25,
+      "warnings": []
+    },
+    {
+      "title": "Song Is You, The",
+      "path": "data\\jazz_database\\jazz_full_test\\song_is_you_the.json",
+      "sections": 3,
+      "bars": 52,
+      "chords": 47,
+      "explicit_chords": 47,
+      "expanded_chord_events": 67,
+      "warnings": []
+    },
+    {
+      "title": "Sonnymoon For Two",
+      "path": "data\\jazz_database\\jazz_full_test\\sonnymoon_for_two.json",
+      "sections": 1,
+      "bars": 12,
+      "chords": 11,
+      "explicit_chords": 11,
+      "expanded_chord_events": 14,
+      "warnings": []
+    },
+    {
+      "title": "Soul Eyes",
+      "path": "data\\jazz_database\\jazz_full_test\\soul_eyes.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 38,
+      "explicit_chords": 38,
+      "expanded_chord_events": 37,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Spain",
+      "path": "data\\jazz_database\\jazz_full_test\\spain.json",
+      "sections": 1,
+      "bars": 24,
+      "chords": 10,
+      "explicit_chords": 10,
+      "expanded_chord_events": 24,
+      "warnings": []
+    },
+    {
+      "title": "Speak Low",
+      "path": "data\\jazz_database\\jazz_full_test\\speak_low.json",
+      "sections": 2,
+      "bars": 32,
+      "chords": 34,
+      "explicit_chords": 34,
+      "expanded_chord_events": 67,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Speak No Evil",
+      "path": "data\\jazz_database\\jazz_full_test\\speak_no_evil.json",
+      "sections": 3,
+      "bars": 36,
+      "chords": 41,
+      "explicit_chords": 41,
+      "expanded_chord_events": 58,
+      "warnings": []
+    },
+    {
+      "title": "St. James Infirmary",
+      "path": "data\\jazz_database\\jazz_full_test\\st_james_infirmary.json",
+      "sections": 1,
+      "bars": 8,
+      "chords": 15,
+      "explicit_chords": 15,
+      "expanded_chord_events": 15,
+      "warnings": []
+    },
+    {
+      "title": "St. Louis Blues",
+      "path": "data\\jazz_database\\jazz_full_test\\st_louis_blues.json",
+      "sections": 1,
+      "bars": 12,
+      "chords": 9,
+      "explicit_chords": 9,
+      "expanded_chord_events": 12,
+      "warnings": []
+    },
+    {
+      "title": "St. Thomas",
+      "path": "data\\jazz_database\\jazz_full_test\\st_thomas.json",
+      "sections": 1,
+      "bars": 16,
+      "chords": 24,
+      "explicit_chords": 24,
+      "expanded_chord_events": 24,
+      "warnings": []
+    },
+    {
+      "title": "Stablemates",
+      "path": "data\\jazz_database\\jazz_full_test\\stablemates.json",
+      "sections": 3,
+      "bars": 36,
+      "chords": 40,
+      "explicit_chords": 40,
+      "expanded_chord_events": 42,
+      "warnings": []
+    },
+    {
+      "title": "Star Dust",
+      "path": "data\\jazz_database\\jazz_full_test\\star_dust.json",
+      "sections": 2,
+      "bars": 41,
+      "chords": 59,
+      "explicit_chords": 59,
+      "expanded_chord_events": 71,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Stella By Starlight",
+      "path": "data\\jazz_database\\jazz_full_test\\stella_by_starlight.json",
+      "sections": 3,
+      "bars": 32,
+      "chords": 29,
+      "explicit_chords": 29,
+      "expanded_chord_events": 34,
+      "warnings": []
+    },
+    {
+      "title": "Stompin' At The Savoy",
+      "path": "data\\jazz_database\\jazz_full_test\\stompin_at_the_savoy.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 28,
+      "explicit_chords": 28,
+      "expanded_chord_events": 50,
+      "warnings": []
+    },
+    {
+      "title": "Stormy Weather",
+      "path": "data\\jazz_database\\jazz_full_test\\stormy_weather.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 52,
+      "explicit_chords": 52,
+      "expanded_chord_events": 64,
+      "warnings": []
+    },
+    {
+      "title": "Straight No Chaser",
+      "path": "data\\jazz_database\\jazz_full_test\\straight_no_chaser.json",
+      "sections": 1,
+      "bars": 12,
+      "chords": 8,
+      "explicit_chords": 8,
+      "expanded_chord_events": 12,
+      "warnings": []
+    },
+    {
+      "title": "Straighten Up And Fly Right",
+      "path": "data\\jazz_database\\jazz_full_test\\straighten_up_and_fly_right.json",
+      "sections": 3,
+      "bars": 25,
+      "chords": 20,
+      "explicit_chords": 20,
+      "expanded_chord_events": 22,
+      "warnings": []
+    },
+    {
+      "title": "Strasbourg-St. Denis",
+      "path": "data\\jazz_database\\jazz_full_test\\strasbourg_st_denis.json",
+      "sections": 3,
+      "bars": 21,
+      "chords": 29,
+      "explicit_chords": 29,
+      "expanded_chord_events": 48,
+      "warnings": []
+    },
+    {
+      "title": "Struttin' With Some Barbecue",
+      "path": "data\\jazz_database\\jazz_full_test\\struttin_with_some_barbecue.json",
+      "sections": 2,
+      "bars": 32,
+      "chords": 22,
+      "explicit_chords": 22,
+      "expanded_chord_events": 34,
+      "warnings": []
+    },
+    {
+      "title": "Sugar",
+      "path": "data\\jazz_database\\jazz_full_test\\sugar.json",
+      "sections": 1,
+      "bars": 16,
+      "chords": 16,
+      "explicit_chords": 16,
+      "expanded_chord_events": 17,
+      "warnings": []
+    },
+    {
+      "title": "Summertime",
+      "path": "data\\jazz_database\\jazz_full_test\\summertime.json",
+      "sections": 1,
+      "bars": 16,
+      "chords": 21,
+      "explicit_chords": 21,
+      "expanded_chord_events": 24,
+      "warnings": []
+    },
+    {
+      "title": "Sunny",
+      "path": "data\\jazz_database\\jazz_full_test\\sunny.json",
+      "sections": 1,
+      "bars": 16,
+      "chords": 18,
+      "explicit_chords": 18,
+      "expanded_chord_events": 18,
+      "warnings": []
+    },
+    {
+      "title": "Sway",
+      "path": "data\\jazz_database\\jazz_full_test\\sway.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 18,
+      "explicit_chords": 18,
+      "expanded_chord_events": 44,
+      "warnings": []
+    },
+    {
+      "title": "Sweet Georgia Brown",
+      "path": "data\\jazz_database\\jazz_full_test\\sweet_georgia_brown.json",
+      "sections": 1,
+      "bars": 24,
+      "chords": 22,
+      "explicit_chords": 22,
+      "expanded_chord_events": 39,
+      "warnings": []
+    },
+    {
+      "title": "Take Five",
+      "path": "data\\jazz_database\\jazz_full_test\\take_five.json",
+      "sections": 3,
+      "bars": 24,
+      "chords": 23,
+      "explicit_chords": 23,
+      "expanded_chord_events": 47,
+      "warnings": []
+    },
+    {
+      "title": "Take The A Train",
+      "path": "data\\jazz_database\\jazz_full_test\\take_the_a_train.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 22,
+      "explicit_chords": 22,
+      "expanded_chord_events": 36,
+      "warnings": []
+    },
+    {
+      "title": "Tangerine",
+      "path": "data\\jazz_database\\jazz_full_test\\tangerine.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 40,
+      "explicit_chords": 40,
+      "expanded_chord_events": 43,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Tea For Two",
+      "path": "data\\jazz_database\\jazz_full_test\\tea_for_two.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 43,
+      "explicit_chords": 43,
+      "expanded_chord_events": 55,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Tenderly",
+      "path": "data\\jazz_database\\jazz_full_test\\tenderly.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 40,
+      "explicit_chords": 40,
+      "expanded_chord_events": 40,
+      "warnings": []
+    },
+    {
+      "title": "Tenor Madness",
+      "path": "data\\jazz_database\\jazz_full_test\\tenor_madness.json",
+      "sections": 1,
+      "bars": 12,
+      "chords": 9,
+      "explicit_chords": 9,
+      "expanded_chord_events": 12,
+      "warnings": []
+    },
+    {
+      "title": "That's All",
+      "path": "data\\jazz_database\\jazz_full_test\\that_s_all.json",
+      "sections": 3,
+      "bars": 25,
+      "chords": 49,
+      "explicit_chords": 49,
+      "expanded_chord_events": 67,
+      "warnings": []
+    },
+    {
+      "title": "Theme, The",
+      "path": "data\\jazz_database\\jazz_full_test\\theme_the.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 38,
+      "explicit_chords": 38,
+      "expanded_chord_events": 54,
+      "warnings": []
+    },
+    {
+      "title": "There Is No Greater Love",
+      "path": "data\\jazz_database\\jazz_full_test\\there_is_no_greater_love.json",
+      "sections": 3,
+      "bars": 28,
+      "chords": 32,
+      "explicit_chords": 32,
+      "expanded_chord_events": 38,
+      "warnings": []
+    },
+    {
+      "title": "There Will Never Be Another You",
+      "path": "data\\jazz_database\\jazz_full_test\\there_will_never_be_another_you.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 32,
+      "explicit_chords": 32,
+      "expanded_chord_events": 37,
+      "warnings": []
+    },
+    {
+      "title": "These Foolish Things",
+      "path": "data\\jazz_database\\jazz_full_test\\these_foolish_things.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 50,
+      "explicit_chords": 50,
+      "expanded_chord_events": 67,
+      "warnings": []
+    },
+    {
+      "title": "Think Of One",
+      "path": "data\\jazz_database\\jazz_full_test\\think_of_one.json",
+      "sections": 3,
+      "bars": 24,
+      "chords": 36,
+      "explicit_chords": 36,
+      "expanded_chord_events": 36,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "This Can't Be Love",
+      "path": "data\\jazz_database\\jazz_full_test\\this_can_t_be_love.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 27,
+      "explicit_chords": 27,
+      "expanded_chord_events": 36,
+      "warnings": []
+    },
+    {
+      "title": "This I Dig Of You",
+      "path": "data\\jazz_database\\jazz_full_test\\this_i_dig_of_you.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 35,
+      "explicit_chords": 35,
+      "expanded_chord_events": 36,
+      "warnings": []
+    },
+    {
+      "title": "Thou Swell",
+      "path": "data\\jazz_database\\jazz_full_test\\thou_swell.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 41,
+      "explicit_chords": 41,
+      "expanded_chord_events": 42,
+      "warnings": []
+    },
+    {
+      "title": "Three Little Words",
+      "path": "data\\jazz_database\\jazz_full_test\\three_little_words.json",
+      "sections": 3,
+      "bars": 24,
+      "chords": 24,
+      "explicit_chords": 24,
+      "expanded_chord_events": 38,
+      "warnings": []
+    },
+    {
+      "title": "Time After Time",
+      "path": "data\\jazz_database\\jazz_full_test\\time_after_time.json",
+      "sections": 2,
+      "bars": 32,
+      "chords": 51,
+      "explicit_chords": 51,
+      "expanded_chord_events": 52,
+      "warnings": []
+    },
+    {
+      "title": "Too Close For Comfort",
+      "path": "data\\jazz_database\\jazz_full_test\\too_close_for_comfort.json",
+      "sections": 4,
+      "bars": 34,
+      "chords": 38,
+      "explicit_chords": 38,
+      "expanded_chord_events": 45,
+      "warnings": []
+    },
+    {
+      "title": "Tune Up",
+      "path": "data\\jazz_database\\jazz_full_test\\tune_up.json",
+      "sections": 1,
+      "bars": 20,
+      "chords": 17,
+      "explicit_chords": 17,
+      "expanded_chord_events": 32,
+      "warnings": []
+    },
+    {
+      "title": "Unit Seven",
+      "path": "data\\jazz_database\\jazz_full_test\\unit_seven.json",
+      "sections": 3,
+      "bars": 34,
+      "chords": 32,
+      "explicit_chords": 32,
+      "expanded_chord_events": 50,
+      "warnings": []
+    },
+    {
+      "title": "Up Jumped Spring",
+      "path": "data\\jazz_database\\jazz_full_test\\up_jumped_spring.json",
+      "sections": 2,
+      "bars": 32,
+      "chords": 34,
+      "explicit_chords": 34,
+      "expanded_chord_events": 60,
+      "warnings": []
+    },
+    {
+      "title": "Upper Manhattan Medical Group",
+      "path": "data\\jazz_database\\jazz_full_test\\upper_manhattan_medical_group.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 26,
+      "explicit_chords": 26,
+      "expanded_chord_events": 34,
+      "warnings": []
+    },
+    {
+      "title": "Voyage",
+      "path": "data\\jazz_database\\jazz_full_test\\voyage.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 31,
+      "explicit_chords": 31,
+      "expanded_chord_events": 41,
+      "warnings": []
+    },
+    {
+      "title": "Walkin'",
+      "path": "data\\jazz_database\\jazz_full_test\\walkin.json",
+      "sections": 1,
+      "bars": 12,
+      "chords": 16,
+      "explicit_chords": 16,
+      "expanded_chord_events": 16,
+      "warnings": []
+    },
+    {
+      "title": "Waltz For Debby",
+      "path": "data\\jazz_database\\jazz_full_test\\waltz_for_debby.json",
+      "sections": 3,
+      "bars": 80,
+      "chords": 79,
+      "explicit_chords": 79,
+      "expanded_chord_events": 80,
+      "warnings": []
+    },
+    {
+      "title": "Watermelon Man",
+      "path": "data\\jazz_database\\jazz_full_test\\watermelon_man.json",
+      "sections": 1,
+      "bars": 16,
+      "chords": 10,
+      "explicit_chords": 10,
+      "expanded_chord_events": 16,
+      "warnings": []
+    },
+    {
+      "title": "Wave",
+      "path": "data\\jazz_database\\jazz_full_test\\wave.json",
+      "sections": 3,
+      "bars": 32,
+      "chords": 41,
+      "explicit_chords": 41,
+      "expanded_chord_events": 57,
+      "warnings": [
+        "The chart contains U markers whose meaning is unresolved"
+      ]
+    },
+    {
+      "title": "Way You Look Tonight, The",
+      "path": "data\\jazz_database\\jazz_full_test\\way_you_look_tonight_the.json",
+      "sections": 2,
+      "bars": 37,
+      "chords": 45,
+      "explicit_chords": 45,
+      "expanded_chord_events": 85,
+      "warnings": []
+    },
+    {
+      "title": "Well You Needn't",
+      "path": "data\\jazz_database\\jazz_full_test\\well_you_needn_t.json",
+      "sections": 3,
+      "bars": 24,
+      "chords": 24,
+      "explicit_chords": 24,
+      "expanded_chord_events": 36,
+      "warnings": []
+    },
+    {
+      "title": "What A Wonderful World",
+      "path": "data\\jazz_database\\jazz_full_test\\what_a_wonderful_world.json",
+      "sections": 2,
+      "bars": 18,
+      "chords": 33,
+      "explicit_chords": 33,
+      "expanded_chord_events": 45,
+      "warnings": []
+    },
+    {
+      "title": "What Is This Thing Called Love",
+      "path": "data\\jazz_database\\jazz_full_test\\what_is_this_thing_called_love.json",
+      "sections": 3,
+      "bars": 24,
+      "chords": 18,
+      "explicit_chords": 18,
+      "expanded_chord_events": 32,
+      "warnings": []
+    },
+    {
+      "title": "What's New",
+      "path": "data\\jazz_database\\jazz_full_test\\what_s_new.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 44,
+      "explicit_chords": 44,
+      "expanded_chord_events": 54,
+      "warnings": []
+    },
+    {
+      "title": "When The Saints Go Marching In",
+      "path": "data\\jazz_database\\jazz_full_test\\when_the_saints_go_marching_in.json",
+      "sections": 1,
+      "bars": 16,
+      "chords": 12,
+      "explicit_chords": 12,
+      "expanded_chord_events": 17,
+      "warnings": []
+    },
+    {
+      "title": "When You're Smilin'",
+      "path": "data\\jazz_database\\jazz_full_test\\when_you_re_smilin.json",
+      "sections": 3,
+      "bars": 32,
+      "chords": 23,
+      "explicit_chords": 23,
+      "expanded_chord_events": 32,
+      "warnings": []
+    },
+    {
+      "title": "Whisper Not",
+      "path": "data\\jazz_database\\jazz_full_test\\whisper_not.json",
+      "sections": 3,
+      "bars": 25,
+      "chords": 42,
+      "explicit_chords": 42,
+      "expanded_chord_events": 56,
+      "warnings": []
+    },
+    {
+      "title": "Wild Flower",
+      "path": "data\\jazz_database\\jazz_full_test\\wild_flower.json",
+      "sections": 2,
+      "bars": 32,
+      "chords": 39,
+      "explicit_chords": 39,
+      "expanded_chord_events": 44,
+      "warnings": [
+        "Unsupported chord symbols: D7b9sus, G7b9sus, D7b9sus, G7b9sus"
+      ]
+    },
+    {
+      "title": "Windows",
+      "path": "data\\jazz_database\\jazz_full_test\\windows.json",
+      "sections": 3,
+      "bars": 52,
+      "chords": 32,
+      "explicit_chords": 32,
+      "expanded_chord_events": 104,
+      "warnings": []
+    },
+    {
+      "title": "Witch Hunt",
+      "path": "data\\jazz_database\\jazz_full_test\\witch_hunt.json",
+      "sections": 1,
+      "bars": 24,
+      "chords": 12,
+      "explicit_chords": 12,
+      "expanded_chord_events": 24,
+      "warnings": []
+    },
+    {
+      "title": "Witchcraft",
+      "path": "data\\jazz_database\\jazz_full_test\\witchcraft.json",
+      "sections": 3,
+      "bars": 40,
+      "chords": 31,
+      "explicit_chords": 31,
+      "expanded_chord_events": 39,
+      "warnings": []
+    },
+    {
+      "title": "Without A Song",
+      "path": "data\\jazz_database\\jazz_full_test\\without_a_song.json",
+      "sections": 2,
+      "bars": 32,
+      "chords": 41,
+      "explicit_chords": 41,
+      "expanded_chord_events": 67,
+      "warnings": []
+    },
+    {
+      "title": "Woody'n You",
+      "path": "data\\jazz_database\\jazz_full_test\\woody_n_you.json",
+      "sections": 3,
+      "bars": 24,
+      "chords": 28,
+      "explicit_chords": 28,
+      "expanded_chord_events": 38,
+      "warnings": []
+    },
+    {
+      "title": "Yardbird Suite",
+      "path": "data\\jazz_database\\jazz_full_test\\yardbird_suite.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 37,
+      "explicit_chords": 37,
+      "expanded_chord_events": 45,
+      "warnings": []
+    },
+    {
+      "title": "Yes And No",
+      "path": "data\\jazz_database\\jazz_full_test\\yes_and_no.json",
+      "sections": 2,
+      "bars": 30,
+      "chords": 17,
+      "explicit_chords": 17,
+      "expanded_chord_events": 48,
+      "warnings": []
+    },
+    {
+      "title": "Yesterdays",
+      "path": "data\\jazz_database\\jazz_full_test\\yesterdays.json",
+      "sections": 1,
+      "bars": 16,
+      "chords": 19,
+      "explicit_chords": 19,
+      "expanded_chord_events": 19,
+      "warnings": []
+    },
+    {
+      "title": "You Don't Know What Love Is",
+      "path": "data\\jazz_database\\jazz_full_test\\you_don_t_know_what_love_is.json",
+      "sections": 3,
+      "bars": 26,
+      "chords": 42,
+      "explicit_chords": 42,
+      "expanded_chord_events": 56,
+      "warnings": []
+    },
+    {
+      "title": "You Make Me Feel So Young",
+      "path": "data\\jazz_database\\jazz_full_test\\you_make_me_feel_so_young.json",
+      "sections": 3,
+      "bars": 32,
+      "chords": 54,
+      "explicit_chords": 54,
+      "expanded_chord_events": 70,
+      "warnings": []
+    },
+    {
+      "title": "You Stepped Out Of A Dream",
+      "path": "data\\jazz_database\\jazz_full_test\\you_stepped_out_of_a_dream.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 30,
+      "explicit_chords": 30,
+      "expanded_chord_events": 36,
+      "warnings": []
+    },
+    {
+      "title": "You'd Be So Nice To Come Home To",
+      "path": "data\\jazz_database\\jazz_full_test\\you_d_be_so_nice_to_come_home_to.json",
+      "sections": 4,
+      "bars": 32,
+      "chords": 31,
+      "explicit_chords": 31,
+      "expanded_chord_events": 36,
+      "warnings": []
+    },
+    {
+      "title": "You're My Everything",
+      "path": "data\\jazz_database\\jazz_full_test\\you_re_my_everything.json",
+      "sections": 2,
+      "bars": 32,
+      "chords": 41,
+      "explicit_chords": 41,
+      "expanded_chord_events": 43,
+      "warnings": []
+    },
+    {
+      "title": "Young At Heart",
+      "path": "data\\jazz_database\\jazz_full_test\\young_at_heart.json",
+      "sections": 3,
+      "bars": 24,
+      "chords": 32,
+      "explicit_chords": 32,
+      "expanded_chord_events": 51,
+      "warnings": []
+    }
+  ]
+}
