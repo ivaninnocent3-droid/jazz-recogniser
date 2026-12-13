@@ -7,11 +7,13 @@ from jazz_recogniser.harmony.chord import (
 )
 from jazz_recogniser.matching.tune_similarity import (
     extract_tune_features,
+    _tonal_journey_similarity,
 )
 from jazz_recogniser.harmony.tonal_analysis import (
     analyse_tonal_journey,
     analyse_tonic_centre_support,
     extract_tonal_episodes,
+    extract_tonicisation_episodes,
 )
 
 
@@ -510,3 +512,203 @@ def test_episode_extraction_sorts_events_by_bar():
         event["bar_number"]
         for event in episodes[0]["events"]
     ] == [11, 12]
+
+
+def make_tonal_journey(episodes, status="analysed"):
+    return {
+        "status": status,
+        "episodes": episodes,
+    }
+
+
+def make_episode(interval, mode, position):
+    return {
+        "relative_interval": interval,
+        "target_mode": mode,
+        "positions": [position],
+    }
+
+
+def make_tonal_features(episodes, status="analysed"):
+    return {
+        "tonal_journey": make_tonal_journey(
+            episodes,
+            status,
+        ),
+    }
+
+
+def test_tonal_journey_similarity_is_transposition_independent():
+    a = make_tonal_features([
+        make_episode(7, "major", 0.25),
+        make_episode(2, "minor", 0.75),
+    ])
+
+    b = make_tonal_features([
+        make_episode(7, "major", 0.25),
+        make_episode(2, "minor", 0.75),
+    ])
+
+    assert _tonal_journey_similarity(a, b) == pytest.approx(1.0)
+
+
+def test_different_relative_destinations_reduce_similarity():
+    a = make_tonal_features([
+        make_episode(7, "major", 0.25),
+    ])
+
+    b = make_tonal_features([
+        make_episode(5, "major", 0.25),
+    ])
+
+    assert _tonal_journey_similarity(a, b) == pytest.approx(0.5)
+
+
+def test_different_modes_reduce_similarity():
+    a = make_tonal_features([
+        make_episode(7, "major", 0.25),
+    ])
+
+    b = make_tonal_features([
+        make_episode(7, "minor", 0.25),
+    ])
+
+    assert _tonal_journey_similarity(a, b) == pytest.approx(0.75)
+
+
+def test_different_modulation_positions_reduce_similarity():
+    a = make_tonal_features([
+        make_episode(7, "major", 0.10),
+    ])
+
+    b = make_tonal_features([
+        make_episode(7, "major", 0.60),
+    ])
+
+    assert _tonal_journey_similarity(a, b) == pytest.approx(0.75)
+
+
+def test_missing_modulation_episodes_are_penalised():
+    a = make_tonal_features([
+        make_episode(7, "major", 0.25),
+        make_episode(2, "minor", 0.75),
+    ])
+
+    b = make_tonal_features([
+        make_episode(7, "major", 0.25),
+    ])
+
+    assert _tonal_journey_similarity(a, b) == pytest.approx(0.5)
+
+
+def test_episode_order_is_preserved():
+    a = make_tonal_features([
+        make_episode(7, "major", 0.20),
+        make_episode(2, "minor", 0.80),
+    ])
+
+    b = make_tonal_features([
+        make_episode(2, "minor", 0.20),
+        make_episode(7, "major", 0.80),
+    ])
+
+    assert _tonal_journey_similarity(a, b) == pytest.approx(0.375)
+
+
+def test_both_empty_tonal_journeys_return_unknown():
+    a = make_tonal_features([])
+    b = make_tonal_features([])
+
+    assert _tonal_journey_similarity(a, b) is None
+
+
+def test_one_empty_tonal_journey_scores_zero():
+    a = make_tonal_features([
+        make_episode(7, "major", 0.25),
+    ])
+
+    b = make_tonal_features([])
+
+    assert _tonal_journey_similarity(a, b) == 0.0
+
+
+def test_unknown_home_key_returns_unknown_similarity():
+    a = make_tonal_features(
+        [],
+        status="unknown_home_key",
+    )
+
+    b = make_tonal_features([
+        make_episode(7, "major", 0.25),
+    ])
+
+    assert _tonal_journey_similarity(a, b) is None
+
+
+def make_tonicisation_event(
+    bar: int,
+    interval: int = 5,
+    mode: str = "major",
+    duration: int = 4,
+) -> dict:
+    return {
+        "type": "tonicisation",
+        "target_key": "Bb",
+        "target_pitch_class": 10,
+        "target_mode": mode,
+        "relative_interval": interval,
+        "bar_number": bar,
+        "position": (bar - 1) / 31,
+        "duration_bars": duration,
+    }
+
+
+def test_groups_overlapping_tonicisation_detections():
+    events = [
+        make_tonicisation_event(5),
+        make_tonicisation_event(8),
+    ]
+
+    episodes = extract_tonicisation_episodes(events)
+
+    assert len(episodes) == 1
+    assert episodes[0]["event_count"] == 2
+    assert episodes[0]["start_bar"] == 5
+    assert episodes[0]["end_bar"] == 8
+
+
+def test_keeps_non_overlapping_tonicisations_separate():
+    events = [
+        make_tonicisation_event(5, duration=4),
+        make_tonicisation_event(9, duration=4),
+    ]
+
+    episodes = extract_tonicisation_episodes(events)
+
+    assert len(episodes) == 2
+
+
+def test_keeps_different_tonicisation_destinations_separate():
+    events = [
+        make_tonicisation_event(5, interval=5),
+        make_tonicisation_event(7, interval=9),
+    ]
+
+    episodes = extract_tonicisation_episodes(events)
+
+    assert len(episodes) == 2
+
+
+def test_ignores_modulation_events():
+    events = [
+        make_tonicisation_event(5),
+        {
+            **make_tonicisation_event(7),
+            "type": "modulation",
+        },
+    ]
+
+    episodes = extract_tonicisation_episodes(events)
+
+    assert len(episodes) == 1
+    assert episodes[0]["event_count"] == 1

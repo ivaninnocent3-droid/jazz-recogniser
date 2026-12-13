@@ -484,6 +484,74 @@ def extract_tonal_episodes(
                 "positions": [event["position"]],
             })
 
+            if "relative_interval" in event:
+                episodes[-1]["relative_interval"] = event["relative_interval"]
+
+    return episodes
+
+
+def extract_tonicisation_episodes(
+    events: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """
+    Group repeated tonicisation detections into episodes.
+
+    Two consecutive detections are grouped when they target the
+    same relative key and mode, and the later detection falls
+    inside the previous event's evidence window.
+
+    This avoids treating overlapping detections as independent
+    visits to a tonal centre.
+    """
+
+    tonicisation_events = sorted(
+        (
+            event
+            for event in events
+            if event.get("type") == "tonicisation"
+        ),
+        key=lambda event: event["bar_number"],
+    )
+
+    episodes = []
+
+    for event in tonicisation_events:
+        event_bar = event["bar_number"]
+
+        if episodes:
+            previous_episode = episodes[-1]
+            previous_event = previous_episode["events"][-1]
+
+            same_target = (
+                event["relative_interval"]
+                == previous_episode["relative_interval"]
+                and event["target_mode"]
+                == previous_episode["target_mode"]
+            )
+
+            gap = event_bar - previous_event["bar_number"]
+            previous_duration = previous_event.get("duration_bars", 0)
+
+            if same_target and gap < previous_duration:
+                previous_episode["events"].append(event)
+                previous_episode["positions"].append(event["position"])
+                previous_episode["end_bar"] = event_bar
+                previous_episode["event_count"] += 1
+                continue
+
+        episode = {
+            "target_key": event["target_key"],
+            "target_pitch_class": event["target_pitch_class"],
+            "target_mode": event["target_mode"],
+            "relative_interval": event["relative_interval"],
+            "start_bar": event_bar,
+            "end_bar": event_bar,
+            "event_count": 1,
+            "events": [event],
+            "positions": [event["position"]],
+        }
+        episodes.append(episode)
+
     return episodes
 
 
@@ -512,6 +580,7 @@ def analyse_tonal_journey(
             "home_key": None,
             "events": [],
             "episodes": [],
+            "tonicisation_episodes": [],
         }
 
     home_pitch_class, home_mode = parsed_key
@@ -588,4 +657,5 @@ def analyse_tonal_journey(
         },
         "events": events,
         "episodes": extract_tonal_episodes(events),
+        "tonicisation_episodes": extract_tonicisation_episodes(events),
     }

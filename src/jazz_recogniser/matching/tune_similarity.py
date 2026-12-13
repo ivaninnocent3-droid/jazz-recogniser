@@ -965,11 +965,103 @@ def _harmony_similarity(a: dict, b: dict) -> float | None:
 # Combined similarity
 # ---------------------------------------------------------------------
 
+
+def _tonal_journey_similarity(a: dict, b: dict) -> float | None:
+    """
+    Compare the ordered modulation episodes of two tunes.
+
+    The comparison is transposition-independent:
+    - Relative destination interval must match for an episode match.
+    - Matching modes receive additional credit.
+    - Similar positions receive additional credit.
+
+    Unmatched episodes receive no credit. If neither tune has
+    detected modulation episodes, the result is unknown (None).
+    """
+
+    journey_a = a.get("tonal_journey", {})
+    journey_b = b.get("tonal_journey", {})
+
+    if (
+        journey_a.get("status") != "analysed"
+        or journey_b.get("status") != "analysed"
+    ):
+        return None
+
+    episodes_a = journey_a.get("episodes", [])
+    episodes_b = journey_b.get("episodes", [])
+
+    if not episodes_a and not episodes_b:
+        return None
+
+    if not episodes_a or not episodes_b:
+        return 0.0
+
+    rows = len(episodes_a)
+    columns = len(episodes_b)
+
+    # Weighted longest-common-subsequence alignment.
+    # Skipping an episode earns no credit.
+    previous = [0.0] * (columns + 1)
+
+    for i in range(1, rows + 1):
+        current = [0.0] * (columns + 1)
+
+        episode_a = episodes_a[i - 1]
+
+        for j in range(1, columns + 1):
+            episode_b = episodes_b[j - 1]
+
+            interval_score = (
+                1.0
+                if episode_a["relative_interval"]
+                == episode_b["relative_interval"]
+                else 0.0
+            )
+
+            mode_score = (
+                1.0
+                if episode_a["target_mode"]
+                == episode_b["target_mode"]
+                else 0.0
+            )
+
+            position_difference = abs(
+                episode_a["positions"][0]
+                - episode_b["positions"][0]
+            )
+
+            # A position difference of 0.25 or greater earns
+            # no position credit. This is a deliberately broad
+            # initial tolerance for different arrangements.
+            position_score = max(
+                0.0,
+                1.0 - position_difference / 0.25,
+            )
+
+            match_score = (
+                0.50 * interval_score
+                + 0.25 * mode_score
+                + 0.25 * position_score
+            )
+
+            current[j] = max(
+                previous[j],
+                current[j - 1],
+                previous[j - 1] + match_score,
+            )
+
+        previous = current
+
+    return previous[columns] / max(rows, columns)
+
+
 def compare_tune_features(a: dict, b: dict) -> dict:
     """Compare two tunes and return an explainable similarity score."""
 
     harmony = _harmony_similarity(a, b)
     bar_harmony = _bar_harmony_similarity(a, b)
+    tonal_journey = _tonal_journey_similarity(a, b)
 
     time_signature = _time_signature_similarity(
         a["time_signature"],
@@ -1053,6 +1145,11 @@ def compare_tune_features(a: dict, b: dict) -> dict:
             "bar_harmony": (
                 round(bar_harmony, 4)
                 if bar_harmony is not None
+                else None
+            ),
+            "tonal_journey": (
+                round(tonal_journey, 4)
+                if tonal_journey is not None
                 else None
             ),
         },
