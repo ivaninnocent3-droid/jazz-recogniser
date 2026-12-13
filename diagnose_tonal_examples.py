@@ -13,12 +13,24 @@ from jazz_recogniser.harmony.tonal_analysis import (
 DATABASE = Path("data/jazz_database/jazz_full_1460")
 COVERAGE = Path("reports/tonal_analysis_coverage.json")
 
+
+def print_json(title, data):
+    """Print structured diagnostic data in a readable format."""
+    print(f"\n{title}")
+
+    if not data:
+        print("  None")
+        return
+
+    print(json.dumps(data, indent=2, ensure_ascii=False))
+
+
 with COVERAGE.open(encoding="utf-8") as f:
     coverage = json.load(f)
 
 entries = coverage["tunes"]
 
-# Three named examples with no detected events.
+# Named examples selected for investigating tonal-centre behaviour.
 named_examples = [
     "Zhivago",
     "Chega De Saudade",
@@ -33,23 +45,33 @@ selected = []
 
 for title in named_examples:
     match = next(
-        (t for t in entries if t["title"].lower() == title.lower()),
+        (
+            tune
+            for tune in entries
+            if tune["title"].lower() == title.lower()
+        ),
         None,
     )
+
     if match:
         selected.append(match)
+    else:
+        print(f"WARNING: Could not find {title!r} in coverage data.")
 
-# Three longest tunes for which home-key inference failed.
+
+# Add the three longest tunes for which home-key inference failed.
 unknown = sorted(
     (
-        t for t in entries
-        if t["status"] == "unknown_home_key"
+        tune
+        for tune in entries
+        if tune["status"] == "unknown_home_key"
     ),
-    key=lambda t: t["bar_count"],
+    key=lambda tune: tune["bar_count"],
     reverse=True,
 )
 
 selected.extend(unknown[:3])
+
 
 # Index raw database files by tune ID.
 raw_tunes = {}
@@ -64,6 +86,8 @@ for path in DATABASE.glob("*.json"):
     tune_id = str(tune.get("tune_id") or path.stem)
     raw_tunes[tune_id] = tune
 
+
+# Analyse each selected tune independently.
 for entry in selected:
     tune_id = entry["tune_id"]
     tune = raw_tunes.get(tune_id)
@@ -83,6 +107,7 @@ for entry in selected:
 
     print(f"Chart key: {home_key}")
 
+    # Flatten the chord progression across all bars.
     chords = [
         chord
         for bar in bars
@@ -96,30 +121,89 @@ for entry in selected:
     )
 
     print(f'Analysis status: {result["status"]}')
-    print(f'Inferred/provided key: {result["home_key"]}')
+    print(f'Home key: {result["home_key"]}')
+    print(f'Home key source: {result["home_key_source"]}')
+
+    # ---------------------------------------------------------
+    # 1. WINDOW ANALYSIS
+    # ---------------------------------------------------------
 
     print("\nWINDOW ANALYSIS")
 
-for window in result["window_analysis"]["windows"]:
-    best = window["best_candidate"]
+    windows = result["window_analysis"]["windows"]
 
-    print(
-        f'Bars {window["start_bar"]:>3}-{window["end_bar"]:<3} '
-        f'Best: {best["note"]} {best["mode"]:<5} '
-        f'Score: {best["score"]:.3f} '
-        f'Margin: {window["margin"]:.3f} '
-        f'Home margin: {window["home_margin"]:.3f} '
-        f'Accepted: {window["accepted"]}'
-    )
+    if not windows:
+        print("  No windows analysed.")
 
-    for candidate in window["top_candidates"]:
+    for window in windows:
+        best = window["best_candidate"]
+
         print(
-            f'    {candidate["note"]} {candidate["mode"]:<5} '
-            f'score={candidate["score"]:.3f}, '
-            f'tonics={candidate["tonic_bars"]}, '
-            f'fit={candidate["scale_fit"]:.3f}'
+            f'Bars {window["start_bar"]:>3}-{window["end_bar"]:<3} '
+            f'Best: {best["note"]} {best["mode"]:<5} '
+            f'Score: {best["score"]:.3f} '
+            f'Margin: {window["margin"]:.3f} '
+            f'Home margin: {window["home_margin"]:.3f} '
+            f'Accepted: {window["accepted"]}'
         )
 
+        for candidate in window["top_candidates"]:
+            print(
+                f'    {candidate["note"]} {candidate["mode"]:<5} '
+                f'score={candidate["score"]:.3f}, '
+                f'tonics={candidate["tonic_bars"]}, '
+                f'fit={candidate["scale_fit"]:.3f}'
+            )
+
+    # ---------------------------------------------------------
+    # 2. FINAL TONAL EVENTS
+    # ---------------------------------------------------------
+
+    print_json(
+        "FINAL COMBINED TONAL EVENTS",
+        result["events"],
+    )
+
+    # ---------------------------------------------------------
+    # 3. MODULATION EPISODES
+    # ---------------------------------------------------------
+
+    print_json(
+        "MODULATION EPISODES",
+        result["episodes"],
+    )
+
+    # ---------------------------------------------------------
+    # 4. TONICISATION EPISODES
+    # ---------------------------------------------------------
+
+    print_json(
+        "TONICISATION EPISODES",
+        result["tonicisation_episodes"],
+    )
+
+    # ---------------------------------------------------------
+    # 5. SUPPORTED TONICISATIONS
+    # ---------------------------------------------------------
+
+    print_json(
+        "SUPPORTED TONICISATION EPISODES",
+        result["supported_tonicisation_episodes"],
+    )
+
+    # ---------------------------------------------------------
+    # 6. CHORD PROGRESSION
+    # ---------------------------------------------------------
+
+    print("\nCHORD PROGRESSION")
+
     for bar in bars:
-        symbols = [c["symbol"] for c in bar["chords"]]
-        print(f'{bar["bar_number"]:>3}: {" | ".join(symbols) or "(no chord)"}')
+        symbols = [
+            chord["symbol"]
+            for chord in bar["chords"]
+        ]
+
+        print(
+            f'{bar["bar_number"]:>3}: '
+            f'{" | ".join(symbols) or "(no chord)"}'
+        )

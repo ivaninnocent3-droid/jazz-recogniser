@@ -600,6 +600,64 @@ def test_window_detector_does_not_infer_a_blues_key_change():
     assert result["events"] == []
 
 
+def test_window_detector_recognises_dominant_seventh_blues_home():
+    progression = [
+        make_chord("C7", bar)
+        for bar in range(1, 19)
+    ]
+
+    result = analyse_window_tonal_centres(
+        progression=progression,
+        home_root=0,
+        home_mode="major",
+        bar_count=18,
+    )
+
+    assert result["windows"]
+
+    for window in result["windows"]:
+        assert window["home_key_score"] >= 0.50
+        assert window["best_candidate"]["pitch_class"] == 0
+        assert window["best_candidate"]["mode"] == "major"
+
+    assert result["events"] == []
+
+
+def test_window_detector_reports_relative_key_ambiguity():
+    progression = [
+        make_chord("D#m7", 1),
+        make_chord("F#maj7", 2),
+        make_chord("D#m7", 3),
+        make_chord("F#maj7", 4),
+        make_chord("D#m7", 5),
+        make_chord("F#maj7", 6),
+    ]
+
+    result = analyse_window_tonal_centres(
+        progression=progression,
+        home_root=3,
+        home_mode="minor",
+        bar_count=6,
+    )
+
+    first_window = result["windows"][0]
+
+    assert first_window["is_ambiguous"]
+
+    ambiguous_keys = {
+        (
+            candidate["pitch_class"],
+            candidate["mode"],
+        )
+        for candidate in first_window["ambiguous_candidates"]
+    }
+
+    assert (3, "minor") in ambiguous_keys
+    assert (6, "major") in ambiguous_keys
+
+    assert result["events"] == []
+
+
 def test_window_detector_does_not_invent_change_in_modal_progression():
     progression = [
         make_chord("Dm7", bar)
@@ -1772,3 +1830,81 @@ def test_tonal_event_preserves_section_metadata_in_episode():
             "section_position": 0.25,
         }
     ]
+
+
+def test_modulation_episode_preserves_full_event_boundaries():
+    events = [
+        {
+            "type": "modulation",
+            "target_key": "E",
+            "target_pitch_class": 4,
+            "target_mode": "major",
+            "relative_interval": 7,
+            "bar_number": 31,
+            "end_bar": 38,
+            "position": 0.5,
+            "duration_bars": 8,
+        },
+    ]
+
+    episodes = extract_tonal_episodes(events)
+
+    assert len(episodes) == 1
+    assert episodes[0]["start_bar"] == 31
+    assert episodes[0]["end_bar"] == 38
+
+
+def test_merged_modulation_episodes_extend_to_latest_event_end():
+    events = [
+        {
+            "type": "modulation",
+            "target_key": "E",
+            "target_pitch_class": 4,
+            "target_mode": "major",
+            "relative_interval": 7,
+            "bar_number": 10,
+            "end_bar": 17,
+            "position": 0.3,
+        },
+        {
+            "type": "modulation",
+            "target_key": "E",
+            "target_pitch_class": 4,
+            "target_mode": "major",
+            "relative_interval": 7,
+            "bar_number": 16,
+            "end_bar": 23,
+            "position": 0.5,
+        },
+    ]
+
+    episodes = extract_tonal_episodes(events)
+
+    assert len(episodes) == 1
+    assert episodes[0]["start_bar"] == 10
+    assert episodes[0]["end_bar"] == 23
+    assert episodes[0]["event_count"] == 2
+
+
+def test_mode_change_is_preserved_as_separate_tonal_episode():
+    events = [
+        {
+            "type": "mode_change",
+            "target_key": "G#",
+            "target_pitch_class": 8,
+            "target_mode": "minor",
+            "relative_interval": 0,
+            "bar_number": 1,
+            "end_bar": 8,
+            "position": 0.0,
+        },
+    ]
+
+    episodes = extract_tonal_episodes(events)
+
+    assert len(episodes) == 1
+    assert episodes[0]["change_type"] == "mode_change"
+    assert episodes[0]["target_pitch_class"] == 8
+    assert episodes[0]["target_mode"] == "minor"
+    assert episodes[0]["start_bar"] == 1
+    assert episodes[0]["end_bar"] == 8

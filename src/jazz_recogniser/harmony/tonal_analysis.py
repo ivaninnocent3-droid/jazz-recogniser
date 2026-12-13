@@ -918,51 +918,68 @@ def _section_visit_from_event(
         "section_position": float(section_position),
     }
 
+
 def extract_tonal_episodes(
     events: list[dict[str, Any]],
 ) -> list[dict[str, Any]]:
-    """Group nearby modulation events into tonal episodes."""
+    """Group nearby modulation and mode-change events into tonal episodes."""
 
-    modulation_events = sorted(
+    tonal_events = sorted(
         (
             event
             for event in events
-            if event.get("type") == "modulation"
+            if event.get("type") in {"modulation", "mode_change"}
         ),
         key=lambda event: event["bar_number"],
     )
 
     episodes = []
 
-    for event in modulation_events:
-        event_bar = event["bar_number"]
+    for event in tonal_events:
+        event_start = event["bar_number"]
+        event_end = event.get("end_bar", event_start)
         section_visit = _section_visit_from_event(event)
 
-        if (
+        same_target = (
             episodes
             and event["target_pitch_class"]
                 == episodes[-1]["target_pitch_class"]
             and event["target_mode"]
                 == episodes[-1]["target_mode"]
-            and event_bar - episodes[-1]["end_bar"] <= 4
-        ):
+            and event.get("type", "modulation")
+                == episodes[-1].get("change_type", "modulation")
+        )
+
+        close_enough = (
+            episodes
+            and event_start - episodes[-1]["end_bar"] <= 4
+        )
+
+        if same_target and close_enough:
             episode = episodes[-1]
 
             episode["events"].append(event)
             episode["positions"].append(event["position"])
-            episode["end_bar"] = event_bar
+            episode["start_bar"] = min(
+                episode["start_bar"],
+                event_start,
+            )
+            episode["end_bar"] = max(
+                episode["end_bar"],
+                event_end,
+            )
             episode["event_count"] += 1
 
             if section_visit is not None:
                 episode["section_visits"].append(section_visit)
 
         else:
-            episodes.append({
+            episode = {
                 "target_key": event["target_key"],
                 "target_pitch_class": event["target_pitch_class"],
                 "target_mode": event["target_mode"],
-                "start_bar": event_bar,
-                "end_bar": event_bar,
+                "start_bar": event_start,
+                "end_bar": event_end,
                 "event_count": 1,
                 "events": [event],
                 "positions": [event["position"]],
@@ -971,9 +988,13 @@ def extract_tonal_episodes(
                     if section_visit is not None
                     else []
                 ),
-            })
+                "change_type": event.get("type", "modulation"),
+            }
+
             if "relative_interval" in event:
-                episodes[-1]["relative_interval"] = event["relative_interval"]
+                episode["relative_interval"] = event["relative_interval"]
+
+            episodes.append(episode)
 
     return episodes
 
@@ -1085,17 +1106,54 @@ def _mode_tonic_qualities(mode: str) -> set[str]:
     }
 
 
+
 def _is_tonic_for_mode(
     chord: dict[str, Any],
     root: int,
     mode: str,
+    allow_dominant: bool = False,
 ) -> bool:
-    """Check whether a chord is a tonic chord in the specified key."""
+    """Check whether a chord can establish a tonic in the specified key.
+
+    Dominant sevenths are permitted only when explicitly enabled.
+    This supports dominant-tonic blues without treating ordinary
+    secondary dominants as tonic chords.
+    """
+
+    if chord.get("root_pitch_class") != root:
+        return False
+
+    if chord.get("quality") in _mode_tonic_qualities(mode):
+        return True
 
     return (
-        chord.get("root_pitch_class") == root
-        and chord.get("quality") in _mode_tonic_qualities(mode)
+        allow_dominant
+        and mode == "major"
+        and chord.get("quality") == "dominant7"
     )
+
+
+def _chord_fits_candidate(
+    chord: dict[str, Any],
+    scale: frozenset[int],
+    root: int,
+    mode: str,
+    allow_dominant_tonic: bool = False,
+) -> bool:
+    """Check scale compatibility, including a blues tonic where allowed."""
+
+    if (
+        allow_dominant_tonic
+        and mode == "major"
+        and chord.get("root_pitch_class") == root
+        and chord.get("quality") == "dominant7"
+    ):
+        # A dominant-seventh tonic is compatible with a
+        # Mixolydian/blues interpretation of the major home key.
+        return True
+
+    return _chord_fits_scale(chord, scale)
+
 
 
 def _group_chords_by_bar(
@@ -1185,6 +1243,7 @@ def _count_window_cadences(
     return count
 
 
+
 def _score_tonal_candidate(
     progression: list[dict[str, Any]],
     chords_by_bar: dict[int, list[dict[str, Any]]],
@@ -1192,6 +1251,7 @@ def _score_tonal_candidate(
     mode: str,
     start_bar: int,
     end_bar: int,
+    allow_dominant_tonic: bool = False,
 ) -> dict[str, Any]:
     """
     Score a candidate key within a fixed window.
@@ -1199,7 +1259,8 @@ def _score_tonal_candidate(
     Every bar has equal influence on scale fit. Tonic coverage is
     measured against all bars, including empty bars.
 
-    The score is a heuristic ranking, not a probability.
+    A dominant-seventh tonic is allowed only for the supplied
+    major home key, supporting blues harmony.
     """
 
     scale = _scale_for(root, mode)
@@ -1220,7 +1281,13 @@ def _score_tonal_candidate(
         chord_count += len(chords)
 
         fitting = sum(
-            _chord_fits_scale(chord, scale)
+            _chord_fits_candidate(
+                chord=chord,
+                scale=scale,
+                root=root,
+                mode=mode,
+                allow_dominant_tonic=allow_dominant_tonic,
+            )
             for chord in chords
         )
 
@@ -1231,7 +1298,12 @@ def _score_tonal_candidate(
         )
 
         if any(
-            _is_tonic_for_mode(chord, root, mode)
+            _is_tonic_for_mode(
+                chord,
+                root,
+                mode,
+                allow_dominant=allow_dominant_tonic,
+            )
             for chord in chords
         ):
             tonic_bars.append(bar)
@@ -1254,8 +1326,6 @@ def _score_tonal_candidate(
 
     cadence_support = min(cadence_count, 1)
 
-    # Tonic emphasis is deliberately weighted heavily. Scale fit
-    # alone cannot establish a tonal centre.
     score = (
         0.45 * scale_fit
         + 0.40 * tonic_coverage
@@ -1299,6 +1369,10 @@ def _score_tonal_window(
                     mode=mode,
                     start_bar=start_bar,
                     end_bar=end_bar,
+                    allow_dominant_tonic=(
+                        root == home_root
+                        and mode == home_mode
+                    ),
                 )
             )
 
@@ -1316,6 +1390,14 @@ def _score_tonal_window(
     )
 
     margin = round(best["score"] - second_score, 4)
+
+    ambiguous_candidates = [
+        candidate
+        for candidate in candidates
+        if best["score"] - candidate["score"] < MIN_WINDOW_MARGIN
+    ]
+
+    is_ambiguous = len(ambiguous_candidates) > 1
 
     home_candidate = next(
         candidate
@@ -1347,6 +1429,8 @@ def _score_tonal_window(
     return {
         "start_bar": start_bar,
         "end_bar": end_bar,
+        "is_ambiguous": is_ambiguous,
+        "ambiguous_candidates": ambiguous_candidates,
         "best_candidate": best,
         "second_best_score": round(second_score, 4),
         "margin": margin,
@@ -1544,8 +1628,22 @@ def analyse_window_tonal_centres(
             (start - 1) / max(bar_count - 1, 1)
         )
 
+        same_tonic_different_mode = (
+            selected_key["pitch_class"] == home_root
+            and selected_key["mode"] != home_mode
+        )
+
         events.append({
-            "type": "modulation",
+            "type": (
+                "mode_change"
+                if same_tonic_different_mode
+                else "modulation"
+            ),
+            "tonal_change_type": (
+                "mode_change"
+                if same_tonic_different_mode
+                else "modulation"
+            ),
             "target_key": pitch_class_to_note(
                 selected_key["pitch_class"]
             ),
