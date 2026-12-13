@@ -92,6 +92,204 @@ def _is_tonic_chord(chord: dict[str, Any]) -> bool:
     }
 
 
+def _count_repeated_minor_ii_v_i(
+    progression: list[dict[str, Any]],
+    target_index: int,
+    target_root: int,
+) -> int:
+    """Count repeated minor iiø–V–i patterns near a target resolution."""
+
+    tonic_bars = set()
+
+    for index in range(len(progression) - 2):
+        supertonic, dominant, tonic = progression[index:index + 3]
+
+        # iiø must be two semitones above the proposed tonic.
+        if supertonic.get("root_pitch_class") != (target_root + 2) % 12:
+            continue
+
+        if supertonic.get("quality") != "half_diminished7":
+            continue
+
+        # V must be a dominant seventh on the fifth degree.
+        if dominant.get("root_pitch_class") != (target_root + 7) % 12:
+            continue
+
+        if not _is_dominant_seventh(dominant):
+            continue
+
+        # i must be a minor tonic chord.
+        if tonic.get("root_pitch_class") != target_root:
+            continue
+
+        if tonic.get("quality") not in {
+            "minor",
+            "minor6",
+            "minor7",
+            "minor_major7",
+        }:
+            continue
+
+        # Keep the three chords musically adjacent.
+        bars = [
+            supertonic.get("bar_number"),
+            dominant.get("bar_number"),
+            tonic.get("bar_number"),
+        ]
+
+        if not all(isinstance(bar, int) for bar in bars):
+            continue
+
+        if bars[1] - bars[0] not in (0, 1):
+            continue
+
+        if bars[2] - bars[1] not in (0, 1):
+            continue
+
+        tonic_bars.add(bars[2])
+
+    if not tonic_bars:
+        return 0
+
+    event_bar = progression[target_index].get("bar_number")
+
+    if not isinstance(event_bar, int):
+        return 0
+
+    # Count distinct tonic resolutions within four bars of this event.
+    return sum(
+        abs(bar - event_bar) <= 4
+        for bar in tonic_bars
+    )
+
+
+def _functions_as_home_key_predominant(
+    progression: list[dict[str, Any]],
+    target_index: int,
+    target_root: int,
+    target_mode: str,
+    home_root: int,
+    home_mode: str,
+) -> bool:
+    """
+    Detect when a proposed minor tonic is functioning as the
+    supertonic (ii) of the original major home key.
+
+    A typical example is:
+
+        Am7 -> D7 -> Gmaj7
+
+    Although Am7 can be approached by its own dominant E7,
+    the subsequent ii-V-I movement establishes its role as
+    a predominant chord in G major.
+
+    The function deliberately requires:
+    - A major home key.
+    - A minor target key.
+    - The target root to be scale degree ii.
+    - The next chord to be the home-key dominant seventh.
+    - The following chord to belong to the home-key scale.
+
+    This is contextual evidence, not a general prohibition
+    against tonicising the ii chord.
+    """
+
+    if home_mode != "major" or target_mode != "minor":
+        return False
+
+    # The supertonic of a major key is two semitones above
+    # its tonic.
+    expected_supertonic = (home_root + 2) % 12
+
+    if target_root != expected_supertonic:
+        return False
+
+    if target_index < 0 or target_index + 2 >= len(progression):
+        return False
+
+    target = progression[target_index]
+    home_dominant = progression[target_index + 1]
+    resolution = progression[target_index + 2]
+
+    if target.get("root_pitch_class") != target_root:
+        return False
+
+    if not _is_tonic_chord(target):
+        return False
+
+
+    # Count occurrences of the complete pattern:
+    #
+    #   V/ii -> ii -> V -> I (or another home-key chord)
+    #
+    # A single occurrence is not enough: it may simply be
+    # an isolated secondary-dominant resolution.
+    home_scale = _scale_for(home_root, home_mode)
+    pattern_count = 0
+
+    for index in range(len(progression) - 3):
+        secondary_dominant = progression[index]
+        target = progression[index + 1]
+        home_dominant = progression[index + 2]
+        resolution = progression[index + 3]
+
+        if not _is_dominant_seventh(secondary_dominant):
+            continue
+
+        if (
+            secondary_dominant["root_pitch_class"] + 5
+        ) % 12 != target_root:
+            continue
+
+        if target["root_pitch_class"] != target_root:
+            continue
+
+        if not _is_tonic_chord(target):
+            continue
+
+        if not _is_dominant_seventh(home_dominant):
+            continue
+
+        if (
+            home_dominant["root_pitch_class"]
+            != (home_root + 7) % 12
+        ):
+            continue
+
+        if not _chord_fits_scale(resolution, home_scale):
+            continue
+
+        pattern_count += 1
+
+    # Require the complete progression pattern to recur.
+    if pattern_count < 2:
+        return False
+
+    # The following chord must be a chord of the original
+    # home key, rather than another chord establishing the
+    # proposed minor key.
+    home_scale = _scale_for(home_root, home_mode)
+
+    if not _chord_fits_scale(resolution, home_scale):
+        return False
+
+    # Ensure the progression is locally continuous.
+    target_bar = target.get("bar_number")
+    dominant_bar = home_dominant.get("bar_number")
+    resolution_bar = resolution.get("bar_number")
+
+    if all(
+        isinstance(bar, int)
+        for bar in (target_bar, dominant_bar, resolution_bar)
+    ):
+        if dominant_bar - target_bar > 1:
+            return False
+
+        if resolution_bar - dominant_bar > 1:
+            return False
+
+    return True
+
 
 def _chord_fits_scale(
     chord: dict[str, Any],
@@ -494,6 +692,14 @@ def _classify_resolution(
             },
         )
 
+    repeated_minor_ii_v_i_count = _count_repeated_minor_ii_v_i(
+        progression=progression,
+        target_index=target_index,
+        target_root=target_root,
+    )
+
+    has_repeated_minor_ii_v_i = repeated_minor_ii_v_i_count >= 2
+
     target_scale = _scale_for(target_root, target_mode)
 
     first_bar = progression[target_index].get("bar_number", 1)
@@ -573,6 +779,21 @@ def _classify_resolution(
     target_tonic_bars = tonic_support["target_tonic_bars"]
     home_tonic_bars = tonic_support["home_tonic_bars"]
 
+
+    # Check whether the proposed tonic is actually functioning
+    # as a predominant chord in the original home key.
+    functions_as_home_predominant = (
+        _functions_as_home_key_predominant(
+            progression=progression,
+            target_index=target_index,
+            target_root=target_root,
+            target_mode=target_mode,
+            home_root=home_root,
+            home_mode=home_mode,
+        )
+    )
+
+
     # Look for a later V-I cadence into the target key.
     # The original resolution does not count.
     reinforcing_cadence = False
@@ -611,6 +832,7 @@ def _classify_resolution(
 
     # A modulation needs sustained tonic-centre support,
     # new-key evidence and a reinforcing cadence.
+
     is_modulation = (
         duration >= 3
         and fit_ratio >= 0.70
@@ -618,19 +840,30 @@ def _classify_resolution(
         and reinforcing_cadence
         and target_tonic_bars >= 3
         and target_tonic_bars > home_tonic_bars
+        and not functions_as_home_predominant
     )
+
 
     # A supported tonicisation needs more than one isolated
     # dominant resolution.
 
+
     is_supported_tonicisation = (
-        reinforcing_cadence
-        and fit_ratio >= 0.60
-        and (
-            has_new_key_evidence
-            or target_tonic_bars >= 1
+        (
+            reinforcing_cadence
+            and fit_ratio >= 0.60
+            and (
+                has_new_key_evidence
+                or target_tonic_bars >= 1
+            )
+        )
+        or (
+            target_mode == "minor"
+            and has_repeated_minor_ii_v_i
         )
     )
+
+
 
 
     evidence_score = (
@@ -639,6 +872,14 @@ def _classify_resolution(
         + 0.20 * float(has_new_key_evidence)
         + 0.15 * float(reinforcing_cadence)
     )
+
+    # A clear continuation into the home-key ii-V context
+    # substantially weakens the independent-tonic hypothesis.
+    if functions_as_home_predominant:
+        evidence_score *= 0.5
+
+    if has_repeated_minor_ii_v_i:
+        evidence_score = min(1.0, evidence_score + 0.20)
 
     if is_modulation:
         event_type = "modulation"
@@ -652,10 +893,14 @@ def _classify_resolution(
     else:
         event_type = "tonicisation"
 
-        if is_supported_tonicisation:
+
+        if functions_as_home_predominant:
+            evidence_level = "home_key_functional_resolution"
+        elif is_supported_tonicisation:
             evidence_level = "supported_tonicisation"
         else:
             evidence_level = "isolated_cadence"
+
 
         strength = 0.70
 
@@ -675,6 +920,9 @@ def _classify_resolution(
         "target_scale_fit": round(fit_ratio, 4),
         "has_new_key_evidence": has_new_key_evidence,
         "reinforcing_cadence": reinforcing_cadence,
+        "functions_as_home_predominant": functions_as_home_predominant,
+        "repeated_minor_ii_v_i": has_repeated_minor_ii_v_i,
+        "minor_ii_v_i_count": repeated_minor_ii_v_i_count,
     }
 
     return event_type, strength, duration, evidence

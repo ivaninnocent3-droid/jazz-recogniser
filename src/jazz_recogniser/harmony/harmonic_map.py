@@ -1,6 +1,6 @@
 
+from __future__ import annotations
 from dataclasses import dataclass
-
 import math
 
 from jazz_recogniser.harmony.chord import Chord

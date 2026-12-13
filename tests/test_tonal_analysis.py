@@ -873,3 +873,168 @@ def test_reinforcing_cadence_produces_supported_tonicisation():
     assert event["reinforcing_cadence"] is True
     assert event["target_tonic_bars"] >= 2
     assert event["target_scale_fit"] >= 0.60
+
+def make_progression(bars):
+    """Build a tonal-analysis progression from bar/chord pairs."""
+
+    progression = []
+
+    for bar_number, symbols in bars:
+        for symbol in symbols:
+            chord = parse_chord_symbol(symbol)
+
+            progression.append({
+                "symbol": symbol,
+                "root_pitch_class": chord.root_pitch_class,
+                "quality": chord.quality,
+                "pitch_classes": list(
+                    chord_to_pitch_classes(chord)
+                ),
+                "bar_number": bar_number,
+            })
+
+    return progression
+
+
+def test_line_for_lyons_does_not_treat_a_minor_as_a_tonic_centre():
+    progression = make_progression([
+        (3, ["Bm7", "E7"]),
+        (4, ["Am7", "D7"]),
+        (5, ["Gmaj7", "E7"]),
+        (6, ["Am7", "D7"]),
+        (7, ["G6", "E7"]),
+        (8, ["Am7", "D7"]),
+        (9, ["G6"]),
+    ])
+
+    result = analyse_tonal_journey(
+        progression=progression,
+        home_key="G",
+        bar_count=9,
+    )
+
+    a_minor_events = [
+        event
+        for event in result["events"]
+        if (
+            event["target_pitch_class"] == 9
+            and event["target_mode"] == "minor"
+        )
+    ]
+
+    assert a_minor_events
+
+    assert all(
+        event["functions_as_home_predominant"]
+        for event in a_minor_events
+    )
+
+    assert all(
+        event["evidence_level"] == "home_key_functional_resolution"
+        for event in a_minor_events
+    )
+
+    assert not result["supported_tonicisation_episodes"]
+
+
+def test_my_romance_preserves_genuine_a_minor_tonicisation():
+    progression = make_progression([
+        (4, ["Cmaj7", "E7"]),
+        (5, ["Am7", "E7"]),
+        (6, ["Am7", "A7"]),
+        (7, ["Dm7", "G7"]),
+        (8, ["Cmaj7", "C7"]),
+    ])
+
+    result = analyse_tonal_journey(
+        progression=progression,
+        home_key="C",
+        bar_count=8,
+    )
+
+    a_minor_events = [
+        event
+        for event in result["events"]
+        if (
+            event["target_pitch_class"] == 9
+            and event["target_mode"] == "minor"
+        )
+    ]
+
+    assert a_minor_events
+
+    assert any(
+        not event["functions_as_home_predominant"]
+        for event in a_minor_events
+    )
+
+    assert result["supported_tonicisation_episodes"]
+
+
+def test_home_key_predominant_flag_is_false_for_relative_minor():
+    progression = make_progression([
+        (1, ["Cmaj7", "E7"]),
+        (2, ["Am7", "E7"]),
+        (3, ["Am7", "A7"]),
+        (4, ["Dm7", "G7"]),
+        (5, ["Cmaj7"]),
+    ])
+
+    result = analyse_tonal_journey(
+        progression=progression,
+        home_key="C",
+        bar_count=5,
+    )
+
+    a_minor_events = [
+        event
+        for event in result["events"]
+        if event["target_mode"] == "minor"
+        and event["target_pitch_class"] == 9
+    ]
+
+    assert a_minor_events
+
+    assert not any(
+        event["functions_as_home_predominant"]
+        for event in a_minor_events
+    )
+
+
+def test_repeated_minor_ii_v_i_supports_tonicisation():
+    progression = [
+        make_chord("Bbmaj7", 1),
+
+        make_chord("Am7b5", 2),
+        make_chord("D7b9", 2),
+        make_chord("Gm6", 3),
+
+        make_chord("Am7b5", 4),
+        make_chord("D7b9", 4),
+        make_chord("Gm6", 5),
+
+        make_chord("Am7b5", 6),
+        make_chord("D7b9", 6),
+        make_chord("Gm6", 7),
+    ]
+
+    result = analyse_tonal_journey(
+        progression,
+        home_key="Bb",
+        bar_count=7,
+    )
+
+    g_minor_events = [
+        event for event in result["events"]
+        if event["target_pitch_class"] == 7
+        and event["target_mode"] == "minor"
+    ]
+
+    assert g_minor_events
+
+    assert any(
+        event["evidence_level"] == "supported_tonicisation"
+        and event["repeated_minor_ii_v_i"] is True
+        and event["minor_ii_v_i_count"] >= 2
+        for event in g_minor_events
+    )
