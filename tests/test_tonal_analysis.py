@@ -712,3 +712,164 @@ def test_ignores_modulation_events():
 
     assert len(episodes) == 1
     assert episodes[0]["event_count"] == 1
+
+
+def test_infers_home_key_from_repeated_modal_tonic():
+    progression = []
+
+    for bar in range(1, 17):
+        progression.append(make_chord("Dm7", bar))
+
+    for bar in range(17, 25):
+        progression.append(make_chord("Ebm7", bar))
+
+    for bar in range(25, 33):
+        progression.append(make_chord("Dm7", bar))
+
+    result = analyse_tonal_journey(
+        progression,
+        home_key=None,
+        bar_count=32,
+    )
+
+    assert result["status"] == "analysed"
+    assert result["home_key_source"] == "inferred"
+    assert result["home_key"]["note"] == "D"
+    assert result["home_key"]["mode"] == "minor"
+
+
+def test_does_not_infer_ambiguous_modal_progression():
+    progression = []
+
+    for bar in range(1, 9):
+        progression.append(make_chord("Dm7", bar))
+
+    for bar in range(9, 17):
+        progression.append(make_chord("Ebm7", bar))
+
+    result = analyse_tonal_journey(
+        progression,
+        home_key=None,
+        bar_count=16,
+    )
+
+    assert result["status"] == "unknown_home_key"
+    assert result["home_key"] is None
+
+
+def test_does_not_infer_home_key_from_dominant_seventh_blues():
+    progression = [
+        make_chord("C7", 1),
+        make_chord("F7", 2),
+        make_chord("C7", 3),
+        make_chord("C7", 4),
+        make_chord("F7", 5),
+        make_chord("F7", 6),
+        make_chord("C7", 7),
+        make_chord("C7", 8),
+        make_chord("G7", 9),
+        make_chord("F7", 10),
+        make_chord("C7", 11),
+        make_chord("G7", 12),
+    ]
+
+    result = analyse_tonal_journey(
+        progression,
+        home_key=None,
+        bar_count=12,
+    )
+
+    assert result["status"] == "unknown_home_key"
+
+
+def test_explicit_home_key_takes_priority_over_inference():
+    progression = [
+        make_chord("Dm7", 1),
+        make_chord("Dm7", 2),
+        make_chord("Dm7", 3),
+    ]
+
+    result = analyse_tonal_journey(
+        progression,
+        home_key="C",
+        bar_count=3,
+    )
+
+    assert result["home_key"]["note"] == "C"
+    assert result["home_key_source"] == "provided"
+
+
+def test_isolated_secondary_dominant_is_not_supported_tonicisation():
+    progression = [
+        make_chord("Cmaj7", 1),
+        make_chord("A7", 2),
+        make_chord("Dm7", 2),
+        make_chord("G7", 3),
+        make_chord("Cmaj7", 4),
+    ]
+
+    result = analyse_tonal_journey(
+        progression,
+        home_key="C",
+        bar_count=4,
+    )
+
+    event = result["events"][0]
+
+    assert event["type"] == "tonicisation"
+    assert event["evidence_level"] == "isolated_cadence"
+    assert event["target_tonic_bars"] == 1
+
+
+def test_repeated_target_tonic_without_reinforcing_cadence_is_not_supported():
+    progression = [
+        make_chord("Cmaj7", 1),
+        make_chord("D7", 2),
+        make_chord("Gmaj7", 2),
+        make_chord("Gmaj7", 3),
+        make_chord("Dm7", 4),
+    ]
+
+    result = analyse_tonal_journey(
+        progression,
+        home_key="C",
+        bar_count=4,
+    )
+
+    event = result["events"][0]
+
+    assert event["type"] == "tonicisation"
+    assert event["evidence_level"] == "isolated_cadence"
+    assert event["target_tonic_bars"] == 2
+    assert event["has_new_key_evidence"] is True
+
+
+def test_reinforcing_cadence_produces_supported_tonicisation():
+    progression = [
+        make_chord("Cmaj7", 1),
+        make_chord("D7", 2),
+        make_chord("Gmaj7", 2),
+        make_chord("D7", 3),
+        make_chord("Gmaj7", 3),
+        make_chord("Em7", 4),
+        make_chord("Am7", 5),
+    ]
+
+    result = analyse_tonal_journey(
+        progression,
+        home_key="C",
+        bar_count=5,
+    )
+
+    # Inspect the first D7 -> Gmaj7 resolution.
+    event = next(
+        event
+        for event in result["events"]
+        if event["bar_number"] == 2
+    )
+
+    assert event["type"] == "tonicisation"
+    assert event["evidence_level"] == "supported_tonicisation"
+    assert event["reinforcing_cadence"] is True
+    assert event["target_tonic_bars"] >= 2
+    assert event["target_scale_fit"] >= 0.60

@@ -12,6 +12,7 @@ from jazz_recogniser.matching.tune_similarity import (
     _bar_progression_alignment,
     _cached_progression_alignment,
     _tonal_journey_similarity,
+    _tonal_persistence_coverage,
 )
 
 
@@ -1012,3 +1013,137 @@ def test_persistence_returns_none_when_both_tunes_have_no_episodes():
 
     assert _tonal_persistence_similarity(a, b) is None
 
+
+
+def test_identical_persistence_coverage_is_one():
+    episode = _make_persistence_episode(5, 9)
+
+    a = _make_persistence_tune([episode])
+    b = _make_persistence_tune([episode.copy()])
+
+    assert _tonal_persistence_coverage(a, b) == 1.0
+
+
+def test_persistence_coverage_penalises_unmatched_episodes():
+    episodes_a = [
+        _make_persistence_episode(
+            bar,
+            bar,
+            relative_interval=interval,
+            target_mode=mode,
+            position=position,
+        )
+        for bar, interval, mode, position in [
+            (2, 8, "major", 0.05),
+            (3, 4, "major", 0.10),
+            (5, 5, "major", 0.15),
+            (6, 1, "major", 0.20),
+            (7, 9, "minor", 0.25),
+            (10, 8, "major", 0.30),
+            (11, 4, "major", 0.35),
+            (13, 5, "major", 0.40),
+            (14, 8, "major", 0.45),
+            (15, 4, "major", 0.50),
+            (19, 9, "major", 0.60),
+            (20, 5, "major", 0.65),
+            (23, 8, "major", 0.75),
+            (27, 4, "major", 0.80),
+            (29, 5, "major", 0.85),
+            (30, 8, "major", 0.90),
+            (31, 4, "major", 0.95),
+        ]
+    ]
+
+    episodes_b = [
+        _make_persistence_episode(
+            11, 11,
+            relative_interval=9,
+            target_mode="minor",
+            position=0.25,
+        ),
+        _make_persistence_episode(
+            29, 29,
+            relative_interval=2,
+            target_mode="minor",
+            position=0.90,
+        ),
+    ]
+
+    a = _make_persistence_tune(episodes_a)
+    b = _make_persistence_tune(episodes_b)
+
+    assert _tonal_persistence_coverage(a, b) == pytest.approx(1 / 17)
+
+
+def test_persistence_coverage_is_zero_without_matching_episodes():
+    episode_a = _make_persistence_episode(
+        5, 9,
+        relative_interval=2,
+        target_mode="minor",
+        position=0.25,
+    )
+
+    episode_b = _make_persistence_episode(
+        5, 9,
+        relative_interval=7,
+        target_mode="major",
+        position=0.25,
+    )
+
+    a = _make_persistence_tune([episode_a])
+    b = _make_persistence_tune([episode_b])
+
+    assert _tonal_persistence_coverage(a, b) == 0.0
+
+
+def test_persistence_coverage_does_not_require_valid_spans():
+    episode_a = _make_persistence_episode(
+        5, 5,
+        relative_interval=2,
+        target_mode="minor",
+        position=0.5,
+    )
+
+    episode_b = _make_persistence_episode(
+        5, 9,
+        relative_interval=2,
+        target_mode="minor",
+        position=0.5,
+    )
+
+    del episode_a["start_bar"]
+    del episode_a["end_bar"]
+
+    a = _make_persistence_tune([episode_a])
+    b = _make_persistence_tune([episode_b])
+
+    assert _tonal_persistence_coverage(a, b) == 1.0
+
+
+def test_persistence_coverage_returns_none_when_both_are_empty():
+    a = _make_persistence_tune([])
+    b = _make_persistence_tune([])
+
+    assert _tonal_persistence_coverage(a, b) is None
+
+
+def test_persistence_coverage_returns_zero_when_one_is_empty():
+    episode = _make_persistence_episode(5, 9)
+
+    a = _make_persistence_tune([episode])
+    b = _make_persistence_tune([])
+
+    assert _tonal_persistence_coverage(a, b) == 0.0
+
+
+def test_persistence_coverage_requires_analysed_journeys():
+    a = _make_persistence_tune([
+        _make_persistence_episode(5, 9)
+    ])
+    b = _make_persistence_tune([
+        _make_persistence_episode(5, 9)
+    ])
+
+    b["tonal_journey"]["status"] = "unavailable"
+
+    assert _tonal_persistence_coverage(a, b) is None

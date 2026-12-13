@@ -107,6 +107,181 @@ def _chord_fits_scale(
     )
 
 
+def infer_home_key(
+    progression: list[dict[str, Any]],
+) -> dict[str, Any] | None:
+    """
+    Infer a home key conservatively from a chord progression.
+
+    This is intended as a fallback when a chart does not provide
+    a key. It returns None when the evidence is insufficient or
+    ambiguous.
+
+    The confidence value is a heuristic ranking score, not a
+    calibrated probability.
+    """
+
+    if not progression:
+        return None
+
+    chords_by_bar: dict[int, list[dict[str, Any]]] = {}
+
+    for chord in progression:
+        bar = chord.get("bar_number")
+
+        if isinstance(bar, int):
+            chords_by_bar.setdefault(bar, []).append(chord)
+
+    if not chords_by_bar:
+        return None
+
+    occupied_bars = sorted(chords_by_bar)
+    total_bars = len(occupied_bars)
+
+    first_bar = occupied_bars[0]
+    last_bar = occupied_bars[-1]
+
+    candidates = []
+
+    major_qualities = {
+        "major",
+        "major6",
+        "major7",
+    }
+
+    minor_qualities = {
+        "minor",
+        "minor6",
+        "minor7",
+        "minor_major7",
+    }
+
+    for root in range(12):
+        for mode in ("major", "minor"):
+
+            tonic_qualities = (
+                major_qualities
+                if mode == "major"
+                else minor_qualities
+            )
+
+            scale = _scale_for(root, mode)
+
+            tonic_bars = set()
+
+            for bar, chords in chords_by_bar.items():
+                if any(
+                    chord.get("root_pitch_class") == root
+                    and chord.get("quality") in tonic_qualities
+                    for chord in chords
+                ):
+                    tonic_bars.add(bar)
+
+            tonic_coverage = len(tonic_bars) / total_bars
+
+            # A single tonic chord, even when preceded by its dominant,
+            # is insufficient to establish the tune's home key.
+            if len(tonic_bars) < 2:
+                continue
+
+            # Give every occupied bar equal importance.
+            bar_fit_ratios = []
+
+            for chords in chords_by_bar.values():
+                bar_fit_ratios.append(
+                    sum(
+                        _chord_fits_scale(chord, scale)
+                        for chord in chords
+                    ) / len(chords)
+                )
+
+            scale_fit = sum(bar_fit_ratios) / len(bar_fit_ratios)
+
+            # Count dominant seventh chords resolving to the
+            # candidate tonic.
+            cadence_count = 0
+
+            for dominant, resolution in zip(
+                progression,
+                progression[1:],
+            ):
+                if not _is_dominant_seventh(dominant):
+                    continue
+
+                expected_root = (
+                    dominant["root_pitch_class"] + 5
+                ) % 12
+
+                if expected_root != root:
+                    continue
+
+                if resolution.get("root_pitch_class") != root:
+                    continue
+
+                if resolution.get("quality") not in tonic_qualities:
+                    continue
+
+                cadence_count += 1
+
+            cadence_support = min(cadence_count / 2, 1.0)
+
+            boundary_support = (
+                int(first_bar in tonic_bars)
+                + int(last_bar in tonic_bars)
+            ) / 2
+
+            score = (
+                0.55 * tonic_coverage
+                + 0.20 * scale_fit
+                + 0.15 * cadence_support
+                + 0.10 * boundary_support
+            )
+
+            candidates.append({
+                "pitch_class": root,
+                "note": pitch_class_to_note(root),
+                "mode": mode,
+                "score": score,
+                "tonic_bar_coverage": tonic_coverage,
+                "scale_fit": scale_fit,
+                "cadence_count": cadence_count,
+                "boundary_support": boundary_support,
+            })
+
+    if not candidates:
+        return None
+
+    candidates.sort(
+        key=lambda candidate: candidate["score"],
+        reverse=True,
+    )
+
+    best = candidates[0]
+
+    second_score = (
+        candidates[1]["score"]
+        if len(candidates) > 1
+        else 0.0
+    )
+
+    margin = best["score"] - second_score
+
+    # Conservative acceptance criteria.
+    if best["tonic_bar_coverage"] < 0.25:
+        return None
+
+    if best["score"] < 0.35:
+        return None
+
+    if margin < 0.12:
+        return None
+
+    return {
+        **best,
+        "margin": margin,
+    }
+
+
 def _has_target_key_evidence(
     chords: list[dict[str, Any]],
     target_scale: frozenset[int],
@@ -280,6 +455,7 @@ def analyse_tonic_centre_support(
 
 
 
+
 def _classify_resolution(
     progression: list[dict[str, Any]],
     target_index: int,
@@ -288,14 +464,35 @@ def _classify_resolution(
     home_scale: frozenset[int],
     home_root: int,
     home_mode: str,
-) -> tuple[str, float, int]:
+) -> tuple[str, float, int, dict[str, Any]]:
     """
-    Classify a dominant resolution using scale fit and competing
-    tonic-centre evidence over a four-bar window.
+    Classify a dominant resolution using evidence of a new
+    tonic centre over a four-bar window.
+
+    Distinguishes:
+    - isolated_cadence
+    - supported_tonicisation
+    - sustained_modulation
+
+    The event type remains tonicisation or modulation for
+    compatibility with existing episode extraction.
     """
 
     if not progression or target_index >= len(progression):
-        return "tonicisation", 0.70, 1
+        return (
+            "tonicisation",
+            0.70,
+            1,
+            {
+                "evidence_level": "isolated_cadence",
+                "evidence_score": 0.0,
+                "target_tonic_bars": 0,
+                "home_tonic_bars": 0,
+                "target_scale_fit": 0.0,
+                "has_new_key_evidence": False,
+                "reinforcing_cadence": False,
+            },
+        )
 
     target_scale = _scale_for(target_root, target_mode)
 
@@ -310,7 +507,20 @@ def _classify_resolution(
     ]
 
     if not window:
-        return "tonicisation", 0.70, 1
+        return (
+            "tonicisation",
+            0.70,
+            1,
+            {
+                "evidence_level": "isolated_cadence",
+                "evidence_score": 0.0,
+                "target_tonic_bars": 0,
+                "home_tonic_bars": 0,
+                "target_scale_fit": 0.0,
+                "has_new_key_evidence": False,
+                "reinforcing_cadence": False,
+            },
+        )
 
     last_bar = max(
         chord.get("bar_number", first_bar)
@@ -319,13 +529,13 @@ def _classify_resolution(
 
     duration = last_bar - first_bar + 1
 
-    # Give each bar equal importance.
     chords_by_bar: dict[int, list[dict[str, Any]]] = {}
 
     for chord in window:
         bar = chord.get("bar_number", first_bar)
         chords_by_bar.setdefault(bar, []).append(chord)
 
+    # Equal importance for every occupied bar.
     bar_fit_ratios = []
 
     for bar_chords in chords_by_bar.values():
@@ -350,7 +560,6 @@ def _classify_resolution(
         home_scale,
     )
 
-    # Compare the number of bars supporting each tonic centre.
     tonic_support = analyse_tonic_centre_support(
         progression=progression,
         home_root=home_root,
@@ -400,32 +609,75 @@ def _classify_resolution(
         reinforcing_cadence = True
         break
 
-    # A modulation needs sustained target tonic support that
-    # outweighs the original home tonic.
-    if (
+    # A modulation needs sustained tonic-centre support,
+    # new-key evidence and a reinforcing cadence.
+    is_modulation = (
         duration >= 3
         and fit_ratio >= 0.70
         and has_new_key_evidence
         and reinforcing_cadence
         and target_tonic_bars >= 3
         and target_tonic_bars > home_tonic_bars
-    ):
+    )
+
+    # A supported tonicisation needs more than one isolated
+    # dominant resolution.
+
+    is_supported_tonicisation = (
+        reinforcing_cadence
+        and fit_ratio >= 0.60
+        and (
+            has_new_key_evidence
+            or target_tonic_bars >= 1
+        )
+    )
+
+
+    evidence_score = (
+        0.40 * fit_ratio
+        + 0.25 * min(target_tonic_bars / 3, 1.0)
+        + 0.20 * float(has_new_key_evidence)
+        + 0.15 * float(reinforcing_cadence)
+    )
+
+    if is_modulation:
+        event_type = "modulation"
+        evidence_level = "sustained_modulation"
+
         strength = min(
             0.95,
             0.75 + 0.20 * fit_ratio,
         )
 
-        return "modulation", strength, duration
+    else:
+        event_type = "tonicisation"
 
-    strength = 0.70
+        if is_supported_tonicisation:
+            evidence_level = "supported_tonicisation"
+        else:
+            evidence_level = "isolated_cadence"
 
-    if fit_ratio >= 0.75:
-        strength += 0.10
+        strength = 0.70
 
-    if has_new_key_evidence:
-        strength += 0.05
+        if fit_ratio >= 0.75:
+            strength += 0.10
 
-    return "tonicisation", min(strength, 0.90), duration
+        if has_new_key_evidence:
+            strength += 0.05
+
+        strength = min(strength, 0.90)
+
+    evidence = {
+        "evidence_level": evidence_level,
+        "evidence_score": round(evidence_score, 4),
+        "target_tonic_bars": target_tonic_bars,
+        "home_tonic_bars": home_tonic_bars,
+        "target_scale_fit": round(fit_ratio, 4),
+        "has_new_key_evidence": has_new_key_evidence,
+        "reinforcing_cadence": reinforcing_cadence,
+    }
+
+    return event_type, strength, duration, evidence
 
 
 
@@ -555,6 +807,7 @@ def extract_tonicisation_episodes(
     return episodes
 
 
+
 def analyse_tonal_journey(
     progression: list[dict[str, Any]],
     home_key: str | None,
@@ -563,24 +816,35 @@ def analyse_tonal_journey(
     """
     Detect secondary-dominant tonicisations and possible modulations.
 
-    A candidate event is identified when a dominant seventh chord
-    resolves up a perfect fourth (down a perfect fifth) to a chord
-    on a different root from the supplied home key.
-
-    Event positions are normalised across the tune, making the
-    resulting representation independent of absolute key and
-    approximately independent of tune length.
+    If the chart does not provide a valid home key, attempt a
+    conservative inference from the chord progression.
     """
 
     parsed_key = _parse_key(home_key)
+
+    home_key_source = "provided"
+    inference = None
+
+    if parsed_key is None:
+        inference = infer_home_key(progression)
+
+        if inference is not None:
+            parsed_key = (
+                inference["pitch_class"],
+                inference["mode"],
+            )
+            home_key_source = "inferred"
 
     if parsed_key is None:
         return {
             "status": "unknown_home_key",
             "home_key": None,
+            "home_key_source": None,
+            "home_key_inference": None,
             "events": [],
             "episodes": [],
             "tonicisation_episodes": [],
+            "supported_tonicisation_episodes": [],
         }
 
     home_pitch_class, home_mode = parsed_key
@@ -598,25 +862,25 @@ def analyse_tonal_journey(
         dominant_root = dominant["root_pitch_class"]
         target_root = target["root_pitch_class"]
 
-        # A dominant resolves to a root a perfect fourth above it.
         expected_target = (dominant_root + 5) % 12
 
         if target_root != expected_target:
             continue
 
-        # The destination must be a plausible tonic chord.
-        # A dominant seventh resolving to another dominant seventh
-        # is part of a dominant chain, not sufficient tonic evidence.
         if not _is_tonic_chord(target):
             continue
 
-        # Ordinary V7-I cadences are not treated as new tonal centres.
         if target_root == home_pitch_class:
             continue
 
         target_mode = _target_mode(target)
 
-        event_type, strength, duration = _classify_resolution(
+        (
+            event_type,
+            strength,
+            duration,
+            evidence,
+        ) = _classify_resolution(
             progression,
             index + 1,
             target_root,
@@ -646,7 +910,17 @@ def analyse_tonal_journey(
             "strength": round(strength, 4),
             "dominant_symbol": dominant.get("symbol"),
             "resolution_symbol": target.get("symbol"),
+            **evidence,
         })
+
+    tonicisation_events = [
+        event
+        for event in events
+        if (
+            event["type"] == "tonicisation"
+            and event["evidence_level"] == "supported_tonicisation"
+        )
+    ]
 
     return {
         "status": "analysed",
@@ -655,7 +929,12 @@ def analyse_tonal_journey(
             "pitch_class": home_pitch_class,
             "mode": home_mode,
         },
+        "home_key_source": home_key_source,
+        "home_key_inference": inference,
         "events": events,
         "episodes": extract_tonal_episodes(events),
         "tonicisation_episodes": extract_tonicisation_episodes(events),
+        "supported_tonicisation_episodes": (
+            extract_tonicisation_episodes(tonicisation_events)
+        ),
     }

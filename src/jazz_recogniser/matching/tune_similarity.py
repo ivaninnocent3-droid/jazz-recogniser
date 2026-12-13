@@ -1189,6 +1189,111 @@ def _tonal_persistence_similarity(
     return persistence_total / matched_count
 
 
+
+def _tonal_persistence_coverage(
+    a: dict,
+    b: dict,
+    episode_field: str = "episodes",
+) -> float | None:
+    """
+    Measure how much of two tonal journeys can be matched.
+
+    Episodes match when they have the same relative destination
+    and mode, and occur at sufficiently similar positions.
+
+    Unlike persistence similarity, matching does not require
+    valid supporting spans.
+
+    Coverage is the number of matched episodes divided by the
+    length of the longer episode sequence.
+
+    Returns None when either journey is unanalysed or both
+    journeys contain no episodes.
+    """
+
+    journey_a = a.get("tonal_journey", {})
+    journey_b = b.get("tonal_journey", {})
+
+    if (
+        journey_a.get("status") != "analysed"
+        or journey_b.get("status") != "analysed"
+    ):
+        return None
+
+    episodes_a = journey_a.get(episode_field, [])
+    episodes_b = journey_b.get(episode_field, [])
+
+    if not episodes_a and not episodes_b:
+        return None
+
+    if not episodes_a or not episodes_b:
+        return 0.0
+
+    rows = len(episodes_a)
+    columns = len(episodes_b)
+
+    # LCS-style alignment: count corresponding episodes
+    # while preserving their order.
+    previous = [0] * (columns + 1)
+
+    for i in range(1, rows + 1):
+        current = [0] * (columns + 1)
+        episode_a = episodes_a[i - 1]
+
+        for j in range(1, columns + 1):
+            episode_b = episodes_b[j - 1]
+
+            interval_matches = (
+                episode_a.get("relative_interval")
+                == episode_b.get("relative_interval")
+            )
+
+            mode_matches = (
+                episode_a.get("target_mode")
+                == episode_b.get("target_mode")
+            )
+
+            positions_a = episode_a.get("positions", [])
+            positions_b = episode_b.get("positions", [])
+
+            position_matches = False
+
+            if positions_a and positions_b:
+                position_a = positions_a[0]
+                position_b = positions_b[0]
+
+                if (
+                    isinstance(position_a, (int, float))
+                    and not isinstance(position_a, bool)
+                    and isinstance(position_b, (int, float))
+                    and not isinstance(position_b, bool)
+                ):
+                    position_matches = (
+                        abs(position_a - position_b) < 0.25
+                    )
+
+            if (
+                interval_matches
+                and mode_matches
+                and position_matches
+            ):
+                match = previous[j - 1] + 1
+            else:
+                match = 0
+
+            current[j] = max(
+                previous[j],
+                current[j - 1],
+                match,
+            )
+
+        previous = current
+
+    matched_count = previous[columns]
+
+    return matched_count / max(rows, columns)
+
+
 def compare_tune_features(a: dict, b: dict) -> dict:
     """Compare two tunes and return an explainable similarity score."""
 
@@ -1206,6 +1311,12 @@ def compare_tune_features(a: dict, b: dict) -> dict:
         "tonicisation_episodes",
     )
 
+    supported_tonicisation_journey = _tonal_journey_similarity(
+        a,
+        b,
+        "supported_tonicisation_episodes",
+    )
+
     modulation_persistence = _tonal_persistence_similarity(
         a,
         b,
@@ -1217,6 +1328,20 @@ def compare_tune_features(a: dict, b: dict) -> dict:
         b,
         "tonicisation_episodes",
     )
+
+
+    modulation_persistence_coverage = _tonal_persistence_coverage(
+        a,
+        b,
+        "episodes",
+    )
+
+    tonicisation_persistence_coverage = _tonal_persistence_coverage(
+        a,
+        b,
+        "tonicisation_episodes",
+    )
+
 
     time_signature = _time_signature_similarity(
         a["time_signature"],
@@ -1322,6 +1447,22 @@ def compare_tune_features(a: dict, b: dict) -> dict:
                 if tonicisation_persistence is not None
                 else None
             ),
+            "modulation_persistence_coverage": (
+                round(modulation_persistence_coverage, 4)
+                if modulation_persistence_coverage is not None
+                else None
+            ),
+            "tonicisation_persistence_coverage": (
+                round(tonicisation_persistence_coverage, 4)
+                if tonicisation_persistence_coverage is not None
+                else None
+            ),
+            "supported_tonicisation_journey": (
+                round(supported_tonicisation_journey, 4)
+                if supported_tonicisation_journey is not None
+                else None
+            ),
+
         },
     }
 
