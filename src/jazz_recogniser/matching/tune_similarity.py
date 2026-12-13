@@ -966,7 +966,11 @@ def _harmony_similarity(a: dict, b: dict) -> float | None:
 # ---------------------------------------------------------------------
 
 
-def _tonal_journey_similarity(a: dict, b: dict) -> float | None:
+def _tonal_journey_similarity(
+    a: dict,
+    b: dict,
+    episode_field: str = "episodes",
+) -> float | None:
     """
     Compare the ordered modulation episodes of two tunes.
 
@@ -988,8 +992,8 @@ def _tonal_journey_similarity(a: dict, b: dict) -> float | None:
     ):
         return None
 
-    episodes_a = journey_a.get("episodes", [])
-    episodes_b = journey_b.get("episodes", [])
+    episodes_a = journey_a.get(episode_field, [])
+    episodes_b = journey_b.get(episode_field, [])
 
     if not episodes_a and not episodes_b:
         return None
@@ -1061,7 +1065,17 @@ def compare_tune_features(a: dict, b: dict) -> dict:
 
     harmony = _harmony_similarity(a, b)
     bar_harmony = _bar_harmony_similarity(a, b)
-    tonal_journey = _tonal_journey_similarity(a, b)
+    modulation_journey = _tonal_journey_similarity(
+        a,
+        b,
+        "episodes",
+    )
+
+    tonicisation_journey = _tonal_journey_similarity(
+        a,
+        b,
+        "tonicisation_episodes",
+    )
 
     time_signature = _time_signature_similarity(
         a["time_signature"],
@@ -1147,9 +1161,14 @@ def compare_tune_features(a: dict, b: dict) -> dict:
                 if bar_harmony is not None
                 else None
             ),
-            "tonal_journey": (
-                round(tonal_journey, 4)
-                if tonal_journey is not None
+            "modulation_journey": (
+                round(modulation_journey, 4)
+                if modulation_journey is not None
+                else None
+            ),
+            "tonicisation_journey": (
+                round(tonicisation_journey, 4)
+                if tonicisation_journey is not None
                 else None
             ),
         },
@@ -1411,6 +1430,7 @@ def analyse_tune_database(
                 "title": b["title"],
             },
             "similarity": similarity,
+            "diagnostics": similarity["diagnostics"],
         }
 
         pair_results.append(pair)
