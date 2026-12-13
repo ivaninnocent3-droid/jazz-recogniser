@@ -14,6 +14,7 @@ from jazz_recogniser.harmony.tonal_analysis import (
     analyse_tonic_centre_support,
     extract_tonal_episodes,
     extract_tonicisation_episodes,
+    _functions_as_home_key_predominant,
 )
 
 
@@ -1038,3 +1039,43 @@ def test_repeated_minor_ii_v_i_supports_tonicisation():
         and event["minor_ii_v_i_count"] >= 2
         for event in g_minor_events
     )
+
+
+def test_home_key_predominant_uses_the_local_ii_v_i_context():
+    progression = [
+        make_chord("A7", 1),
+        make_chord("Am7", 2),
+        make_chord("D7", 3),
+        make_chord("Gmaj7", 4),
+    ]
+
+    result = _functions_as_home_key_predominant(
+        progression=progression,
+        target_index=1,
+        target_root=9,
+        target_mode="minor",
+        home_root=7,
+        home_mode="major",
+    )
+
+    assert result is True
+
+
+def test_home_key_predominant_rejects_unrelated_following_chords():
+    progression = [
+        make_chord("A7", 1),
+        make_chord("Am7", 2),
+        make_chord("E7", 3),
+        make_chord("Am7", 4),
+    ]
+
+    result = _functions_as_home_key_predominant(
+        progression=progression,
+        target_index=1,
+        target_root=9,
+        target_mode="minor",
+        home_root=7,
+        home_mode="major",
+    )
+
+    assert result is False

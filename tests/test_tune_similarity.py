@@ -1147,3 +1147,155 @@ def test_persistence_coverage_requires_analysed_journeys():
     b["tonal_journey"]["status"] = "unavailable"
 
     assert _tonal_persistence_coverage(a, b) is None
+
+
+def test_bar_progression_preserves_section_positions():
+    tune = make_tune(
+        "section_metadata",
+        "Section Metadata",
+        ["Cm7", "F7", "Bbmaj7", "Ebmaj7"],
+    )
+
+    tune["sections"] = [
+        {
+            "section_id": "A-1",
+            "label": "A",
+            "bars": [
+                {
+                    "bar_number": 1,
+                    "chords": [{"symbol": "Cm7"}],
+                },
+                {
+                    "bar_number": 2,
+                    "chords": [{"symbol": "F7"}],
+                },
+            ],
+        },
+        {
+            "section_id": "B-1",
+            "label": "B",
+            "bars": [
+                {
+                    "bar_number": 3,
+                    "chords": [{"symbol": "Bbmaj7"}],
+                },
+                {
+                    "bar_number": 4,
+                    "chords": [{"symbol": "Ebmaj7"}],
+                },
+            ],
+        },
+    ]
+
+    features = extract_tune_features(tune)
+    bars = features["bar_progression"]
+
+    assert bars[0]["section_label"] == "A"
+    assert bars[0]["section_position"] == 0.0
+
+    assert bars[1]["section_label"] == "A"
+    assert bars[1]["section_position"] == 1.0
+
+    assert bars[2]["section_label"] == "B"
+    assert bars[2]["section_position"] == 0.0
+
+    assert bars[3]["section_label"] == "B"
+    assert bars[3]["section_position"] == 1.0
+
+    assert bars[2]["chords"][0]["section_label"] == "B"
+    assert bars[2]["chords"][0]["section_position"] == 0.0
+
+def test_tonal_journey_scores_same_section_and_position_highly():
+    episode_a = make_tonal_episode(
+        relative_interval=7,
+        target_mode="major",
+        position=0.5,
+    )
+
+    episode_b = make_tonal_episode(
+        relative_interval=7,
+        target_mode="major",
+        position=0.5,
+    )
+
+    episode_a["section_visits"] = [{
+        "section_label": "B",
+        "section_position": 0.4,
+    }]
+
+    episode_b["section_visits"] = [{
+        "section_label": "B",
+        "section_position": 0.4,
+    }]
+
+    score = _tonal_journey_similarity(
+        make_tonal_journey([episode_a]),
+        make_tonal_journey([episode_b]),
+        "episodes",
+    )
+
+    assert score == pytest.approx(1.0)
+
+
+def test_tonal_journey_penalises_different_sections():
+    episode_a = make_tonal_episode(
+        relative_interval=7,
+        target_mode="major",
+        position=0.5,
+    )
+
+    episode_b = make_tonal_episode(
+        relative_interval=7,
+        target_mode="major",
+        position=0.5,
+    )
+
+    episode_a["section_visits"] = [{
+        "section_label": "A",
+        "section_position": 0.5,
+    }]
+
+    episode_b["section_visits"] = [{
+        "section_label": "B",
+        "section_position": 0.5,
+    }]
+
+    score = _tonal_journey_similarity(
+        make_tonal_journey([episode_a]),
+        make_tonal_journey([episode_b]),
+        "episodes",
+    )
+
+    assert score < 1.0
+
+
+def test_tonal_journey_compares_position_within_the_section():
+    episode_a = make_tonal_episode(
+        relative_interval=7,
+        target_mode="major",
+        position=0.5,
+    )
+
+    episode_b = make_tonal_episode(
+        relative_interval=7,
+        target_mode="major",
+        position=0.5,
+    )
+
+    episode_a["section_visits"] = [{
+        "section_label": "B",
+        "section_position": 0.1,
+    }]
+
+    episode_b["section_visits"] = [{
+        "section_label": "B",
+        "section_position": 0.9,
+    }]
+
+    score = _tonal_journey_similarity(
+        make_tonal_journey([episode_a]),
+        make_tonal_journey([episode_b]),
+        "episodes",
+    )
+
+    assert score < 1.0

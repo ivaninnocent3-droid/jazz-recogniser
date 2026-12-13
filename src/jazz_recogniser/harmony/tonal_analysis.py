@@ -175,30 +175,21 @@ def _functions_as_home_key_predominant(
     Detect when a proposed minor tonic is functioning as the
     supertonic (ii) of the original major home key.
 
-    A typical example is:
+    The target chord must be followed locally by the home-key
+    dominant and a chord belonging to the home-key scale.
+
+    For example, in G major:
 
         Am7 -> D7 -> Gmaj7
 
-    Although Am7 can be approached by its own dominant E7,
-    the subsequent ii-V-I movement establishes its role as
-    a predominant chord in G major.
-
-    The function deliberately requires:
-    - A major home key.
-    - A minor target key.
-    - The target root to be scale degree ii.
-    - The next chord to be the home-key dominant seventh.
-    - The following chord to belong to the home-key scale.
-
-    This is contextual evidence, not a general prohibition
-    against tonicising the ii chord.
+    This tests the actual context surrounding target_index.
+    Unrelated ii-V-I patterns elsewhere in the tune cannot
+    affect the result.
     """
 
     if home_mode != "major" or target_mode != "minor":
         return False
 
-    # The supertonic of a major key is two semitones above
-    # its tonic.
     expected_supertonic = (home_root + 2) % 12
 
     if target_root != expected_supertonic:
@@ -217,79 +208,37 @@ def _functions_as_home_key_predominant(
     if not _is_tonic_chord(target):
         return False
 
-
-    # Count occurrences of the complete pattern:
-    #
-    #   V/ii -> ii -> V -> I (or another home-key chord)
-    #
-    # A single occurrence is not enough: it may simply be
-    # an isolated secondary-dominant resolution.
-    home_scale = _scale_for(home_root, home_mode)
-    pattern_count = 0
-
-    for index in range(len(progression) - 3):
-        secondary_dominant = progression[index]
-        target = progression[index + 1]
-        home_dominant = progression[index + 2]
-        resolution = progression[index + 3]
-
-        if not _is_dominant_seventh(secondary_dominant):
-            continue
-
-        if (
-            secondary_dominant["root_pitch_class"] + 5
-        ) % 12 != target_root:
-            continue
-
-        if target["root_pitch_class"] != target_root:
-            continue
-
-        if not _is_tonic_chord(target):
-            continue
-
-        if not _is_dominant_seventh(home_dominant):
-            continue
-
-        if (
-            home_dominant["root_pitch_class"]
-            != (home_root + 7) % 12
-        ):
-            continue
-
-        if not _chord_fits_scale(resolution, home_scale):
-            continue
-
-        pattern_count += 1
-
-    # Require the complete progression pattern to recur.
-    if pattern_count < 2:
+    if not _is_dominant_seventh(home_dominant):
         return False
 
-    # The following chord must be a chord of the original
-    # home key, rather than another chord establishing the
-    # proposed minor key.
+    if (
+        home_dominant.get("root_pitch_class")
+        != (home_root + 7) % 12
+    ):
+        return False
+
     home_scale = _scale_for(home_root, home_mode)
 
     if not _chord_fits_scale(resolution, home_scale):
         return False
 
-    # Ensure the progression is locally continuous.
+    # The chords must be locally continuous. Allow two chords
+    # in the same bar, or movement into the following bar.
     target_bar = target.get("bar_number")
     dominant_bar = home_dominant.get("bar_number")
     resolution_bar = resolution.get("bar_number")
 
     if all(
-        isinstance(bar, int)
+        isinstance(bar, int) and not isinstance(bar, bool)
         for bar in (target_bar, dominant_bar, resolution_bar)
     ):
-        if dominant_bar - target_bar > 1:
+        if dominant_bar - target_bar not in (0, 1):
             return False
 
-        if resolution_bar - dominant_bar > 1:
+        if resolution_bar - dominant_bar not in (0, 1):
             return False
 
     return True
-
 
 def _chord_fits_scale(
     chord: dict[str, Any],
@@ -927,21 +876,32 @@ def _classify_resolution(
 
     return event_type, strength, duration, evidence
 
+def _section_visit_from_event(
+    event: dict[str, Any],
+) -> dict[str, Any] | None:
+    """Extract the section-relative location of a tonal event."""
 
+    section_label = event.get("section_label")
+    section_position = event.get("section_position")
+
+    if not isinstance(section_label, str) or not section_label.strip():
+        return None
+
+    if (
+        not isinstance(section_position, (int, float))
+        or isinstance(section_position, bool)
+    ):
+        return None
+
+    return {
+        "section_label": section_label.strip(),
+        "section_position": float(section_position),
+    }
 
 def extract_tonal_episodes(
     events: list[dict[str, Any]],
 ) -> list[dict[str, Any]]:
-    """
-    Group nearby modulation events into tonal episodes.
-
-    Events are grouped when they target the same pitch class and
-    mode, and the gap from the previous supporting event is no
-    greater than four bars.
-
-    start_bar and end_bar mark the first and last detected
-    supporting cadences, not the full duration of the new key.
-    """
+    """Group nearby modulation events into tonal episodes."""
 
     modulation_events = sorted(
         (
@@ -956,6 +916,7 @@ def extract_tonal_episodes(
 
     for event in modulation_events:
         event_bar = event["bar_number"]
+        section_visit = _section_visit_from_event(event)
 
         if (
             episodes
@@ -972,6 +933,9 @@ def extract_tonal_episodes(
             episode["end_bar"] = event_bar
             episode["event_count"] += 1
 
+            if section_visit is not None:
+                episode["section_visits"].append(section_visit)
+
         else:
             episodes.append({
                 "target_key": event["target_key"],
@@ -982,8 +946,12 @@ def extract_tonal_episodes(
                 "event_count": 1,
                 "events": [event],
                 "positions": [event["position"]],
+                "section_visits": (
+                    [section_visit]
+                    if section_visit is not None
+                    else []
+                ),
             })
-
             if "relative_interval" in event:
                 episodes[-1]["relative_interval"] = event["relative_interval"]
 
@@ -999,9 +967,6 @@ def extract_tonicisation_episodes(
     Two consecutive detections are grouped when they target the
     same relative key and mode, and the later detection falls
     inside the previous event's evidence window.
-
-    This avoids treating overlapping detections as independent
-    visits to a tonal centre.
     """
 
     tonicisation_events = sorted(
@@ -1017,6 +982,7 @@ def extract_tonicisation_episodes(
 
     for event in tonicisation_events:
         event_bar = event["bar_number"]
+        section_visit = _section_visit_from_event(event)
 
         if episodes:
             previous_episode = episodes[-1]
@@ -1030,16 +996,27 @@ def extract_tonicisation_episodes(
             )
 
             gap = event_bar - previous_event["bar_number"]
-            previous_duration = previous_event.get("duration_bars", 0)
+            previous_duration = previous_event.get(
+                "duration_bars",
+                0,
+            )
 
             if same_target and gap < previous_duration:
                 previous_episode["events"].append(event)
-                previous_episode["positions"].append(event["position"])
+                previous_episode["positions"].append(
+                    event["position"]
+                )
                 previous_episode["end_bar"] = event_bar
                 previous_episode["event_count"] += 1
+
+                if section_visit is not None:
+                    previous_episode["section_visits"].append(
+                        section_visit
+                    )
+
                 continue
 
-        episode = {
+        episodes.append({
             "target_key": event["target_key"],
             "target_pitch_class": event["target_pitch_class"],
             "target_mode": event["target_mode"],
@@ -1049,11 +1026,14 @@ def extract_tonicisation_episodes(
             "event_count": 1,
             "events": [event],
             "positions": [event["position"]],
-        }
-        episodes.append(episode)
+            "section_visits": (
+                [section_visit]
+                if section_visit is not None
+                else []
+            ),
+        })
 
     return episodes
-
 
 
 def analyse_tonal_journey(

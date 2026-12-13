@@ -29,11 +29,12 @@ from jazz_recogniser.harmony.tonal_analysis import (
 # ---------------------------------------------------------------------
 
 FEATURE_WEIGHTS = {
-    "harmony": 0.68,
-    "time_signature": 0.10,
-    "tempo": 0.08,
-    "structure": 0.09,
-    "chord_vocabulary": 0.05,
+    "tonal_journey": 0.40,
+    "harmony": 0.25,
+    "structure": 0.15,
+    "chord_vocabulary": 0.08,
+    "time_signature": 0.07,
+    "tempo": 0.05,
 }
 
 TEMPO_CATEGORIES = {
@@ -334,13 +335,13 @@ def _extract_bar_progression(sections: list[dict]) -> list[dict]:
     """
     Extract a bar-aware chord progression with repeat expansion.
 
+    Each bar and chord retains its section identity and its
+    position within that section.
+
     A single-bar repeat copies the previous measure.
 
     A two-bar repeat copies the previous two measures into the
     current measure and the following measure, respectively.
-
-    Repeat history is retained across section boundaries to match
-    the chronological, flattened measure sequence.
     """
 
     bar_progression = []
@@ -348,10 +349,19 @@ def _extract_bar_progression(sections: list[dict]) -> list[dict]:
     pending_two_bar_repeat = None
     bar_count = 0
 
-    for section in sections:
+    for section_index, section in enumerate(sections):
         section_id = section.get("section_id", "")
+        section_label = str(
+            section.get("label") or section_id
+        )
 
-        for bar in section.get("bars", []):
+        section_bars = section.get("bars", [])
+        section_bar_count = len(section_bars)
+
+        for section_bar_index, bar in enumerate(
+            section_bars,
+            start=1,
+        ):
             bar_count += 1
 
             bar_number = bar.get("bar_number", bar_count)
@@ -364,19 +374,30 @@ def _extract_bar_progression(sections: list[dict]) -> list[dict]:
                 chord_events = pending_two_bar_repeat
                 pending_two_bar_repeat = None
 
-            elif not chord_events and repeat_symbol == "single_bar_repeat":
+            elif (
+                not chord_events
+                and repeat_symbol == "single_bar_repeat"
+            ):
                 chord_events = (
                     previous_bars[-1]
                     if previous_bars
                     else []
                 )
 
-            elif not chord_events and repeat_symbol == "two_bar_repeat":
+            elif (
+                not chord_events
+                and repeat_symbol == "two_bar_repeat"
+            ):
                 if len(previous_bars) >= 2:
                     chord_events = previous_bars[-2]
                     pending_two_bar_repeat = previous_bars[-1]
                 else:
                     chord_events = []
+
+            section_position = (
+                (section_bar_index - 1)
+                / max(section_bar_count - 1, 1)
+            )
 
             current_bar_chords = []
 
@@ -409,10 +430,26 @@ def _extract_bar_progression(sections: list[dict]) -> list[dict]:
                     "quality": chord.quality,
                     "bar_number": bar_number,
                     "section_id": section_id,
+                    "section_label": section_label,
+                    "section_index": section_index,
+                    "section_bar_index": section_bar_index,
+                    "section_bar_count": section_bar_count,
+                    "section_position": round(
+                        section_position,
+                        4,
+                    ),
                 })
 
             bar_progression.append({
                 "section_id": section_id,
+                "section_label": section_label,
+                "section_index": section_index,
+                "section_bar_index": section_bar_index,
+                "section_bar_count": section_bar_count,
+                "section_position": round(
+                    section_position,
+                    4,
+                ),
                 "bar_number": bar_number,
                 "chords": current_bar_chords,
             })
@@ -420,8 +457,6 @@ def _extract_bar_progression(sections: list[dict]) -> list[dict]:
             previous_bars.append(chord_events)
 
     return bar_progression
-
-
 
 def extract_tune_features(
     tune: dict,
@@ -966,8 +1001,81 @@ def _harmony_similarity(a: dict, b: dict) -> float | None:
 # ---------------------------------------------------------------------
 
 
+def _episode_section_alignment(
+    episode_a: dict,
+    episode_b: dict,
+) -> tuple[float, float] | None:
+    """
+    Compare the sections and section-relative positions of two
+    tonal episodes.
 
+    Returns:
+        (section_match, local_position_match)
 
+    Returns None when section metadata is unavailable.
+    """
+
+    visits_a = episode_a.get("section_visits", [])
+    visits_b = episode_b.get("section_visits", [])
+
+    if not visits_a or not visits_b:
+        return None
+
+    matching_section_found = False
+    best_local_position = 0.0
+
+    for visit_a in visits_a:
+        label_a = str(
+            visit_a.get("section_label") or ""
+        ).strip().casefold()
+
+        position_a = visit_a.get("section_position")
+
+        if not label_a:
+            continue
+
+        if (
+            not isinstance(position_a, (int, float))
+            or isinstance(position_a, bool)
+        ):
+            continue
+
+        for visit_b in visits_b:
+            label_b = str(
+                visit_b.get("section_label") or ""
+            ).strip().casefold()
+
+            position_b = visit_b.get("section_position")
+
+            if label_a != label_b:
+                continue
+
+            if (
+                not isinstance(position_b, (int, float))
+                or isinstance(position_b, bool)
+            ):
+                continue
+
+            matching_section_found = True
+
+            position_difference = abs(
+                position_a - position_b
+            )
+
+            local_position_score = max(
+                0.0,
+                1.0 - position_difference / 0.5,
+            )
+
+            best_local_position = max(
+                best_local_position,
+                local_position_score,
+            )
+
+    if not matching_section_found:
+        return 0.0, 0.0
+
+    return 1.0, best_local_position
 
 def _tonal_journey_similarity(
     a: dict,
@@ -975,15 +1083,16 @@ def _tonal_journey_similarity(
     episode_field: str = "episodes",
 ) -> float | None:
     """
-    Compare the ordered tonal episodes of two tunes.
+    Compare ordered tonal episodes.
 
-    The comparison is transposition-independent:
-    - Relative destination interval must match for an episode match.
-    - Matching modes receive additional credit.
-    - Similar positions receive additional credit.
+    Episode matching considers:
+    - Relative destination from the home key.
+    - Target mode.
+    - Section identity.
+    - Position within the section.
+    - Global position within the tune.
 
-    Unmatched episodes receive no credit. If neither tune has
-    detected episodes, the result is unknown (None).
+    The comparison is transposition-independent.
     """
 
     journey_a = a.get("tonal_journey", {})
@@ -1007,49 +1116,73 @@ def _tonal_journey_similarity(
     rows = len(episodes_a)
     columns = len(episodes_b)
 
-    # Weighted longest-common-subsequence alignment.
-    # Skipping an episode earns no credit.
     previous = [0.0] * (columns + 1)
 
     for i in range(1, rows + 1):
         current = [0.0] * (columns + 1)
-
         episode_a = episodes_a[i - 1]
 
         for j in range(1, columns + 1):
             episode_b = episodes_b[j - 1]
 
-            interval_score = (
-                1.0
-                if episode_a["relative_interval"]
-                == episode_b["relative_interval"]
-                else 0.0
+            interval_score = float(
+                episode_a.get("relative_interval")
+                == episode_b.get("relative_interval")
             )
 
-            mode_score = (
-                1.0
-                if episode_a["target_mode"]
-                == episode_b["target_mode"]
-                else 0.0
+            mode_score = float(
+                episode_a.get("target_mode")
+                == episode_b.get("target_mode")
             )
 
-            position_difference = abs(
-                episode_a["positions"][0]
-                - episode_b["positions"][0]
+            positions_a = episode_a.get("positions", [])
+            positions_b = episode_b.get("positions", [])
+
+            global_position_score = 0.0
+
+            if positions_a and positions_b:
+                position_a = positions_a[0]
+                position_b = positions_b[0]
+
+                if (
+                    isinstance(position_a, (int, float))
+                    and not isinstance(position_a, bool)
+                    and isinstance(position_b, (int, float))
+                    and not isinstance(position_b, bool)
+                ):
+                    difference = abs(position_a - position_b)
+
+                    global_position_score = max(
+                        0.0,
+                        1.0 - difference / 0.25,
+                    )
+
+            section_alignment = _episode_section_alignment(
+                episode_a,
+                episode_b,
             )
 
-            # A position difference of 0.25 or greater earns
-            # no position credit.
-            position_score = max(
-                0.0,
-                1.0 - position_difference / 0.25,
-            )
+            if section_alignment is None:
+                # Backwards compatibility for old feature data
+                # that has no section metadata.
+                match_score = (
+                    0.50 * interval_score
+                    + 0.25 * mode_score
+                    + 0.25 * global_position_score
+                )
 
-            match_score = (
-                0.50 * interval_score
-                + 0.25 * mode_score
-                + 0.25 * position_score
-            )
+            else:
+                section_score, local_position_score = (
+                    section_alignment
+                )
+
+                match_score = (
+                    0.35 * interval_score
+                    + 0.20 * mode_score
+                    + 0.25 * section_score
+                    + 0.15 * local_position_score
+                    + 0.05 * global_position_score
+                )
 
             current[j] = max(
                 previous[j],
@@ -1061,6 +1194,42 @@ def _tonal_journey_similarity(
 
     return previous[columns] / max(rows, columns)
 
+def _combined_tonal_journey_similarity(
+    a: dict,
+    b: dict,
+) -> float | None:
+    """
+    Combine modulation and supported-tonicisation similarities.
+
+    Isolated cadences are deliberately excluded: they do not
+    necessarily represent meaningful visits to a tonal centre.
+    """
+
+    modulation = _tonal_journey_similarity(
+        a,
+        b,
+        "episodes",
+    )
+
+    supported_tonicisation = _tonal_journey_similarity(
+        a,
+        b,
+        "supported_tonicisation_episodes",
+    )
+
+    available_scores = [
+        score
+        for score in (
+            modulation,
+            supported_tonicisation,
+        )
+        if score is not None
+    ]
+
+    if not available_scores:
+        return None
+
+    return sum(available_scores) / len(available_scores)
 
 def _tonal_persistence_similarity(
     a: dict,
@@ -1304,6 +1473,7 @@ def compare_tune_features(a: dict, b: dict) -> dict:
         b,
         "episodes",
     )
+    tonal_journey = _combined_tonal_journey_similarity(a, b)
 
     tonicisation_journey = _tonal_journey_similarity(
         a,
@@ -1359,11 +1529,12 @@ def compare_tune_features(a: dict, b: dict) -> dict:
     )
 
     components = {
+        "tonal_journey": tonal_journey,
         "harmony": harmony,
-        "time_signature": time_signature,
-        "tempo": tempo,
         "structure": structure,
         "chord_vocabulary": vocabulary,
+        "time_signature": time_signature,
+        "tempo": tempo,
     }
 
     # Missing information is excluded from the denominator rather
@@ -1404,6 +1575,9 @@ def compare_tune_features(a: dict, b: dict) -> dict:
 
     if vocabulary is not None and vocabulary >= 0.85:
         reasons.append("Similar chord vocabulary")
+
+    if tonal_journey is not None and tonal_journey >= 0.85:
+        reasons.append("Very similar tonal journeys")
 
     return {
         "overall": (
@@ -1462,6 +1636,11 @@ def compare_tune_features(a: dict, b: dict) -> dict:
                 if supported_tonicisation_journey is not None
                 else None
             ),
+            "tonal_journey": (
+                round(tonal_journey, 4)
+                if tonal_journey is not None
+                else None
+            ),
 
         },
     }
@@ -1479,6 +1658,8 @@ def _prefilter_similarity(a: dict, b: dict) -> float:
     """
 
     components = []
+
+    tonal_score = _combined_tonal_journey_similarity(a, b)
 
     transition_score = _weighted_jaccard(
         a["transition_counts"],
@@ -1499,17 +1680,20 @@ def _prefilter_similarity(a: dict, b: dict) -> float:
 
     tempo_score, _ = _tempo_similarity(a, b)
 
+    if tonal_score is not None:
+        components.append((0.45, tonal_score))
+
     if a["transition_counts"] and b["transition_counts"]:
-        components.append((0.65, transition_score))
+        components.append((0.35, transition_score))
 
     if a["shape_counts"] and b["shape_counts"]:
-        components.append((0.20, vocabulary_score))
+        components.append((0.10, vocabulary_score))
 
     if structure_score is not None:
-        components.append((0.08, structure_score))
+        components.append((0.05, structure_score))
 
     if time_score is not None:
-        components.append((0.05, time_score))
+        components.append((0.03, time_score))
 
     if tempo_score is not None:
         components.append((0.02, tempo_score))
