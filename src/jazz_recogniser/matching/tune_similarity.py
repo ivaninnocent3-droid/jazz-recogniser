@@ -19,6 +19,9 @@ from jazz_recogniser.matching.sequence_alignment import align_progressions
 from jazz_recogniser.matching.root_movement_similarity import (
     root_movement_similarity,
 )
+from jazz_recogniser.harmony.tonal_analysis import (
+    analyse_tonal_journey,
+)
 
 
 # ---------------------------------------------------------------------
@@ -440,6 +443,26 @@ def extract_tune_features(
 
     bar_progression = _extract_bar_progression(sections)
 
+    # Use the correctly expanded bar representation for tonal analysis.
+    # This avoids the existing production progression's repeat-handling
+    # behaviour affecting the tonal journey.
+    tonal_progression = [
+        chord
+        for bar in bar_progression
+        for chord in bar["chords"]
+    ]
+
+    home_key = (
+        chart.get("key")
+        or tune.get("key")
+    )
+
+    tonal_journey = analyse_tonal_journey(
+        tonal_progression,
+        home_key,
+        bar_count,
+    )
+
     shapes = []
 
     for chord in progression:
@@ -511,6 +534,7 @@ def extract_tune_features(
         "bar_count": bar_count,
         "progression": progression,
         "bar_progression": bar_progression,
+        "tonal_journey": tonal_journey,
         "shape_counts": shape_counts,
         "transition_counts": transitions,
         "unsupported_chords": unsupported,
