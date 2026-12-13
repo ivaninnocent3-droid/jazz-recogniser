@@ -12,6 +12,7 @@ from jazz_recogniser.matching.tune_similarity import (
 from jazz_recogniser.harmony.tonal_analysis import (
     analyse_tonal_journey,
     analyse_tonic_centre_support,
+    analyse_window_tonal_centres,
     extract_tonal_episodes,
     extract_tonicisation_episodes,
     _functions_as_home_key_predominant,
@@ -29,6 +30,590 @@ def make_chord(symbol, bar_number):
         "quality": chord.quality,
         "bar_number": bar_number,
     }
+
+def make_sustained_key_change(
+    home_chords,
+    target_chords,
+    home_bars=6,
+    target_bars=12,
+):
+    """
+    Construct a progression with an initial home-key section
+    followed by a sustained target-key section.
+
+    Each item in home_chords and target_chords is a chord symbol.
+    """
+
+    progression = []
+
+    for bar in range(1, home_bars + 1):
+        symbol = home_chords[(bar - 1) % len(home_chords)]
+        progression.append(make_chord(symbol, bar))
+
+    for offset in range(target_bars):
+        bar = home_bars + offset + 1
+        symbol = target_chords[offset % len(target_chords)]
+        progression.append(make_chord(symbol, bar))
+
+    return progression
+
+
+def make_window_test_progression():
+    """
+    C major followed by a sustained G major area.
+
+    The G major section deliberately avoids D7-G V-I resolutions.
+    G is emphasised more frequently than the other possible tonics.
+    """
+
+    return make_sustained_key_change(
+        home_chords=[
+            "Cmaj7",
+            "Dm7",
+            "Em7",
+            "Fmaj7",
+            "G7",
+            "Cmaj7",
+        ],
+        target_chords=[
+            "Gmaj7",
+            "Em7",
+            "Gmaj7",
+            "Am7",
+            "Gmaj7",
+            "Em7",
+        ],
+    )
+
+
+def test_window_detector_finds_sustained_major_key_without_cadence():
+    progression = make_window_test_progression()
+
+    result = analyse_window_tonal_centres(
+        progression=progression,
+        home_root=0,
+        home_mode="major",
+        bar_count=18,
+    )
+
+    assert result["events"]
+
+    event = result["events"][0]
+
+    assert event["type"] == "modulation"
+    assert event["target_pitch_class"] == 7
+    assert event["target_mode"] == "major"
+    assert event["detection_source"] == "window"
+    assert event["duration_bars"] >= 8
+
+
+def test_window_detector_finds_sustained_minor_key():
+    progression = make_sustained_key_change(
+        home_chords=[
+            "Cmaj7",
+            "Dm7",
+            "Em7",
+            "Fmaj7",
+            "G7",
+            "Cmaj7",
+        ],
+        target_chords=[
+            "Am7",
+            "Cmaj7",
+            "Am7",
+            "G7",
+            "Am7",
+            "Cmaj7",
+        ],
+    )
+
+    result = analyse_window_tonal_centres(
+        progression=progression,
+        home_root=0,
+        home_mode="major",
+        bar_count=18,
+    )
+
+    assert result["events"]
+
+    assert any(
+        event["target_pitch_class"] == 9
+        and event["target_mode"] == "minor"
+        for event in result["events"]
+    )
+
+
+def test_window_detector_distinguishes_same_root_mode_change():
+    progression = make_sustained_key_change(
+        home_chords=[
+            "Dm7",
+            "G7",
+            "Cmaj7",
+            "Am7",
+            "Dm7",
+            "G7",
+        ],
+        target_chords=[
+            "Dmaj7",
+            "Bm7",
+            "Dmaj7",
+            "Em7",
+            "Dmaj7",
+            "A7",
+        ],
+    )
+
+    result = analyse_window_tonal_centres(
+        progression=progression,
+        home_root=2,
+        home_mode="minor",
+        bar_count=18,
+    )
+
+    assert any(
+        event["target_pitch_class"] == 2
+        and event["target_mode"] == "major"
+        for event in result["events"]
+    )
+
+
+def test_window_detector_rejects_single_tonic_chord():
+    progression = [
+        make_chord("Cmaj7", 1),
+        make_chord("Dm7", 2),
+        make_chord("Em7", 3),
+        make_chord("Fmaj7", 4),
+        make_chord("G7", 5),
+        make_chord("Cmaj7", 6),
+        make_chord("Gmaj7", 7),
+        make_chord("Dm7", 8),
+        make_chord("Em7", 9),
+        make_chord("Fmaj7", 10),
+        make_chord("Am7", 11),
+        make_chord("Dm7", 12),
+        make_chord("Em7", 13),
+        make_chord("Fmaj7", 14),
+        make_chord("G7", 15),
+        make_chord("Cmaj7", 16),
+    ]
+
+    result = analyse_window_tonal_centres(
+        progression=progression,
+        home_root=0,
+        home_mode="major",
+        bar_count=16,
+    )
+
+    assert all(
+        event["target_pitch_class"] != 7
+        for event in result["events"]
+    )
+
+
+def test_window_detector_rejects_short_progressions():
+    progression = [
+        make_chord("Cmaj7", 1),
+        make_chord("Dm7", 2),
+        make_chord("G7", 3),
+        make_chord("Gmaj7", 4),
+        make_chord("Em7", 5),
+    ]
+
+    result = analyse_window_tonal_centres(
+        progression=progression,
+        home_root=0,
+        home_mode="major",
+        bar_count=5,
+    )
+
+    assert result["events"] == []
+    assert result["windows"] == []
+
+
+def test_window_detector_preserves_empty_bars():
+    progression = [
+        make_chord("Cmaj7", 1),
+        make_chord("Dm7", 2),
+        make_chord("Em7", 3),
+        make_chord("Fmaj7", 4),
+        make_chord("G7", 5),
+        make_chord("Cmaj7", 6),
+        make_chord("Gmaj7", 7),
+        make_chord("Em7", 9),
+        make_chord("Am7", 11),
+        make_chord("Cmaj7", 13),
+        make_chord("Gmaj7", 15),
+        make_chord("Em7", 17),
+        make_chord("Am7", 18),
+    ]
+
+    result = analyse_window_tonal_centres(
+        progression=progression,
+        home_root=0,
+        home_mode="major",
+        bar_count=18,
+    )
+
+    first_window = result["windows"][0]
+
+    assert first_window["start_bar"] == 1
+    assert first_window["end_bar"] == 6
+
+
+def test_window_detector_handles_multiple_chords_per_bar():
+    progression = [
+        make_chord("Cmaj7", 1),
+        make_chord("Dm7", 2),
+        make_chord("Em7", 3),
+        make_chord("Fmaj7", 4),
+        make_chord("G7", 5),
+        make_chord("Cmaj7", 6),
+    ]
+
+    target_chords = [
+        ("Gmaj7", 7),
+        ("Em7", 7),
+        ("Gmaj7", 8),
+        ("Am7", 8),
+        ("Gmaj7", 9),
+        ("Em7", 10),
+        ("Gmaj7", 11),
+        ("Cmaj7", 12),
+        ("Gmaj7", 13),
+        ("Em7", 14),
+        ("Gmaj7", 15),
+        ("Am7", 16),
+        ("Gmaj7", 17),
+        ("Em7", 18),
+    ]
+
+    progression.extend(
+        make_chord(symbol, bar)
+        for symbol, bar in target_chords
+    )
+
+    result = analyse_window_tonal_centres(
+        progression=progression,
+        home_root=0,
+        home_mode="major",
+        bar_count=18,
+    )
+
+    assert result["events"]
+
+    assert all(
+        event["target_pitch_class"] == 7
+        for event in result["events"]
+    )
+
+
+def test_window_detector_is_transposition_independent():
+    progression_c = make_window_test_progression()
+
+    progression_d = make_sustained_key_change(
+        home_chords=[
+            "Dmaj7",
+            "Em7",
+            "F#m7",
+            "Gmaj7",
+            "A7",
+            "Dmaj7",
+        ],
+        target_chords=[
+            "Amaj7",
+            "F#m7",
+            "Amaj7",
+            "Bm7",
+            "Amaj7",
+            "F#m7",
+        ],
+    )
+
+    result_c = analyse_window_tonal_centres(
+        progression=progression_c,
+        home_root=0,
+        home_mode="major",
+        bar_count=18,
+    )
+
+    result_d = analyse_window_tonal_centres(
+        progression=progression_d,
+        home_root=2,
+        home_mode="major",
+        bar_count=18,
+    )
+
+    assert result_c["events"]
+    assert result_d["events"]
+
+    assert (
+        result_c["events"][0]["relative_interval"]
+        == result_d["events"][0]["relative_interval"]
+    )
+
+    assert (
+        result_c["events"][0]["target_mode"]
+        == result_d["events"][0]["target_mode"]
+    )
+
+
+def test_window_detector_does_not_detect_home_key_as_modulation():
+    progression = [
+        make_chord("Cmaj7", bar)
+        for bar in range(1, 19)
+    ]
+
+    result = analyse_window_tonal_centres(
+        progression=progression,
+        home_root=0,
+        home_mode="major",
+        bar_count=18,
+    )
+
+    assert result["events"] == []
+
+
+def test_window_detector_returns_diagnostics_for_each_window():
+    progression = make_window_test_progression()
+
+    result = analyse_window_tonal_centres(
+        progression=progression,
+        home_root=0,
+        home_mode="major",
+        bar_count=18,
+    )
+
+    assert result["windows"]
+
+    for window in result["windows"]:
+        assert "best_candidate" in window
+        assert "second_best_score" in window
+        assert "margin" in window
+        assert "home_key_score" in window
+        assert "accepted" in window
+        assert len(window["top_candidates"]) == 3
+
+def test_cadence_detector_output_is_preserved_separately():
+    progression = [
+        make_chord("Cmaj7", 1),
+        make_chord("A7", 2),
+        make_chord("Dm7", 2),
+        make_chord("G7", 3),
+        make_chord("Cmaj7", 4),
+    ]
+
+    result = analyse_tonal_journey(
+        progression=progression,
+        home_key="C",
+        bar_count=4,
+    )
+
+    assert len(result["cadence_events"]) == 1
+
+    event = result["cadence_events"][0]
+
+    assert event["type"] == "tonicisation"
+    assert event["target_pitch_class"] == 2
+    assert event["target_mode"] == "minor"
+    assert event["evidence_level"] == "isolated_cadence"
+
+    assert result["window_events"] == []
+
+    assert len(result["events"]) == 1
+    assert result["events"][0]["detection_source"] == "cadence"
+
+
+def test_combined_journey_includes_window_modulation():
+    progression = make_window_test_progression()
+
+    result = analyse_tonal_journey(
+        progression=progression,
+        home_key="C",
+        bar_count=18,
+    )
+
+    assert result["window_events"]
+
+    assert any(
+        event["target_pitch_class"] == 7
+        and event["target_mode"] == "major"
+        for event in result["events"]
+    )
+
+    assert any(
+        event["target_pitch_class"] == 7
+        for event in result["episodes"]
+    )
+
+
+def test_combined_journey_merges_matching_cadence_and_window_events():
+    progression = make_sustained_key_change(
+        home_chords=[
+            "Cmaj7",
+            "Dm7",
+            "Em7",
+            "Fmaj7",
+            "G7",
+            "Cmaj7",
+        ],
+        target_chords=[
+            "D7",
+            "Gmaj7",
+            "Em7",
+            "Gmaj7",
+            "Am7",
+            "Gmaj7",
+        ],
+    )
+
+    result = analyse_tonal_journey(
+        progression=progression,
+        home_key="C",
+        bar_count=18,
+    )
+
+    assert result["cadence_events"]
+    assert result["window_events"]
+
+    matching = [
+        event
+        for event in result["events"]
+        if (
+            event["target_pitch_class"] == 7
+            and event["target_mode"] == "major"
+        )
+    ]
+
+    assert len(matching) == 1
+
+    assert "window" in matching[0]["detection_sources"]
+    assert "cadence" in matching[0]["detection_sources"]
+    assert matching[0]["cadence_evidence"]
+
+
+def test_combined_journey_keeps_different_modes_separate():
+    progression = make_sustained_key_change(
+        home_chords=[
+            "Dm7",
+            "G7",
+            "Cmaj7",
+            "Am7",
+            "Dm7",
+            "G7",
+        ],
+        target_chords=[
+            "Dmaj7",
+            "Bm7",
+            "Em7",
+            "A7",
+            "Dmaj7",
+            "Bm7",
+        ],
+    )
+
+    result = analyse_tonal_journey(
+        progression=progression,
+        home_key="D-",
+        bar_count=18,
+    )
+
+    assert any(
+        event["target_pitch_class"] == 2
+        and event["target_mode"] == "major"
+        for event in result["events"]
+    )
+
+    assert all(
+        not (
+            event["target_pitch_class"] == 2
+            and event["target_mode"] == "minor"
+        )
+        for event in result["window_events"]
+    )
+
+
+def test_combined_journey_sorts_events_by_bar():
+    progression = make_window_test_progression()
+
+    result = analyse_tonal_journey(
+        progression=progression,
+        home_key="C",
+        bar_count=18,
+    )
+
+    bars = [
+        event["bar_number"]
+        for event in result["events"]
+    ]
+
+    assert bars == sorted(bars)
+
+
+def test_combined_journey_retains_unknown_home_key_behaviour():
+    result = analyse_tonal_journey(
+        progression=[],
+        home_key=None,
+        bar_count=0,
+    )
+
+    assert result["status"] == "unknown_home_key"
+    assert result["cadence_events"] == []
+    assert result["window_events"] == []
+    assert result["events"] == []
+    assert result["episodes"] == []
+    assert result["tonicisation_episodes"] == []
+    assert result["supported_tonicisation_episodes"] == []
+
+
+def test_combined_journey_does_not_duplicate_cadence_events():
+    progression = [
+        make_chord("Cmaj7", 1),
+        make_chord("A7", 2),
+        make_chord("Dm7", 2),
+        make_chord("G7", 3),
+        make_chord("Cmaj7", 4),
+    ]
+
+    result = analyse_tonal_journey(
+        progression=progression,
+        home_key="C",
+        bar_count=4,
+    )
+
+    assert len(result["cadence_events"]) == 1
+    assert len(result["events"]) == 1
+
+def test_window_detector_does_not_infer_a_blues_key_change():
+    progression = []
+
+    for bar in range(1, 19):
+        symbol = "C7" if bar % 4 in (1, 2) else "F7"
+        progression.append(make_chord(symbol, bar))
+
+    result = analyse_window_tonal_centres(
+        progression=progression,
+        home_root=0,
+        home_mode="major",
+        bar_count=18,
+    )
+
+    assert result["events"] == []
+
+
+def test_window_detector_does_not_invent_change_in_modal_progression():
+    progression = [
+        make_chord("Dm7", bar)
+        for bar in range(1, 19)
+    ]
+
+    result = analyse_window_tonal_centres(
+        progression=progression,
+        home_root=2,
+        home_mode="minor",
+        bar_count=18,
+    )
+
+    assert result["events"] == []
 
 @pytest.mark.parametrize(
     ("key", "expected"),

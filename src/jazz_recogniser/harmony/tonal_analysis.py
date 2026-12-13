@@ -1055,6 +1055,599 @@ def extract_tonicisation_episodes(
 
     return episodes
 
+# ---------------------------------------------------------------------
+# Independent window-based tonal-centre detection
+# ---------------------------------------------------------------------
+
+WINDOW_SIZE_BARS = 6
+WINDOW_STEP_BARS = 2
+MIN_WINDOW_SCORE = 0.50
+MIN_WINDOW_MARGIN = 0.06
+MIN_TONIC_BARS = 2
+MIN_CONSECUTIVE_WINDOWS = 2
+
+
+def _mode_tonic_qualities(mode: str) -> set[str]:
+    """Return chord qualities that can establish a tonic in a mode."""
+
+    if mode == "minor":
+        return {
+            "minor",
+            "minor6",
+            "minor7",
+            "minor_major7",
+        }
+
+    return {
+        "major",
+        "major6",
+        "major7",
+    }
+
+
+def _is_tonic_for_mode(
+    chord: dict[str, Any],
+    root: int,
+    mode: str,
+) -> bool:
+    """Check whether a chord is a tonic chord in the specified key."""
+
+    return (
+        chord.get("root_pitch_class") == root
+        and chord.get("quality") in _mode_tonic_qualities(mode)
+    )
+
+
+def _group_chords_by_bar(
+    progression: list[dict[str, Any]],
+    first_bar: int,
+    last_bar: int,
+) -> dict[int, list[dict[str, Any]]]:
+    """
+    Group chords into bars, preserving empty bars.
+
+    Invalid bar numbers are ignored. Empty bars remain represented
+    because window duration and tonic coverage are measured in bars,
+    not in the number of chords.
+    """
+
+    if last_bar < first_bar:
+        raise ValueError("last_bar must not precede first_bar")
+
+    grouped = {
+        bar: []
+        for bar in range(first_bar, last_bar + 1)
+    }
+
+    for chord in progression:
+        bar = chord.get("bar_number")
+
+        if (
+            isinstance(bar, int)
+            and not isinstance(bar, bool)
+            and bar in grouped
+        ):
+            grouped[bar].append(chord)
+
+    return grouped
+
+
+def _count_window_cadences(
+    progression: list[dict[str, Any]],
+    root: int,
+    mode: str,
+    start_bar: int,
+    end_bar: int,
+) -> int:
+    """Count V-I resolutions into a candidate key inside a window."""
+
+    count = 0
+
+    for dominant, resolution in zip(
+        progression,
+        progression[1:],
+    ):
+        dominant_bar = dominant.get("bar_number")
+        resolution_bar = resolution.get("bar_number")
+
+        if not (
+            isinstance(dominant_bar, int)
+            and isinstance(resolution_bar, int)
+        ):
+            continue
+
+        if not (
+            start_bar <= dominant_bar <= end_bar
+            and start_bar <= resolution_bar <= end_bar
+        ):
+            continue
+
+        if not _is_dominant_seventh(dominant):
+            continue
+
+        expected_root = (
+            dominant["root_pitch_class"] + 5
+        ) % 12
+
+        if expected_root != root:
+            continue
+
+        if not _is_tonic_for_mode(resolution, root, mode):
+            continue
+
+        # Avoid counting a V-I if the two chords are separated
+        # by more than one bar.
+        if resolution_bar - dominant_bar not in (0, 1):
+            continue
+
+        count += 1
+
+    return count
+
+
+def _score_tonal_candidate(
+    progression: list[dict[str, Any]],
+    chords_by_bar: dict[int, list[dict[str, Any]]],
+    root: int,
+    mode: str,
+    start_bar: int,
+    end_bar: int,
+) -> dict[str, Any]:
+    """
+    Score a candidate key within a fixed window.
+
+    Every bar has equal influence on scale fit. Tonic coverage is
+    measured against all bars, including empty bars.
+
+    The score is a heuristic ranking, not a probability.
+    """
+
+    scale = _scale_for(root, mode)
+
+    total_bars = end_bar - start_bar + 1
+
+    occupied_bar_fits = []
+    tonic_bars = []
+    chord_count = 0
+    fitting_chord_count = 0
+
+    for bar in range(start_bar, end_bar + 1):
+        chords = chords_by_bar[bar]
+
+        if not chords:
+            continue
+
+        chord_count += len(chords)
+
+        fitting = sum(
+            _chord_fits_scale(chord, scale)
+            for chord in chords
+        )
+
+        fitting_chord_count += fitting
+
+        occupied_bar_fits.append(
+            fitting / len(chords)
+        )
+
+        if any(
+            _is_tonic_for_mode(chord, root, mode)
+            for chord in chords
+        ):
+            tonic_bars.append(bar)
+
+    scale_fit = (
+        sum(occupied_bar_fits) / len(occupied_bar_fits)
+        if occupied_bar_fits
+        else 0.0
+    )
+
+    tonic_coverage = len(tonic_bars) / total_bars
+
+    cadence_count = _count_window_cadences(
+        progression=progression,
+        root=root,
+        mode=mode,
+        start_bar=start_bar,
+        end_bar=end_bar,
+    )
+
+    cadence_support = min(cadence_count, 1)
+
+    # Tonic emphasis is deliberately weighted heavily. Scale fit
+    # alone cannot establish a tonal centre.
+    score = (
+        0.45 * scale_fit
+        + 0.40 * tonic_coverage
+        + 0.15 * cadence_support
+    )
+
+    return {
+        "pitch_class": root,
+        "note": pitch_class_to_note(root),
+        "mode": mode,
+        "score": round(score, 4),
+        "scale_fit": round(scale_fit, 4),
+        "tonic_coverage": round(tonic_coverage, 4),
+        "tonic_bars": tonic_bars,
+        "tonic_bar_count": len(tonic_bars),
+        "cadence_count": cadence_count,
+        "chord_count": chord_count,
+        "fitting_chord_count": fitting_chord_count,
+    }
+
+
+def _score_tonal_window(
+    progression: list[dict[str, Any]],
+    chords_by_bar: dict[int, list[dict[str, Any]]],
+    start_bar: int,
+    end_bar: int,
+    home_root: int,
+    home_mode: str,
+) -> dict[str, Any]:
+    """Rank all 24 candidate keys within one window."""
+
+    candidates = []
+
+    for root in range(12):
+        for mode in ("major", "minor"):
+            candidates.append(
+                _score_tonal_candidate(
+                    progression=progression,
+                    chords_by_bar=chords_by_bar,
+                    root=root,
+                    mode=mode,
+                    start_bar=start_bar,
+                    end_bar=end_bar,
+                )
+            )
+
+    candidates.sort(
+        key=lambda candidate: candidate["score"],
+        reverse=True,
+    )
+
+    best = candidates[0]
+
+    second_score = (
+        candidates[1]["score"]
+        if len(candidates) > 1
+        else 0.0
+    )
+
+    margin = round(best["score"] - second_score, 4)
+
+    home_candidate = next(
+        candidate
+        for candidate in candidates
+        if (
+            candidate["pitch_class"] == home_root
+            and candidate["mode"] == home_mode
+        )
+    )
+
+    home_margin = round(
+        best["score"] - home_candidate["score"],
+        4,
+    )
+
+    is_home_key = (
+        best["pitch_class"] == home_root
+        and best["mode"] == home_mode
+    )
+
+    accepted = (
+        not is_home_key
+        and best["score"] >= MIN_WINDOW_SCORE
+        and best["tonic_bar_count"] >= MIN_TONIC_BARS
+        and margin >= MIN_WINDOW_MARGIN
+        and home_margin >= MIN_WINDOW_MARGIN
+    )
+
+    return {
+        "start_bar": start_bar,
+        "end_bar": end_bar,
+        "best_candidate": best,
+        "second_best_score": round(second_score, 4),
+        "margin": margin,
+        "home_key_score": home_candidate["score"],
+        "home_margin": home_margin,
+        "accepted": accepted,
+        "selected_key": (
+            {
+                "pitch_class": best["pitch_class"],
+                "mode": best["mode"],
+            }
+            if accepted
+            else None
+        ),
+        "top_candidates": candidates[:3],
+    }
+
+
+def analyse_window_tonal_centres(
+    progression: list[dict[str, Any]],
+    home_root: int,
+    home_mode: str,
+    bar_count: int,
+    window_size: int = WINDOW_SIZE_BARS,
+    step_size: int = WINDOW_STEP_BARS,
+) -> dict[str, Any]:
+    """
+    Independently detect sustained tonal centres using overlapping
+    windows.
+
+    Unlike the cadence detector, this function does not require
+    a V-I resolution to begin considering a new tonal centre.
+
+    A candidate must:
+    - Have sufficient scale compatibility.
+    - Contain at least two tonic bars.
+    - Beat competing candidate keys by a minimum margin.
+    - Beat the original home key by a minimum margin.
+    - Remain the selected candidate across consecutive windows.
+
+    The function returns both accepted events and window diagnostics.
+    """
+
+    if window_size < 1:
+        raise ValueError("window_size must be positive")
+
+    if step_size < 1:
+        raise ValueError("step_size must be positive")
+
+    if home_mode not in {"major", "minor"}:
+        raise ValueError("home_mode must be 'major' or 'minor'")
+
+    valid_bars = [
+        chord.get("bar_number")
+        for chord in progression
+        if (
+            isinstance(chord.get("bar_number"), int)
+            and not isinstance(chord.get("bar_number"), bool)
+        )
+    ]
+
+    if not valid_bars:
+        return {
+            "events": [],
+            "windows": [],
+        }
+
+    first_bar = min(1, min(valid_bars))
+    last_bar = max(bar_count, max(valid_bars))
+
+    if last_bar - first_bar + 1 < window_size:
+        return {
+            "events": [],
+            "windows": [],
+        }
+
+    chords_by_bar = _group_chords_by_bar(
+        progression,
+        first_bar,
+        last_bar,
+    )
+
+    windows = []
+
+    for start_bar in range(
+        first_bar,
+        last_bar - window_size + 2,
+        step_size,
+    ):
+        end_bar = start_bar + window_size - 1
+
+        windows.append(
+            _score_tonal_window(
+                progression=progression,
+                chords_by_bar=chords_by_bar,
+                start_bar=start_bar,
+                end_bar=end_bar,
+                home_root=home_root,
+                home_mode=home_mode,
+            )
+        )
+
+    # Group consecutive windows that select the same key.
+    runs = []
+    current_run = []
+
+    for window in windows:
+        selected = window["selected_key"]
+
+        if selected is None:
+            if current_run:
+                runs.append(current_run)
+                current_run = []
+            continue
+
+        if not current_run:
+            current_run = [window]
+            continue
+
+        previous_key = current_run[-1]["selected_key"]
+
+        same_key = (
+            selected["pitch_class"] == previous_key["pitch_class"]
+            and selected["mode"] == previous_key["mode"]
+        )
+
+        consecutive = (
+            window["start_bar"] - current_run[-1]["start_bar"]
+            == step_size
+        )
+
+        if same_key and consecutive:
+            current_run.append(window)
+        else:
+            runs.append(current_run)
+            current_run = [window]
+
+    if current_run:
+        runs.append(current_run)
+
+    events = []
+
+    for run in runs:
+        if len(run) < MIN_CONSECUTIVE_WINDOWS:
+            continue
+
+        first_window = run[0]
+        last_window = run[-1]
+
+        selected_key = first_window["selected_key"]
+
+        start = first_window["start_bar"]
+        end = last_window["end_bar"]
+        duration = end - start + 1
+
+        # Overlapping windows must provide genuinely sustained
+        # evidence, rather than simply repeating one observation.
+        if duration < window_size + step_size:
+            continue
+
+        supporting_scores = [
+            window["best_candidate"]["score"]
+            for window in run
+        ]
+
+        supporting_margins = [
+            window["margin"]
+            for window in run
+        ]
+
+        supporting_tonic_bars = sorted({
+            bar
+            for window in run
+            for bar in window["best_candidate"]["tonic_bars"]
+        })
+
+        average_score = (
+            sum(supporting_scores) / len(supporting_scores)
+        )
+
+        average_margin = (
+            sum(supporting_margins) / len(supporting_margins)
+        )
+
+        first_chord = next(
+            (
+                chord
+                for chord in progression
+                if chord.get("bar_number") == start
+            ),
+            {},
+        )
+
+        position = (
+            (start - 1) / max(bar_count - 1, 1)
+        )
+
+        events.append({
+            "type": "modulation",
+            "target_key": pitch_class_to_note(
+                selected_key["pitch_class"]
+            ),
+            "target_pitch_class": selected_key["pitch_class"],
+            "target_mode": selected_key["mode"],
+            "relative_interval": (
+                selected_key["pitch_class"] - home_root
+            ) % 12,
+            "bar_number": start,
+            "end_bar": end,
+            "position": round(position, 4),
+            "duration_bars": duration,
+            "strength": round(
+                min(0.95, average_score),
+                4,
+            ),
+            "evidence_level": "window_supported_modulation",
+            "evidence_score": round(average_score, 4),
+            "detection_source": "window",
+            "window_count": len(run),
+            "window_score": round(average_score, 4),
+            "window_margin": round(average_margin, 4),
+            "target_tonic_bars": len(supporting_tonic_bars),
+            "supporting_tonic_bars": supporting_tonic_bars,
+            "section_label": first_chord.get("section_label"),
+            "section_position": first_chord.get("section_position"),
+        })
+
+    return {
+        "events": events,
+        "windows": windows,
+    }
+
+
+def _combine_tonal_events(
+    cadence_events: list[dict[str, Any]],
+    window_events: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """
+    Combine cadence and window events without duplicating the same
+    tonal change.
+
+    A cadence event is merged into a window event when it has the
+    same target key and occurs within the window event's span,
+    allowing a two-bar boundary tolerance.
+    """
+
+    combined = [
+        {
+            **event,
+            "detection_source": "cadence",
+            "detection_sources": ["cadence"],
+        }
+        for event in cadence_events
+    ]
+
+    for window_event in window_events:
+        merged = {
+            **window_event,
+            "detection_sources": ["window"],
+            "cadence_evidence": [],
+        }
+
+        matching_indices = []
+
+        for index, cadence_event in enumerate(combined):
+            same_key = (
+                cadence_event.get("target_pitch_class")
+                == window_event.get("target_pitch_class")
+                and cadence_event.get("target_mode")
+                == window_event.get("target_mode")
+            )
+
+            cadence_bar = cadence_event.get("bar_number")
+
+            in_window = (
+                isinstance(cadence_bar, int)
+                and window_event["bar_number"] - 2
+                <= cadence_bar
+                <= window_event["end_bar"] + 2
+            )
+
+            if same_key and in_window:
+                matching_indices.append(index)
+
+        for index in reversed(matching_indices):
+            cadence_event = combined.pop(index)
+
+            merged["cadence_evidence"].append(cadence_event)
+
+        if merged["cadence_evidence"]:
+            merged["detection_sources"].append("cadence")
+
+        combined.append(merged)
+
+    return sorted(
+        combined,
+        key=lambda event: (
+            event.get("bar_number", 0),
+            event.get("target_pitch_class", 0),
+        ),
+    )
 
 def analyse_tonal_journey(
     progression: list[dict[str, Any]],
@@ -1062,7 +1655,19 @@ def analyse_tonal_journey(
     bar_count: int,
 ) -> dict[str, Any]:
     """
-    Detect secondary-dominant tonicisations and possible modulations.
+    Detect a tune's tonal journey using two complementary methods.
+
+    A. Cadence-based detection:
+       Finds secondary-dominant tonicisations and cadence-supported
+       modulations.
+
+    B. Window-based detection:
+       Independently searches for sustained tonal centres, including
+       centres that do not have conventional V-I resolutions.
+
+    C. Combined journey:
+       Merges the two sources while retaining their individual
+       diagnostic outputs.
 
     If the chart does not provide a valid home key, attempt a
     conservative inference from the chord progression.
@@ -1089,6 +1694,12 @@ def analyse_tonal_journey(
             "home_key": None,
             "home_key_source": None,
             "home_key_inference": None,
+            "cadence_events": [],
+            "window_events": [],
+            "window_analysis": {
+                "events": [],
+                "windows": [],
+            },
             "events": [],
             "episodes": [],
             "tonicisation_episodes": [],
@@ -1098,7 +1709,11 @@ def analyse_tonal_journey(
     home_pitch_class, home_mode = parsed_key
     home_scale = _scale_for(home_pitch_class, home_mode)
 
-    events = []
+    # -------------------------------------------------------------
+    # A. Existing cadence-based detector
+    # -------------------------------------------------------------
+
+    cadence_events = []
 
     for index in range(len(progression) - 1):
         dominant = progression[index]
@@ -1144,7 +1759,7 @@ def analyse_tonal_journey(
             (bar_number - 1) / max(bar_count - 1, 1)
         )
 
-        events.append({
+        cadence_events.append({
             "type": event_type,
             "target_key": pitch_class_to_note(target_root),
             "target_pitch_class": target_root,
@@ -1163,9 +1778,31 @@ def analyse_tonal_journey(
             **evidence,
         })
 
+    # -------------------------------------------------------------
+    # B. Independent window-based detector
+    # -------------------------------------------------------------
+
+    window_analysis = analyse_window_tonal_centres(
+        progression=progression,
+        home_root=home_pitch_class,
+        home_mode=home_mode,
+        bar_count=bar_count,
+    )
+
+    window_events = window_analysis["events"]
+
+    # -------------------------------------------------------------
+    # C. Combine the two sources
+    # -------------------------------------------------------------
+
+    events = _combine_tonal_events(
+        cadence_events=cadence_events,
+        window_events=window_events,
+    )
+
     tonicisation_events = [
         event
-        for event in events
+        for event in cadence_events
         if (
             event["type"] == "tonicisation"
             and event["evidence_level"] == "supported_tonicisation"
@@ -1181,9 +1818,21 @@ def analyse_tonal_journey(
         },
         "home_key_source": home_key_source,
         "home_key_inference": inference,
+
+        # Independent detector outputs.
+        "cadence_events": cadence_events,
+        "window_events": window_events,
+        "window_analysis": {
+            "events": window_events,
+            "windows": window_analysis["windows"],
+        },
+
+        # Combined journey.
         "events": events,
         "episodes": extract_tonal_episodes(events),
-        "tonicisation_episodes": extract_tonicisation_episodes(events),
+        "tonicisation_episodes": (
+            extract_tonicisation_episodes(events)
+        ),
         "supported_tonicisation_episodes": (
             extract_tonicisation_episodes(tonicisation_events)
         ),
