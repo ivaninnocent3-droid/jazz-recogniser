@@ -15,6 +15,7 @@ from jazz_recogniser.harmony.tonal_analysis import (
     extract_tonal_episodes,
     extract_tonicisation_episodes,
     _functions_as_home_key_predominant,
+    _parse_key,
 )
 
 
@@ -29,6 +30,63 @@ def make_chord(symbol, bar_number):
         "bar_number": bar_number,
     }
 
+@pytest.mark.parametrize(
+    ("key", "expected"),
+    [
+        ("F-", (5, "minor")),
+        ("Eb-", (3, "minor")),
+        ("D-", (2, "minor")),
+        ("F#-", (6, "minor")),
+        ("Bb-", (10, "minor")),
+    ],
+)
+def test_parse_ireal_trailing_hyphen_as_minor(key, expected):
+    assert _parse_key(key) == expected
+
+
+@pytest.mark.parametrize(
+    ("key", "expected_pitch_class"),
+    [
+        ("C", 0),
+        ("F major", 5),
+        ("Ebmaj", 3),
+        ("Gm", 7),
+    ],
+)
+def test_existing_key_notations_remain_supported(key, expected_pitch_class):
+    parsed = _parse_key(key)
+
+    assert parsed is not None
+    assert parsed[0] == expected_pitch_class
+
+
+@pytest.mark.parametrize(
+    ("key", "expected_pitch_class"),
+    [
+        ("Eb-", 3),
+        ("D-", 2),
+        ("F#-", 6),
+    ],
+)
+def test_ireal_minor_key_is_used_as_provided_home_key(
+    key,
+    expected_pitch_class,
+):
+    progression = [
+        make_chord("Cmaj7", 1),
+        make_chord("Cmaj7", 2),
+    ]
+
+    result = analyse_tonal_journey(
+        progression,
+        home_key=key,
+        bar_count=2,
+    )
+
+    assert result["status"] == "analysed"
+    assert result["home_key_source"] == "provided"
+    assert result["home_key"]["pitch_class"] == expected_pitch_class
+    assert result["home_key"]["mode"] == "minor"
 
 def test_detects_tonicisation_of_ii():
     progression = [

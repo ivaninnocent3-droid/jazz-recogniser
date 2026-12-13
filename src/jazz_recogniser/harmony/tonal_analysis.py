@@ -20,8 +20,10 @@ def _parse_key(key: str | None) -> tuple[int, str] | None:
     if not isinstance(key, str):
         return None
 
+    # iReal charts commonly use a trailing hyphen to denote minor,
+    # e.g. "F-" for F minor and "Eb-" for E-flat minor.
     match = re.fullmatch(
-        r"\s*([A-Ga-g][#b]?)\s*(minor|min|m|major|maj)?\s*",
+        r"\s*([A-Ga-g][#b]?)\s*(minor|min|m|major|maj|-)?\s*",
         key,
         flags=re.IGNORECASE,
     )
@@ -33,7 +35,7 @@ def _parse_key(key: str | None) -> tuple[int, str] | None:
 
     mode = (
         "minor"
-        if mode_text and mode_text.lower() in {"minor", "min", "m"}
+        if mode_text and mode_text.lower() in {"minor", "min", "m", "-"}
         else "major"
     )
 
