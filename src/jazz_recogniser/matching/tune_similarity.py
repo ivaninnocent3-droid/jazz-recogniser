@@ -1077,6 +1077,94 @@ def _episode_section_alignment(
 
     return 1.0, best_local_position
 
+
+def _episode_evidence_quality(
+    episode: dict,
+) -> float | None:
+    """
+    Estimate the evidence quality of a tonal episode.
+
+    Uses every event in the episode. Missing evidence metadata
+    is ignored to preserve compatibility with older data.
+    """
+
+    events = episode.get("events", [])
+
+    if not isinstance(events, list) or not events:
+        return None
+
+    event_qualities = []
+
+    for event in events:
+        if not isinstance(event, dict):
+            continue
+
+        components = []
+
+        evidence_score = event.get("evidence_score")
+
+        if (
+            isinstance(evidence_score, (int, float))
+            and not isinstance(evidence_score, bool)
+        ):
+            components.append(
+                max(0.0, min(1.0, evidence_score))
+            )
+
+        target_tonic_bars = event.get("target_tonic_bars")
+
+        if (
+            isinstance(target_tonic_bars, (int, float))
+            and not isinstance(target_tonic_bars, bool)
+            and target_tonic_bars >= 0
+        ):
+            components.append(
+                min(target_tonic_bars / 3, 1.0)
+            )
+
+        if components:
+            event_qualities.append(
+                0.75 * (
+                    sum(components) / len(components)
+                )
+                + 0.25 * min(
+                    target_tonic_bars / 3, 1.0
+                )
+                if (
+                    isinstance(target_tonic_bars, (int, float))
+                    and not isinstance(target_tonic_bars, bool)
+                    and target_tonic_bars >= 0
+                )
+                else sum(components) / len(components)
+            )
+
+    if not event_qualities:
+        return None
+
+    return sum(event_qualities) / len(event_qualities)
+
+
+def _episode_evidence_similarity(
+    episode_a: dict,
+    episode_b: dict,
+) -> float:
+    """Compare the evidence quality of two tonal episodes."""
+
+    quality_a = _episode_evidence_quality(episode_a)
+    quality_b = _episode_evidence_quality(episode_b)
+
+    # Old feature data without evidence remains comparable.
+    if quality_a is None or quality_b is None:
+        return 1.0
+
+    strongest = max(quality_a, quality_b)
+
+    if strongest == 0:
+        return 1.0
+
+    return min(quality_a, quality_b) / strongest
+
+
 def _tonal_journey_similarity(
     a: dict,
     b: dict,
@@ -1183,6 +1271,15 @@ def _tonal_journey_similarity(
                     + 0.15 * local_position_score
                     + 0.05 * global_position_score
                 )
+
+            evidence_similarity = (
+                _episode_evidence_similarity(
+                    episode_a,
+                    episode_b,
+                )
+            )
+
+            match_score *= evidence_similarity
 
             current[j] = max(
                 previous[j],

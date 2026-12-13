@@ -814,8 +814,9 @@ def make_tonal_episode(
     start_bar=5,
     end_bar=5,
     position=0.25,
+    events=None,
 ):
-    return {
+    episode = {
         "relative_interval": relative_interval,
         "target_mode": target_mode,
         "start_bar": start_bar,
@@ -823,6 +824,10 @@ def make_tonal_episode(
         "positions": [position],
     }
 
+    if events is not None:
+        episode["events"] = events
+
+    return episode
 
 def test_identical_tonal_journeys_score_one():
     episode = make_tonal_episode(
@@ -845,30 +850,41 @@ def test_identical_tonal_journeys_score_one():
     assert score == pytest.approx(1.0)
 
 
-def test_sustained_episode_has_more_weight_than_brief_episode():
-    sustained = make_tonal_episode(
-        start_bar=5,
-        end_bar=9,
+def test_more_target_tonic_support_increases_similarity():
+    strongly_supported = make_tonal_episode(
+        events=[
+            {
+                "evidence_score": 0.8,
+                "target_tonic_bars": 4,
+            }
+        ]
     )
 
-    brief = make_tonal_episode(
-        start_bar=5,
-        end_bar=5,
+    weakly_supported = make_tonal_episode(
+        events=[
+            {
+                "evidence_score": 0.8,
+                "target_tonic_bars": 1,
+            }
+        ]
     )
 
-    tune_a = make_tonal_journey([sustained])
-    tune_b = make_tonal_journey([brief])
+    reference = make_tonal_journey([strongly_supported])
 
-    score = _tonal_journey_similarity(
-        tune_a,
-        tune_b,
+    strong_score = _tonal_journey_similarity(
+        reference,
+        make_tonal_journey([strongly_supported.copy()]),
         "episodes",
     )
 
-    # Sustained episode weight = 1.6.
-    # Brief episode weight = 1.0.
-    assert score == pytest.approx(1.0)
+    weak_score = _tonal_journey_similarity(
+        reference,
+        make_tonal_journey([weakly_supported]),
+        "episodes",
+    )
 
+    assert strong_score == pytest.approx(1.0)
+    assert weak_score < strong_score
 
 def test_tonal_journey_remains_transposition_independent():
     episode_a = make_tonal_episode(
@@ -1299,3 +1315,81 @@ def test_tonal_journey_compares_position_within_the_section():
     )
 
     assert score < 1.0
+
+def test_stronger_tonal_evidence_increases_similarity():
+    strongly_supported = make_tonal_episode(
+        events=[
+            {
+                "evidence_score": 0.9,
+                "target_tonic_bars": 2,
+            }
+        ]
+    )
+
+    weakly_supported = make_tonal_episode(
+        events=[
+            {
+                "evidence_score": 0.3,
+                "target_tonic_bars": 2,
+            }
+        ]
+    )
+
+    reference = make_tonal_journey([strongly_supported])
+
+    strong_score = _tonal_journey_similarity(
+        reference,
+        make_tonal_journey([strongly_supported.copy()]),
+        "episodes",
+    )
+
+    weak_score = _tonal_journey_similarity(
+        reference,
+        make_tonal_journey([weakly_supported]),
+        "episodes",
+    )
+
+    assert strong_score == pytest.approx(1.0)
+    assert weak_score < strong_score
+
+def test_all_events_contribute_to_episode_evidence():
+    strongly_supported = make_tonal_episode(
+        events=[
+            {
+                "evidence_score": 0.9,
+                "target_tonic_bars": 3,
+            },
+            {
+                "evidence_score": 0.9,
+                "target_tonic_bars": 3,
+            },
+        ]
+    )
+
+    weakly_supported = make_tonal_episode(
+        events=[
+            {
+                "evidence_score": 0.9,
+                "target_tonic_bars": 3,
+            },
+            {
+                "evidence_score": 0.2,
+                "target_tonic_bars": 1,
+            },
+        ]
+    )
+
+    strong_score = _tonal_journey_similarity(
+        make_tonal_journey([strongly_supported]),
+        make_tonal_journey([strongly_supported.copy()]),
+        "episodes",
+    )
+
+    weak_score = _tonal_journey_similarity(
+        make_tonal_journey([strongly_supported]),
+        make_tonal_journey([weakly_supported]),
+        "episodes",
+    )
+
+    assert strong_score == pytest.approx(1.0)
+    assert weak_score < strong_score
