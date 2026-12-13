@@ -125,6 +125,160 @@ def _has_target_key_evidence(
     return False
 
 
+def analyse_tonic_centre_support(
+    progression: list[dict[str, Any]],
+    home_root: int,
+    home_mode: str,
+    target_root: int,
+    target_mode: str,
+    start_bar: int,
+    end_bar: int,
+) -> dict[str, Any]:
+    """
+    Compare evidence for a proposed target tonic against the
+    original home tonic over a specified bar range.
+
+    This is diagnostic only. It does not classify modulations.
+    """
+
+    if end_bar < start_bar:
+        raise ValueError("end_bar must not precede start_bar")
+
+    home_scale = _scale_for(home_root, home_mode)
+    target_scale = _scale_for(target_root, target_mode)
+
+    chords_by_bar: dict[int, list[dict[str, Any]]] = {
+        bar: []
+        for bar in range(start_bar, end_bar + 1)
+    }
+
+    for chord in progression:
+        bar = chord.get("bar_number")
+
+        if bar in chords_by_bar:
+            chords_by_bar[bar].append(chord)
+
+    target_cadences = []
+    home_cadences = []
+
+    for index in range(len(progression) - 1):
+        dominant = progression[index]
+        resolution = progression[index + 1]
+
+        dominant_bar = dominant.get("bar_number")
+        resolution_bar = resolution.get("bar_number")
+
+        if (
+            dominant_bar not in chords_by_bar
+            or resolution_bar not in chords_by_bar
+        ):
+            continue
+
+        if not _is_dominant_seventh(dominant):
+            continue
+
+        destination = (
+            dominant["root_pitch_class"] + 5
+        ) % 12
+
+        if (
+            resolution["root_pitch_class"] != destination
+            or not _is_tonic_chord(resolution)
+        ):
+            continue
+
+        cadence = {
+            "dominant": dominant.get("symbol"),
+            "resolution": resolution.get("symbol"),
+            "bar": resolution_bar,
+        }
+
+        if destination == target_root:
+            target_cadences.append(cadence)
+
+        if destination == home_root:
+            home_cadences.append(cadence)
+
+    per_bar = []
+
+    for bar, chords in chords_by_bar.items():
+        target_tonics = [
+            chord.get("symbol")
+            for chord in chords
+            if (
+                chord["root_pitch_class"] == target_root
+                and _is_tonic_chord(chord)
+            )
+        ]
+
+        home_tonics = [
+            chord.get("symbol")
+            for chord in chords
+            if (
+                chord["root_pitch_class"] == home_root
+                and _is_tonic_chord(chord)
+            )
+        ]
+
+        target_fit = (
+            sum(
+                _chord_fits_scale(chord, target_scale)
+                for chord in chords
+            ) / len(chords)
+            if chords else None
+        )
+
+        home_fit = (
+            sum(
+                _chord_fits_scale(chord, home_scale)
+                for chord in chords
+            ) / len(chords)
+            if chords else None
+        )
+
+        per_bar.append({
+            "bar": bar,
+            "chords": [
+                chord.get("symbol")
+                for chord in chords
+            ],
+            "target_tonics": target_tonics,
+            "home_tonics": home_tonics,
+            "target_scale_fit": (
+                round(target_fit, 3)
+                if target_fit is not None else None
+            ),
+            "home_scale_fit": (
+                round(home_fit, 3)
+                if home_fit is not None else None
+            ),
+        })
+
+    return {
+        "target_key": {
+            "pitch_class": target_root,
+            "mode": target_mode,
+        },
+        "home_key": {
+            "pitch_class": home_root,
+            "mode": home_mode,
+        },
+        "target_tonic_bars": sum(
+            bool(bar["target_tonics"])
+            for bar in per_bar
+        ),
+        "home_tonic_bars": sum(
+            bool(bar["home_tonics"])
+            for bar in per_bar
+        ),
+        "target_cadence_count": len(target_cadences),
+        "home_cadence_count": len(home_cadences),
+        "target_cadences": target_cadences,
+        "home_cadences": home_cadences,
+        "per_bar": per_bar,
+    }
+
+
 
 def _classify_resolution(
     progression: list[dict[str, Any]],
@@ -132,36 +286,63 @@ def _classify_resolution(
     target_root: int,
     target_mode: str,
     home_scale: frozenset[int],
+    home_root: int,
+    home_mode: str,
 ) -> tuple[str, float, int]:
     """
-    Classify a dominant resolution as a tonicisation or possible
-    modulation.
-
-    A modulation requires:
-    - Sustained harmonic support for the target scale.
-    - Evidence distinguishing the target scale from the home scale.
-    - A subsequent dominant-to-tonic cadence reinforcing the
-      proposed new tonal centre.
+    Classify a dominant resolution using scale fit and competing
+    tonic-centre evidence over a four-bar window.
     """
+
+    if not progression or target_index >= len(progression):
+        return "tonicisation", 0.70, 1
 
     target_scale = _scale_for(target_root, target_mode)
 
-    # Inspect up to nine chord events, starting at the resolution.
-    window = progression[target_index:target_index + 9]
+    first_bar = progression[target_index].get("bar_number", 1)
+    window_end_bar = first_bar + 3
 
-    first_bar = window[0].get("bar_number", 1)
-    last_bar = window[-1].get("bar_number", first_bar)
-    duration = max(1, last_bar - first_bar + 1)
+    window = [
+        chord
+        for chord in progression[target_index:]
+        if first_bar <= chord.get("bar_number", first_bar)
+        <= window_end_bar
+    ]
 
-    if len(window) < 3:
-        return "tonicisation", 0.70, duration
+    if not window:
+        return "tonicisation", 0.70, 1
 
-    fitting_chords = sum(
-        _chord_fits_scale(chord, target_scale)
+    last_bar = max(
+        chord.get("bar_number", first_bar)
         for chord in window
     )
 
-    fit_ratio = fitting_chords / len(window)
+    duration = last_bar - first_bar + 1
+
+    # Give each bar equal importance.
+    chords_by_bar: dict[int, list[dict[str, Any]]] = {}
+
+    for chord in window:
+        bar = chord.get("bar_number", first_bar)
+        chords_by_bar.setdefault(bar, []).append(chord)
+
+    bar_fit_ratios = []
+
+    for bar_chords in chords_by_bar.values():
+        fitting = sum(
+            _chord_fits_scale(chord, target_scale)
+            for chord in bar_chords
+        )
+
+        bar_fit_ratios.append(
+            fitting / len(bar_chords)
+        )
+
+    fit_ratio = (
+        sum(bar_fit_ratios) / len(bar_fit_ratios)
+        if bar_fit_ratios
+        else 0.0
+    )
 
     has_new_key_evidence = _has_target_key_evidence(
         window,
@@ -169,18 +350,36 @@ def _classify_resolution(
         home_scale,
     )
 
-    # Look for a later V-I cadence into the same target key.
-    # The original resolution itself does not count.
-    reinforcing_cadence = False
-
-    search_end = min(
-        target_index + len(window),
-        len(progression) - 1,
+    # Compare the number of bars supporting each tonic centre.
+    tonic_support = analyse_tonic_centre_support(
+        progression=progression,
+        home_root=home_root,
+        home_mode=home_mode,
+        target_root=target_root,
+        target_mode=target_mode,
+        start_bar=first_bar,
+        end_bar=window_end_bar,
     )
 
-    for index in range(target_index + 1, search_end):
+    target_tonic_bars = tonic_support["target_tonic_bars"]
+    home_tonic_bars = tonic_support["home_tonic_bars"]
+
+    # Look for a later V-I cadence into the target key.
+    # The original resolution does not count.
+    reinforcing_cadence = False
+
+    for index in range(target_index + 1, len(progression) - 1):
         dominant = progression[index]
         resolution = progression[index + 1]
+
+        dominant_bar = dominant.get("bar_number", first_bar)
+        resolution_bar = resolution.get("bar_number", first_bar)
+
+        if dominant_bar > window_end_bar:
+            break
+
+        if resolution_bar > window_end_bar:
+            continue
 
         if not _is_dominant_seventh(dominant):
             continue
@@ -201,11 +400,15 @@ def _classify_resolution(
         reinforcing_cadence = True
         break
 
+    # A modulation needs sustained target tonic support that
+    # outweighs the original home tonic.
     if (
         duration >= 3
         and fit_ratio >= 0.70
         and has_new_key_evidence
         and reinforcing_cadence
+        and target_tonic_bars >= 3
+        and target_tonic_bars > home_tonic_bars
     ):
         strength = min(
             0.95,
@@ -214,7 +417,6 @@ def _classify_resolution(
 
         return "modulation", strength, duration
 
-    # Otherwise retain the event as a tonicisation.
     strength = 0.70
 
     if fit_ratio >= 0.75:
@@ -224,6 +426,65 @@ def _classify_resolution(
         strength += 0.05
 
     return "tonicisation", min(strength, 0.90), duration
+
+
+
+def extract_tonal_episodes(
+    events: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """
+    Group nearby modulation events into tonal episodes.
+
+    Events are grouped when they target the same pitch class and
+    mode, and the gap from the previous supporting event is no
+    greater than four bars.
+
+    start_bar and end_bar mark the first and last detected
+    supporting cadences, not the full duration of the new key.
+    """
+
+    modulation_events = sorted(
+        (
+            event
+            for event in events
+            if event.get("type") == "modulation"
+        ),
+        key=lambda event: event["bar_number"],
+    )
+
+    episodes = []
+
+    for event in modulation_events:
+        event_bar = event["bar_number"]
+
+        if (
+            episodes
+            and event["target_pitch_class"]
+                == episodes[-1]["target_pitch_class"]
+            and event["target_mode"]
+                == episodes[-1]["target_mode"]
+            and event_bar - episodes[-1]["end_bar"] <= 4
+        ):
+            episode = episodes[-1]
+
+            episode["events"].append(event)
+            episode["positions"].append(event["position"])
+            episode["end_bar"] = event_bar
+            episode["event_count"] += 1
+
+        else:
+            episodes.append({
+                "target_key": event["target_key"],
+                "target_pitch_class": event["target_pitch_class"],
+                "target_mode": event["target_mode"],
+                "start_bar": event_bar,
+                "end_bar": event_bar,
+                "event_count": 1,
+                "events": [event],
+                "positions": [event["position"]],
+            })
+
+    return episodes
 
 
 def analyse_tonal_journey(
@@ -250,6 +511,7 @@ def analyse_tonal_journey(
             "status": "unknown_home_key",
             "home_key": None,
             "events": [],
+            "episodes": [],
         }
 
     home_pitch_class, home_mode = parsed_key
@@ -291,6 +553,8 @@ def analyse_tonal_journey(
             target_root,
             target_mode,
             home_scale,
+            home_pitch_class,
+            home_mode,
         )
 
         bar_number = target.get("bar_number", 1)
@@ -323,4 +587,5 @@ def analyse_tonal_journey(
             "mode": home_mode,
         },
         "events": events,
+        "episodes": extract_tonal_episodes(events),
     }

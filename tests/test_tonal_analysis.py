@@ -5,11 +5,13 @@ from jazz_recogniser.harmony.chord import (
     chord_to_pitch_classes,
     parse_chord_symbol,
 )
-from jazz_recogniser.harmony.tonal_analysis import (
-    analyse_tonal_journey,
-)
 from jazz_recogniser.matching.tune_similarity import (
     extract_tune_features,
+)
+from jazz_recogniser.harmony.tonal_analysis import (
+    analyse_tonal_journey,
+    analyse_tonic_centre_support,
+    extract_tonal_episodes,
 )
 
 
@@ -109,6 +111,7 @@ def test_detects_a_more_established_modulation():
         make_chord("Cmaj7", 1),
         make_chord("D7", 2),
         make_chord("Gmaj7", 2),
+        make_chord("Gmaj7", 3),
         make_chord("Em7", 3),
         make_chord("Am7", 4),
         make_chord("D7", 4),
@@ -300,6 +303,7 @@ def test_reinforcing_cadence_supports_modulation():
         make_chord("Cmaj7", 1),
         make_chord("D7", 2),
         make_chord("Gmaj7", 2),
+        make_chord("Gmaj7", 3),
         make_chord("Em7", 3),
         make_chord("Am7", 4),
         make_chord("D7", 4),
@@ -317,3 +321,192 @@ def test_reinforcing_cadence_supports_modulation():
         and event["target_key"] == "G"
         for event in result["events"]
     )
+
+
+def test_many_chords_in_two_bars_do_not_establish_modulation():
+    progression = [
+        make_chord("Cmaj7", 1),
+        make_chord("D7", 2),
+        make_chord("Gmaj7", 2),
+        make_chord("Em7", 2),
+        make_chord("Am7", 2),
+        make_chord("D7", 2),
+        make_chord("Gmaj7", 2),
+    ]
+
+    result = analyse_tonal_journey(
+        progression,
+        home_key="C",
+        bar_count=2,
+    )
+
+    assert result["events"]
+
+    assert all(
+        event["type"] == "tonicisation"
+        for event in result["events"]
+    )
+
+
+def test_cadence_outside_four_bar_window_does_not_establish_modulation():
+    progression = [
+        make_chord("Cmaj7", 1),
+        make_chord("D7", 2),
+        make_chord("Gmaj7", 2),
+        make_chord("Em7", 3),
+        make_chord("Am7", 4),
+        make_chord("Cmaj7", 5),
+        make_chord("D7", 6),
+        make_chord("Gmaj7", 7),
+    ]
+
+    result = analyse_tonal_journey(
+        progression,
+        home_key="C",
+        bar_count=7,
+    )
+
+    first_event = result["events"][0]
+
+    assert first_event["type"] == "tonicisation"
+    assert first_event["duration_bars"] == 4
+
+
+def test_tonic_centre_support_compares_target_and_home():
+    progression = [
+        make_chord("F6", 1),
+        make_chord("F7", 2),
+        make_chord("Bb6", 2),
+        make_chord("C7", 3),
+        make_chord("F6", 3),
+    ]
+
+    result = analyse_tonic_centre_support(
+        progression=progression,
+        home_root=5,       # F
+        home_mode="major",
+        target_root=10,    # Bb
+        target_mode="major",
+        start_bar=1,
+        end_bar=3,
+    )
+
+    assert result["target_tonic_bars"] == 1
+    assert result["home_tonic_bars"] == 2
+
+    assert result["target_cadence_count"] == 1
+    assert result["home_cadence_count"] == 1
+
+    assert len(result["per_bar"]) == 3
+
+
+def test_tonic_centre_support_preserves_empty_bars():
+    progression = [
+        make_chord("F6", 1),
+        make_chord("Bb6", 3),
+    ]
+
+    result = analyse_tonic_centre_support(
+        progression=progression,
+        home_root=5,
+        home_mode="major",
+        target_root=10,
+        target_mode="major",
+        start_bar=1,
+        end_bar=4,
+    )
+
+    assert len(result["per_bar"]) == 4
+    assert result["per_bar"][1]["chords"] == []
+    assert result["per_bar"][3]["chords"] == []
+
+
+
+def make_tonal_event(
+    bar_number,
+    target_pitch_class=8,
+    target_key="G#",
+    target_mode="major",
+    event_type="modulation",
+):
+    return {
+        "type": event_type,
+        "target_key": target_key,
+        "target_pitch_class": target_pitch_class,
+        "target_mode": target_mode,
+        "bar_number": bar_number,
+        "position": bar_number / 32,
+    }
+
+
+def test_groups_nearby_modulations_into_one_episode():
+    events = [
+        make_tonal_event(11),
+        make_tonal_event(12),
+    ]
+
+    episodes = extract_tonal_episodes(events)
+
+    assert len(episodes) == 1
+
+    episode = episodes[0]
+
+    assert episode["target_pitch_class"] == 8
+    assert episode["target_mode"] == "major"
+    assert episode["start_bar"] == 11
+    assert episode["end_bar"] == 12
+    assert episode["event_count"] == 2
+    assert len(episode["events"]) == 2
+    assert episode["positions"] == [11 / 32, 12 / 32]
+
+
+def test_keeps_distant_repeated_modulations_as_separate_episodes():
+    events = [
+        make_tonal_event(5),
+        make_tonal_event(21),
+    ]
+
+    episodes = extract_tonal_episodes(events)
+
+    assert len(episodes) == 2
+    assert episodes[0]["start_bar"] == 5
+    assert episodes[1]["start_bar"] == 21
+
+
+def test_does_not_group_different_target_keys_or_modes():
+    events = [
+        make_tonal_event(5, target_pitch_class=8, target_mode="major"),
+        make_tonal_event(6, target_pitch_class=2, target_key="D"),
+        make_tonal_event(7, target_pitch_class=8, target_mode="minor"),
+    ]
+
+    episodes = extract_tonal_episodes(events)
+
+    assert len(episodes) == 3
+
+
+def test_ignores_tonicisation_events():
+    events = [
+        make_tonal_event(5, event_type="tonicisation"),
+        make_tonal_event(6),
+    ]
+
+    episodes = extract_tonal_episodes(events)
+
+    assert len(episodes) == 1
+    assert episodes[0]["start_bar"] == 6
+
+
+def test_episode_extraction_sorts_events_by_bar():
+    events = [
+        make_tonal_event(12),
+        make_tonal_event(11),
+    ]
+
+    episodes = extract_tonal_episodes(events)
+
+    assert len(episodes) == 1
+    assert [
+        event["bar_number"]
+        for event in episodes[0]["events"]
+    ] == [11, 12]

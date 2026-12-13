@@ -1355,6 +1355,7 @@ def analyse_tune_database(
             "bar_count": feature["bar_count"],
             "chord_count": len(feature["progression"]),
             "unsupported_chords": feature["unsupported_chords"],
+            "tonal_journey": feature["tonal_journey"],
             "nearest_neighbours": ranked[:neighbours],
         })
 
