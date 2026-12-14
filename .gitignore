@@ -29,3 +29,6 @@ Thumbs.db
 
 # Generated analysis reports
 reports/
+
+# Generated training datasets
+data/processed/

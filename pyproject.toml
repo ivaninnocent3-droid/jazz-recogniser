@@ -9,7 +9,10 @@ version = "0.1.0"
 description = "A system for recognising jazz standards from audio recordings."
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "numpy>=2.0",
+    "librosa>=0.11",
+]
 
 [project.optional-dependencies]
 dev = [
