@@ -16,9 +16,6 @@ from jazz_recogniser.harmony.chord import (
     parse_chord_symbol,
 )
 from jazz_recogniser.matching.sequence_alignment import align_progressions
-from jazz_recogniser.matching.root_movement_similarity import (
-    root_movement_similarity,
-)
 from jazz_recogniser.harmony.tonal_analysis import (
     analyse_tonal_journey,
 )
@@ -743,20 +740,6 @@ def _cached_progression_alignment(
     return previous[-1] / max(rows, columns)
 
 
-
-@lru_cache(maxsize=32768)
-def _cached_root_movement_similarity(
-    movements_a: tuple[int, ...],
-    movements_b: tuple[int, ...],
-) -> float:
-    """Cache root-movement comparisons between repeated patterns."""
-
-    return root_movement_similarity(
-        list(movements_a),
-        list(movements_b),
-    )
-
-
 @lru_cache(maxsize=32768)
 
 @lru_cache(maxsize=32768)
@@ -884,115 +867,200 @@ def _bar_progression_alignment(
 
 
 
-def _bar_harmony_similarity(a: dict, b: dict) -> float | None:
+def _position_sensitive_bar_similarity(
+    bar_a: dict,
+    bar_b: dict,
+    root_reference_a: int,
+    root_reference_b: int,
+) -> float:
     """
-    Calculate a diagnostic bar-aware harmonic similarity.
+    Compare two bars using both chord quality and relative root.
 
-    Combines bar alignment with the existing root-movement comparison.
-    Does not replace the production harmony score.
+    Chord roots are measured relative to the first chord of each
+    tune, making the comparison independent of absolute key.
+
+    Chords must match in relative root to contribute their
+    chord-shape similarity.
     """
 
-    progression_a = a.get("progression", [])
-    progression_b = b.get("progression", [])
+    chords_a = bar_a["chords"]
+    chords_b = bar_b["chords"]
+
+    rows = len(chords_a)
+    columns = len(chords_b)
+
+    if rows == 0 or columns == 0:
+        return 1.0 if rows == columns else 0.0
+
+    previous = [0.0] * (columns + 1)
+
+    for i in range(1, rows + 1):
+        current = [0.0]
+
+        chord_a = chords_a[i - 1]
+
+        relative_root_a = (
+            chord_a["root_pitch_class"]
+            - root_reference_a
+        ) % 12
+
+        shape_a = _get_chord_shape(chord_a)
+
+        for j in range(1, columns + 1):
+            chord_b = chords_b[j - 1]
+
+            relative_root_b = (
+                chord_b["root_pitch_class"]
+                - root_reference_b
+            ) % 12
+
+            if relative_root_a == relative_root_b:
+                chord_match = _cached_shape_similarity(
+                    shape_a,
+                    _get_chord_shape(chord_b),
+                )
+            else:
+                chord_match = 0.0
+
+            match = previous[j - 1] + chord_match
+
+            skip_a = previous[j]
+            skip_b = current[j - 1]
+
+            current.append(
+                max(match, skip_a, skip_b)
+            )
+
+        previous = current
+
+    return previous[-1] / max(rows, columns)
+
+
+def _position_sensitive_bar_alignment(
+    bars_a: list[dict],
+    bars_b: list[dict],
+    root_reference_a: int,
+    root_reference_b: int,
+) -> float:
+    """
+    Compare two complete bar progressions using edit distance.
+
+    Unlike longest-common-subsequence alignment, this penalises
+    chords occurring in different bar positions.
+
+    Substitution cost is based on the similarity of the two bars.
+    Inserting or deleting a bar has a cost of 1.
+    """
+
+    rows = len(bars_a)
+    columns = len(bars_b)
+
+    if rows == 0 or columns == 0:
+        return 1.0 if rows == columns else 0.0
+
+    previous = [
+        float(index)
+        for index in range(columns + 1)
+    ]
+
+    for i in range(1, rows + 1):
+        current = [float(i)]
+
+        for j in range(1, columns + 1):
+            bar_similarity = _position_sensitive_bar_similarity(
+                bars_a[i - 1],
+                bars_b[j - 1],
+                root_reference_a,
+                root_reference_b,
+            )
+
+            substitution = (
+                previous[j - 1]
+                + (1.0 - bar_similarity)
+            )
+
+            deletion = previous[j] + 1.0
+            insertion = current[j - 1] + 1.0
+
+            current.append(
+                min(
+                    substitution,
+                    deletion,
+                    insertion,
+                )
+            )
+
+        previous = current
+
+    distance = previous[-1]
+
+    return max(
+        0.0,
+        1.0 - distance / max(rows, columns),
+    )
+
+
+def _bar_harmony_similarity(
+    a: dict,
+    b: dict,
+) -> float | None:
+    """
+    Calculate position-sensitive harmonic similarity.
+
+    Combines transposition-independent chord shapes with
+    position-sensitive relative chord roots.
+    """
 
     bars_a = a.get("bar_progression", [])
     bars_b = b.get("bar_progression", [])
 
-    if not progression_a or not progression_b:
-        return None
-
     if not bars_a or not bars_b:
         return None
 
-    bar_alignment = _bar_progression_alignment(
-        bars_a,
-        bars_b,
+    first_chord_a = next(
+        (
+            chord
+            for bar in bars_a
+            for chord in bar["chords"]
+        ),
+        None,
     )
 
-    if len(progression_a) >= 2 and len(progression_b) >= 2:
-        movements_a = tuple(
-            (
-                second["root_pitch_class"]
-                - first["root_pitch_class"]
-            ) % 12
-            for first, second in zip(
-                progression_a,
-                progression_a[1:],
-            )
-        )
+    first_chord_b = next(
+        (
+            chord
+            for bar in bars_b
+            for chord in bar["chords"]
+        ),
+        None,
+    )
 
-        movements_b = tuple(
-            (
-                second["root_pitch_class"]
-                - first["root_pitch_class"]
-            ) % 12
-            for first, second in zip(
-                progression_b,
-                progression_b[1:],
-            )
-        )
-
-        movement_score = _cached_root_movement_similarity(
-            movements_a,
-            movements_b,
-        )
-
-        return (
-            0.70 * bar_alignment
-            + 0.30 * movement_score
-        )
-
-    return bar_alignment
-
-
-
-
-def _harmony_similarity(a: dict, b: dict) -> float | None:
-    progression_a = a["progression"]
-    progression_b = b["progression"]
-
-    if not progression_a or not progression_b:
+    if first_chord_a is None or first_chord_b is None:
         return None
 
-    chord_alignment = _cached_progression_alignment(
-        progression_a,
-        progression_b,
+    root_reference_a = first_chord_a["root_pitch_class"]
+    root_reference_b = first_chord_b["root_pitch_class"]
+
+    return _position_sensitive_bar_alignment(
+        bars_a,
+        bars_b,
+        root_reference_a,
+        root_reference_b,
     )
 
-    if len(progression_a) >= 2 and len(progression_b) >= 2:
-        movements_a = tuple(
-            (
-                second["root_pitch_class"]
-                - first["root_pitch_class"]
-            ) % 12
-            for first, second in zip(
-                progression_a,
-                progression_a[1:],
-            )
-        )
 
-        movements_b = tuple(
-            (
-                second["root_pitch_class"]
-                - first["root_pitch_class"]
-            ) % 12
-            for first, second in zip(
-                progression_b,
-                progression_b[1:],
-            )
-        )
+def _harmony_similarity(
+    a: dict,
+    b: dict,
+) -> float | None:
+    """
+    Production harmonic similarity.
 
-        movement_score = _cached_root_movement_similarity(
-            movements_a,
-            movements_b,
-        )
+    Uses position-sensitive, transposition-independent
+    bar-level alignment.
+    """
 
-        return (
-            0.70 * chord_alignment
-            + 0.30 * movement_score
-        )
-
-    return chord_alignment
+    return _bar_harmony_similarity(a, b)
 
 
 
@@ -1564,7 +1632,7 @@ def compare_tune_features(a: dict, b: dict) -> dict:
     """Compare two tunes and return an explainable similarity score."""
 
     harmony = _harmony_similarity(a, b)
-    bar_harmony = _bar_harmony_similarity(a, b)
+    bar_harmony = harmony
     modulation_journey = _tonal_journey_similarity(
         a,
         b,
@@ -1899,7 +1967,8 @@ def _build_groups(
     adjacency = defaultdict(set)
 
     for pair in pairs:
-        if pair["similarity"]["overall"] >= threshold:
+        score = pair["similarity"]["overall"]
+        if score is not None and score >= threshold:
             a = pair["index_a"]
             b = pair["index_b"]
 
@@ -2021,7 +2090,11 @@ def analyse_tune_database(
         })
 
     pair_results.sort(
-        key=lambda pair: pair["similarity"]["overall"],
+        key=lambda pair: (
+            pair["similarity"]["overall"]
+            if pair["similarity"]["overall"] is not None
+            else -1.0
+        ),
         reverse=True,
     )
 
@@ -2030,7 +2103,11 @@ def analyse_tune_database(
     for index, feature in enumerate(features):
         ranked = sorted(
             neighbour_lists[index],
-            key=lambda item: item["similarity"]["overall"],
+            key=lambda item: (
+                item["similarity"]["overall"]
+                if item["similarity"]["overall"] is not None
+                else -1.0
+            ),
             reverse=True,
         )
 

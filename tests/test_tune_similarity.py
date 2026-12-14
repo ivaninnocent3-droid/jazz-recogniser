@@ -457,10 +457,201 @@ def test_bar_harmony_detects_different_chord_distribution():
     )
 
     # The flattened chord sequences are identical.
+    assert _cached_progression_alignment(
+        features_a["progression"],
+        features_b["progression"],
+    ) == pytest.approx(1.0)
+
+    # The chords are distributed differently between bars.
+    assert result["components"]["harmony"] < 1.0
+
+    assert (
+        result["diagnostics"]["bar_harmony"]
+        == result["components"]["harmony"]
+    )
+
+
+def test_position_sensitive_harmony_is_transposition_independent():
+    tune_a = make_tune(
+        "original",
+        "Original",
+        ["C7", "F7", "G7", "C7"],
+    )
+
+    tune_b = make_tune(
+        "transposed",
+        "Transposed",
+        ["D7", "G7", "A7", "D7"],
+    )
+
+    features_a = extract_tune_features(tune_a)
+    features_b = extract_tune_features(tune_b)
+
+    result = compare_tune_features(
+        features_a,
+        features_b,
+    )
+
     assert result["components"]["harmony"] == pytest.approx(1.0)
 
-    # But their bar distributions differ.
-    assert result["diagnostics"]["bar_harmony"] < 1.0
+
+def test_position_sensitive_harmony_penalises_reordered_roots():
+    tune_a = make_tune(
+        "original",
+        "Original",
+        ["C7", "F7", "G7", "C7"],
+    )
+
+    tune_b = make_tune(
+        "reordered",
+        "Reordered",
+        ["C7", "G7", "F7", "C7"],
+    )
+
+    features_a = extract_tune_features(tune_a)
+    features_b = extract_tune_features(tune_b)
+
+    result = compare_tune_features(
+        features_a,
+        features_b,
+    )
+
+    assert result["components"]["harmony"] == pytest.approx(0.5)
+
+
+def test_position_sensitive_harmony_supports_multiple_chords_per_bar():
+    tune_a = make_tune(
+        "original",
+        "Original",
+        ["C7", "F7"],
+    )
+
+    tune_b = make_tune(
+        "extra_chord",
+        "Extra Chord",
+        ["C7", "F7"],
+    )
+
+    tune_b["sections"][0]["bars"][0]["chords"].append({
+        "symbol": "D7",
+        "normalised_symbol": "D7",
+        "parse_status": "supported",
+    })
+
+    features_a = extract_tune_features(tune_a)
+    features_b = extract_tune_features(tune_b)
+
+    result = compare_tune_features(
+        features_a,
+        features_b,
+    )
+
+    assert result["components"]["harmony"] == pytest.approx(0.75)
+
+
+def test_position_sensitive_harmony_penalises_inserted_bars():
+    tune_a = make_tune(
+        "original",
+        "Original",
+        ["C7", "F7", "G7", "C7"],
+    )
+
+    tune_b = make_tune(
+        "inserted",
+        "Inserted",
+        ["C7", "D7", "F7", "G7", "C7"],
+    )
+
+    features_a = extract_tune_features(tune_a)
+    features_b = extract_tune_features(tune_b)
+
+    result = compare_tune_features(
+        features_a,
+        features_b,
+    )
+
+    assert result["components"]["harmony"] == pytest.approx(0.8)
+
+
+def test_twelve_bar_blues_compares_relative_roots_by_bar():
+    blue_monk = [
+        "Bb7", "Eb7", "Bb7", "Bb7",
+        "Eb7", "Eb7", "Bb7", "Bb7",
+        "F7", "F7", "Bb7", "Bb7",
+    ]
+
+    # Blue Monk transposed to C.
+    transposed_blue_monk = [
+        "C7", "F7", "C7", "C7",
+        "F7", "F7", "C7", "C7",
+        "G7", "G7", "C7", "C7",
+    ]
+
+    # C-Jam Blues has a different chord in bar 2.
+    c_jam_blues = [
+        "C7", "C7", "C7", "C7",
+        "F7", "F7", "C7", "C7",
+        "G7", "G7", "C7", "C7",
+    ]
+
+    # Blues Five Spot has a different chord in bar 6.
+    blues_five_spot = [
+        "Bb7", "Eb7", "Bb7", "Bb7",
+        "Eb7", "Ab7", "Bb7", "Bb7",
+        "F7", "F7", "Bb7", "Bb7",
+    ]
+
+    features_blue_monk = extract_tune_features(
+        make_tune(
+            "blue_monk",
+            "Blue Monk",
+            blue_monk,
+        )
+    )
+
+    features_transposed = extract_tune_features(
+        make_tune(
+            "transposed",
+            "Transposed Blue Monk",
+            transposed_blue_monk,
+        )
+    )
+
+    features_c_jam = extract_tune_features(
+        make_tune(
+            "c_jam",
+            "C-Jam Blues",
+            c_jam_blues,
+        )
+    )
+
+    features_blues_five_spot = extract_tune_features(
+        make_tune(
+            "blues_five_spot",
+            "Blues Five Spot",
+            blues_five_spot,
+        )
+    )
+
+    transposed_score = compare_tune_features(
+        features_blue_monk,
+        features_transposed,
+    )["components"]["harmony"]
+
+    c_jam_score = compare_tune_features(
+        features_blue_monk,
+        features_c_jam,
+    )["components"]["harmony"]
+
+    five_spot_score = compare_tune_features(
+        features_blue_monk,
+        features_blues_five_spot,
+    )["components"]["harmony"]
+
+    assert transposed_score == pytest.approx(1.0)
+
+    assert c_jam_score == pytest.approx(0.9167)
+    assert five_spot_score == pytest.approx(0.9167)
 
 
 def test_bar_alignment_scores_are_always_bounded():
