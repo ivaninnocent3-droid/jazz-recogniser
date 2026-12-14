@@ -3,6 +3,7 @@ import json
 
 import pytest
 
+
 from jazz_recogniser.matching.tune_similarity import (
     _tonal_persistence_similarity,
     extract_tune_features,
@@ -12,8 +13,10 @@ from jazz_recogniser.matching.tune_similarity import (
     _bar_progression_alignment,
     _cached_progression_alignment,
     _tonal_journey_similarity,
+    _combined_tonal_journey_similarity,
     _tonal_persistence_coverage,
 )
+
 
 
 def make_tune(
@@ -74,6 +77,9 @@ def test_transposed_progressions_are_highly_similar():
     b = extract_tune_features(tune_b)
 
     result = compare_tune_features(a, b)
+    print("A tonal journey:", a["tonal_journey"])
+    print("B tonal journey:", b["tonal_journey"])
+    print("Similarity:", result)
 
     assert result["components"]["harmony"] == pytest.approx(1.0)
     assert result["overall"] == pytest.approx(1.0)
@@ -1584,3 +1590,60 @@ def test_all_events_contribute_to_episode_evidence():
 
     assert strong_score == pytest.approx(1.0)
     assert weak_score < strong_score
+
+
+def test_ordinary_tonicisation_is_used_as_weaker_fallback():
+    episode = make_tonal_episode(
+        relative_interval=7,
+        target_mode="major",
+    )
+
+    tune_a = make_tonal_journey([episode])
+    tune_b = make_tonal_journey([episode.copy()])
+
+    # Remove all strong tonal evidence.
+    for tune in (tune_a, tune_b):
+        tune["tonal_journey"]["episodes"] = []
+        tune["tonal_journey"]["supported_tonicisation_episodes"] = []
+
+    score = _combined_tonal_journey_similarity(
+        tune_a,
+        tune_b,
+    )
+
+    assert score == pytest.approx(0.75)
+
+
+def test_strong_tonal_evidence_takes_priority_over_ordinary_tonicisation():
+    strong_episode = make_tonal_episode(
+        relative_interval=7,
+        target_mode="major",
+    )
+
+    different_ordinary_episode = make_tonal_episode(
+        relative_interval=5,
+        target_mode="minor",
+    )
+
+    tune_a = make_tonal_journey([strong_episode])
+    tune_b = make_tonal_journey([strong_episode.copy()])
+
+    tune_a["tonal_journey"]["tonicisation_episodes"] = [
+        different_ordinary_episode
+    ]
+    tune_b["tonal_journey"]["tonicisation_episodes"] = [
+        make_tonal_episode(
+            relative_interval=2,
+            target_mode="major",
+        )
+    ]
+
+    tune_a["tonal_journey"]["supported_tonicisation_episodes"] = []
+    tune_b["tonal_journey"]["supported_tonicisation_episodes"] = []
+
+    score = _combined_tonal_journey_similarity(
+        tune_a,
+        tune_b,
+    )
+
+    assert score == pytest.approx(1.0)

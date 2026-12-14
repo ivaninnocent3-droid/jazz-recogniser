@@ -1359,15 +1359,17 @@ def _tonal_journey_similarity(
 
     return previous[columns] / max(rows, columns)
 
+
 def _combined_tonal_journey_similarity(
     a: dict,
     b: dict,
 ) -> float | None:
     """
-    Combine modulation and supported-tonicisation similarities.
+    Combine strong tonal evidence, using ordinary tonicisations
+    as a weaker fallback when no strong evidence is available.
 
-    Isolated cadences are deliberately excluded: they do not
-    necessarily represent meaningful visits to a tonal centre.
+    Ordinary tonicisation episodes include supported tonicisations,
+    so they are deliberately not added to the strong scores.
     """
 
     modulation = _tonal_journey_similarity(
@@ -1382,7 +1384,7 @@ def _combined_tonal_journey_similarity(
         "supported_tonicisation_episodes",
     )
 
-    available_scores = [
+    strong_scores = [
         score
         for score in (
             modulation,
@@ -1391,10 +1393,26 @@ def _combined_tonal_journey_similarity(
         if score is not None
     ]
 
-    if not available_scores:
+    if strong_scores:
+        return sum(strong_scores) / len(strong_scores)
+
+    ordinary_tonicisation = _tonal_journey_similarity(
+        a,
+        b,
+        "tonicisation_episodes",
+    )
+
+    if ordinary_tonicisation is None:
         return None
 
-    return sum(available_scores) / len(available_scores)
+    # Do not penalise a tune when the other tune has no
+    # ordinary tonicisation evidence to compare against.
+    if ordinary_tonicisation == 0.0:
+        return None
+
+    # Ordinary tonicisations are useful, but weaker evidence.
+    return 0.75 * ordinary_tonicisation
+
 
 def _tonal_persistence_similarity(
     a: dict,
