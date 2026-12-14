@@ -162,3 +162,43 @@ def test_fingerprint_does_not_modify_original_chart():
     build_progression_fingerprint(chart)
 
     assert chart == original_copy
+
+
+def test_direct_normalisation_fallback_handles_missing_section_lookup():
+    chart = {
+        "sections": [],
+        "expanded_measures": [
+            ["C-7", "F7", "Bb^7"],
+        ],
+    }
+
+    fingerprint = build_progression_fingerprint(chart)
+
+    assert fingerprint["unsupported_symbols"] == []
+    assert fingerprint["event_count"] == 3
+    assert [
+        event["symbol"] for event in fingerprint["events"]
+    ] == ["Cm7", "F7", "Bbmaj7"]
+    assert fingerprint["root_movement_sequence"] == [5, 5]
+
+
+def test_unsupported_chord_breaks_progression_continuity():
+    chart = {
+        "sections": [],
+        "expanded_measures": [
+            ["C-7", "E7at", "F7", "Bb^7"],
+        ],
+    }
+
+    fingerprint = build_progression_fingerprint(chart)
+
+    assert fingerprint["unsupported_symbols"] == ["E7at"]
+    assert fingerprint["event_count"] == 3
+
+    # No movement is inferred across the unsupported E7at.
+    assert fingerprint["root_movement_sequence"] == [5]
+
+    # Only the genuine F7 -> Bbmaj7 transition is retained.
+    assert len(fingerprint["transitions"]) == 1
+    assert fingerprint["transitions"][0]["from_quality"] == "dominant7"
+    assert fingerprint["transitions"][0]["to_quality"] == "major7"

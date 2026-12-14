@@ -1,0 +1,350 @@
+{
+  "tune_id": "nacada",
+  "title": "Nacada",
+  "composer": "Metheny Pat",
+  "style": "Ballad",
+  "key": "G",
+  "time_signature": [
+    4,
+    4
+  ],
+  "sections": [
+    {
+      "section_id": "Unlabelled-1",
+      "label": "Unlabelled",
+      "bars": [
+        {
+          "bar_number": 1,
+          "chords": [
+            {
+              "symbol": "G^9",
+              "normalised_symbol": "Gmaj9",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "E-9",
+              "normalised_symbol": "Em9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "G^9 E-9"
+        },
+        {
+          "bar_number": 2,
+          "chords": [
+            {
+              "symbol": "Eb^7#11",
+              "normalised_symbol": "Ebmaj7#11",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "B7#9#5",
+              "normalised_symbol": "B7#9#5",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eb^7#11 B7#9#5"
+        },
+        {
+          "bar_number": 3,
+          "chords": [
+            {
+              "symbol": "E-9",
+              "normalised_symbol": "Em9",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "A13",
+              "normalised_symbol": "A13",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "E-9 A13"
+        },
+        {
+          "bar_number": 4,
+          "chords": [
+            {
+              "symbol": "Ab^9",
+              "normalised_symbol": "Abmaj9",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Db9#11",
+              "normalised_symbol": "Db9#11",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Ch7",
+              "normalised_symbol": "Cm7b5",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "F7#9",
+              "normalised_symbol": "F7#9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Ab^9 Db9#11 Ch7 F7#9"
+        },
+        {
+          "bar_number": 5,
+          "chords": [
+            {
+              "symbol": "E^9",
+              "normalised_symbol": "Emaj9",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "A13",
+              "normalised_symbol": "A13",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "E^9 A13 Q"
+        },
+        {
+          "bar_number": 6,
+          "chords": [
+            {
+              "symbol": "D^7",
+              "normalised_symbol": "Dmaj7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "B-7",
+              "normalised_symbol": "Bm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D^7 B-7"
+        },
+        {
+          "bar_number": 7,
+          "chords": [
+            {
+              "symbol": "Bb^7",
+              "normalised_symbol": "Bbmaj7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Eb9#11",
+              "normalised_symbol": "Eb9#11",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb^7 Eb9#11"
+        },
+        {
+          "bar_number": 8,
+          "chords": [
+            {
+              "symbol": "A-7",
+              "normalised_symbol": "Am7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "D7",
+              "normalised_symbol": "D7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "A-7 D7"
+        },
+        {
+          "bar_number": 9,
+          "chords": [
+            {
+              "symbol": "D^7",
+              "normalised_symbol": "Dmaj7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "B-7",
+              "normalised_symbol": "Bm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D^7 B-7"
+        },
+        {
+          "bar_number": 10,
+          "chords": [
+            {
+              "symbol": "Bb^7",
+              "normalised_symbol": "Bbmaj7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Eb9#11",
+              "normalised_symbol": "Eb9#11",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb^7 Eb9#11"
+        },
+        {
+          "bar_number": 11,
+          "chords": [
+            {
+              "symbol": "D^7",
+              "normalised_symbol": "Dmaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D^7"
+        }
+      ]
+    }
+  ],
+  "original_chart": "[T44G^9 E-9 |Eb^7#11 B7#9#5 |E-9 A13|Ab^9 Db9#11 Ch7 F7#9 [E^9 A13 Q|D^7 B-7|Bb^7 Eb9#11|A-7 D7 [QD^7 B-7|Bb^7 Eb9#11|D^7",
+  "source_record": "Nacada=Metheny Pat==Ballad=G==1r34LbKcu7bD ,9^9  E31A 9-EZL 5#9#B7  11#7^bEZL 9-LZAb^G44T[L11#9 Ch7,bBZL7-B 7^DZLQ3,1A 9^E[ ,9#7F ^7 Eb,11#9ZA-7 D7 ZXyQXyQ  Y[QD^7 B-7LZBb^7 Eb9#11LZD^7XyQZ ==0=0",
+  "structural_events": [
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 0
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 1
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 2
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 3
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 4
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: Q",
+      "bar_number": 5
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 5
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 6
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 7
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 8
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "Q",
+      "before_bar": 9
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 9
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 10
+    }
+  ],
+  "expanded_measures": [
+    [
+      "G^9",
+      "E-9"
+    ],
+    [
+      "Eb^7#11",
+      "B7#9#5"
+    ],
+    [
+      "E-9",
+      "A13"
+    ],
+    [
+      "Ab^9",
+      "Db9#11",
+      "Ch7",
+      "F7#9"
+    ],
+    [
+      "E^9",
+      "A13"
+    ],
+    [
+      "D^7",
+      "B-7"
+    ],
+    [
+      "Bb^7",
+      "Eb9#11"
+    ],
+    [
+      "A-7",
+      "D7"
+    ],
+    [
+      "G^9",
+      "E-9"
+    ],
+    [
+      "Eb^7#11",
+      "B7#9#5"
+    ],
+    [
+      "E-9",
+      "A13"
+    ],
+    [
+      "Ab^9",
+      "Db9#11",
+      "Ch7",
+      "F7#9"
+    ],
+    [
+      "E^9",
+      "A13"
+    ],
+    [
+      "D^7",
+      "B-7"
+    ],
+    [
+      "Bb^7",
+      "Eb9#11"
+    ],
+    [
+      "D^7"
+    ]
+  ],
+  "warnings": []
+}

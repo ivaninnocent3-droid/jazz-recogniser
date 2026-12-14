@@ -126,3 +126,18 @@ def test_parse_flat_sixth():
     chord = parse_chord_symbol("Cm7b6")
 
     assert chord.alterations == ("b6",)
+
+def test_parse_major_add9_slash_chord():
+    chord = parse_chord_symbol("Fadd9/A")
+
+    assert chord.root == "F"
+    assert chord.root_pitch_class == 5
+    assert chord.quality == "major_add9"
+    assert chord.extensions == ()
+    assert chord.bass == "A"
+
+
+def test_major_add9_pitch_classes():
+    chord = parse_chord_symbol("Fadd9/A")
+
+    assert chord_to_pitch_classes(chord) == (5, 9, 0, 7)

@@ -1,0 +1,391 @@
+{
+  "tune_id": "continuum",
+  "title": "Continuum",
+  "composer": "Pastorius Jaco",
+  "style": "Funk",
+  "key": "E",
+  "time_signature": [
+    4,
+    4
+  ],
+  "sections": [
+    {
+      "section_id": "A-1",
+      "label": "A",
+      "bars": [
+        {
+          "bar_number": 1,
+          "chords": [
+            {
+              "symbol": "E^7",
+              "normalised_symbol": "Emaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "E^7"
+        },
+        {
+          "bar_number": 2,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 3,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 4,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 5,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 6,
+          "chords": [
+            {
+              "symbol": "A^7",
+              "normalised_symbol": "Amaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "A^7"
+        },
+        {
+          "bar_number": 7,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 8,
+          "chords": [
+            {
+              "symbol": "E^7",
+              "normalised_symbol": "Emaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "E^7"
+        },
+        {
+          "bar_number": 9,
+          "chords": [
+            {
+              "symbol": "Bb-7",
+              "normalised_symbol": "Bbm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb-7"
+        },
+        {
+          "bar_number": 10,
+          "chords": [
+            {
+              "symbol": "A-7",
+              "normalised_symbol": "Am7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "A-7"
+        },
+        {
+          "bar_number": 11,
+          "chords": [
+            {
+              "symbol": "Eo7",
+              "normalised_symbol": "Edim7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "E^7",
+              "normalised_symbol": "Emaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eo7 E^7"
+        },
+        {
+          "bar_number": 12,
+          "chords": [
+            {
+              "symbol": "E^7",
+              "normalised_symbol": "Emaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "E^7<Fine>"
+        },
+        {
+          "bar_number": 13,
+          "chords": [
+            {
+              "symbol": "Eb7sus",
+              "normalised_symbol": "Eb7sus4",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eb7sus"
+        },
+        {
+          "bar_number": 14,
+          "chords": [
+            {
+              "symbol": "D7sus",
+              "normalised_symbol": "D7sus4",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D7sus"
+        },
+        {
+          "bar_number": 15,
+          "chords": [
+            {
+              "symbol": "E^7",
+              "normalised_symbol": "Emaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "E^7"
+        },
+        {
+          "bar_number": 16,
+          "chords": [
+            {
+              "symbol": "B-7/E",
+              "normalised_symbol": "Bm7/E",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "A-7/E",
+              "normalised_symbol": "Am7/E",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "B-7/E A-7/E"
+        },
+        {
+          "bar_number": 17,
+          "chords": [
+            {
+              "symbol": "E^7",
+              "normalised_symbol": "Emaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "E^7 <After solos D.C. al fine>"
+        }
+      ]
+    }
+  ],
+  "original_chart": "{*AT44E^7 |x |x |x |x |N1A^7 |x |E^7 } |N2Bb-7 |A-7 |Eo7 E^7|E^7<Fine> |Eb7sus |D7sus |E^7 |B-7/E A-7/E|E^7 <After solos D.C. al fine>",
+  "source_record": "Continuum=Pastorius Jaco==Funk=E==1r34LbKcu77^EZL4E^7XyX7^A1NZL x ZLx  ZL x ZL lcKQyQKcl 4TA*{bE|QyyQLZNF<7^EZL7^E 7oEQ|yX7-A|QyX7-bB2ine>XX}QyXretfAyQ|D77^EZLE/7-A E/7B-|QyX7^E|QyXsusXyQZ<Xsus7 solos, D.C. al fine> ==0=0",
+  "structural_events": [
+    {
+      "type": "bar_delimiter",
+      "symbol": "{",
+      "after_bar": 0
+    },
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 1
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 2
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 3
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 4
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 5
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "N1",
+      "before_bar": 6
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 6
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 7
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "}",
+      "after_bar": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 8
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "N2",
+      "before_bar": 9
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 9
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 10
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 11
+    },
+    {
+      "type": "text_annotation",
+      "text": "Fine",
+      "bar_number": 12
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 12
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 13
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 14
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 15
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 16
+    },
+    {
+      "type": "text_annotation",
+      "text": "After solos D.C. al fine",
+      "bar_number": 17
+    }
+  ],
+  "expanded_measures": [
+    [
+      "E^7"
+    ],
+    [
+      "E^7"
+    ],
+    [
+      "E^7"
+    ],
+    [
+      "E^7"
+    ],
+    [
+      "E^7"
+    ],
+    [
+      "A^7"
+    ],
+    [
+      "A^7"
+    ],
+    [
+      "E^7"
+    ],
+    [
+      "E^7"
+    ],
+    [
+      "E^7"
+    ],
+    [
+      "E^7"
+    ],
+    [
+      "E^7"
+    ],
+    [
+      "E^7"
+    ],
+    [
+      "Bb-7"
+    ],
+    [
+      "A-7"
+    ],
+    [],
+    [
+      "E^7"
+    ],
+    [
+      "Eb7sus"
+    ],
+    [
+      "D7sus"
+    ],
+    [
+      "E^7"
+    ],
+    [
+      "B-7/E",
+      "A-7/E"
+    ],
+    [
+      "E^7"
+    ]
+  ],
+  "warnings": []
+}

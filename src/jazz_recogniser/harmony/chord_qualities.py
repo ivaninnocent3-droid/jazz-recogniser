@@ -7,6 +7,7 @@ CHORD_INTERVALS = {
     "augmented": (0, 4, 8),
     "sus2": (0, 2, 7),
     "sus4": (0, 5, 7),
+    "major_add9": (0, 4, 7, 14),
 
     # Sixth chords
     "major6": (0, 4, 7, 9),

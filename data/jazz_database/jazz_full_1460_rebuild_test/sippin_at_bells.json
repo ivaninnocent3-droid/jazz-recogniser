@@ -1,0 +1,406 @@
+{
+  "tune_id": "sippin_at_bells",
+  "title": "Sippin' At Bells",
+  "composer": "Davis Miles",
+  "style": "Medium Up Swing",
+  "key": "F",
+  "time_signature": [
+    4,
+    4
+  ],
+  "sections": [
+    {
+      "section_id": "Unlabelled-1",
+      "label": "Unlabelled",
+      "bars": [
+        {
+          "bar_number": 1,
+          "chords": [
+            {
+              "symbol": "F^7",
+              "normalised_symbol": "Fmaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F^7"
+        },
+        {
+          "bar_number": 2,
+          "chords": [
+            {
+              "symbol": "F-7",
+              "normalised_symbol": "Fm7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Bb7",
+              "normalised_symbol": "Bb7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F-7 Bb7"
+        },
+        {
+          "bar_number": 3,
+          "chords": [
+            {
+              "symbol": "A-7",
+              "normalised_symbol": "Am7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "G-7",
+              "normalised_symbol": "Gm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "A-7 G-7"
+        },
+        {
+          "bar_number": 4,
+          "chords": [
+            {
+              "symbol": "F#-7",
+              "normalised_symbol": "F#m7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "B7",
+              "normalised_symbol": "B7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F#-7 B7"
+        },
+        {
+          "bar_number": 5,
+          "chords": [
+            {
+              "symbol": "Bb^7",
+              "normalised_symbol": "Bbmaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb^7"
+        },
+        {
+          "bar_number": 6,
+          "chords": [
+            {
+              "symbol": "Bb-7",
+              "normalised_symbol": "Bbm7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Eb7",
+              "normalised_symbol": "Eb7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb-7 Eb7"
+        },
+        {
+          "bar_number": 7,
+          "chords": [
+            {
+              "symbol": "A-7",
+              "normalised_symbol": "Am7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "A-7"
+        },
+        {
+          "bar_number": 8,
+          "chords": [
+            {
+              "symbol": "Ab-7",
+              "normalised_symbol": "Abm7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Db7",
+              "normalised_symbol": "Db7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Ab-7 Db7"
+        },
+        {
+          "bar_number": 9,
+          "chords": [
+            {
+              "symbol": "G-7",
+              "normalised_symbol": "Gm7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "C7",
+              "normalised_symbol": "C7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "G-7 C7"
+        },
+        {
+          "bar_number": 10,
+          "chords": [
+            {
+              "symbol": "C#-7",
+              "normalised_symbol": "C#m7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "F#7",
+              "normalised_symbol": "F#7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C#-7 F#7 Q"
+        },
+        {
+          "bar_number": 11,
+          "chords": [
+            {
+              "symbol": "A-7",
+              "normalised_symbol": "Am7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Ab7",
+              "normalised_symbol": "Ab7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "A-7 Ab7"
+        },
+        {
+          "bar_number": 12,
+          "chords": [
+            {
+              "symbol": "Db^7",
+              "normalised_symbol": "Dbmaj7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Gb7",
+              "normalised_symbol": "Gb7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Db^7 Gb7"
+        },
+        {
+          "bar_number": 13,
+          "chords": [
+            {
+              "symbol": "F6",
+              "normalised_symbol": "F6",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F6"
+        },
+        {
+          "bar_number": 14,
+          "chords": [],
+          "repeat_symbol": null,
+          "raw_content": "x <Solos F Blues>"
+        }
+      ]
+    }
+  ],
+  "original_chart": "[T44F^7 |F-7 Bb7|A-7 G-7|F#-7 B7|Bb^7 |Bb-7 Eb7|A-7 |Ab-7 Db7|G-7 C7|C#-7 F#7 Q|A-7 Ab7|Db^7 Gb7 [QF6 |x <Solos F Blues>",
+  "source_record": "Sippin' At Bells=Davis Miles==Medium Up Swing=F==1r34LbKcu77-bB|^7XyQbBZL7B 7-#FZL7G- 7-AZL7bB 7-F|^7XyQF44T[7bA 7ZA-7X,7#F 7-#CZL7C -7GZL7bD 7-bA|QyQLZA-L7bE F sol7 Gb7QyXQyXZ  lcKQy6XFQ[Y  QyXQyXZ   <So^bDZL Blues> ==0=0",
+  "structural_events": [
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 0
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 1
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 2
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 3
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 4
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 5
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 6
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 7
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 9
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: Q",
+      "bar_number": 10
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 10
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 11
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 12
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "Q",
+      "before_bar": 13
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 13
+    },
+    {
+      "type": "text_annotation",
+      "text": "Solos F Blues",
+      "bar_number": 14
+    }
+  ],
+  "expanded_measures": [
+    [
+      "F^7"
+    ],
+    [
+      "F-7",
+      "Bb7"
+    ],
+    [
+      "A-7",
+      "G-7"
+    ],
+    [
+      "F#-7",
+      "B7"
+    ],
+    [
+      "Bb^7"
+    ],
+    [
+      "Bb-7",
+      "Eb7"
+    ],
+    [
+      "A-7"
+    ],
+    [
+      "Ab-7",
+      "Db7"
+    ],
+    [
+      "G-7",
+      "C7"
+    ],
+    [
+      "C#-7",
+      "F#7"
+    ],
+    [
+      "A-7",
+      "Ab7"
+    ],
+    [
+      "Db^7",
+      "Gb7"
+    ],
+    [
+      "F^7"
+    ],
+    [
+      "F-7",
+      "Bb7"
+    ],
+    [
+      "A-7",
+      "G-7"
+    ],
+    [
+      "F#-7",
+      "B7"
+    ],
+    [
+      "Bb^7"
+    ],
+    [
+      "Bb-7",
+      "Eb7"
+    ],
+    [
+      "A-7"
+    ],
+    [
+      "Ab-7",
+      "Db7"
+    ],
+    [
+      "G-7",
+      "C7"
+    ],
+    [
+      "C#-7",
+      "F#7"
+    ],
+    [
+      "F6"
+    ],
+    [
+      "F6"
+    ]
+  ],
+  "warnings": []
+}

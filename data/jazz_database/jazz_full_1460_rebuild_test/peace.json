@@ -1,0 +1,284 @@
+{
+  "tune_id": "peace",
+  "title": "Peace",
+  "composer": "Silver Horace",
+  "style": "Ballad",
+  "key": "Bb",
+  "time_signature": [
+    4,
+    4
+  ],
+  "sections": [
+    {
+      "section_id": "Unlabelled-1",
+      "label": "Unlabelled",
+      "bars": [
+        {
+          "bar_number": 1,
+          "chords": [
+            {
+              "symbol": "Ah7",
+              "normalised_symbol": "Am7b5",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "D7b9",
+              "normalised_symbol": "D7b9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Ah7 D7b9"
+        },
+        {
+          "bar_number": 2,
+          "chords": [
+            {
+              "symbol": "G-7",
+              "normalised_symbol": "Gm7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "C7",
+              "normalised_symbol": "C7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "G-7 C7"
+        },
+        {
+          "bar_number": 3,
+          "chords": [
+            {
+              "symbol": "B^7",
+              "normalised_symbol": "Bmaj7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Ch",
+              "normalised_symbol": "Cm7b5",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "F7",
+              "normalised_symbol": "F7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "B^7 sCh F7 l"
+        },
+        {
+          "bar_number": 4,
+          "chords": [
+            {
+              "symbol": "Bb^7",
+              "normalised_symbol": "Bbmaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb^7"
+        },
+        {
+          "bar_number": 5,
+          "chords": [
+            {
+              "symbol": "B-7",
+              "normalised_symbol": "Bm7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "E7",
+              "normalised_symbol": "E7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "B-7 E7"
+        },
+        {
+          "bar_number": 6,
+          "chords": [
+            {
+              "symbol": "A^7",
+              "normalised_symbol": "Amaj7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "F#-7",
+              "normalised_symbol": "F#m7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "A^7 F#-7"
+        },
+        {
+          "bar_number": 7,
+          "chords": [
+            {
+              "symbol": "Ebh7",
+              "normalised_symbol": "Ebm7b5",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Ab7",
+              "normalised_symbol": "Ab7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Ebh7 Ab7"
+        },
+        {
+          "bar_number": 8,
+          "chords": [
+            {
+              "symbol": "Db^7",
+              "normalised_symbol": "Dbmaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Db^7"
+        },
+        {
+          "bar_number": 9,
+          "chords": [
+            {
+              "symbol": "C7alt",
+              "normalised_symbol": "C7alt",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "B7#11",
+              "normalised_symbol": "B7#11",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C7alt B7#11"
+        },
+        {
+          "bar_number": 10,
+          "chords": [
+            {
+              "symbol": "Bb^7",
+              "normalised_symbol": "Bbmaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb^7"
+        }
+      ]
+    }
+  ],
+  "original_chart": "[T44Ah7 D7b9|G-7 C7|B^7 sCh F7 l|Bb^7 |B-7 E7|A^7 F#-7|Ebh7 Ab7|Db^7 |C7alt B7#11|Bb^7",
+  "source_record": "Peace=Silver Horace==Ballad=Bb==1r34LbKcu7L7E 7h7 D7X7^bB|l,7F,hCs7 ^BZL7C 7-GZL9byQ|B-A44T[ZA^7 F#-7LZEbh7 Ab7LZDb^7XyQ|C7alt B7#11LZBb^7   Z==0=0",
+  "structural_events": [
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 0
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 1
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 2
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 3
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: l",
+      "bar_number": 3
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 3
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 4
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 5
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 6
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 7
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 9
+    }
+  ],
+  "expanded_measures": [
+    [
+      "Ah7",
+      "D7b9"
+    ],
+    [
+      "G-7",
+      "C7"
+    ],
+    [
+      "B^7",
+      "Ch",
+      "F7"
+    ],
+    [
+      "Bb^7"
+    ],
+    [
+      "B-7",
+      "E7"
+    ],
+    [
+      "A^7",
+      "F#-7"
+    ],
+    [
+      "Ebh7",
+      "Ab7"
+    ],
+    [
+      "Db^7"
+    ],
+    [
+      "C7alt",
+      "B7#11"
+    ],
+    [
+      "Bb^7"
+    ]
+  ],
+  "warnings": []
+}

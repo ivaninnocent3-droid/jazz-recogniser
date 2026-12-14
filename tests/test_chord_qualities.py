@@ -21,6 +21,7 @@ from jazz_recogniser.harmony.chord_qualities import CHORD_INTERVALS
         ("half_diminished7", (0, 3, 6, 10)),
         ("diminished7", (0, 3, 6, 9)),
         ("minor_major7", (0, 3, 7, 11)),
+        ("major_add9", (0, 4, 7, 14)),
     ],
 )
 def test_chord_intervals(quality, expected):

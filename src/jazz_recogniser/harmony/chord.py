@@ -37,6 +37,7 @@ QUALITY_SUFFIXES = {
     "sus2": "sus2",
     "sus4": "sus4",
     "": "major",
+    "add9": "major_add9",
 }
 
 ALTERATION_PATTERN = re.compile(r"(b|#)(5|6|9|11|13)")
