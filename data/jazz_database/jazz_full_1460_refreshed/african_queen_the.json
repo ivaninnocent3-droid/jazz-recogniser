@@ -1,0 +1,434 @@
+{
+  "tune_id": "african_queen_the",
+  "title": "African Queen, The",
+  "composer": "Silver Horace",
+  "style": "Medium Swing",
+  "key": "C-",
+  "time_signature": [
+    4,
+    4
+  ],
+  "sections": [
+    {
+      "section_id": "A-1",
+      "label": "A",
+      "bars": [
+        {
+          "bar_number": 1,
+          "chords": [
+            {
+              "symbol": "C-9",
+              "normalised_symbol": "Cm9",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Db9",
+              "normalised_symbol": "Db9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C-9 Db9"
+        },
+        {
+          "bar_number": 2,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 3,
+          "chords": [],
+          "repeat_symbol": "two_bar_repeat",
+          "raw_content": "r"
+        },
+        {
+          "bar_number": 4,
+          "chords": [
+            {
+              "symbol": "C-9",
+              "normalised_symbol": "Cm9",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Db9",
+              "normalised_symbol": "Db9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C-9 Db9"
+        },
+        {
+          "bar_number": 5,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 6,
+          "chords": [],
+          "repeat_symbol": "two_bar_repeat",
+          "raw_content": "r"
+        }
+      ]
+    },
+    {
+      "section_id": "A-2",
+      "label": "A",
+      "bars": [
+        {
+          "bar_number": 7,
+          "chords": [
+            {
+              "symbol": "C-9",
+              "normalised_symbol": "Cm9",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Db9",
+              "normalised_symbol": "Db9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C-9 Db9"
+        },
+        {
+          "bar_number": 8,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 9,
+          "chords": [],
+          "repeat_symbol": "two_bar_repeat",
+          "raw_content": "r"
+        },
+        {
+          "bar_number": 10,
+          "chords": [
+            {
+              "symbol": "C-9",
+              "normalised_symbol": "Cm9",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Db9",
+              "normalised_symbol": "Db9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C-9 Db9"
+        },
+        {
+          "bar_number": 11,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 12,
+          "chords": [],
+          "repeat_symbol": "two_bar_repeat",
+          "raw_content": "r"
+        }
+      ]
+    },
+    {
+      "section_id": "B-1",
+      "label": "B",
+      "bars": [
+        {
+          "bar_number": 13,
+          "chords": [
+            {
+              "symbol": "Bb7",
+              "normalised_symbol": "Bb7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "A7",
+              "normalised_symbol": "A7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb7 A7"
+        },
+        {
+          "bar_number": 14,
+          "chords": [
+            {
+              "symbol": "Ab7",
+              "normalised_symbol": "Ab7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "G7",
+              "normalised_symbol": "G7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Ab7 G7"
+        },
+        {
+          "bar_number": 15,
+          "chords": [
+            {
+              "symbol": "C-9",
+              "normalised_symbol": "Cm9",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Db9",
+              "normalised_symbol": "Db9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C-9 Db9"
+        },
+        {
+          "bar_number": 16,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 17,
+          "chords": [
+            {
+              "symbol": "C-9",
+              "normalised_symbol": "Cm9",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Db9",
+              "normalised_symbol": "Db9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C-9 Db9"
+        },
+        {
+          "bar_number": 18,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        }
+      ]
+    }
+  ],
+  "original_chart": "[*AT44C-9 Db9|x |r|C-9 Db9|x |r|][*AC-9 Db9|x |r|C-9 Db9|x |r|][*BBb7 A7|Ab7 G7|C-9 Db9|x |C-9 Db9|x",
+  "source_record": "African Queen, The=Silver Horace==Medium Swing=C-==1r34LbKcu7|rQyX4C-9 ZL9bD ,9-CZLQy|XrQyXZL x ZL9bD x LZ4TA*[QyXZL[*AC-9bD ,9-CZLQyX|QryXZL x ZL9bD 9LZ x ] QyXZL9bD ][*BZL x ZL9bD 9-CLZ7G 7bAZL7A 7bBC-9, QyX|r x  Z ==0=0",
+  "structural_events": [
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 0
+    },
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 1
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 2
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 3
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 4
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 5
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 6
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "]",
+      "after_bar": 6
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 6
+    },
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-2",
+      "after_bar": 6
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 7
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 9
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 10
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 11
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 12
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "]",
+      "after_bar": 12
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 12
+    },
+    {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
+      "after_bar": 12
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 13
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 14
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 15
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 16
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 17
+    }
+  ],
+  "expanded_measures": [
+    [
+      "C-9",
+      "Db9"
+    ],
+    [
+      "C-9",
+      "Db9"
+    ],
+    [
+      "C-9",
+      "Db9"
+    ],
+    [
+      "C-9",
+      "Db9"
+    ],
+    [
+      "C-9",
+      "Db9"
+    ],
+    [
+      "C-9",
+      "Db9"
+    ],
+    [
+      "C-9",
+      "Db9"
+    ],
+    [
+      "C-9",
+      "Db9"
+    ],
+    [
+      "C-9",
+      "Db9"
+    ],
+    [
+      "C-9",
+      "Db9"
+    ],
+    [
+      "C-9",
+      "Db9"
+    ],
+    [
+      "C-9",
+      "Db9"
+    ],
+    [
+      "C-9",
+      "Db9"
+    ],
+    [
+      "Ab7",
+      "G7"
+    ],
+    [
+      "C-9",
+      "Db9"
+    ],
+    [
+      "C-9",
+      "Db9"
+    ],
+    [
+      "C-9",
+      "Db9"
+    ],
+    [
+      "C-9",
+      "Db9"
+    ]
+  ],
+  "warnings": []
+}

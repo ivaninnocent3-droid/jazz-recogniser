@@ -1,0 +1,248 @@
+{
+  "tune_id": "bessie_s_blues",
+  "title": "Bessie's Blues",
+  "composer": "Coltrane John",
+  "style": "Up Tempo Swing",
+  "key": "Eb",
+  "time_signature": [
+    4,
+    4
+  ],
+  "sections": [
+    {
+      "section_id": "Unlabelled-1",
+      "label": "Unlabelled",
+      "bars": [
+        {
+          "bar_number": 1,
+          "chords": [
+            {
+              "symbol": "Eb7",
+              "normalised_symbol": "Eb7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eb7"
+        },
+        {
+          "bar_number": 2,
+          "chords": [
+            {
+              "symbol": "Ab7",
+              "normalised_symbol": "Ab7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Ab7"
+        },
+        {
+          "bar_number": 3,
+          "chords": [
+            {
+              "symbol": "Eb7",
+              "normalised_symbol": "Eb7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eb7"
+        },
+        {
+          "bar_number": 4,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 5,
+          "chords": [
+            {
+              "symbol": "Ab7",
+              "normalised_symbol": "Ab7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Ab7"
+        },
+        {
+          "bar_number": 6,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 7,
+          "chords": [
+            {
+              "symbol": "Eb7",
+              "normalised_symbol": "Eb7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eb7"
+        },
+        {
+          "bar_number": 8,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 9,
+          "chords": [
+            {
+              "symbol": "Bb7",
+              "normalised_symbol": "Bb7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb7"
+        },
+        {
+          "bar_number": 10,
+          "chords": [
+            {
+              "symbol": "Ab7",
+              "normalised_symbol": "Ab7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Ab7"
+        },
+        {
+          "bar_number": 11,
+          "chords": [
+            {
+              "symbol": "Eb7",
+              "normalised_symbol": "Eb7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eb7"
+        },
+        {
+          "bar_number": 12,
+          "chords": [
+            {
+              "symbol": "Bb7",
+              "normalised_symbol": "Bb7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb7"
+        }
+      ]
+    }
+  ],
+  "original_chart": "[T44Eb7 |Ab7 |Eb7 |x |Ab7 |x |Eb7 |x |Bb7 |Ab7 |Eb7 |Bb7",
+  "source_record": "Bessie's Blues=Coltrane John==Up Tempo Swing=Eb==1r34LbKcu7cKQyXb7XyQ lcKQyX7bAZL lKcQyX7bE|QyX7bA|LZEb7E44T[l LZBb7XyQ|Ab7XyQ|Eb7XyQ|Bb7   Z==0=0",
+  "structural_events": [
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 0
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 1
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 2
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 3
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 4
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 5
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 6
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 7
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 9
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 10
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 11
+    }
+  ],
+  "expanded_measures": [
+    [
+      "Eb7"
+    ],
+    [
+      "Ab7"
+    ],
+    [
+      "Eb7"
+    ],
+    [
+      "Eb7"
+    ],
+    [
+      "Ab7"
+    ],
+    [
+      "Ab7"
+    ],
+    [
+      "Eb7"
+    ],
+    [
+      "Eb7"
+    ],
+    [
+      "Bb7"
+    ],
+    [
+      "Ab7"
+    ],
+    [
+      "Eb7"
+    ],
+    [
+      "Bb7"
+    ]
+  ],
+  "warnings": []
+}

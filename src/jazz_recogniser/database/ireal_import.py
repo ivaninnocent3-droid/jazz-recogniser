@@ -389,6 +389,18 @@ def extract_chord_symbols(content: str):
         # Lowercase f is a dynamic marking, not an F chord.
         if token == "f":
             annotations.append("dynamic marking: forte")
+            continue
+
+        # Remove structural markers attached to individual chords.
+        token, markers = extract_prefix_markers(token)
+
+        annotations.extend(
+            f"structural marker: {marker}"
+            for marker in markers
+        )
+
+        if not token:
+            continue
 
         elif token.lower() in {"n", "nn"}:
             symbols.append(token)
@@ -397,7 +409,6 @@ def extract_chord_symbols(content: str):
             symbols.append(token)
 
     return symbols, annotations
-
 
 
 # ---------------------------------------------------------------------
@@ -412,7 +423,7 @@ def extract_prefix_markers(content: str):
 
     while True:
 
-        match = re.match(r"^(U|S|Q|N\d|f)", content)
+        match = re.match(r"^(U|S|Q|N\d|[fslp])", content)
 
         if not match:
             break
@@ -634,25 +645,37 @@ def _split_concatenated_chord_token(token: str) -> list[str]:
     return [token]
 
 
+
 def extract_expanded_measures(tune: Tune):
     """
     Extract expanded measures while preserving individual
-    chord boundaries.
+    chord boundaries and altered-dominant suffixes.
 
-    pyRealParser can concatenate multiple chords within a measure,
-    so each token is checked for possible chord boundaries.
+    pyRealParser removes every lowercase 'l' during annotation
+    cleanup, corrupting symbols such as D7alt. Protect 'alt'
+    before expansion and restore it afterwards.
     """
+
+    if hasattr(tune, "chord_string"):
+        protected_chart = tune.chord_string.replace("alt", "aLt")
+        measure_strings = Tune._get_measures(protected_chart)
+        measure_strings = [
+            measure.replace("aLt", "alt")
+            for measure in measure_strings
+        ]
+    else:
+        # Retain compatibility with tests and lightweight objects
+        # that supply already-expanded measures.
+        measure_strings = tune.measures_as_strings
 
     expanded = []
 
-    for measure in tune.measures_as_strings:
-
+    for measure in measure_strings:
         symbols, _ = extract_chord_symbols(measure)
 
         expanded_symbols = []
 
         for symbol in symbols:
-
             if symbol.lower() in {"n", "nn"}:
                 continue
 

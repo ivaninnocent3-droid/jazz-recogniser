@@ -1,0 +1,653 @@
+{
+  "tune_id": "gallop_s_gallop",
+  "title": "Gallop's Gallop",
+  "composer": "Monk Thelonious",
+  "style": "Medium Swing",
+  "key": "Ab",
+  "time_signature": [
+    4,
+    4
+  ],
+  "sections": [
+    {
+      "section_id": "A-1",
+      "label": "A",
+      "bars": [
+        {
+          "bar_number": 1,
+          "chords": [
+            {
+              "symbol": "D7sus",
+              "normalised_symbol": "D7sus4",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "D7",
+              "normalised_symbol": "D7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D7sus D7"
+        },
+        {
+          "bar_number": 2,
+          "chords": [
+            {
+              "symbol": "Bb-7",
+              "normalised_symbol": "Bbm7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Eb7",
+              "normalised_symbol": "Eb7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb-7 Eb7"
+        },
+        {
+          "bar_number": 3,
+          "chords": [
+            {
+              "symbol": "Ab^7",
+              "normalised_symbol": "Abmaj7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Bb7",
+              "normalised_symbol": "Bb7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Ab^7 Bb7"
+        },
+        {
+          "bar_number": 4,
+          "chords": [
+            {
+              "symbol": "Bb-7",
+              "normalised_symbol": "Bbm7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Eb7",
+              "normalised_symbol": "Eb7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb-7 Eb7"
+        },
+        {
+          "bar_number": 5,
+          "chords": [
+            {
+              "symbol": "Bbh7",
+              "normalised_symbol": "Bbm7b5",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Eb7",
+              "normalised_symbol": "Eb7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bbh7 Eb7"
+        },
+        {
+          "bar_number": 6,
+          "chords": [
+            {
+              "symbol": "Ab^7",
+              "normalised_symbol": "Abmaj7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Bbh7",
+              "normalised_symbol": "Bbm7b5",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Ab^7 Bbh7"
+        },
+        {
+          "bar_number": 7,
+          "chords": [
+            {
+              "symbol": "B-7",
+              "normalised_symbol": "Bm7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "E7",
+              "normalised_symbol": "E7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "B-7 E7"
+        },
+        {
+          "bar_number": 8,
+          "chords": [
+            {
+              "symbol": "Bb-7",
+              "normalised_symbol": "Bbm7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Eb7",
+              "normalised_symbol": "Eb7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb-7 Eb7"
+        }
+      ]
+    },
+    {
+      "section_id": "B-1",
+      "label": "B",
+      "bars": [
+        {
+          "bar_number": 9,
+          "chords": [
+            {
+              "symbol": "Ab7sus",
+              "normalised_symbol": "Ab7sus4",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Ab7sus"
+        },
+        {
+          "bar_number": 10,
+          "chords": [
+            {
+              "symbol": "Ab7",
+              "normalised_symbol": "Ab7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Ab7"
+        },
+        {
+          "bar_number": 11,
+          "chords": [
+            {
+              "symbol": "Db^7",
+              "normalised_symbol": "Dbmaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Db^7"
+        },
+        {
+          "bar_number": 12,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 13,
+          "chords": [
+            {
+              "symbol": "Bbh7",
+              "normalised_symbol": "Bbm7b5",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bbh7"
+        },
+        {
+          "bar_number": 14,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 15,
+          "chords": [
+            {
+              "symbol": "Eb7",
+              "normalised_symbol": "Eb7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Eb7/A",
+              "normalised_symbol": "Eb7/A",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eb7 Eb7/A"
+        },
+        {
+          "bar_number": 16,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        }
+      ]
+    },
+    {
+      "section_id": "A-2",
+      "label": "A",
+      "bars": [
+        {
+          "bar_number": 17,
+          "chords": [
+            {
+              "symbol": "D7sus",
+              "normalised_symbol": "D7sus4",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "D7",
+              "normalised_symbol": "D7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D7sus D7"
+        },
+        {
+          "bar_number": 18,
+          "chords": [
+            {
+              "symbol": "Bb-7",
+              "normalised_symbol": "Bbm7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Eb7",
+              "normalised_symbol": "Eb7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb-7 Eb7"
+        },
+        {
+          "bar_number": 19,
+          "chords": [
+            {
+              "symbol": "Ab^7",
+              "normalised_symbol": "Abmaj7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Bb7",
+              "normalised_symbol": "Bb7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Ab^7 Bb7"
+        },
+        {
+          "bar_number": 20,
+          "chords": [
+            {
+              "symbol": "Bb-7",
+              "normalised_symbol": "Bbm7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Eb7",
+              "normalised_symbol": "Eb7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb-7 Eb7"
+        },
+        {
+          "bar_number": 21,
+          "chords": [
+            {
+              "symbol": "Bbh7",
+              "normalised_symbol": "Bbm7b5",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Eb7",
+              "normalised_symbol": "Eb7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bbh7 Eb7"
+        },
+        {
+          "bar_number": 22,
+          "chords": [
+            {
+              "symbol": "Ab^7",
+              "normalised_symbol": "Abmaj7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Ch7",
+              "normalised_symbol": "Cm7b5",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Ab^7 Ch7"
+        },
+        {
+          "bar_number": 23,
+          "chords": [
+            {
+              "symbol": "E^",
+              "normalised_symbol": "Emaj",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "sB7 E^ lA7"
+        },
+        {
+          "bar_number": 24,
+          "chords": [
+            {
+              "symbol": "Ab^7",
+              "normalised_symbol": "Abmaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Ab^7"
+        }
+      ]
+    }
+  ],
+  "original_chart": "{*AT44D7sus D7|Bb-7 Eb7|Ab^7 Bb7|Bb-7 Eb7|Bbh7 Eb7|Ab^7 Bbh7|B-7 E7|Bb-7 Eb7 }[*BAb7sus |Ab7 |Db^7 |x |Bbh7 |x |Eb7 Eb7/A|x ][*AD7sus D7|Bb-7 Eb7|Ab^7 Bb7|Bb-7 Eb7|Bbh7 Eb7|Ab^7 Ch7|sB7 E^ lA7|Ab^7",
+  "source_record": "Gallop's Gallop=Monk Thelonious==Medium Swing=Ab==1r34LbKcu77hbBZ4D7su7-bBZL7bB 7^bALZ7bE 7-bBZL7D s Eb7L4TA*{bA|QyZAb^7bAB*[} 7bE 7-bZBL7E 7-BZL7hbB 7susXL7bE A*[] Db^7XA/7bE 7bEZL lcQKyX7hbBZL lcKQyLZ x |QyX7ZL7bE D7LZZL7bE 7-bBZL7b B7^bAZL7bE 7-bBBbh7 sus7DAb^7 Ch7LZsB7,E^,lA7LZAb^7XyQZ ==0=0",
+  "structural_events": [
+    {
+      "type": "bar_delimiter",
+      "symbol": "{",
+      "after_bar": 0
+    },
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 1
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 2
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 3
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 4
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 5
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 6
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 7
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "}",
+      "after_bar": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 8
+    },
+    {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
+      "after_bar": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 9
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 10
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 11
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 12
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 13
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 14
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 15
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "]",
+      "after_bar": 16
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 16
+    },
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-2",
+      "after_bar": 16
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 17
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 18
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 19
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 20
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 21
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 22
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 23
+    }
+  ],
+  "expanded_measures": [
+    [
+      "D7sus",
+      "D7"
+    ],
+    [
+      "Bb-7",
+      "Eb7"
+    ],
+    [
+      "Ab^7",
+      "Bb7"
+    ],
+    [
+      "Bb-7",
+      "Eb7"
+    ],
+    [
+      "Bbh7",
+      "Eb7"
+    ],
+    [
+      "Ab^7",
+      "Bbh7"
+    ],
+    [
+      "B-7",
+      "E7"
+    ],
+    [
+      "Bb-7",
+      "Eb7"
+    ],
+    [
+      "D7sus",
+      "D7"
+    ],
+    [
+      "Bb-7",
+      "Eb7"
+    ],
+    [
+      "Ab^7",
+      "Bb7"
+    ],
+    [
+      "Bb-7",
+      "Eb7"
+    ],
+    [
+      "Bbh7",
+      "Eb7"
+    ],
+    [
+      "Ab^7",
+      "Bbh7"
+    ],
+    [
+      "B-7",
+      "E7"
+    ],
+    [
+      "Bb-7",
+      "Eb7"
+    ],
+    [
+      "Ab7sus"
+    ],
+    [
+      "Ab7"
+    ],
+    [
+      "Db^7"
+    ],
+    [
+      "Db^7"
+    ],
+    [
+      "Bbh7"
+    ],
+    [
+      "Bbh7"
+    ],
+    [
+      "Eb7",
+      "Eb7/A"
+    ],
+    [
+      "Eb7",
+      "Eb7/A"
+    ],
+    [
+      "D7sus",
+      "D7"
+    ],
+    [
+      "Bb-7",
+      "Eb7"
+    ],
+    [
+      "Ab^7",
+      "Bb7"
+    ],
+    [
+      "Bb-7",
+      "Eb7"
+    ],
+    [
+      "Bbh7",
+      "Eb7"
+    ],
+    [
+      "Ab^7",
+      "Ch7"
+    ],
+    [
+      "B7",
+      "E^",
+      "A7"
+    ],
+    [
+      "Ab^7"
+    ]
+  ],
+  "warnings": []
+}

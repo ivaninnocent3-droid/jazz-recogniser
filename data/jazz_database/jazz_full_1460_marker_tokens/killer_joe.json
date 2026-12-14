@@ -1,0 +1,413 @@
+{
+  "tune_id": "killer_joe",
+  "title": "Killer Joe",
+  "composer": "Golson Benny",
+  "style": "Medium Swing",
+  "key": "C",
+  "time_signature": [
+    4,
+    4
+  ],
+  "sections": [
+    {
+      "section_id": "A-1",
+      "label": "A",
+      "bars": [
+        {
+          "bar_number": 1,
+          "chords": [
+            {
+              "symbol": "C9",
+              "normalised_symbol": "C9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C9"
+        },
+        {
+          "bar_number": 2,
+          "chords": [
+            {
+              "symbol": "Bb9#11",
+              "normalised_symbol": "Bb9#11",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb9#11"
+        },
+        {
+          "bar_number": 3,
+          "chords": [],
+          "repeat_symbol": "two_bar_repeat",
+          "raw_content": "r"
+        },
+        {
+          "bar_number": 4,
+          "chords": [],
+          "repeat_symbol": "two_bar_repeat",
+          "raw_content": "r"
+        },
+        {
+          "bar_number": 5,
+          "chords": [],
+          "repeat_symbol": "two_bar_repeat",
+          "raw_content": "r"
+        }
+      ]
+    },
+    {
+      "section_id": "B-1",
+      "label": "B",
+      "bars": [
+        {
+          "bar_number": 6,
+          "chords": [
+            {
+              "symbol": "Eh7",
+              "normalised_symbol": "Em7b5",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eh7"
+        },
+        {
+          "bar_number": 7,
+          "chords": [
+            {
+              "symbol": "A7b9",
+              "normalised_symbol": "A7b9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "A7b9"
+        },
+        {
+          "bar_number": 8,
+          "chords": [
+            {
+              "symbol": "Eb-7",
+              "normalised_symbol": "Ebm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eb-7"
+        },
+        {
+          "bar_number": 9,
+          "chords": [
+            {
+              "symbol": "Ab7",
+              "normalised_symbol": "Ab7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Ab7"
+        },
+        {
+          "bar_number": 10,
+          "chords": [
+            {
+              "symbol": "A7",
+              "normalised_symbol": "A7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "A7"
+        },
+        {
+          "bar_number": 11,
+          "chords": [
+            {
+              "symbol": "Ab7",
+              "normalised_symbol": "Ab7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Ab7"
+        },
+        {
+          "bar_number": 12,
+          "chords": [
+            {
+              "symbol": "E-7",
+              "normalised_symbol": "Em7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "E-7"
+        },
+        {
+          "bar_number": 13,
+          "chords": [
+            {
+              "symbol": "A7",
+              "normalised_symbol": "A7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "A7"
+        }
+      ]
+    },
+    {
+      "section_id": "A-2",
+      "label": "A",
+      "bars": [
+        {
+          "bar_number": 14,
+          "chords": [
+            {
+              "symbol": "C9",
+              "normalised_symbol": "C9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C9"
+        },
+        {
+          "bar_number": 15,
+          "chords": [
+            {
+              "symbol": "Bb9#11",
+              "normalised_symbol": "Bb9#11",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb9#11"
+        },
+        {
+          "bar_number": 16,
+          "chords": [],
+          "repeat_symbol": "two_bar_repeat",
+          "raw_content": "r"
+        },
+        {
+          "bar_number": 17,
+          "chords": [],
+          "repeat_symbol": "two_bar_repeat",
+          "raw_content": "r"
+        },
+        {
+          "bar_number": 18,
+          "chords": [],
+          "repeat_symbol": "two_bar_repeat",
+          "raw_content": "r"
+        }
+      ]
+    }
+  ],
+  "original_chart": "{T44*AC9 |Bb9#11 |r|r|r|}[*BEh7 |A7b9 |Eb-7 |Ab7 |A7 |Ab7 |E-7 |A7 ][*AC9 |Bb9#11 |r|r|r|",
+  "source_record": "Killer Joe=Golson Benny==Medium Swing=C==1r34LbKcu7QyX|rAC9XyQyX|rQyXZLQyX|QryX|QyX11#9bB|QLZXyQ*44T{-E|QyEh7XyQyX7A|QyX7bA|QXy7-bE|QyX9b7A|Q|Ab7XB*[} ZLQyXA7XyQZLQyX|rQyX|QyX11#9bB|QyX9CA*[]XyQr||QyX7XyQr|XyQ Z ==0=0",
+  "structural_events": [
+    {
+      "type": "bar_delimiter",
+      "symbol": "{",
+      "after_bar": 0
+    },
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 1
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 2
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 3
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 4
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 5
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "}",
+      "after_bar": 5
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 5
+    },
+    {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
+      "after_bar": 5
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 6
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 7
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 9
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 10
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 11
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 12
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "]",
+      "after_bar": 13
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 13
+    },
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-2",
+      "after_bar": 13
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 14
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 15
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 16
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 17
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 18
+    }
+  ],
+  "expanded_measures": [
+    [
+      "C9"
+    ],
+    [
+      "Bb9#11"
+    ],
+    [
+      "C9"
+    ],
+    [
+      "Bb9#11"
+    ],
+    [
+      "C9"
+    ],
+    [
+      "Bb9#11"
+    ],
+    [
+      "Bb9#11"
+    ],
+    [
+      "Bb9#11"
+    ],
+    [
+      "Bb9#11"
+    ],
+    [
+      "Bb9#11"
+    ],
+    [
+      "Bb9#11"
+    ],
+    [
+      "A7b9"
+    ],
+    [
+      "Eb-7"
+    ],
+    [
+      "Ab7"
+    ],
+    [
+      "A7"
+    ],
+    [
+      "Ab7"
+    ],
+    [
+      "E-7"
+    ],
+    [
+      "A7"
+    ],
+    [
+      "C9"
+    ],
+    [
+      "Bb9#11"
+    ],
+    [
+      "C9"
+    ],
+    [
+      "Bb9#11"
+    ],
+    []
+  ],
+  "warnings": []
+}

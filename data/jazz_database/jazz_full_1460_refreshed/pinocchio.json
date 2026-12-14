@@ -1,0 +1,366 @@
+{
+  "tune_id": "pinocchio",
+  "title": "Pinocchio",
+  "composer": "Shorter Wayne",
+  "style": "Up Tempo Swing",
+  "key": "Eb-",
+  "time_signature": [
+    4,
+    4
+  ],
+  "sections": [
+    {
+      "section_id": "Unlabelled-1",
+      "label": "Unlabelled",
+      "bars": [
+        {
+          "bar_number": 1,
+          "chords": [
+            {
+              "symbol": "Gb^7#11",
+              "normalised_symbol": "Gbmaj7#11",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Gb^7#11"
+        },
+        {
+          "bar_number": 2,
+          "chords": [],
+          "repeat_symbol": null,
+          "raw_content": "ppA-9"
+        },
+        {
+          "bar_number": 3,
+          "chords": [
+            {
+              "symbol": "Db-69",
+              "normalised_symbol": "Dbm69",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Db-69(E^7#11)"
+        },
+        {
+          "bar_number": 4,
+          "chords": [],
+          "repeat_symbol": null,
+          "raw_content": "ppA-9"
+        },
+        {
+          "bar_number": 5,
+          "chords": [
+            {
+              "symbol": "D^7#5",
+              "normalised_symbol": "Dmaj7#5",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D^7#5"
+        },
+        {
+          "bar_number": 6,
+          "chords": [
+            {
+              "symbol": "B-^7",
+              "normalised_symbol": "Bmmaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "B-^7"
+        },
+        {
+          "bar_number": 7,
+          "chords": [
+            {
+              "symbol": "G-^7",
+              "normalised_symbol": "Gmmaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "G-^7"
+        },
+        {
+          "bar_number": 8,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 9,
+          "chords": [
+            {
+              "symbol": "G-6",
+              "normalised_symbol": "Gm6",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "G-6(Bb^7#11)"
+        },
+        {
+          "bar_number": 10,
+          "chords": [
+            {
+              "symbol": "Eb^7",
+              "normalised_symbol": "Ebmaj7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "B-9",
+              "normalised_symbol": "Bm9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eb^7 B-9"
+        },
+        {
+          "bar_number": 11,
+          "chords": [
+            {
+              "symbol": "Gb^7#11",
+              "normalised_symbol": "Gbmaj7#11",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Gb^7#11"
+        },
+        {
+          "bar_number": 12,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 13,
+          "chords": [
+            {
+              "symbol": "C#-9",
+              "normalised_symbol": "C#m9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C#-9"
+        },
+        {
+          "bar_number": 14,
+          "chords": [
+            {
+              "symbol": "E-9",
+              "normalised_symbol": "Em9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "E-9"
+        },
+        {
+          "bar_number": 15,
+          "chords": [
+            {
+              "symbol": "Eb^7#5",
+              "normalised_symbol": "Ebmaj7#5",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eb^7#5(B7alt)"
+        },
+        {
+          "bar_number": 16,
+          "chords": [
+            {
+              "symbol": "F#13",
+              "normalised_symbol": "F#13",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F#13"
+        },
+        {
+          "bar_number": 17,
+          "chords": [
+            {
+              "symbol": "F#-9",
+              "normalised_symbol": "F#m9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F#-9"
+        },
+        {
+          "bar_number": 18,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        }
+      ]
+    }
+  ],
+  "original_chart": "[T44Gb^7#11 |ppA-9|Db-69(E^7#11) |ppA-9|D^7#5 |B-^7 |G-^7 |x |G-6(Bb^7#11) |Eb^7 B-9|Gb^7#11 |x |C#-9 |E-9 |Eb^7#5(B7alt) |F#13 |F#-9 |x",
+  "source_record": "Pinocchio=Shorter Wayne==Up Tempo Swing=Eb-==1r34LbKcu7#7^DZb^7#1p|QyX)11#7^E(9-6bDZL9-App|QyX1pA-9LG44T[9-B 7B-^7XyX)11#7^bB(6-GLZ lcKQyX7^-G|QyQ|Eb^|QyX5|QyX)7#11X(5#7^bE|QyX9-EQ|yX9-#CZL lcKQyB7alt^bGZLF#13XyQ|F#-9XyQKcl  Z ==0=0",
+  "structural_events": [
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 0
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 1
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 2
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 3
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 4
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 5
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 6
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 7
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 9
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 10
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 11
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 12
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 13
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 14
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 15
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 16
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 17
+    }
+  ],
+  "expanded_measures": [
+    [
+      "Gb^7#11"
+    ],
+    [
+      "Gb^7#11",
+      "Gb^7#11",
+      "A-9"
+    ],
+    [
+      "Db-69"
+    ],
+    [
+      "Db-69",
+      "Db-69",
+      "A-9"
+    ],
+    [
+      "D^7#5"
+    ],
+    [
+      "B-^7"
+    ],
+    [
+      "G-^7"
+    ],
+    [
+      "G-^7"
+    ],
+    [
+      "G-6"
+    ],
+    [
+      "Eb^7",
+      "B-9"
+    ],
+    [
+      "Gb^7#11"
+    ],
+    [
+      "Gb^7#11"
+    ],
+    [
+      "C#-9"
+    ],
+    [
+      "E-9"
+    ],
+    [
+      "Eb^7#5"
+    ],
+    [
+      "F#13"
+    ],
+    [
+      "F#-9"
+    ],
+    [
+      "F#-9"
+    ]
+  ],
+  "warnings": []
+}

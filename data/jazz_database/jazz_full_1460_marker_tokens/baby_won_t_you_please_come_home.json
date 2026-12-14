@@ -1,0 +1,501 @@
+{
+  "tune_id": "baby_won_t_you_please_come_home",
+  "title": "Baby, Won't You Please Come Home",
+  "composer": "Warfield-Williams",
+  "style": "Medium Slow",
+  "key": "G",
+  "time_signature": [
+    4,
+    4
+  ],
+  "sections": [
+    {
+      "section_id": "Unlabelled-1",
+      "label": "Unlabelled",
+      "bars": [
+        {
+          "bar_number": 1,
+          "chords": [
+            {
+              "symbol": "G",
+              "normalised_symbol": "G",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "B7",
+              "normalised_symbol": "B7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "G B7"
+        },
+        {
+          "bar_number": 2,
+          "chords": [
+            {
+              "symbol": "E7",
+              "normalised_symbol": "E7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "E7"
+        },
+        {
+          "bar_number": 3,
+          "chords": [
+            {
+              "symbol": "A7",
+              "normalised_symbol": "A7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "A7"
+        },
+        {
+          "bar_number": 4,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 5,
+          "chords": [
+            {
+              "symbol": "B7",
+              "normalised_symbol": "B7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "B7"
+        },
+        {
+          "bar_number": 6,
+          "chords": [
+            {
+              "symbol": "E-",
+              "normalised_symbol": "Em",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "E-"
+        },
+        {
+          "bar_number": 7,
+          "chords": [
+            {
+              "symbol": "A7",
+              "normalised_symbol": "A7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "A7"
+        },
+        {
+          "bar_number": 8,
+          "chords": [
+            {
+              "symbol": "D7",
+              "normalised_symbol": "D7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D7"
+        },
+        {
+          "bar_number": 9,
+          "chords": [
+            {
+              "symbol": "G",
+              "normalised_symbol": "G",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "B7",
+              "normalised_symbol": "B7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "G B7"
+        },
+        {
+          "bar_number": 10,
+          "chords": [
+            {
+              "symbol": "E7",
+              "normalised_symbol": "E7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "E7"
+        },
+        {
+          "bar_number": 11,
+          "chords": [
+            {
+              "symbol": "C7",
+              "normalised_symbol": "C7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C7"
+        },
+        {
+          "bar_number": 12,
+          "chords": [
+            {
+              "symbol": "B7",
+              "normalised_symbol": "B7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "B7"
+        },
+        {
+          "bar_number": 13,
+          "chords": [
+            {
+              "symbol": "C",
+              "normalised_symbol": "C",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "C#o7",
+              "normalised_symbol": "C#dim7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C C#o7"
+        },
+        {
+          "bar_number": 14,
+          "chords": [
+            {
+              "symbol": "G",
+              "normalised_symbol": "G",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "E7",
+              "normalised_symbol": "E7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "G E7"
+        },
+        {
+          "bar_number": 15,
+          "chords": [
+            {
+              "symbol": "A7",
+              "normalised_symbol": "A7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "D7",
+              "normalised_symbol": "D7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "A7 D7"
+        },
+        {
+          "bar_number": 16,
+          "chords": [
+            {
+              "symbol": "G6",
+              "normalised_symbol": "G6",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "D7",
+              "normalised_symbol": "D7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "G6 D7"
+        },
+        {
+          "bar_number": 17,
+          "chords": [
+            {
+              "symbol": "G",
+              "normalised_symbol": "G",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "B7",
+              "normalised_symbol": "B7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "E7",
+              "normalised_symbol": "E7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "G sB7 lE7"
+        },
+        {
+          "bar_number": 18,
+          "chords": [
+            {
+              "symbol": "A7",
+              "normalised_symbol": "A7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "D7",
+              "normalised_symbol": "D7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "A7 D7"
+        },
+        {
+          "bar_number": 19,
+          "chords": [
+            {
+              "symbol": "G6",
+              "normalised_symbol": "G6",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "G6"
+        }
+      ]
+    }
+  ],
+  "original_chart": "{T44G B7|E7 |A7 |x |B7 |E- |A7 |D7 |G B7|E7 |C7 |B7 |C C#o7|G E7|A7 D7|N1G6 D7 } |N2G sB7 lE7|A7 D7|G6",
+  "source_record": "Baby, Won't You Please Come Home=Warfield-Williams==Medium Slow=G==1r34LbKcu7QyX7D B7LZA|QyX-E|QyX7BZ LlcKQyX7A|QyX7E7XyQ|G44T{6G1NZLZE7XAZL7E GZL7o#C |CQyX7B|QyX7C|Qy7 D7L7B G| D7 }XyQLZN2G,sB7,lE7LZA7 D7LZG6XyQZ ==0=0",
+  "structural_events": [
+    {
+      "type": "bar_delimiter",
+      "symbol": "{",
+      "after_bar": 0
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 1
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 2
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 3
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 4
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 5
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 6
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 7
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 9
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 10
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 11
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 12
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 13
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 14
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 15
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "N1",
+      "before_bar": 16
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "}",
+      "after_bar": 16
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 16
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "N2",
+      "before_bar": 17
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 17
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: l",
+      "bar_number": 17
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 17
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 18
+    }
+  ],
+  "expanded_measures": [
+    [],
+    [
+      "E7"
+    ],
+    [
+      "A7"
+    ],
+    [
+      "A7"
+    ],
+    [
+      "B7"
+    ],
+    [
+      "E-"
+    ],
+    [
+      "A7"
+    ],
+    [
+      "D7"
+    ],
+    [],
+    [
+      "E7"
+    ],
+    [
+      "C7"
+    ],
+    [
+      "B7"
+    ],
+    [],
+    [],
+    [
+      "A7",
+      "D7"
+    ],
+    [
+      "G6",
+      "D7"
+    ],
+    [],
+    [
+      "E7"
+    ],
+    [
+      "A7"
+    ],
+    [
+      "A7"
+    ],
+    [
+      "B7"
+    ],
+    [
+      "E-"
+    ],
+    [
+      "A7"
+    ],
+    [
+      "D7"
+    ],
+    [],
+    [
+      "E7"
+    ],
+    [
+      "C7"
+    ],
+    [
+      "B7"
+    ],
+    [],
+    [],
+    [
+      "A7",
+      "D7"
+    ],
+    [],
+    [
+      "A7",
+      "D7"
+    ],
+    [
+      "G6"
+    ]
+  ],
+  "warnings": []
+}

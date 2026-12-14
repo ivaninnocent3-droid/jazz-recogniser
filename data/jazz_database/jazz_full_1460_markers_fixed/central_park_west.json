@@ -1,0 +1,310 @@
+{
+  "tune_id": "central_park_west",
+  "title": "Central Park West",
+  "composer": "Coltrane John",
+  "style": "Ballad",
+  "key": "B",
+  "time_signature": [
+    4,
+    4
+  ],
+  "sections": [
+    {
+      "section_id": "Unlabelled-1",
+      "label": "Unlabelled",
+      "bars": [
+        {
+          "bar_number": 1,
+          "chords": [
+            {
+              "symbol": "B^7",
+              "normalised_symbol": "Bmaj7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "E-7",
+              "normalised_symbol": "Em7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "A7",
+              "normalised_symbol": "A7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "B^7 E-7 A7"
+        },
+        {
+          "bar_number": 2,
+          "chords": [
+            {
+              "symbol": "D^7",
+              "normalised_symbol": "Dmaj7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Bb-7",
+              "normalised_symbol": "Bbm7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Eb7",
+              "normalised_symbol": "Eb7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D^7 Bb-7 Eb7"
+        },
+        {
+          "bar_number": 3,
+          "chords": [
+            {
+              "symbol": "Ab^7",
+              "normalised_symbol": "Abmaj7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "G-7",
+              "normalised_symbol": "Gm7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "C7",
+              "normalised_symbol": "C7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Ab^7 G-7 C7"
+        },
+        {
+          "bar_number": 4,
+          "chords": [
+            {
+              "symbol": "F^7",
+              "normalised_symbol": "Fmaj7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "C#-7",
+              "normalised_symbol": "C#m7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "F#7",
+              "normalised_symbol": "F#7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F^7 C#-7 F#7"
+        },
+        {
+          "bar_number": 5,
+          "chords": [
+            {
+              "symbol": "B^7",
+              "normalised_symbol": "Bmaj7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "E-7",
+              "normalised_symbol": "Em7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "A7",
+              "normalised_symbol": "A7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "B^7 E-7 A7"
+        },
+        {
+          "bar_number": 6,
+          "chords": [
+            {
+              "symbol": "D^7",
+              "normalised_symbol": "Dmaj7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "C#-7",
+              "normalised_symbol": "C#m7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "F#7",
+              "normalised_symbol": "F#7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D^7 C#-7 F#7"
+        },
+        {
+          "bar_number": 7,
+          "chords": [
+            {
+              "symbol": "B^7",
+              "normalised_symbol": "Bmaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "B^7"
+        },
+        {
+          "bar_number": 8,
+          "chords": [
+            {
+              "symbol": "C#-7/B",
+              "normalised_symbol": "C#m7/B",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C#-7/B"
+        },
+        {
+          "bar_number": 9,
+          "chords": [
+            {
+              "symbol": "B^7",
+              "normalised_symbol": "Bmaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "B^7"
+        },
+        {
+          "bar_number": 10,
+          "chords": [
+            {
+              "symbol": "C#-7/B",
+              "normalised_symbol": "C#m7/B",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "C#-7",
+              "normalised_symbol": "C#m7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "F#7",
+              "normalised_symbol": "F#7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C#-7/B C#-7 F#7"
+        }
+      ]
+    }
+  ],
+  "original_chart": "[T44B^7 E-7 A7|D^7 Bb-7 Eb7|Ab^7 G-7 C7|F^7 C#-7 F#7|B^7 E-7 A7|D^7 C#-7 F#7|B^7 |C#-7/B |B^7 |C#-7/B C#-7 F#7",
+  "source_record": "Central Park West=Coltrane John==Ballad=B==1r34LbKcu7FZL7C^7XyQyX7^bAZL7bE 7-BbQyX7^DZL7A 7-EQG-7 B44T[yX7^BC#-7  7-#CQyX7^DZL7 A7-EQyX7^BZL7#FF#7LZQyX7^QXyQLZC#-7/BXyQXyQLZB^7XyQXyQLZC#-7/BXyQC#-7 F#7 Z==0=0",
+  "structural_events": [
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 0
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 1
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 2
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 3
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 4
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 5
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 6
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 7
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 9
+    }
+  ],
+  "expanded_measures": [
+    [
+      "B^7",
+      "E-7",
+      "A7"
+    ],
+    [
+      "D^7",
+      "Bb-7",
+      "Eb7"
+    ],
+    [
+      "Ab^7",
+      "G-7",
+      "C7"
+    ],
+    [
+      "F^7",
+      "C#-7",
+      "F#7"
+    ],
+    [
+      "B^7",
+      "E-7",
+      "A7"
+    ],
+    [
+      "D^7",
+      "C#-7",
+      "F#7"
+    ],
+    [
+      "B^7"
+    ],
+    [
+      "C#-7/B"
+    ],
+    [
+      "B^7"
+    ],
+    [
+      "C#-7/B",
+      "C#-7",
+      "F#7"
+    ]
+  ],
+  "warnings": []
+}

@@ -1,0 +1,242 @@
+{
+  "tune_id": "eighty_one",
+  "title": "Eighty One",
+  "composer": "Carter Ron",
+  "style": "Even 8ths",
+  "key": "F",
+  "time_signature": [
+    4,
+    4
+  ],
+  "sections": [
+    {
+      "section_id": "Unlabelled-1",
+      "label": "Unlabelled",
+      "bars": [
+        {
+          "bar_number": 1,
+          "chords": [
+            {
+              "symbol": "F7sus",
+              "normalised_symbol": "F7sus4",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F7sus"
+        },
+        {
+          "bar_number": 2,
+          "chords": [
+            {
+              "symbol": "Bb7sus",
+              "normalised_symbol": "Bb7sus4",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb7sus"
+        },
+        {
+          "bar_number": 3,
+          "chords": [
+            {
+              "symbol": "F7sus",
+              "normalised_symbol": "F7sus4",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F7sus"
+        },
+        {
+          "bar_number": 4,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 5,
+          "chords": [
+            {
+              "symbol": "Bb7sus",
+              "normalised_symbol": "Bb7sus4",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb7sus"
+        },
+        {
+          "bar_number": 6,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 7,
+          "chords": [
+            {
+              "symbol": "F7sus",
+              "normalised_symbol": "F7sus4",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F7sus"
+        },
+        {
+          "bar_number": 8,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 9,
+          "chords": [
+            {
+              "symbol": "C7sus",
+              "normalised_symbol": "C7sus4",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C7sus"
+        },
+        {
+          "bar_number": 10,
+          "chords": [
+            {
+              "symbol": "Bb7sus",
+              "normalised_symbol": "Bb7sus4",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb7sus"
+        },
+        {
+          "bar_number": 11,
+          "chords": [
+            {
+              "symbol": "F7sus",
+              "normalised_symbol": "F7sus4",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F7sus(Db^7#11)"
+        },
+        {
+          "bar_number": 12,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        }
+      ]
+    }
+  ],
+  "original_chart": "[T44F7sus |Bb7sus |F7sus |x |Bb7sus |x |F7sus |x |C7sus |Bb7sus |F7sus(Db^7#11) |x",
+  "source_record": "Eighty One=Carter Ron==Even 8ths=F==1r34LbKcu7 lcKQ7susX7bBZL lcKQyXsu7sF|QyXsus7bB|QysusXyF44T[X)11#usXyQsus7F|QyXsus7b|BQyXsus7CZL lcK(Db^7s7FZLyQKcl  Z==0=0",
+  "structural_events": [
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 0
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 1
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 2
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 3
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 4
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 5
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 6
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 7
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 9
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 10
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 11
+    }
+  ],
+  "expanded_measures": [
+    [
+      "F7sus"
+    ],
+    [
+      "Bb7sus"
+    ],
+    [
+      "F7sus"
+    ],
+    [
+      "F7sus"
+    ],
+    [
+      "Bb7sus"
+    ],
+    [
+      "Bb7sus"
+    ],
+    [
+      "F7sus"
+    ],
+    [
+      "F7sus"
+    ],
+    [
+      "C7sus"
+    ],
+    [
+      "Bb7sus"
+    ],
+    [
+      "F7sus"
+    ],
+    [
+      "F7sus"
+    ]
+  ],
+  "warnings": []
+}

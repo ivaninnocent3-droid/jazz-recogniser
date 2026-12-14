@@ -1,0 +1,435 @@
+{
+  "tune_id": "serenade_to_a_cuckoo",
+  "title": "Serenade To A Cuckoo",
+  "composer": "Kirk Roland",
+  "style": "Medium Swing",
+  "key": "F-",
+  "time_signature": [
+    4,
+    4
+  ],
+  "sections": [
+    {
+      "section_id": "A-1",
+      "label": "A",
+      "bars": [
+        {
+          "bar_number": 1,
+          "chords": [
+            {
+              "symbol": "F-7",
+              "normalised_symbol": "Fm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F-7"
+        },
+        {
+          "bar_number": 2,
+          "chords": [
+            {
+              "symbol": "Gh7",
+              "normalised_symbol": "Gm7b5",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "C7",
+              "normalised_symbol": "C7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Gh7 C7"
+        },
+        {
+          "bar_number": 3,
+          "chords": [
+            {
+              "symbol": "F-7",
+              "normalised_symbol": "Fm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F-7"
+        },
+        {
+          "bar_number": 4,
+          "chords": [
+            {
+              "symbol": "Gh7",
+              "normalised_symbol": "Gm7b5",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "C7",
+              "normalised_symbol": "C7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Gh7 C7"
+        },
+        {
+          "bar_number": 5,
+          "chords": [
+            {
+              "symbol": "F-7",
+              "normalised_symbol": "Fm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F-7"
+        },
+        {
+          "bar_number": 6,
+          "chords": [
+            {
+              "symbol": "Gh7",
+              "normalised_symbol": "Gm7b5",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "C7",
+              "normalised_symbol": "C7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Gh7 C7"
+        },
+        {
+          "bar_number": 7,
+          "chords": [
+            {
+              "symbol": "F-7",
+              "normalised_symbol": "Fm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F-7"
+        },
+        {
+          "bar_number": 8,
+          "chords": [
+            {
+              "symbol": "F7",
+              "normalised_symbol": "F7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F7"
+        }
+      ]
+    },
+    {
+      "section_id": "B-1",
+      "label": "B",
+      "bars": [
+        {
+          "bar_number": 9,
+          "chords": [
+            {
+              "symbol": "Bb-7",
+              "normalised_symbol": "Bbm7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Eb7",
+              "normalised_symbol": "Eb7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb-7 Eb7"
+        },
+        {
+          "bar_number": 10,
+          "chords": [
+            {
+              "symbol": "Ab^7",
+              "normalised_symbol": "Abmaj7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Db^7",
+              "normalised_symbol": "Dbmaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Ab^7 Db^7"
+        },
+        {
+          "bar_number": 11,
+          "chords": [
+            {
+              "symbol": "Gh7",
+              "normalised_symbol": "Gm7b5",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "C7",
+              "normalised_symbol": "C7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Gh7 C7"
+        },
+        {
+          "bar_number": 12,
+          "chords": [
+            {
+              "symbol": "F-7",
+              "normalised_symbol": "Fm7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "F7",
+              "normalised_symbol": "F7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F-7 F7"
+        },
+        {
+          "bar_number": 13,
+          "chords": [
+            {
+              "symbol": "Bb-7",
+              "normalised_symbol": "Bbm7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Eb7",
+              "normalised_symbol": "Eb7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb-7 Eb7"
+        },
+        {
+          "bar_number": 14,
+          "chords": [
+            {
+              "symbol": "Ab^7",
+              "normalised_symbol": "Abmaj7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Db^7",
+              "normalised_symbol": "Dbmaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Ab^7 Db^7"
+        },
+        {
+          "bar_number": 15,
+          "chords": [
+            {
+              "symbol": "Gh7",
+              "normalised_symbol": "Gm7b5",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "C7",
+              "normalised_symbol": "C7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Gh7 C7"
+        },
+        {
+          "bar_number": 16,
+          "chords": [
+            {
+              "symbol": "F-7",
+              "normalised_symbol": "Fm7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "F7",
+              "normalised_symbol": "F7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F-7 F7"
+        }
+      ]
+    }
+  ],
+  "original_chart": "[*AT44F-7 |Gh7 C7|F-7 |Gh7 C7|F-7 |Gh7 C7|F-7 |F7 ][*BBb-7 Eb7 |Ab^7 Db^7 |Gh7 C7|F-7 F7 |Bb-7 Eb7 |Ab^7 Db^7 |Gh7 C7|F-7 F7",
+  "source_record": "Serenade To A Cuckoo=Kirk Roland==Medium Swing=F-==1r34LbKcu7hG|Qy4F-7,ZL7C ,7hG|QyX,-7FZL7C ,7hG|QyXF-7,X4TA*[ZL,7^LZF-7^bAZL,7bE ,7-bBB*[Y]QyX7F|QyX,7, Db7C ,7C ,7hC7LZF^bD ,7^bAZL,7b E,7-bBZL,7F ,7-7,LZG ,7hG7LZF-7, F7 Z ==0=0",
+  "structural_events": [
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 0
+    },
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 1
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 2
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 3
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 4
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 5
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 6
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 7
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "]",
+      "after_bar": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 8
+    },
+    {
+      "type": "section_start",
+      "symbol": "*B",
+      "section_id": "B-1",
+      "after_bar": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 9
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 10
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 11
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 12
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 13
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 14
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 15
+    }
+  ],
+  "expanded_measures": [
+    [
+      "F-7"
+    ],
+    [
+      "Gh7",
+      "C7"
+    ],
+    [
+      "F-7"
+    ],
+    [
+      "Gh7",
+      "C7"
+    ],
+    [
+      "F-7"
+    ],
+    [
+      "Gh7",
+      "C7"
+    ],
+    [
+      "F-7"
+    ],
+    [
+      "F7"
+    ],
+    [
+      "Bb-7",
+      "Eb7"
+    ],
+    [
+      "Ab^7",
+      "Db^7"
+    ],
+    [
+      "Gh7",
+      "C7"
+    ],
+    [
+      "F-7",
+      "F7"
+    ],
+    [
+      "Bb-7",
+      "Eb7"
+    ],
+    [
+      "Ab^7",
+      "Db^7"
+    ],
+    [
+      "Gh7",
+      "C7"
+    ],
+    [
+      "F-7",
+      "F7"
+    ]
+  ],
+  "warnings": []
+}

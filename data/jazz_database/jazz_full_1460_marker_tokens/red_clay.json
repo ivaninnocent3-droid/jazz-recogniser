@@ -1,0 +1,263 @@
+{
+  "tune_id": "red_clay",
+  "title": "Red Clay",
+  "composer": "Hubbard Freddie",
+  "style": "Funk",
+  "key": "C#-",
+  "time_signature": [
+    4,
+    4
+  ],
+  "sections": [
+    {
+      "section_id": "Unlabelled-1",
+      "label": "Unlabelled",
+      "bars": [
+        {
+          "bar_number": 1,
+          "chords": [],
+          "repeat_symbol": null,
+          "raw_content": "<"
+        },
+        {
+          "bar_number": 2,
+          "chords": [],
+          "repeat_symbol": null,
+          "raw_content": "eep repeating for head>C#-11"
+        },
+        {
+          "bar_number": 3,
+          "chords": [
+            {
+              "symbol": "B-11",
+              "normalised_symbol": "Bm11",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "B-11"
+        },
+        {
+          "bar_number": 4,
+          "chords": [
+            {
+              "symbol": "D7sus",
+              "normalised_symbol": "D7sus4",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "E7sus",
+              "normalised_symbol": "E7sus4",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D7sus E7sus"
+        },
+        {
+          "bar_number": 5,
+          "chords": [
+            {
+              "symbol": "F#7sus",
+              "normalised_symbol": "F#7sus4",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "G#7sus",
+              "normalised_symbol": "G#7sus4",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F#7sus G#7sus"
+        },
+        {
+          "bar_number": 6,
+          "chords": [
+            {
+              "symbol": "C#-7",
+              "normalised_symbol": "C#m7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "<Solos:>C#-7"
+        },
+        {
+          "bar_number": 7,
+          "chords": [
+            {
+              "symbol": "B-7",
+              "normalised_symbol": "Bm7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "E7",
+              "normalised_symbol": "E7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "B-7 E7"
+        },
+        {
+          "bar_number": 8,
+          "chords": [
+            {
+              "symbol": "A^7",
+              "normalised_symbol": "Amaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "A^7"
+        },
+        {
+          "bar_number": 9,
+          "chords": [
+            {
+              "symbol": "D#h7",
+              "normalised_symbol": "D#m7b5",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "G#7b9",
+              "normalised_symbol": "G#7b9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D#h7 G#7b9"
+        }
+      ]
+    }
+  ],
+  "original_chart": "{T44<|eep repeating for head>C#-11 |B-11 |D7sus E7sus|F#7sus G#7sus }{<Solos:>C#-7 |B-7 E7|A^7 |D#h7 G#7b9 }",
+  "source_record": "Red Clay=Hubbard Freddie==Funk=C#-==1r34LbKcu7us7D|Keep -B|QyX11-#C>dahe rof gnitaeper11XyQ<44T{7E 7-usLZF7-#C>:soloS<{YYY} sus7#G sus7#XyQ|Bs7E sLZA^7XyQ|D#h7 G#7b9 } ==0=0",
+  "structural_events": [
+    {
+      "type": "bar_delimiter",
+      "symbol": "{",
+      "after_bar": 0
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 1
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: f",
+      "bar_number": 2
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 2
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 3
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 4
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "}",
+      "after_bar": 5
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "{",
+      "after_bar": 5
+    },
+    {
+      "type": "text_annotation",
+      "text": "Solos:",
+      "bar_number": 6
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 6
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 7
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "}",
+      "after_bar": 9
+    }
+  ],
+  "expanded_measures": [
+    [
+      "C#-11"
+    ],
+    [
+      "B-11"
+    ],
+    [
+      "D7sus",
+      "E7sus"
+    ],
+    [
+      "F#7sus",
+      "G#7sus"
+    ],
+    [
+      "C#-11"
+    ],
+    [
+      "B-11"
+    ],
+    [
+      "D7sus",
+      "E7sus"
+    ],
+    [
+      "F#7sus",
+      "G#7sus"
+    ],
+    [
+      "C#-7"
+    ],
+    [
+      "B-7",
+      "E7"
+    ],
+    [
+      "A^7"
+    ],
+    [
+      "D#h7",
+      "G#7b9"
+    ],
+    [
+      "C#-7"
+    ],
+    [
+      "B-7",
+      "E7"
+    ],
+    [
+      "A^7"
+    ],
+    [
+      "D#h7",
+      "G#7b9"
+    ]
+  ],
+  "warnings": []
+}

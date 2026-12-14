@@ -1,0 +1,348 @@
+{
+  "tune_id": "cyclic_episode",
+  "title": "Cyclic Episode",
+  "composer": "Rivers Sam",
+  "style": "Medium Swing",
+  "key": "C",
+  "time_signature": [
+    4,
+    4
+  ],
+  "sections": [
+    {
+      "section_id": "Unlabelled-1",
+      "label": "Unlabelled",
+      "bars": [
+        {
+          "bar_number": 1,
+          "chords": [
+            {
+              "symbol": "Bb-7",
+              "normalised_symbol": "Bbm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb-7"
+        },
+        {
+          "bar_number": 2,
+          "chords": [
+            {
+              "symbol": "Db-7",
+              "normalised_symbol": "Dbm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Db-7"
+        },
+        {
+          "bar_number": 3,
+          "chords": [
+            {
+              "symbol": "E-7",
+              "normalised_symbol": "Em7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "E-7"
+        },
+        {
+          "bar_number": 4,
+          "chords": [
+            {
+              "symbol": "G-7",
+              "normalised_symbol": "Gm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "G-7"
+        },
+        {
+          "bar_number": 5,
+          "chords": [
+            {
+              "symbol": "C-7",
+              "normalised_symbol": "Cm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C-7"
+        },
+        {
+          "bar_number": 6,
+          "chords": [
+            {
+              "symbol": "D7#9",
+              "normalised_symbol": "D7#9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D7#9"
+        },
+        {
+          "bar_number": 7,
+          "chords": [
+            {
+              "symbol": "G-7",
+              "normalised_symbol": "Gm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "G-7"
+        },
+        {
+          "bar_number": 8,
+          "chords": [
+            {
+              "symbol": "A7b9",
+              "normalised_symbol": "A7b9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "A7b9"
+        },
+        {
+          "bar_number": 9,
+          "chords": [
+            {
+              "symbol": "D-7",
+              "normalised_symbol": "Dm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D-7"
+        },
+        {
+          "bar_number": 10,
+          "chords": [
+            {
+              "symbol": "B-7",
+              "normalised_symbol": "Bm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "B-7"
+        },
+        {
+          "bar_number": 11,
+          "chords": [
+            {
+              "symbol": "Ab-7",
+              "normalised_symbol": "Abm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Ab-7"
+        },
+        {
+          "bar_number": 12,
+          "chords": [
+            {
+              "symbol": "F-7",
+              "normalised_symbol": "Fm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F-7"
+        },
+        {
+          "bar_number": 13,
+          "chords": [
+            {
+              "symbol": "D-7",
+              "normalised_symbol": "Dm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D-7"
+        },
+        {
+          "bar_number": 14,
+          "chords": [],
+          "repeat_symbol": null,
+          "raw_content": "Eb/D"
+        },
+        {
+          "bar_number": 15,
+          "chords": [
+            {
+              "symbol": "Eb-7",
+              "normalised_symbol": "Ebm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eb-7"
+        },
+        {
+          "bar_number": 16,
+          "chords": [
+            {
+              "symbol": "Gb-7",
+              "normalised_symbol": "Gbm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Gb-7"
+        }
+      ]
+    }
+  ],
+  "original_chart": "[T44lBb-7 |lDb-7 |E-7 |G-7 |C-7 |D7#9 |G-7 |A7b9 |D-7 |B-7 |Ab-7 |F-7 |D-7 |Eb/D |Eb-7 |Gb-7",
+  "source_record": "Cyclic Episode=Rivers Sam==Medium Swing=C==1r34LbKcu7QyX9#Bb-7XX7-C|QyX7-G|Qy7X-E|QyX7-bDl|QyyQ|D7l44T[yX7-DyQ|A7-F|QyX7-bA|QyX-7B|QyX7-D|QyX9b7XyQ|X7-G|Q|Eb/DXyQ|Eb-7XyQ|Gb-7XyQZ ==0=0",
+  "structural_events": [
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 0
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "l",
+      "before_bar": 1
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 1
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "l",
+      "before_bar": 2
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 2
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 3
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 4
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 5
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 6
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 7
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 9
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 10
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 11
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 12
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 13
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 14
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 15
+    }
+  ],
+  "expanded_measures": [
+    [
+      "Bb-7"
+    ],
+    [
+      "Db-7"
+    ],
+    [
+      "E-7"
+    ],
+    [
+      "G-7"
+    ],
+    [
+      "C-7"
+    ],
+    [
+      "D7#9"
+    ],
+    [
+      "G-7"
+    ],
+    [
+      "A7b9"
+    ],
+    [
+      "D-7"
+    ],
+    [
+      "B-7"
+    ],
+    [
+      "Ab-7"
+    ],
+    [
+      "F-7"
+    ],
+    [
+      "D-7"
+    ],
+    [],
+    [
+      "Eb-7"
+    ],
+    [
+      "Gb-7"
+    ]
+  ],
+  "warnings": []
+}

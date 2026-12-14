@@ -556,3 +556,57 @@ def test_f_prefix_does_not_discard_following_chord():
         event["type"] == "dynamic_marking"
         for event in events
     )
+
+
+@pytest.mark.parametrize(
+    "prefix, chord",
+    [
+        ("s", "G7"),
+        ("l", "D9"),
+        ("p", "C7"),
+        ("pp", "G#o7"),
+        ("ps", "C7"),
+    ],
+)
+def test_lowercase_prefix_markers_preserve_following_chord(
+    prefix, chord
+):
+    content, markers = extract_prefix_markers(prefix + chord)
+
+    assert content == chord
+    assert markers == list(prefix)
+
+    sections, _, _ = parse_chart_string(
+        f"*AT44{prefix}{chord}"
+    )
+
+    assert len(sections[0].bars[0].chords) == 1
+    assert sections[0].bars[0].chords[0].symbol == chord
+
+
+def test_expanded_measure_preserves_altered_dominant_chords():
+    tune = SimpleNamespace(
+        chord_string="D7alt|G7alt|C7"
+    )
+
+    expanded = extract_expanded_measures(tune)
+
+    assert expanded == [
+        ["D7alt"],
+        ["G7alt"],
+        ["C7"],
+    ]
+
+
+def test_expanded_measure_preserves_altered_chords_with_repeats():
+    tune = SimpleNamespace(
+        chord_string="D7alt|G7alt|x"
+    )
+
+    expanded = extract_expanded_measures(tune)
+
+    assert expanded == [
+        ["D7alt"],
+        ["G7alt"],
+        ["G7alt"],
+    ]

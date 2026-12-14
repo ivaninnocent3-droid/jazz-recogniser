@@ -1,0 +1,326 @@
+{
+  "tune_id": "re_person_i_knew",
+  "title": "Re: Person I Knew",
+  "composer": "Evans Bill",
+  "style": "Medium Swing",
+  "key": "C",
+  "time_signature": [
+    4,
+    4
+  ],
+  "sections": [
+    {
+      "section_id": "Unlabelled-1",
+      "label": "Unlabelled",
+      "bars": [
+        {
+          "bar_number": 1,
+          "chords": [
+            {
+              "symbol": "C69",
+              "normalised_symbol": "C69",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C69"
+        },
+        {
+          "bar_number": 2,
+          "chords": [
+            {
+              "symbol": "C+",
+              "normalised_symbol": "Caug",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C+"
+        },
+        {
+          "bar_number": 3,
+          "chords": [
+            {
+              "symbol": "F#+/C",
+              "normalised_symbol": "F#aug/C",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F#+/C"
+        },
+        {
+          "bar_number": 4,
+          "chords": [
+            {
+              "symbol": "Bb^7/C",
+              "normalised_symbol": "Bbmaj7/C",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb^7/C"
+        },
+        {
+          "bar_number": 5,
+          "chords": [
+            {
+              "symbol": "F-7/C",
+              "normalised_symbol": "Fm7/C",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F-7/C"
+        },
+        {
+          "bar_number": 6,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 7,
+          "chords": [
+            {
+              "symbol": "C-9",
+              "normalised_symbol": "Cm9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C-9"
+        },
+        {
+          "bar_number": 8,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 9,
+          "chords": [
+            {
+              "symbol": "F-^7/C",
+              "normalised_symbol": "Fmmaj7/C",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F-^7/C"
+        },
+        {
+          "bar_number": 10,
+          "chords": [
+            {
+              "symbol": "C-11",
+              "normalised_symbol": "Cm11",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C-11"
+        },
+        {
+          "bar_number": 11,
+          "chords": [
+            {
+              "symbol": "F-7/C",
+              "normalised_symbol": "Fm7/C",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F-7/C"
+        },
+        {
+          "bar_number": 12,
+          "chords": [
+            {
+              "symbol": "Bb^7#5/C",
+              "normalised_symbol": "Bbmaj7#5/C",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb^7#5/C"
+        },
+        {
+          "bar_number": 13,
+          "chords": [
+            {
+              "symbol": "F-^7/C",
+              "normalised_symbol": "Fmmaj7/C",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F-^7/C"
+        },
+        {
+          "bar_number": 14,
+          "chords": [
+            {
+              "symbol": "Bb^7/C",
+              "normalised_symbol": "Bbmaj7/C",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb^7/C"
+        },
+        {
+          "bar_number": 15,
+          "chords": [
+            {
+              "symbol": "F-7/C",
+              "normalised_symbol": "Fm7/C",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F-7/C"
+        },
+        {
+          "bar_number": 16,
+          "chords": [],
+          "repeat_symbol": null,
+          "raw_content": "Db/C"
+        }
+      ]
+    }
+  ],
+  "original_chart": "[T44C69 |C+ |F#+/C |Bb^7/C |F-7/C |x |C-9 |x |F-^7/C |C-11 |F-7/C |Bb^7#5/C |F-^7/C |Bb^7/C |F-7/C |Db/C",
+  "source_record": "Re: Person I Knew=Evans Bill==Medium Swing=C==1r34LbKcu7ZL lc69XyQ/7-F|QyXC/7^bBQ|yXC/+#F|QyX+C|CXyQKC44T[QyXC/QKcl B|QyXC/7-F|QyX11-C|QyXC/7^-FZLb^7#5yX9-C|F-^7/CXyQ|Bb^7/CXyQ|F-7/CXyQ|Db/CXyQZ ==0=0",
+  "structural_events": [
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 0
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 1
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 2
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 3
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 4
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 5
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 6
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 7
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 9
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 10
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 11
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 12
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 13
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 14
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 15
+    }
+  ],
+  "expanded_measures": [
+    [
+      "C69"
+    ],
+    [
+      "C+"
+    ],
+    [
+      "F#+/C"
+    ],
+    [
+      "Bb^7/C"
+    ],
+    [
+      "F-7/C"
+    ],
+    [
+      "F-7/C"
+    ],
+    [
+      "C-9"
+    ],
+    [
+      "C-9"
+    ],
+    [
+      "F-^7/C"
+    ],
+    [
+      "C-11"
+    ],
+    [
+      "F-7/C"
+    ],
+    [
+      "Bb^7#5/C"
+    ],
+    [
+      "F-^7/C"
+    ],
+    [
+      "Bb^7/C"
+    ],
+    [
+      "F-7/C"
+    ],
+    []
+  ],
+  "warnings": []
+}

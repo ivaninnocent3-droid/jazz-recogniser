@@ -1,0 +1,248 @@
+{
+  "tune_id": "kicker_the",
+  "title": "Kicker, The",
+  "composer": "Henderson Joe",
+  "style": "Up Tempo Swing",
+  "key": "Bb",
+  "time_signature": [
+    4,
+    4
+  ],
+  "sections": [
+    {
+      "section_id": "Unlabelled-1",
+      "label": "Unlabelled",
+      "bars": [
+        {
+          "bar_number": 1,
+          "chords": [
+            {
+              "symbol": "Bb7",
+              "normalised_symbol": "Bb7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb7"
+        },
+        {
+          "bar_number": 2,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 3,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 4,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 5,
+          "chords": [
+            {
+              "symbol": "Eb-7",
+              "normalised_symbol": "Ebm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eb-7"
+        },
+        {
+          "bar_number": 6,
+          "chords": [
+            {
+              "symbol": "Ab7",
+              "normalised_symbol": "Ab7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Ab7"
+        },
+        {
+          "bar_number": 7,
+          "chords": [
+            {
+              "symbol": "Db^7",
+              "normalised_symbol": "Dbmaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Db^7"
+        },
+        {
+          "bar_number": 8,
+          "chords": [
+            {
+              "symbol": "Gb^7",
+              "normalised_symbol": "Gbmaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Gb^7"
+        },
+        {
+          "bar_number": 9,
+          "chords": [
+            {
+              "symbol": "Ch7",
+              "normalised_symbol": "Cm7b5",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Ch7"
+        },
+        {
+          "bar_number": 10,
+          "chords": [
+            {
+              "symbol": "F7#9",
+              "normalised_symbol": "F7#9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F7#9"
+        },
+        {
+          "bar_number": 11,
+          "chords": [
+            {
+              "symbol": "Bb-7",
+              "normalised_symbol": "Bbm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb-7"
+        },
+        {
+          "bar_number": 12,
+          "chords": [
+            {
+              "symbol": "F7#9",
+              "normalised_symbol": "F7#9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F7#9"
+        }
+      ]
+    }
+  ],
+  "original_chart": "[T44Bb7 |x |x |x |Eb-7 |Ab7 |Db^7 |Gb^7 |Ch7 |F7#9 |Bb-7 |F7#9",
+  "source_record": "Kicker, The=Henderson Joe==Up Tempo Swing=Bb==1r34LbKcu7G|QyXb7XyQQyX7bA|QyX7-bELZ x ZL x ZL lcK|Db^7B44T[b^7XyQ|Ch7XyQ|F7#9XyQ|Bb-7XyQ|F7#9XyQZ ==0=0",
+  "structural_events": [
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 0
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 1
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 2
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 3
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 4
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 5
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 6
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 7
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 9
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 10
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 11
+    }
+  ],
+  "expanded_measures": [
+    [
+      "Bb7"
+    ],
+    [
+      "Bb7"
+    ],
+    [
+      "Bb7"
+    ],
+    [
+      "Bb7"
+    ],
+    [
+      "Eb-7"
+    ],
+    [
+      "Ab7"
+    ],
+    [
+      "Db^7"
+    ],
+    [
+      "Gb^7"
+    ],
+    [
+      "Ch7"
+    ],
+    [
+      "F7#9"
+    ],
+    [
+      "Bb-7"
+    ],
+    [
+      "F7#9"
+    ]
+  ],
+  "warnings": []
+}

@@ -1,0 +1,424 @@
+{
+  "tune_id": "chucho",
+  "title": "Chucho",
+  "composer": "D'Rivera Paquito",
+  "style": "Latin",
+  "key": "D-",
+  "time_signature": [
+    4,
+    4
+  ],
+  "sections": [
+    {
+      "section_id": "Unlabelled-1",
+      "label": "Unlabelled",
+      "bars": [
+        {
+          "bar_number": 1,
+          "chords": [],
+          "repeat_symbol": null,
+          "raw_content": "*iD-"
+        },
+        {
+          "bar_number": 2,
+          "chords": [
+            {
+              "symbol": "Eh7",
+              "normalised_symbol": "Em7b5",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "A7b9",
+              "normalised_symbol": "A7b9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eh7 A7b9"
+        },
+        {
+          "bar_number": 3,
+          "chords": [
+            {
+              "symbol": "D-",
+              "normalised_symbol": "Dm",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D-"
+        },
+        {
+          "bar_number": 4,
+          "chords": [
+            {
+              "symbol": "Eh7",
+              "normalised_symbol": "Em7b5",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "A7b9",
+              "normalised_symbol": "A7b9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eh7 A7b9"
+        }
+      ]
+    },
+    {
+      "section_id": "A-1",
+      "label": "A",
+      "bars": [
+        {
+          "bar_number": 5,
+          "chords": [
+            {
+              "symbol": "D-",
+              "normalised_symbol": "Dm",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D-"
+        },
+        {
+          "bar_number": 6,
+          "chords": [
+            {
+              "symbol": "Eh7",
+              "normalised_symbol": "Em7b5",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "A7b9",
+              "normalised_symbol": "A7b9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eh7 A7b9"
+        },
+        {
+          "bar_number": 7,
+          "chords": [
+            {
+              "symbol": "D-",
+              "normalised_symbol": "Dm",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D-"
+        },
+        {
+          "bar_number": 8,
+          "chords": [
+            {
+              "symbol": "D7#9",
+              "normalised_symbol": "D7#9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D7#9"
+        },
+        {
+          "bar_number": 9,
+          "chords": [
+            {
+              "symbol": "G-",
+              "normalised_symbol": "Gm",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "G-7/F",
+              "normalised_symbol": "Gm7/F",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "G- G-7/F"
+        },
+        {
+          "bar_number": 10,
+          "chords": [
+            {
+              "symbol": "Eh7",
+              "normalised_symbol": "Em7b5",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "A7b9",
+              "normalised_symbol": "A7b9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eh7 A7b9"
+        },
+        {
+          "bar_number": 11,
+          "chords": [
+            {
+              "symbol": "D-",
+              "normalised_symbol": "Dm",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Db-",
+              "normalised_symbol": "Dbm",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D- s Db-"
+        },
+        {
+          "bar_number": 12,
+          "chords": [
+            {
+              "symbol": "C-7",
+              "normalised_symbol": "Cm7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "F7",
+              "normalised_symbol": "F7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C-7 F7"
+        },
+        {
+          "bar_number": 13,
+          "chords": [
+            {
+              "symbol": "Bb7",
+              "normalised_symbol": "Bb7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb7"
+        },
+        {
+          "bar_number": 14,
+          "chords": [
+            {
+              "symbol": "Eh7",
+              "normalised_symbol": "Em7b5",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "A7b9",
+              "normalised_symbol": "A7b9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eh7 A7b9"
+        },
+        {
+          "bar_number": 15,
+          "chords": [
+            {
+              "symbol": "D-",
+              "normalised_symbol": "Dm",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D-"
+        },
+        {
+          "bar_number": 16,
+          "chords": [
+            {
+              "symbol": "A7#9",
+              "normalised_symbol": "A7#9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "A7#9"
+        }
+      ]
+    }
+  ],
+  "original_chart": "{*iT44D- |Eh7 A7b9|D- |Eh7 A7b9 }[*AD- |Eh7 A7b9|D- |D7#9 |G- G-7/F|Eh7 A7b9|D- s Db- |lC-7 F7|Bb7 |Eh7 A7b9 |D- |A7#9",
+  "source_record": "Chucho=D'Rivera Paquito==Latin=D-==1r34LbKcu7hE|Qy4D-Xy[Y} 9b7A 7hE|QXy-DZL9b7A 7hE|Q*AD-X4Ti*{-bD s9LZD-9b7A 7hEZLF/7- G-G|QyX9#7D|QyXLZD- b7A 7,|lC-7 F7LZBb7XyQ|Eh7 A7b9,LZD-XyQ|A7#9XyQZ ==0=0",
+  "structural_events": [
+    {
+      "type": "bar_delimiter",
+      "symbol": "{",
+      "after_bar": 0
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 1
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 2
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 3
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "}",
+      "after_bar": 4
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 4
+    },
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 4
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 5
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 6
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 7
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 9
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 10
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 11
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "l",
+      "before_bar": 12
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 12
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 13
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 14
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 15
+    }
+  ],
+  "expanded_measures": [
+    [
+      "D-"
+    ],
+    [
+      "Eh7",
+      "A7b9"
+    ],
+    [
+      "D-"
+    ],
+    [
+      "Eh7",
+      "A7b9"
+    ],
+    [
+      "D-"
+    ],
+    [
+      "Eh7",
+      "A7b9"
+    ],
+    [
+      "D-"
+    ],
+    [
+      "Eh7",
+      "A7b9"
+    ],
+    [
+      "D-"
+    ],
+    [
+      "Eh7",
+      "A7b9"
+    ],
+    [
+      "D-"
+    ],
+    [
+      "D7#9"
+    ],
+    [
+      "G-",
+      "G-7/F"
+    ],
+    [
+      "Eh7",
+      "A7b9"
+    ],
+    [
+      "D-",
+      "Db-"
+    ],
+    [
+      "C-7",
+      "F7"
+    ],
+    [
+      "Bb7"
+    ],
+    [
+      "Eh7",
+      "A7b9"
+    ],
+    [
+      "D-"
+    ],
+    [
+      "A7#9"
+    ]
+  ],
+  "warnings": []
+}

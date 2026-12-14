@@ -5,6 +5,7 @@ import argparse
 import json
 from pathlib import Path
 from typing import Any
+from collections import Counter
 
 from jazz_recogniser.harmony.chord import (
     chord_to_pitch_classes,
@@ -117,13 +118,24 @@ def _parse_chord_event(
             ),
         }
 
-    pitch_classes = chord_to_pitch_classes(parsed)
+    try:
+        pitch_classes = chord_to_pitch_classes(parsed)
 
-    bass_pitch_class = (
-        note_to_pitch_class(parsed.bass)
-        if parsed.bass is not None
-        else None
-    )
+        bass_pitch_class = (
+            note_to_pitch_class(parsed.bass)
+            if parsed.bass is not None
+            else None
+        )
+
+    except (ValueError, TypeError) as error:
+        return {
+            "symbol": symbol,
+            "normalised_symbol": parsed_symbol,
+            "parse_status": "unsupported",
+            "unsupported_reason": (
+                f"Could not convert chord to pitch classes: {error}"
+            ),
+        }
 
     return {
         "symbol": symbol,
@@ -541,6 +553,9 @@ def generate_symbolic_dataset(
     """
     Generate a JSONL dataset containing twelve transpositions
     of every valid tune JSON file.
+
+    Chord coverage statistics are counted once per original chart.
+    Separate statistics record the total across all transpositions.
     """
 
     input_directory = Path(input_directory)
@@ -551,7 +566,14 @@ def generate_symbolic_dataset(
             f"Input directory does not exist: {input_directory}"
         )
 
-    tune_files = sorted(input_directory.rglob("*.json"))
+    # Import reports are metadata, not tune charts.
+    # Keep other JSON files so genuine malformed tune files are
+    # still reported as failures rather than silently ignored.
+    tune_files = sorted(
+        path
+        for path in input_directory.rglob("*.json")
+        if path.name.casefold() != "import_report.json"
+    )
 
     if not tune_files:
         raise ValueError(
@@ -564,14 +586,29 @@ def generate_symbolic_dataset(
         "dataset_version": DATASET_VERSION,
         "input_directory": str(input_directory),
         "output_path": str(output_path),
+
         "source_files": len(tune_files),
         "processed_tunes": 0,
         "failed_tunes": 0,
         "generated_examples": 0,
+
+        # These counts refer to original chart annotations.
         "supported_chords": 0,
         "unsupported_chords": 0,
+
+        # These counts include all 12 transpositions.
+        "transposed_supported_chord_instances": 0,
+        "transposed_unsupported_chord_instances": 0,
+
+        # Frequency breakdowns from original charts.
+        "unsupported_chords_by_symbol": [],
+        "unsupported_chords_by_reason": [],
+
         "failures": [],
     }
+
+    unsupported_symbols = Counter()
+    unsupported_reasons = Counter()
 
     temporary_path = output_path.with_suffix(
         output_path.suffix + ".tmp"
@@ -586,6 +623,40 @@ def generate_symbolic_dataset(
 
                     examples = build_tune_examples(tune)
 
+                    if not examples:
+                        raise ValueError(
+                            "Tune generated no training examples"
+                        )
+
+                    # Count annotations from the original chart once.
+                    # Every transposition has the same chord annotations,
+                    # so using the first example avoids multiplying
+                    # these statistics by twelve.
+                    original_bars = examples[0]["bars"]
+
+                    for bar in original_bars:
+                        for chord in bar["chords"]:
+                            if chord["parse_status"] == "supported":
+                                summary["supported_chords"] += 1
+                            else:
+                                summary["unsupported_chords"] += 1
+
+                                symbol = (
+                                    chord.get("symbol")
+                                    or chord.get("normalised_symbol")
+                                    or "<unknown>"
+                                )
+
+                                reason = (
+                                    chord.get("unsupported_reason")
+                                    or "Unknown reason"
+                                )
+
+                                unsupported_symbols[symbol] += 1
+                                unsupported_reasons[reason] += 1
+
+                    # Write every transposed example and count the
+                    # total chord instances across all examples.
                     for example in examples:
                         output.write(
                             json.dumps(
@@ -600,17 +671,19 @@ def generate_symbolic_dataset(
 
                         quality = example["annotation_quality"]
 
-                        summary["supported_chords"] += (
-                            quality["supported_chords"]
-                        )
-                        summary["unsupported_chords"] += (
-                            quality["unsupported_chords"]
-                        )
+                        summary[
+                            "transposed_supported_chord_instances"
+                        ] += quality["supported_chords"]
+
+                        summary[
+                            "transposed_unsupported_chord_instances"
+                        ] += quality["unsupported_chords"]
 
                     summary["processed_tunes"] += 1
 
                 except Exception as error:
                     summary["failed_tunes"] += 1
+
                     summary["failures"].append({
                         "file": str(tune_path),
                         "error": str(error),
@@ -621,6 +694,29 @@ def generate_symbolic_dataset(
     except Exception:
         temporary_path.unlink(missing_ok=True)
         raise
+
+    # Sort by frequency (most common first), then alphabetically.
+    summary["unsupported_chords_by_symbol"] = [
+        {
+            "symbol": symbol,
+            "count": count,
+        }
+        for symbol, count in sorted(
+            unsupported_symbols.items(),
+            key=lambda item: (-item[1], item[0]),
+        )
+    ]
+
+    summary["unsupported_chords_by_reason"] = [
+        {
+            "reason": reason,
+            "count": count,
+        }
+        for reason, count in sorted(
+            unsupported_reasons.items(),
+            key=lambda item: (-item[1], item[0]),
+        )
+    ]
 
     report_path = output_path.with_name(
         output_path.stem + "_report.json"
@@ -635,7 +731,6 @@ def generate_symbolic_dataset(
         )
 
     return summary
-
 
 def main() -> None:
     parser = argparse.ArgumentParser(

@@ -1,0 +1,316 @@
+{
+  "tune_id": "prince_of_darkness",
+  "title": "Prince Of Darkness",
+  "composer": "Shorter Wayne",
+  "style": "Medium Up Swing",
+  "key": "C-",
+  "time_signature": [
+    4,
+    4
+  ],
+  "sections": [
+    {
+      "section_id": "Unlabelled-1",
+      "label": "Unlabelled",
+      "bars": [
+        {
+          "bar_number": 1,
+          "chords": [
+            {
+              "symbol": "C-7",
+              "normalised_symbol": "Cm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C-7"
+        },
+        {
+          "bar_number": 2,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 3,
+          "chords": [
+            {
+              "symbol": "G-11",
+              "normalised_symbol": "Gm11",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "G-11"
+        },
+        {
+          "bar_number": 4,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 5,
+          "chords": [
+            {
+              "symbol": "Bb-9",
+              "normalised_symbol": "Bbm9",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb-9"
+        },
+        {
+          "bar_number": 6,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 7,
+          "chords": [
+            {
+              "symbol": "G-11",
+              "normalised_symbol": "Gm11",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "G-11"
+        },
+        {
+          "bar_number": 8,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 9,
+          "chords": [
+            {
+              "symbol": "Gb^7",
+              "normalised_symbol": "Gbmaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Gb^7"
+        },
+        {
+          "bar_number": 10,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 11,
+          "chords": [
+            {
+              "symbol": "Bb^7#5",
+              "normalised_symbol": "Bbmaj7#5",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb^7#5"
+        },
+        {
+          "bar_number": 12,
+          "chords": [
+            {
+              "symbol": "B^7#11",
+              "normalised_symbol": "Bmaj7#11",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "B^7#11"
+        },
+        {
+          "bar_number": 13,
+          "chords": [
+            {
+              "symbol": "Ab^7",
+              "normalised_symbol": "Abmaj7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Ab^7"
+        },
+        {
+          "bar_number": 14,
+          "chords": [
+            {
+              "symbol": "Gb^7",
+              "normalised_symbol": "Gbmaj7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Eb-7",
+              "normalised_symbol": "Ebm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Gb^7 Eb-7"
+        },
+        {
+          "bar_number": 15,
+          "chords": [
+            {
+              "symbol": "D-11",
+              "normalised_symbol": "Dm11",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D-11"
+        },
+        {
+          "bar_number": 16,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        }
+      ]
+    }
+  ],
+  "original_chart": "[T44C-7 |x |G-11 |x |Bb-9 |x |G-11 |x |Gb^7 |x |Bb^7#5 |B^7#11 |Ab^7 |Gb^7 Eb-7 |D-11 |x",
+  "source_record": "Prince Of Darkness=Shorter Wayne==Medium Up Swing=C-==1r34LbKcu7KQyX1-7XyQ lcKQyX9-bBZL clKQyX11-GZL lcKLZG-1C44T[bG|Qy|Gb^7|QyX,11#7^B|Qy5X#7^bBZL lcKQyXAb^7XZL lc^7, Eb-7,LZD-11XyQKcl  Z ==0=0",
+  "structural_events": [
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 0
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 1
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 2
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 3
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 4
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 5
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 6
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 7
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 9
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 10
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 11
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 12
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 13
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 14
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 15
+    }
+  ],
+  "expanded_measures": [
+    [
+      "C-7"
+    ],
+    [
+      "C-7"
+    ],
+    [
+      "G-11"
+    ],
+    [
+      "G-11"
+    ],
+    [
+      "Bb-9"
+    ],
+    [
+      "Bb-9"
+    ],
+    [
+      "G-11"
+    ],
+    [
+      "G-11"
+    ],
+    [
+      "Gb^7"
+    ],
+    [
+      "Gb^7"
+    ],
+    [
+      "Bb^7#5"
+    ],
+    [
+      "B^7#11"
+    ],
+    [
+      "Ab^7"
+    ],
+    [
+      "Gb^7",
+      "Eb-7"
+    ],
+    [
+      "D-11"
+    ],
+    [
+      "D-11"
+    ]
+  ],
+  "warnings": []
+}

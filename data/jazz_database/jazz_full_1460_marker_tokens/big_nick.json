@@ -1,0 +1,226 @@
+{
+  "tune_id": "big_nick",
+  "title": "Big Nick",
+  "composer": "Coltrane John",
+  "style": "Medium Slow",
+  "key": "G",
+  "time_signature": [
+    4,
+    4
+  ],
+  "sections": [
+    {
+      "section_id": "A-1",
+      "label": "A",
+      "bars": [
+        {
+          "bar_number": 1,
+          "chords": [
+            {
+              "symbol": "G^7",
+              "normalised_symbol": "Gmaj7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "E-7",
+              "normalised_symbol": "Em7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "G^7 E-7"
+        },
+        {
+          "bar_number": 2,
+          "chords": [
+            {
+              "symbol": "A-7",
+              "normalised_symbol": "Am7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "D7",
+              "normalised_symbol": "D7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "A-7 D7"
+        },
+        {
+          "bar_number": 3,
+          "chords": [
+            {
+              "symbol": "G^7",
+              "normalised_symbol": "Gmaj7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "E-7",
+              "normalised_symbol": "Em7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "G^7 E-7"
+        },
+        {
+          "bar_number": 4,
+          "chords": [
+            {
+              "symbol": "A-7",
+              "normalised_symbol": "Am7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "D7",
+              "normalised_symbol": "D7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "A-7 D7"
+        },
+        {
+          "bar_number": 5,
+          "chords": [
+            {
+              "symbol": "G",
+              "normalised_symbol": "G",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "G7/B",
+              "normalised_symbol": "G7/B",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "G G7/B"
+        },
+        {
+          "bar_number": 6,
+          "chords": [
+            {
+              "symbol": "C",
+              "normalised_symbol": "C",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "C#o7",
+              "normalised_symbol": "C#dim7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "C C#o7"
+        },
+        {
+          "bar_number": 7,
+          "chords": [
+            {
+              "symbol": "E7",
+              "normalised_symbol": "E7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "G/D E7"
+        },
+        {
+          "bar_number": 8,
+          "chords": [
+            {
+              "symbol": "A-7",
+              "normalised_symbol": "Am7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "D7",
+              "normalised_symbol": "D7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "A-7 D7"
+        }
+      ]
+    }
+  ],
+  "original_chart": "[*AT44G^7 E-7|A-7 D7|G^7 E-7|A-7 D7|G G7/B|C C#o7|G/D E7|A-7 D7",
+  "source_record": "Big Nick=Coltrane John==Medium Slow=G==1r34LbKcu7 CZLB4G^7 ZL7D 7-AZL7-E ^7GZL7D 7-AZL7-EG G7/4TA*[C#o7LZG/D E7LZA-7 D7 Z ==0=0",
+  "structural_events": [
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 0
+    },
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 0
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 1
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 2
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 3
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 4
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 5
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 6
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 7
+    }
+  ],
+  "expanded_measures": [
+    [
+      "G^7",
+      "E-7"
+    ],
+    [
+      "A-7",
+      "D7"
+    ],
+    [
+      "G^7",
+      "E-7"
+    ],
+    [
+      "A-7",
+      "D7"
+    ],
+    [],
+    [],
+    [],
+    [
+      "A-7",
+      "D7"
+    ]
+  ],
+  "warnings": []
+}

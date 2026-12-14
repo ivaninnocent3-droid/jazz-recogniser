@@ -1,0 +1,487 @@
+{
+  "tune_id": "conference_of_the_birds",
+  "title": "Conference Of The Birds",
+  "composer": "Holland Dave",
+  "style": "Even 8ths",
+  "key": "F",
+  "time_signature": [
+    2,
+    4
+  ],
+  "sections": [
+    {
+      "section_id": "Unlabelled-1",
+      "label": "Unlabelled",
+      "bars": [
+        {
+          "bar_number": 1,
+          "chords": [
+            {
+              "symbol": "F",
+              "normalised_symbol": "F",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "*iD- ppF p"
+        },
+        {
+          "bar_number": 2,
+          "chords": [
+            {
+              "symbol": "Bb",
+              "normalised_symbol": "Bb",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Eb",
+              "normalised_symbol": "Eb",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb ppEb p"
+        }
+      ]
+    },
+    {
+      "section_id": "A-1",
+      "label": "A",
+      "bars": [
+        {
+          "bar_number": 3,
+          "chords": [
+            {
+              "symbol": "D-",
+              "normalised_symbol": "Dm",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "F",
+              "normalised_symbol": "F",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D- ppF p"
+        },
+        {
+          "bar_number": 4,
+          "chords": [
+            {
+              "symbol": "Bb",
+              "normalised_symbol": "Bb",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Eb",
+              "normalised_symbol": "Eb",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb ppEb p"
+        },
+        {
+          "bar_number": 5,
+          "chords": [
+            {
+              "symbol": "D-",
+              "normalised_symbol": "Dm",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "F",
+              "normalised_symbol": "F",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D- ppF p"
+        },
+        {
+          "bar_number": 6,
+          "chords": [
+            {
+              "symbol": "Bb",
+              "normalised_symbol": "Bb",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Eb",
+              "normalised_symbol": "Eb",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb ppEb p"
+        },
+        {
+          "bar_number": 7,
+          "chords": [
+            {
+              "symbol": "D-",
+              "normalised_symbol": "Dm",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "F",
+              "normalised_symbol": "F",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D- ppF p"
+        },
+        {
+          "bar_number": 8,
+          "chords": [
+            {
+              "symbol": "Bb",
+              "normalised_symbol": "Bb",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Eb",
+              "normalised_symbol": "Eb",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb ppEb p"
+        },
+        {
+          "bar_number": 9,
+          "chords": [
+            {
+              "symbol": "D-",
+              "normalised_symbol": "Dm",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "D-/C",
+              "normalised_symbol": "Dm/C",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D- psD-/C lG/B p"
+        },
+        {
+          "bar_number": 10,
+          "chords": [],
+          "repeat_symbol": null,
+          "raw_content": "G/B"
+        },
+        {
+          "bar_number": 11,
+          "chords": [],
+          "repeat_symbol": null,
+          "raw_content": "n"
+        }
+      ]
+    }
+  ],
+  "original_chart": "{T54*iD- ppF p|Bb ppEb p} {*AT54D- ppF p|Bb ppEb p|D- ppF p|Bb ppEb p|D- ppF p|Bb ppEb p|D- psD-/C lG/B p|G/B [T24n }",
+  "source_record": "Conference Of The Birds=Holland Dave==Even 8ths=F==1r34LbKcu7p,bB|iD-,p,-D45TA*{QyXQy}Xp,bEpp,bB|p,FpppF,p*45T{p,-DZ|D-,ppp,bB|p,Fpp,-Dp|,bEpp,bBZLp,FpEb,pLp,bEpsD-/C,lG/B,p|G/BXyQ [T24n } ==0=0",
+  "structural_events": [
+    {
+      "type": "bar_delimiter",
+      "symbol": "{",
+      "after_bar": 0
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: p",
+      "bar_number": 1
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: p",
+      "bar_number": 1
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: p",
+      "bar_number": 1
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 1
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: p",
+      "bar_number": 2
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: p",
+      "bar_number": 2
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: p",
+      "bar_number": 2
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "}",
+      "after_bar": 2
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "{",
+      "after_bar": 2
+    },
+    {
+      "type": "section_start",
+      "symbol": "*A",
+      "section_id": "A-1",
+      "after_bar": 2
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: p",
+      "bar_number": 3
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: p",
+      "bar_number": 3
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: p",
+      "bar_number": 3
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 3
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: p",
+      "bar_number": 4
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: p",
+      "bar_number": 4
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: p",
+      "bar_number": 4
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 4
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: p",
+      "bar_number": 5
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: p",
+      "bar_number": 5
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: p",
+      "bar_number": 5
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 5
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: p",
+      "bar_number": 6
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: p",
+      "bar_number": 6
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: p",
+      "bar_number": 6
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 6
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: p",
+      "bar_number": 7
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: p",
+      "bar_number": 7
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: p",
+      "bar_number": 7
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 7
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: p",
+      "bar_number": 8
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: p",
+      "bar_number": 8
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: p",
+      "bar_number": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 8
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: p",
+      "bar_number": 9
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 9
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: l",
+      "bar_number": 9
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: p",
+      "bar_number": 9
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 9
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "[",
+      "after_bar": 10
+    },
+    {
+      "type": "no_chord",
+      "symbol": "n",
+      "bar_number": 11
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "}",
+      "after_bar": 11
+    }
+  ],
+  "expanded_measures": [
+    [
+      "D-pp",
+      "Fp"
+    ],
+    [],
+    [
+      "D-",
+      "D-",
+      "D-",
+      "F",
+      "F"
+    ],
+    [],
+    [
+      "D-",
+      "D-",
+      "D-",
+      "F",
+      "F"
+    ],
+    [],
+    [
+      "D-",
+      "D-",
+      "D-",
+      "F",
+      "F"
+    ],
+    [],
+    [
+      "D-",
+      "D-",
+      "D-",
+      "F",
+      "F"
+    ],
+    [],
+    [
+      "D-",
+      "D-",
+      "D-/C",
+      "G/B",
+      "G/B"
+    ],
+    [],
+    [],
+    [
+      "D-",
+      "D-",
+      "D-",
+      "F",
+      "F"
+    ],
+    [],
+    [
+      "D-",
+      "D-",
+      "D-",
+      "F",
+      "F"
+    ],
+    [],
+    [
+      "D-",
+      "D-",
+      "D-",
+      "F",
+      "F"
+    ],
+    [],
+    [
+      "D-",
+      "D-",
+      "D-/C",
+      "G/B",
+      "G/B"
+    ],
+    [],
+    []
+  ],
+  "warnings": []
+}

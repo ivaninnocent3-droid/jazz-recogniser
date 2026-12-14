@@ -1,0 +1,505 @@
+{
+  "tune_id": "mc_jolt",
+  "title": "Mc Jolt",
+  "composer": "Beirach Richie",
+  "style": "Medium Up Swing",
+  "key": "Eb-",
+  "time_signature": [
+    4,
+    4
+  ],
+  "sections": [
+    {
+      "section_id": "Unlabelled-1",
+      "label": "Unlabelled",
+      "bars": [
+        {
+          "bar_number": 1,
+          "chords": [
+            {
+              "symbol": "E-7",
+              "normalised_symbol": "Em7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "E-7"
+        },
+        {
+          "bar_number": 2,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 3,
+          "chords": [
+            {
+              "symbol": "Eb-7",
+              "normalised_symbol": "Ebm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eb-7"
+        },
+        {
+          "bar_number": 4,
+          "chords": [],
+          "repeat_symbol": "single_bar_repeat",
+          "raw_content": "x"
+        },
+        {
+          "bar_number": 5,
+          "chords": [],
+          "repeat_symbol": null,
+          "raw_content": "lB^7#11"
+        },
+        {
+          "bar_number": 6,
+          "chords": [
+            {
+              "symbol": "Bb-11",
+              "normalised_symbol": "Bbm11",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb-11"
+        },
+        {
+          "bar_number": 7,
+          "chords": [
+            {
+              "symbol": "D7sus",
+              "normalised_symbol": "D7sus4",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D7sus"
+        },
+        {
+          "bar_number": 8,
+          "chords": [],
+          "repeat_symbol": null,
+          "raw_content": "lD7#9"
+        },
+        {
+          "bar_number": 9,
+          "chords": [],
+          "repeat_symbol": null,
+          "raw_content": "lG-7"
+        },
+        {
+          "bar_number": 10,
+          "chords": [],
+          "repeat_symbol": null,
+          "raw_content": "lA7b9b13"
+        },
+        {
+          "bar_number": 11,
+          "chords": [
+            {
+              "symbol": "D-7",
+              "normalised_symbol": "Dm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "D-7"
+        },
+        {
+          "bar_number": 12,
+          "chords": [
+            {
+              "symbol": "F7sus",
+              "normalised_symbol": "F7sus4",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "F7sus"
+        },
+        {
+          "bar_number": 13,
+          "chords": [],
+          "repeat_symbol": null,
+          "raw_content": "lAb-11"
+        },
+        {
+          "bar_number": 14,
+          "chords": [],
+          "repeat_symbol": null,
+          "raw_content": "lBb7b9b13"
+        },
+        {
+          "bar_number": 15,
+          "chords": [],
+          "repeat_symbol": null,
+          "raw_content": "lEb-7"
+        },
+        {
+          "bar_number": 16,
+          "chords": [],
+          "repeat_symbol": null,
+          "raw_content": "lGb7sus Q"
+        },
+        {
+          "bar_number": 17,
+          "chords": [],
+          "repeat_symbol": null,
+          "raw_content": "<Latin Feel (on out chorus only )>"
+        },
+        {
+          "bar_number": 18,
+          "chords": [
+            {
+              "symbol": "Ab-11",
+              "normalised_symbol": "Abm11",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Ab-11"
+        },
+        {
+          "bar_number": 19,
+          "chords": [
+            {
+              "symbol": "Bb7b9b13",
+              "normalised_symbol": "Bb7b9b13",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Bb7b9b13"
+        },
+        {
+          "bar_number": 20,
+          "chords": [
+            {
+              "symbol": "Eb-7",
+              "normalised_symbol": "Ebm7",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Eb-7 <repeat and fade>"
+        },
+        {
+          "bar_number": 21,
+          "chords": [
+            {
+              "symbol": "Gb7sus",
+              "normalised_symbol": "Gb7sus4",
+              "parse_status": "supported"
+            }
+          ],
+          "repeat_symbol": null,
+          "raw_content": "Gb7sus"
+        }
+      ]
+    }
+  ],
+  "original_chart": "{T44E-7 |x |Eb-7 |x |lB^7#11 |Bb-11 |D7sus |lD7#9 |lG-7 |lA7b9b13 |D-7 |F7sus |lAb-11 |lBb7b9b13 |lEb-7 |lGb7sus Q } <Latin Feel (on out chorus only )> {QAb-11 |Bb7b9b13 |Eb-7 <repeat and fade>|Gb7sus }",
+  "source_record": "Mc Jolt=Beirach Richie==Medium Up Swing=Eb-==1r34LbKcu7D|QyX-7XyQ|QyX11#7^BlZL clKQyX7-bEZL lcKBb-11E44T{Xsus7yQ|lD7-D|QyX31b9b7A|lQyX7-Gl|QyX9#7XyQ|FXsus7<  } b-11Xs7bGl|QyX7-bElQ|yX31b9b7bBl|Qyus  QAl|QyQ{QyX FeelXQyXQyX>) ylnos urohc tuo no( yQXyQnitaLus7bG LZBbaf dna taeper<  7-bE|QyX31b9b7de>LZ11-bAsXyQ} ==0=0",
+  "structural_events": [
+    {
+      "type": "bar_delimiter",
+      "symbol": "{",
+      "after_bar": 0
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 1
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 2
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 3
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 4
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 5
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 6
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 7
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 8
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 9
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 10
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 11
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 12
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 13
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 14
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 15
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "}",
+      "after_bar": 16
+    },
+    {
+      "type": "text_annotation",
+      "text": "Latin Feel (on out chorus only )",
+      "bar_number": 17
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "{",
+      "after_bar": 17
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "Q",
+      "before_bar": 18
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 18
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 19
+    },
+    {
+      "type": "text_annotation",
+      "text": "repeat and fade",
+      "bar_number": 20
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "|",
+      "after_bar": 20
+    },
+    {
+      "type": "bar_delimiter",
+      "symbol": "}",
+      "after_bar": 21
+    }
+  ],
+  "expanded_measures": [
+    [
+      "E-7"
+    ],
+    [
+      "E-7"
+    ],
+    [
+      "Eb-7"
+    ],
+    [
+      "Eb-7"
+    ],
+    [
+      "B^7#11"
+    ],
+    [
+      "Bb-11"
+    ],
+    [
+      "D7sus"
+    ],
+    [
+      "D7#9"
+    ],
+    [
+      "G-7"
+    ],
+    [
+      "A7b9b13"
+    ],
+    [
+      "D-7"
+    ],
+    [
+      "F7sus"
+    ],
+    [
+      "Ab-11"
+    ],
+    [
+      "Bb7b9b13"
+    ],
+    [
+      "Eb-7"
+    ],
+    [
+      "Gb7sus"
+    ],
+    [
+      "E-7"
+    ],
+    [
+      "E-7"
+    ],
+    [
+      "Eb-7"
+    ],
+    [
+      "Eb-7"
+    ],
+    [
+      "B^7#11"
+    ],
+    [
+      "Bb-11"
+    ],
+    [
+      "D7sus"
+    ],
+    [
+      "D7#9"
+    ],
+    [
+      "G-7"
+    ],
+    [
+      "A7b9b13"
+    ],
+    [
+      "D-7"
+    ],
+    [
+      "F7sus"
+    ],
+    [
+      "Ab-11"
+    ],
+    [
+      "Bb7b9b13"
+    ],
+    [
+      "Eb-7"
+    ],
+    [
+      "Gb7sus"
+    ],
+    [
+      "E-7"
+    ],
+    [
+      "E-7"
+    ],
+    [
+      "Eb-7"
+    ],
+    [
+      "Eb-7"
+    ],
+    [
+      "B^7#11"
+    ],
+    [
+      "Bb-11"
+    ],
+    [
+      "D7sus"
+    ],
+    [
+      "D7#9"
+    ],
+    [
+      "G-7"
+    ],
+    [
+      "A7b9b13"
+    ],
+    [
+      "D-7"
+    ],
+    [
+      "F7sus"
+    ],
+    [
+      "Ab-11"
+    ],
+    [
+      "Bb7b9b13"
+    ],
+    [
+      "Eb-7"
+    ],
+    [
+      "Gb7sus"
+    ],
+    [
+      "Ab-11"
+    ],
+    [
+      "Bb7b9b13"
+    ],
+    [
+      "Eb-7"
+    ],
+    [
+      "Gb7sus"
+    ],
+    [
+      "Ab-11"
+    ],
+    [
+      "Bb7b9b13"
+    ],
+    [
+      "Eb-7"
+    ],
+    [
+      "Gb7sus"
+    ]
+  ],
+  "warnings": []
+}

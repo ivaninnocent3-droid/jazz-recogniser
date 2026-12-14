@@ -298,3 +298,106 @@ def test_generates_jsonl_dataset(tmp_path):
     )
 
     assert report_path.exists()
+
+
+def test_import_report_is_not_counted_as_a_tune(tmp_path):
+    input_directory = tmp_path / "input"
+    input_directory.mkdir()
+
+    tune_path = input_directory / "test_tune.json"
+
+    tune_path.write_text(
+        json.dumps(make_tune()),
+        encoding="utf-8",
+    )
+
+    import_report_path = input_directory / "import_report.json"
+
+    import_report_path.write_text(
+        json.dumps({
+            "total_files": 1460,
+            "successful_imports": 1460,
+        }),
+        encoding="utf-8",
+    )
+
+    output_path = (
+        tmp_path / "output" / "symbolic_dataset.jsonl"
+    )
+
+    summary = generate_symbolic_dataset(
+        input_directory=input_directory,
+        output_path=output_path,
+    )
+
+    assert summary["source_files"] == 1
+    assert summary["processed_tunes"] == 1
+    assert summary["failed_tunes"] == 0
+    assert summary["generated_examples"] == 12
+
+
+def test_chord_statistics_are_counted_once_per_original_chart(
+    tmp_path,
+):
+    input_directory = tmp_path / "input"
+    input_directory.mkdir()
+
+    tune = make_tune()
+
+    tune["sections"][0]["bars"][1]["chords"] = [
+        {
+            "symbol": "Cunknown",
+            "normalised_symbol": None,
+            "parse_status": "unsupported",
+        }
+    ]
+
+    tune_path = input_directory / "test_tune.json"
+
+    tune_path.write_text(
+        json.dumps(tune),
+        encoding="utf-8",
+    )
+
+    output_path = (
+        tmp_path / "output" / "symbolic_dataset.jsonl"
+    )
+
+    summary = generate_symbolic_dataset(
+        input_directory=input_directory,
+        output_path=output_path,
+    )
+
+    # Original chart: three supported chords and one unsupported.
+    assert summary["supported_chords"] == 3
+    assert summary["unsupported_chords"] == 1
+
+    # Across twelve transpositions.
+    assert summary["transposed_supported_chord_instances"] == 36
+    assert summary["transposed_unsupported_chord_instances"] == 12
+
+    assert summary["unsupported_chords_by_symbol"] == [
+        {
+            "symbol": "Cunknown",
+            "count": 1,
+        }
+    ]
+
+    assert summary["unsupported_chords_by_reason"] == [
+        {
+            "reason": "Unsupported by database importer",
+            "count": 1,
+        }
+    ]
+
+    # Check that the report file contains the same information.
+    report_path = output_path.with_name(
+        "symbolic_dataset_report.json"
+    )
+
+    report = json.loads(
+        report_path.read_text(encoding="utf-8")
+    )
+
+    assert report["unsupported_chords"] == 1
+    assert report["transposed_unsupported_chord_instances"] == 12
