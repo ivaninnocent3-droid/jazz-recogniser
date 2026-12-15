@@ -85,4 +85,4 @@ Keep this file up to date when you learn something useful about the project.
   durations and shapes rather than contents.
 - When running analysis, print summaries (counts, top-k results, a few
   examples), not full dumps. The database has 1,065,070 possible pairs; the
-  similarity run scores a candidate subset (~35,000 pairs).
+  similarity run scores a candidate subset (~34,000 pairs).
