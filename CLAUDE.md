@@ -57,6 +57,15 @@ Keep this file up to date when you learn something useful about the project.
   similarity scoring and grouping, tests.
 - Repo clean-up done (December 2026): data and generated output are untracked,
   and one-off scripts live in `scripts/`.
+- Target input (decided December 2026): live audio recorded on a phone at a
+  gig, analysed offline after the recording ends. A recording may hold part
+  of a chorus, one chorus or several; the count is unknown, and it may start
+  mid-form.
+- Approach (decided): "abstract first, then refine". Extract features that
+  survive improvisation and phone audio (form/chorus length, key regions and
+  modulations relative to the home key, bass-root movement, harmonic rhythm,
+  chord-quality classes), use them to shortlist candidate tunes, then rerank
+  the shortlist by aligning audio evidence against each chart in all 12 keys.
 - Working on: audio-to-chord recognition and formal labelled evaluation. There
   is no evaluation code yet. Known gap: `experiments/identify_tune.py` only
   searches `data/tunes/` (Autumn Leaves, Fly Me to the Moon), so 4 of the 7
