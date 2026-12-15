@@ -91,6 +91,41 @@ def bar_profiles(
     return np.asarray(profiles).reshape(-1, 12)
 
 
+def window_profiles(
+    chroma: np.ndarray,
+    times: np.ndarray,
+    window_seconds: float = 0.5,
+) -> np.ndarray:
+    """Mean chroma over fixed-length windows, shape (windows, 12).
+
+    A tempo-free alternative to bar_profiles: lags are then measured in
+    windows (lag * window_seconds seconds) and don't depend on beat
+    tracking. A trailing partial window is dropped.
+    """
+
+    chroma = np.asarray(chroma, dtype=float)
+    times = np.asarray(times, dtype=float)
+
+    if chroma.ndim != 2 or chroma.shape[0] != 12:
+        raise ValueError("chroma must have shape (12, frames)")
+
+    if chroma.shape[1] != times.shape[0]:
+        raise ValueError("chroma and times must have the same frame count")
+
+    if window_seconds <= 0:
+        raise ValueError("window_seconds must be positive")
+
+    if len(times) < 2:
+        return np.zeros((0, 12))
+
+    frames_per_window = max(1, int(round(window_seconds / (times[1] - times[0]))))
+    windows = chroma.shape[1] // frames_per_window
+
+    trimmed = chroma[:, : windows * frames_per_window]
+
+    return trimmed.reshape(12, windows, frames_per_window).mean(axis=2).T
+
+
 def centre_and_normalise(profiles: np.ndarray) -> np.ndarray:
     """Subtract the mean profile, then scale rows to unit length.
 

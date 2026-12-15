@@ -7,6 +7,7 @@ from jazz_recogniser.audio.form_discovery import (
     centre_and_normalise,
     lag_profile,
     self_similarity,
+    window_profiles,
 )
 
 
@@ -42,6 +43,40 @@ def test_bar_profiles_reject_bad_shapes():
         bar_profiles(np.zeros((11, 4)), np.arange(4.0), np.arange(5.0))
     with pytest.raises(ValueError):
         bar_profiles(np.zeros((12, 4)), np.arange(3.0), np.arange(5.0))
+
+
+def test_window_profiles_average_fixed_windows_and_drop_remainder():
+    times = np.arange(0.0, 2.6, 0.25)  # 11 frames, 0.25 s apart
+    chroma = np.zeros((12, 11))
+    chroma[0, :2] = 1.0   # first 0.5 s window: C
+    chroma[7, 2:4] = 1.0  # second window: G
+
+    profiles = window_profiles(chroma, times, window_seconds=0.5)
+
+    assert profiles.shape == (5, 12)  # 11 frames -> 5 windows of 2
+    assert profiles[0, 0] == 1.0
+    assert profiles[1, 7] == 1.0
+
+
+def test_window_profiles_validate_arguments():
+    with pytest.raises(ValueError):
+        window_profiles(np.zeros((12, 4)), np.arange(4.0), window_seconds=0)
+    with pytest.raises(ValueError):
+        window_profiles(np.zeros((11, 4)), np.arange(4.0))
+
+
+def test_window_lags_find_repetition_without_beats():
+    # A 10-window "chorus" repeated three times, analysed in windows.
+    rng = np.random.default_rng(1)
+    chorus = rng.random((12, 10))
+    chroma = np.tile(chorus, 3) + 0.3 * rng.random((12, 30))
+    times = np.arange(30) * 0.5
+
+    profiles = window_profiles(chroma, times, window_seconds=0.5)
+    scores = lag_profile(self_similarity(centre_and_normalise(profiles)), min_lag=3)
+    best = max(scores, key=lambda s: s.score)
+
+    assert best.lag % 10 == 0
 
 
 def test_centre_and_normalise_removes_shared_key_colour():
