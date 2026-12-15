@@ -138,6 +138,13 @@ def summarise(results: list[dict], candidate_count: int) -> dict:
         ),
         "median_rank": median(ranks) if ranks else None,
         "not_ranked": count - len(ranks),
+        # Rank as a fraction of the candidates (unranked counts as last):
+        # how much of the database a filter must keep to retain the tune.
+        # A random ranking averages about 0.5.
+        "mean_rank_percentile": sum(
+            (r["rank"] / candidate_count) if r["rank"] is not None else 1.0
+            for r in results
+        ) / count,
     }
 
     for k in TOP_K:

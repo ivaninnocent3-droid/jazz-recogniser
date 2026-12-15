@@ -125,6 +125,10 @@ def test_summarise_accuracies_mrr_and_chance():
     assert summary["chance_top1"] == 0.005
     assert summary["chance_top50"] == 0.25
     assert summary["chance_top100"] == 0.5
+    # Ranks 1, 3, 2 out of 200, plus an unranked recording counted as last.
+    assert summary["mean_rank_percentile"] == pytest.approx(
+        (1 / 200 + 3 / 200 + 2 / 200 + 1.0) / 4
+    )
 
 
 def test_chance_is_capped_for_small_candidate_sets():

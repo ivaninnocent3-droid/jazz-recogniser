@@ -206,6 +206,10 @@ def format_summary(summary: dict) -> str:
         f"Median rank: {median_text}   "
         f"Not ranked: {summary['not_ranked']}"
     )
+    lines.append(
+        f"Mean rank percentile: {summary['mean_rank_percentile']:.1%} "
+        f"(chance ~50%; lower = more of the database can be dropped)"
+    )
 
     return "\n".join(lines)
 
