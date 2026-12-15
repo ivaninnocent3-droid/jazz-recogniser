@@ -8,12 +8,17 @@ Keep this file up to date when you learn something useful about the project.
 ## Commands
 - Python 3.13+ (`requires-python = ">=3.13"`). Install as an editable package
   with dev extras: `pip install -e ".[dev]"`.
-- Run tests: `pytest` (only `tests/` is collected; `test_*.py` files in
-  `scripts/` and `experiments/` are ad-hoc scripts, not tests).
+- Run tests: `pytest` (~3 s; only `tests/` is collected; `test_*.py` files in
+  `scripts/` and `experiments/` are ad-hoc scripts, not tests). Tests marked
+  `slow` are skipped by default: run `pytest -m slow` (~30-45 s) after any
+  change to the iReal importer.
+- Rebuild the tune database from the iReal export: `python scripts/rebuild_database.py`
+  (regenerates `data/jazz_database/jazz_full_1460/`; commit the result).
 - Main entry point, the tune-similarity analysis over the whole database:
   `python -m jazz_recogniser.matching.tune_similarity`
   (options: `--database`, `--output`, `--candidate-pool`, `--threshold`,
-  `--neighbours`; writes `reports/tune_similarity_report.json` by default).
+  `--neighbours`; writes `reports/tune_similarity_report.json` by default;
+  takes ~3 minutes).
 - Audio pipeline modules also have CLIs (`python -m jazz_recogniser.audio.<module>`):
   `bar_segmentation`, `chord_evidence`, `downbeat`, `downbeat_listening`,
   `symbolic_dataset`, `voice_leading`.
@@ -59,17 +64,15 @@ Keep this file up to date when you learn something useful about the project.
 ## Large files: do not read in full
 - The tune database is a directory of per-tune JSON files, not one file. The
   default is `data/jazz_database/jazz_full_1460/` (1,460 tunes plus
-  `import_report.json`, which must be skipped when loading tunes). The only
-  other versions are `jazz_full_1460_rebuild_test/` (read by the fingerprint
-  scripts in `scripts/`) and `tunes/` (the default output of
-  `experiments/import_ireal_playlist.py`).
-  Trap: `jazz_full_1460` is out of date. Re-importing
-  `data/ireal_exports/Jazz_full_1460.html` with the current importer
-  (`import_playlist`, as in `scripts/test_rebuild_database.py`) reproduces
-  `jazz_full_1460_rebuild_test` exactly. The result differs from
-  `jazz_full_1460` for 662 tunes (`sections`, `structural_events`,
-  `expanded_measures`). Separately, `data/tunes/` holds two
-  small fixture tunes used by tests.
+  `import_report.json`, which must be skipped when loading tunes). It is
+  generated from `data/ireal_exports/Jazz_full_1460.html` by
+  `scripts/rebuild_database.py`, and everything (code, tests, scripts) reads it.
+  Trap: the committed files go stale whenever the importer changes. This once
+  left 662 tunes out of date. After importer changes, run `pytest -m slow`
+  and, if it fails, rebuild and commit the database.
+  The only other version is `data/jazz_database/tunes/` (the default output
+  of `experiments/import_ireal_playlist.py`). Separately, `data/tunes/` holds
+  two small fixture tunes used by tests.
   Never list, cat or read the database directories wholesale; inspect them
   with small Python scripts (counts, keys, one or two sample tunes).
   Each tune has: `tune_id`, `title`, `composer`, `style`, `key`,
