@@ -72,10 +72,23 @@ Keep this file up to date when you learn something useful about the project.
   self-similarity -> mean similarity per lag. Multiples of the chorus length
   score as high as the chorus itself, so don't just take the highest peak.
   Findings (December 2026): on the 3 stereo recordings (exactly 3.0 choruses
-  each, possibly play-along tracks) the bar lag finds the chorus (rank 1,
-  z ~4). The time-window period finds repetition even where the bar grid
-  fails. Scores alone don't separate real from spurious repetition (a real
-  period scored 0.23, a spurious one 0.14).
+  each, steady tempo, confirmed by the user) the bar lag finds the chorus
+  (rank 1, z ~4). The time-window period finds repetition even where the bar
+  grid fails. Scores alone don't separate real from spurious repetition (a
+  real period scored 0.23, a spurious one 0.14). Tempo drift within a
+  recording is not a concern (user, December 2026).
+- Form consistency (`matching/form_consistency.py`, a harness method): each
+  tune predicts a repeat period from its chorus length and the detected tempo
+  times common beat-tracker error ratios. It scores R at that period, less
+  ratio and distance penalties. Untestable tunes get the background level.
+  It is a shortlist filter only: tunes with equal chorus lengths tie, and 663
+  tunes (45%) are 32 bars, so a 32-bar tune can't rank better than ~332.
+  Judge it by mean rank percentile, not top-k. Results (7 recordings, all
+  1,460 tunes): rank percentile 28% vs chance 44%; on the steady-tempo
+  recordings it is at or near the best possible (16.9%). It fails on
+  april_in_paris_2 (true period 5% off the 3/4-ratio prediction) and
+  can't help with less than about one chorus of audio. Penalty values are
+  untuned guesses; don't tune them on 7 recordings.
 
 ## Current status
 - Built: chord parsing/normalisation, tonal-centre and tonal-journey analysis,
@@ -94,8 +107,10 @@ Keep this file up to date when you learn something useful about the project.
 - Built (evaluation): the harness above, with 7 labelled recordings of
   3 tunes. Too few to measure progress reliably; more labelled phone-at-gig
   recordings are needed. Their `source` is still `unknown` in the manifest.
-- Next: the "abstract first" stages (form/chorus detection, key regions,
-  bass roots), each measured with the harness.
+- Built (abstract first): form-consistency shortlist filter (see above).
+- Next: further "abstract first" features to separate tunes within a chorus
+  length (key regions/modulations, bass roots), each measured with the
+  harness, then combined with form.
 - Known importer gaps: 55 of 70,085 chords fail to parse (e.g. leftover
   `N2` ending markers, `W` tokens), and Sidewinder has no parseable chords.
 
