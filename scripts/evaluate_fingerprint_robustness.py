@@ -16,7 +16,7 @@ DATABASE_DIR = (
     PROJECT_ROOT
     / "data"
     / "jazz_database"
-    / "jazz_full_1460_rebuild_test"
+    / "jazz_full_1460"
 )
 
 SAMPLE_SIZE = 100
