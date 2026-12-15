@@ -87,15 +87,15 @@ class RepetitionCurve:
     def background(self) -> float:
         return float(np.mean(self.scores)) if len(self.scores) else 0.0
 
-    def strength_near(
+    def peak_near(
         self,
         period: float,
         tolerance: float = TOLERANCE,
         distance_penalty: float = DISTANCE_PENALTY,
-    ) -> float | None:
-        """Best repetition within +-tolerance of period, less a penalty
-        for relative distance from it; None if the recording can't test
-        that period."""
+    ) -> tuple[float, float] | None:
+        """(period, value) of the best repetition within +-tolerance of
+        period, the value less a penalty for relative distance from it;
+        None if the recording can't test that period."""
 
         low = period * (1 - tolerance)
         high = period * (1 + tolerance)
@@ -104,9 +104,23 @@ class RepetitionCurve:
         if not mask.any():
             return None
 
-        distance = np.abs(self.periods[mask] - period) / period
+        candidates = self.periods[mask]
+        values = self.scores[mask] - distance_penalty * np.abs(candidates - period) / period
+        best = int(np.argmax(values))
 
-        return float((self.scores[mask] - distance_penalty * distance).max())
+        return float(candidates[best]), float(values[best])
+
+    def strength_near(
+        self,
+        period: float,
+        tolerance: float = TOLERANCE,
+        distance_penalty: float = DISTANCE_PENALTY,
+    ) -> float | None:
+        """Value part of peak_near."""
+
+        peak = self.peak_near(period, tolerance, distance_penalty)
+
+        return None if peak is None else peak[1]
 
 
 @dataclass(frozen=True)

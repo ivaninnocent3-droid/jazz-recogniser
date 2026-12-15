@@ -59,6 +59,16 @@ def test_strength_near_uses_tolerance_and_reports_untestable_periods():
     assert curve.max_period == 100.0
 
 
+def test_peak_near_reports_where_the_peak_is():
+    curve = curve_with_peaks([80.0])
+
+    period, value = curve.peak_near(78.0)
+
+    assert period == pytest.approx(80.0, abs=0.5)
+    assert value == pytest.approx(curve.strength_near(78.0))
+    assert curve.peak_near(500.0) is None
+
+
 def test_right_tempo_finds_the_chorus_period():
     # 32 bars of 4/4 = 128 beats at 128 BPM -> repeats every 60 s.
     curve = curve_with_peaks([60.0, 120.0])
