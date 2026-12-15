@@ -62,6 +62,20 @@ Keep this file up to date when you learn something useful about the project.
   turns that into a `Chord` (root pitch class, quality name such as
   `minor7`, extensions, alterations, bass).
 - Tune similarity combines several features with sequence alignment.
+- Trap: beat tracking (`audio/tempo.py`) is unreliable on the short mono
+  recordings. Its errors are not just half/double tempo but ratios like 4/3
+  and 3/2, e.g. april_in_paris_2 reads 129 BPM where its repetition implies
+  ~92. Anything measured in bars inherits these errors; prefer measuring
+  in seconds, or cross-check the tempo against the form.
+- Form discovery (`audio/form_discovery.py`, experiment
+  `experiments/analyse_form_discovery.py`): bar or time-window chroma ->
+  self-similarity -> mean similarity per lag. Multiples of the chorus length
+  score as high as the chorus itself, so don't just take the highest peak.
+  Findings (December 2026): on the 3 stereo recordings (exactly 3.0 choruses
+  each, possibly play-along tracks) the bar lag finds the chorus (rank 1,
+  z ~4). The time-window period finds repetition even where the bar grid
+  fails. Scores alone don't separate real from spurious repetition (a real
+  period scored 0.23, a spurious one 0.14).
 
 ## Current status
 - Built: chord parsing/normalisation, tonal-centre and tonal-journey analysis,
