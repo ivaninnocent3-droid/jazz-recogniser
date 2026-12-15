@@ -514,8 +514,15 @@ def load_tune_charts() -> list[dict]:
     return charts
 
 
-def identify_tune(audio_path: Path) -> list[dict]:
-    """Compare a recording against every tune and transposition."""
+def identify_tune(
+    audio_path: Path,
+    charts: list[dict] | None = None,
+) -> list[dict]:
+    """Compare a recording against every tune and transposition.
+
+    charts defaults to every chart in data/tunes/ (see load_tune_charts
+    for the entry format).
+    """
 
     audio = load_audio_profiles(audio_path)
 
@@ -533,7 +540,8 @@ def identify_tune(audio_path: Path) -> list[dict]:
         f"{audio['times'][0]:.2f}s–{audio['times'][-1]:.2f}s"
     )
 
-    charts = load_tune_charts()
+    if charts is None:
+        charts = load_tune_charts()
 
     if not charts:
         raise ValueError(
