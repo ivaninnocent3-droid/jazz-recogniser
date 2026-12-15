@@ -62,7 +62,13 @@ Keep this file up to date when you learn something useful about the project.
   `import_report.json`, which must be skipped when loading tunes). The only
   other versions are `jazz_full_1460_rebuild_test/` (read by the fingerprint
   scripts in `scripts/`) and `tunes/` (the default output of
-  `experiments/import_ireal_playlist.py`). Separately, `data/tunes/` holds two
+  `experiments/import_ireal_playlist.py`).
+  Trap: `jazz_full_1460` is out of date. Re-importing
+  `data/ireal_exports/Jazz_full_1460.html` with the current importer
+  (`import_playlist`, as in `scripts/test_rebuild_database.py`) reproduces
+  `jazz_full_1460_rebuild_test` exactly. The result differs from
+  `jazz_full_1460` for 662 tunes (`sections`, `structural_events`,
+  `expanded_measures`). Separately, `data/tunes/` holds two
   small fixture tunes used by tests.
   Never list, cat or read the database directories wholesale; inspect them
   with small Python scripts (counts, keys, one or two sample tunes).
