@@ -234,6 +234,10 @@ def main(argv: list[str] | None = None) -> dict:
 
     recordings = load_labels(args.labels, project_root=Path.cwd())
 
+    # Every labelled tune is a candidate, even when only some recordings
+    # are evaluated, so the candidate set doesn't depend on --recordings.
+    labelled = {r.tune_id for r in recordings}
+
     if args.recordings:
         wanted = set(args.recordings.split(","))
         recordings = [r for r in recordings if r.recording_id in wanted]
@@ -245,7 +249,6 @@ def main(argv: list[str] | None = None) -> dict:
         parser.error(f"Audio files not found: {missing}")
 
     tunes = load_raw_tunes(args.database)
-    labelled = {r.tune_id for r in recordings}
     candidate_ids = select_candidates(
         list(tunes), labelled, args.distractors, args.seed
     )

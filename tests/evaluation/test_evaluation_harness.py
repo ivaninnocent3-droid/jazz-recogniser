@@ -133,6 +133,58 @@ def test_load_raw_tunes_explains_missing_database(tmp_path):
         load_raw_tunes(tmp_path / "missing")
 
 
+def test_cli_keeps_all_labelled_tunes_as_candidates_when_filtering(tmp_path, monkeypatch):
+    from jazz_recogniser.evaluation.harness import main
+
+    monkeypatch.chdir(tmp_path)
+
+    database = tmp_path / "db"
+    database.mkdir()
+    for tune_id in ("t1", "t2", "t3", "t4", "t5"):
+        (database / f"{tune_id}.json").write_text(
+            json.dumps({"tune_id": tune_id}), encoding="utf-8"
+        )
+
+    (tmp_path / "audio").mkdir()
+    for name in ("r1", "r2"):
+        (tmp_path / "audio" / f"{name}.wav").write_bytes(b"")
+
+    labels = tmp_path / "labels.json"
+    labels.write_text(
+        json.dumps({
+            "audio_directory": "audio",
+            "recordings": [
+                {"recording_id": "r1", "file": "r1.wav", "tune_id": "t1"},
+                {"recording_id": "r2", "file": "r2.wav", "tune_id": "t2"},
+            ],
+        }),
+        encoding="utf-8",
+    )
+
+    method = tmp_path / "fixed.py"
+    method.write_text(
+        "def rank_tunes(audio_path, tunes):\n"
+        "    return sorted((t['tune_id'], 0.0) for t in tunes)\n",
+        encoding="utf-8",
+    )
+
+    report = main([
+        "--method", f"{method}:rank_tunes",
+        "--labels", str(labels),
+        "--database", str(database),
+        "--recordings", "r2",
+        "--distractors", "1",
+        "--family-threshold", "0",
+        "--output", str(tmp_path / "report.json"),
+    ])
+
+    assert report["summary"]["recordings"] == 1
+    assert report["summary"]["candidates"] == 3  # t1, t2 + 1 distractor
+    assert {"t1", "t2"} <= set(report["config"]["candidate_ids"])
+    assert report["recordings"][0]["rank"] == 2
+    assert (tmp_path / "report.json").exists()
+
+
 def test_harmonic_family_groups_identical_changes_only():
     autumn = load_fixture("autumn_leaves")
     clone = copy.deepcopy(autumn)
