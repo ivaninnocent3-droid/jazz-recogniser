@@ -25,6 +25,17 @@ class HarmonicSample:
     # Mean CQT magnitude, retaining octave information.
     cqt: np.ndarray
 
+    # Maximum CQT magnitude observed in the sample window.
+    cqt_max: np.ndarray
+
+    # Mean CQT magnitude after normalising each frame by
+    # its total magnitude across all 84 bins.
+    cqt_normalised_mean: np.ndarray
+
+    # Mean / maximum magnitude for each bin.
+    # Indicates how consistently the pitch is present.
+    cqt_persistence: np.ndarray
+
     # Normalised activity across the twelve pitch classes.
     chroma: np.ndarray
 
@@ -223,7 +234,37 @@ def sample_harmonic_features(
 
         window_magnitudes = magnitudes[:, frame_indices]
 
+        # 1. Mean magnitude across the window.
         mean_cqt = window_magnitudes.mean(axis=1)
+
+        # 2. Maximum magnitude observed in the window.
+        max_cqt = window_magnitudes.max(axis=1)
+
+        # 3. Normalise each frame before accumulating.
+        # This reduces the influence of overall loudness changes.
+        frame_totals = window_magnitudes.sum(
+            axis=0,
+            keepdims=True,
+        )
+
+        normalised_frames = np.divide(
+            window_magnitudes,
+            frame_totals,
+            out=np.zeros_like(window_magnitudes),
+            where=frame_totals > 0,
+        )
+
+        normalised_mean_cqt = normalised_frames.mean(axis=1)
+
+        # 4. Persistence: mean magnitude relative to maximum.
+        # A sustained pitch should have a higher value than
+        # a pitch that appears strongly in only a few frames.
+        persistence = np.divide(
+            mean_cqt,
+            max_cqt,
+            out=np.zeros_like(mean_cqt),
+            where=max_cqt > 0,
+        )
 
         # Fold octave information into twelve pitch classes.
         raw_chroma = mean_cqt.reshape(
@@ -246,7 +287,14 @@ def sample_harmonic_features(
                 end_seconds=end_time,
                 beat_index=beat_index,
                 subdivision=subdivision,
+
+                # Accumulation methods
                 cqt=mean_cqt,
+                cqt_max=max_cqt,
+                cqt_normalised_mean=normalised_mean_cqt,
+                cqt_persistence=persistence,
+
+                # Existing derived features
                 chroma=chroma,
                 pitch_relationships=relationships,
                 activity=float(mean_cqt.mean()),
