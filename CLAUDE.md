@@ -31,7 +31,9 @@ Keep this file up to date when you learn something useful about the project.
   `matching/` (alignment and tune similarity), `database/` (iReal Pro import,
   validation), `audio/` (audio features, NNLS evidence, beats/bars, chords).
 - `scripts/`: one-off analysis, audit and diagnostic scripts.
-- `experiments/`: audio and NNLS experiments, plus their plots and results.
+- `experiments/`: audio and NNLS experiments. Their output in
+  `experiments/plots/`, `experiments/results/` and `experiments/reports/` is
+  gitignored.
 - `reports/`: generated output (gitignored, apart from `harmonic_analysis.md`).
   Point new scripts' output here, not at the repo root.
 - `data/`: see "Large files" below.
@@ -53,7 +55,12 @@ Keep this file up to date when you learn something useful about the project.
 ## Current status
 - Built: chord parsing/normalisation, tonal-centre and tonal-journey analysis,
   similarity scoring and grouping, tests.
-- Working on: audio-to-chord recognition, formal labelled evaluation, and cleaning up.
+- Repo clean-up done (December 2026): data and generated output are untracked,
+  and one-off scripts live in `scripts/`.
+- Working on: audio-to-chord recognition and formal labelled evaluation. There
+  is no evaluation code yet. Known gap: `experiments/identify_tune.py` only
+  searches `data/tunes/` (Autumn Leaves, Fly Me to the Moon), so 4 of the 7
+  recordings (April in Paris, Blue Bossa) can't be identified.
 
 ## Working rules
 - Run `pytest` after every change; do not leave tests failing.
@@ -74,18 +81,21 @@ Keep this file up to date when you learn something useful about the project.
   Trap: a local copy goes stale whenever the importer changes. This once
   left 662 tunes out of date. After importer changes, run `pytest -m slow`:
   if it fails, rebuild the database, and refresh any stale test fixtures.
-- Test fixtures: `tests/fixtures/imported_tunes/` holds copies of two imported
-  tunes (`autumn_leaves.json`, `blue_bossa.json`) in the database format, so
-  the default tests don't need the database. `data/tunes/` holds two
-  hand-written tunes in an older format (`charts` rather than `sections`),
-  used by other tests and `experiments/identify_tune.py`.
   Never list, cat or read the database directories wholesale; inspect them
   with small Python scripts (counts, keys, one or two sample tunes).
   Each tune has: `tune_id`, `title`, `composer`, `style`, `key`,
   `time_signature`, `sections`, `original_chart`, `source_record`,
   `structural_events`, `expanded_measures`, `warnings`.
-- `data/ireal_exports/*.html` are raw iReal Pro playlist exports, and
-  `data/processed/` holds large generated JSONL datasets. Don't open these in full.
+- Test fixtures: `tests/fixtures/imported_tunes/` holds copies of two imported
+  tunes (`autumn_leaves.json`, `blue_bossa.json`) in the database format, so
+  the default tests don't need the database. `data/tunes/` holds two
+  hand-written tunes in an older format (`charts` rather than `sections`),
+  used by other tests and `experiments/identify_tune.py`.
+- `data/ireal_exports/*.html` are raw iReal Pro playlist exports (tracked):
+  `Jazz_full_1460.html` is the database source, `Up.html` feeds the
+  experiments, and `Jazz_full.html` (340 tunes) is currently unused.
+  `data/processed/` (gitignored) holds large generated JSONL datasets. Don't
+  open the exports or these datasets in full.
 - Do not open audio files (`data/audio/`, `stems/`, `*.wav`, `*.mp3`,
   `*.flac`). Work with them only through code, and show me file names,
   durations and shapes rather than contents.
