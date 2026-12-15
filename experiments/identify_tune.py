@@ -279,19 +279,27 @@ def build_local_costs(
 def constrained_dtw(
     local_costs: np.ndarray,
     activity_weights: np.ndarray,
+    start_chart_positions: int,
 ) -> dict:
     """
-    Globally align the complete audio against a repeated chart.
+    Align the complete audio against any contiguous section of
+    a repeated chart.
 
-    The first and last samples must be aligned. Only the three
-    permitted transitions are used, preventing unlimited
-    horizontal or vertical stretching.
+    The audio must be consumed completely, but the chart alignment
+    can start and finish at any position.
+
+    Every transition evaluates all newly consumed audio and chart
+    positions. Each audio sample contributes to the final score
+    exactly once.
     """
 
     audio_count, chart_count = local_costs.shape
 
     if audio_count == 0 or chart_count == 0:
         raise ValueError("Cannot align empty sequences.")
+
+    if not 0 < start_chart_positions <= chart_count:
+        raise ValueError("Invalid number of possible chart start positions.")
 
     costs = np.full(
         (audio_count + 1, chart_count + 1),
@@ -305,7 +313,9 @@ def constrained_dtw(
         dtype=np.int8,
     )
 
-    costs[0, 0] = 0.0
+    # The chart can start at any position within its first cycle.
+    # Each column represents a boundary before a chart position.
+    costs[0, :start_chart_positions + 1] = 0.0
 
     for audio_index in range(1, audio_count + 1):
         for chart_index in range(1, chart_count + 1):
@@ -330,23 +340,41 @@ def constrained_dtw(
                 if not np.isfinite(previous_cost):
                     continue
 
-                # Include all newly consumed audio positions.
-                if audio_step == 1:
-                    edge_cost = local_costs[
-                        audio_index - 1,
-                        chart_index - 1,
-                    ]
+                consumed_audio = range(
+                    audio_index - audio_step,
+                    audio_index,
+                )
 
-                else:
-                    edge_cost = np.mean(
+                consumed_chart = range(
+                    chart_index - chart_step,
+                    chart_index,
+                )
+
+                # Evaluate every newly consumed audio/chart pairing.
+                # Each audio sample is averaged across the chart
+                # positions consumed by this transition.
+                edge_cost = 0.0
+                edge_weight = 0.0
+
+                for audio_position in consumed_audio:
+                    sample_weight = activity_weights[audio_position]
+
+                    sample_cost = np.mean(
                         local_costs[
-                            audio_index - 2:audio_index,
-                            chart_index - 1,
+                            audio_position,
+                            list(consumed_chart),
                         ]
                     )
 
+                    edge_cost += sample_weight * sample_cost
+                    edge_weight += sample_weight
+
+                # Penalise non-diagonal transitions slightly.
+                # This discourages unnecessary warping.
                 transition_penalty = (
-                    0.0 if direction == 0 else WARP_PENALTY
+                    WARP_PENALTY * edge_weight
+                    if direction != 0
+                    else 0.0
                 )
 
                 candidate_cost = (
@@ -362,21 +390,23 @@ def constrained_dtw(
             costs[audio_index, chart_index] = best_cost
             predecessors[audio_index, chart_index] = best_direction
 
-    final_cost = float(costs[audio_count, chart_count])
+    # The recording must be completely consumed, but the chart
+    # alignment is allowed to finish at any position.
+    final_row = costs[audio_count, 1:]
 
-    if not np.isfinite(final_cost):
-        raise ValueError(
-            "No valid DTW alignment found. "
-            "The audio and chart lengths may be too different."
-        )
+    if not np.isfinite(final_row).any():
+        raise ValueError("No valid partial chart alignment found.")
 
-    # Reconstruct the path.
+    end_chart_boundary = int(np.argmin(final_row)) + 1
+    final_cost = float(costs[audio_count, end_chart_boundary])
+
+    # Reconstruct the alignment.
     audio_index = audio_count
-    chart_index = chart_count
+    chart_index = end_chart_boundary
 
     alignment = []
 
-    while audio_index > 0 and chart_index > 0:
+    while audio_index > 0:
         direction = int(
             predecessors[audio_index, chart_index]
         )
@@ -386,86 +416,82 @@ def constrained_dtw(
 
         audio_step, chart_step = DTW_TRANSITIONS[direction]
 
-        if audio_step == 1:
-            matched_audio_indices = [audio_index - 1]
-        else:
-            matched_audio_indices = [
-                audio_index - 2,
-                audio_index - 1,
-            ]
+        consumed_audio = range(
+            audio_index - audio_step,
+            audio_index,
+        )
 
-        for matched_audio_index in matched_audio_indices:
+        consumed_chart = list(range(
+            chart_index - chart_step,
+            chart_index,
+        ))
+
+        for audio_position in consumed_audio:
+            local_distance = float(np.mean(
+                local_costs[
+                    audio_position,
+                    consumed_chart,
+                ]
+            ))
+
             alignment.append({
-                "audio_index": matched_audio_index,
-                "chart_index": chart_index - 1,
-                "local_cost": float(
-                    local_costs[
-                        matched_audio_index,
-                        chart_index - 1,
-                    ]
-                    / activity_weights[matched_audio_index]
-                ),
+                "audio_index": audio_position,
+                "chart_indices": consumed_chart.copy(),
+                "local_cost": local_distance,
             })
 
         audio_index -= audio_step
         chart_index -= chart_step
 
-    if audio_index != 0 or chart_index != 0:
-        raise RuntimeError("DTW alignment did not reach its start.")
-
     alignment.reverse()
 
-    # The final score is the weighted average local distance.
-    # It is a comparison score, not a probability.
-    total_weight = sum(
-        activity_weights[step["audio_index"]]
-        for step in alignment
-    )
+    if not alignment:
+        raise RuntimeError("Reconstructed alignment is empty.")
 
-    weighted_distance = sum(
+    total_weight = float(activity_weights.sum())
+
+    weighted_local_distance = sum(
         step["local_cost"]
         * activity_weights[step["audio_index"]]
         for step in alignment
     )
 
-    mean_distance = (
-        weighted_distance / total_weight
-        if total_weight > 0 else 1.0
+    mean_local_distance = (
+        weighted_local_distance / total_weight
     )
+
+    # The difference between the final DTW cost and the local
+    # distance cost represents the accumulated warping penalty.
+    warp_penalty = final_cost - weighted_local_distance
+
+    mean_distance = final_cost / total_weight
 
     return {
         "mean_distance": float(mean_distance),
+        "mean_local_distance": float(mean_local_distance),
         "similarity": float(1.0 - mean_distance),
         "total_cost": final_cost,
+        "warp_penalty": float(warp_penalty),
         "alignment": alignment,
+        "chart_start_index": alignment[0]["chart_indices"][0],
+        "chart_end_index": alignment[-1]["chart_indices"][-1],
     }
 
-
-def choose_repeat_counts(
+def choose_chart_repetitions(
     audio_count: int,
     chart_count: int,
-) -> list[int]:
-    """Choose plausible integer numbers of chart repetitions."""
+) -> int:
+    """
+    Choose enough chart copies to allow the complete recording
+    to align, including at the maximum permitted chart progression.
 
-    ratio = audio_count / chart_count
+    The alignment itself decides how much of the chart is used.
+    """
 
-    nearest = round(ratio)
-
-    candidates = {
-        max(1, nearest - 1),
-        max(1, nearest),
-        max(1, nearest + 1),
-    }
-
-    # Reject candidates with an extreme length mismatch.
-    # The constrained DTW can handle moderate differences,
-    # but should not be asked to stretch a chart arbitrarily.
-    return sorted(
-        count
-        for count in candidates
-        if 0.65 <= audio_count / (chart_count * count) <= 1.50
+    return max(
+        2,
+        math.ceil((2 * audio_count) / chart_count) + 1,
     )
-
 
 def load_tune_charts() -> list[dict]:
     """Load all valid tune charts in the database."""
@@ -524,18 +550,18 @@ def identify_tune(audio_path: Path) -> list[dict]:
 
         base_templates, base_metadata = load_chart_templates(chart)
 
-        repeat_counts = choose_repeat_counts(
+        chart_repetitions = choose_chart_repetitions(
             len(audio_profiles),
             len(base_templates),
         )
 
-        if not repeat_counts:
-            print("  No plausible chart repetition count.")
-            continue
+        repeated_metadata = (
+            base_metadata * chart_repetitions
+        )
 
         print(
-            f"  Testing chart repetitions: "
-            f"{', '.join(map(str, repeat_counts))}"
+            f"  Searching across {chart_repetitions} "
+            f"copies of the chart."
         )
 
         for transposition in range(12):
@@ -545,45 +571,51 @@ def identify_tune(audio_path: Path) -> list[dict]:
                 axis=1,
             )
 
-            for repeat_count in repeat_counts:
-                repeated_templates = np.tile(
-                    transposed_templates,
-                    (repeat_count, 1),
-                )
+            repeated_templates = np.tile(
+                transposed_templates,
+                (chart_repetitions, 1),
+            )
 
-                repeated_metadata = (
-                    base_metadata * repeat_count
-                )
+            local_costs = build_local_costs(
+                audio_profiles,
+                repeated_templates,
+                activity_weights,
+            )
 
-                local_costs = build_local_costs(
-                    audio_profiles,
-                    repeated_templates,
-                    activity_weights,
-                )
+            alignment_result = constrained_dtw(
+                local_costs,
+                activity_weights,
+                start_chart_positions=len(base_templates),
+            )
 
-                alignment_result = constrained_dtw(
-                    local_costs,
-                    activity_weights,
-                )
-
-                results.append({
-                    "title": candidate["title"],
-                    "composer": candidate["composer"],
-                    "tune_id": candidate["tune_id"],
-                    "chart_id": chart["chart_id"],
-                    "reference_key": chart["key"],
-                    "transposition": transposition,
-                    "transposed_key": get_transposed_key(
-                        chart["key"],
-                        transposition,
-                    ),
-                    "repeat_count": repeat_count,
-                    "similarity": alignment_result["similarity"],
-                    "mean_distance": alignment_result["mean_distance"],
-                    "alignment": alignment_result["alignment"],
-                    "metadata": repeated_metadata,
-                    "audio_times": audio["times"],
-                })
+            results.append({
+                "title": candidate["title"],
+                "composer": candidate["composer"],
+                "tune_id": candidate["tune_id"],
+                "chart_id": chart["chart_id"],
+                "reference_key": chart["key"],
+                "transposition": transposition,
+                "transposed_key": get_transposed_key(
+                    chart["key"],
+                    transposition,
+                ),
+                "chart_repetitions": chart_repetitions,
+                "similarity": alignment_result["similarity"],
+                "mean_distance": alignment_result["mean_distance"],
+                "mean_local_distance": (
+                    alignment_result["mean_local_distance"]
+                ),
+                "warp_penalty": alignment_result["warp_penalty"],
+                "alignment": alignment_result["alignment"],
+                "chart_start_index": (
+                    alignment_result["chart_start_index"]
+                ),
+                "chart_end_index": (
+                    alignment_result["chart_end_index"]
+                ),
+                "metadata": repeated_metadata,
+                "audio_times": audio["times"],
+            })
 
     results.sort(
         key=lambda result: result["mean_distance"]
@@ -607,7 +639,6 @@ def print_results(
         f"{'Tune':<27}"
         f"{'Reference key':<17}"
         f"{'Transpose':<12}"
-        f"{'Cycles':<9}"
         f"{'Distance':>11}"
     )
 
@@ -617,7 +648,6 @@ def print_results(
             f"{result['title']:<27}"
             f"{result['reference_key']:<17}"
             f"{result['transposition']:<12}"
-            f"{result['repeat_count']:<9}"
             f"{result['mean_distance']:>11.4f}"
         )
 
@@ -634,7 +664,10 @@ def print_results(
     print(f"  Reference key: {best['reference_key']}")
     print(f"  Transposition: {best['transposition']} semitones")
     print(f"  Estimated key: {best['transposed_key']}")
-    print(f"  Chart repetitions: {best['repeat_count']}")
+    print(
+        f"  Chart copies searched: "
+        f"{best['chart_repetitions']}"
+    )
     print(f"  Mean distance: {best['mean_distance']:.4f}")
 
     print(
@@ -648,19 +681,24 @@ def print_results(
     audio_times = best["audio_times"]
 
     if alignment:
-        first = alignment[0]
-        last = alignment[-1]
+        first_chart_index = best["chart_start_index"]
+        last_chart_index = best["chart_end_index"]
+
+        first_event = metadata[first_chart_index]
+        last_event = metadata[last_chart_index]
 
         print(
             f"  Matched chart region: "
-            f"bar {metadata[first['chart_index']]['bar']} to "
-            f"bar {metadata[last['chart_index']]['bar']}"
+            f"bar {first_event['bar']} beat "
+            f"{first_event['beat']:.1f} to "
+            f"bar {last_event['bar']} beat "
+            f"{last_event['beat']:.1f}"
         )
 
         print(
             f"  Audio region: "
-            f"{audio_times[first['audio_index']]:.2f}s to "
-            f"{audio_times[last['audio_index']]:.2f}s"
+            f"{audio_times[alignment[0]['audio_index']]:.2f}s to "
+            f"{audio_times[alignment[-1]['audio_index']]:.2f}s"
         )
 
     print("\nAligned chord examples:")
@@ -674,13 +712,26 @@ def print_results(
 
     for index in indices:
         step = alignment[int(index)]
-        chart_event = metadata[step["chart_index"]]
+
+        chart_events = [
+            metadata[position]
+            for position in step["chart_indices"]
+        ]
+
+        first_event = chart_events[0]
+
+        symbols = list(dict.fromkeys(
+            event["symbol"]
+            for event in chart_events
+        ))
+
+        chord_description = " / ".join(symbols)
 
         print(
             f"  {audio_times[step['audio_index']]:7.2f}s"
-            f"  ->  bar {chart_event['bar']:>2}"
-            f"  beat {chart_event['beat']:>4.1f}"
-            f"  {chart_event['symbol']:<10}"
+            f"  ->  bar {first_event['bar']:>2}"
+            f"  beat {first_event['beat']:>4.1f}"
+            f"  {chord_description:<15}"
             f"  distance {step['local_cost']:.3f}"
         )
 
