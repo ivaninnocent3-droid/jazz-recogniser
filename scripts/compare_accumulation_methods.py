@@ -107,7 +107,7 @@ def analyse_recording(name, audio_path, csv_writer):
 
 
 def main():
-    output_path = "accumulation_comparison.csv"
+    output_path = "reports/accumulation_comparison.csv"
 
     with open(
         output_path,

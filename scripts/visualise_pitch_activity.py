@@ -14,7 +14,7 @@ RECORDINGS = {
     "Recording 3": "data/audio/autumn_leaves_3.wav",
 }
 
-CSV_PATH = "octave_relationships.csv"
+CSV_PATH = "reports/octave_relationships.csv"
 
 PITCH_CLASSES = [
     "C", "C#", "D", "D#", "E", "F",
@@ -156,6 +156,7 @@ def analyse_recording(recording_name, audio_path):
     plt.tight_layout()
 
     heatmap_path = (
+        "reports/"
         f"{recording_name.replace(' ', '_').lower()}_full_cqt.png"
     )
 
@@ -264,6 +265,7 @@ def analyse_recording(recording_name, audio_path):
     plt.tight_layout()
 
     comparison_path = (
+        "reports/"
         f"{recording_name.replace(' ', '_').lower()}_pitch_pairs.png"
     )
 

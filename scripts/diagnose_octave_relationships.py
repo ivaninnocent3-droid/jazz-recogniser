@@ -299,7 +299,7 @@ def main():
             )
 
     # Save all measurements.
-    csv_path = "octave_relationships.csv"
+    csv_path = "reports/octave_relationships.csv"
 
     with open(csv_path, "w", newline="", encoding="utf-8") as file:
         writer = csv.DictWriter(
@@ -378,7 +378,7 @@ def main():
 
     plt.tight_layout()
 
-    plot_path = "octave_relationships.png"
+    plot_path = "reports/octave_relationships.png"
     plt.savefig(plot_path, dpi=150)
     plt.show()
 
