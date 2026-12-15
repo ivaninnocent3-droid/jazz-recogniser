@@ -462,7 +462,6 @@ def plot_pitch_class_activity(
         )
 
         total = pitch_class_magnitudes.sum()
-
         shares = pitch_class_magnitudes / total
         pitch_class_shares.append(shares)
 
@@ -475,8 +474,13 @@ def plot_pitch_class_activity(
         for result in results
     ])
 
+    # Absolute total CQT magnitude for each sample.
+    total_magnitudes = np.array([
+        result["total_magnitude"]
+        for result in results
+    ])
+
     # Calculate boundaries halfway between adjacent sample centres.
-    # This handles non-uniform spacing between beat samples.
     if len(times) > 1:
         midpoints = (times[:-1] + times[1:]) / 2
 
@@ -494,9 +498,16 @@ def plot_pitch_class_activity(
             times[0] + 0.5,
         ])
 
-    fig, ax = plt.subplots(figsize=(16, 6))
+    # Create two vertically stacked plots sharing the time axis.
+    fig, (ax_activity, ax_energy) = plt.subplots(
+        nrows=2,
+        figsize=(16, 8),
+        sharex=True,
+        gridspec_kw={"height_ratios": [4, 1]},
+    )
 
-    mesh = ax.pcolormesh(
+    # Top: pitch-class relative activity.
+    mesh = ax_activity.pcolormesh(
         time_edges,
         np.arange(13) - 0.5,
         activity,
@@ -504,27 +515,32 @@ def plot_pitch_class_activity(
         cmap="magma",
     )
 
-    ax.set_yticks(
+    ax_activity.set_yticks(
         np.arange(12),
         labels=PITCH_NAMES,
     )
 
-    ax.set_ylim(-0.5, 11.5)
-
-    ax.set_xlabel("Time (seconds)")
-    ax.set_ylabel("Pitch class")
-
-    ax.set_title(
+    ax_activity.set_ylim(-0.5, 11.5)
+    ax_activity.set_ylabel("Pitch class")
+    ax_activity.set_title(
         f"Pitch-class activity: {recording_name}"
     )
 
-    colorbar = fig.colorbar(mesh, ax=ax)
+    colorbar = fig.colorbar(mesh, ax=ax_activity)
     colorbar.set_label("Share of total magnitude (%)")
 
-    ax.grid(
-        axis="y",
-        alpha=0.2,
+    ax_activity.grid(axis="y", alpha=0.2)
+
+    # Bottom: absolute total CQT magnitude.
+    ax_energy.plot(
+        times,
+        total_magnitudes,
+        linewidth=1,
     )
+
+    ax_energy.set_xlabel("Time (seconds)")
+    ax_energy.set_ylabel("Total CQT\nmagnitude")
+    ax_energy.grid(alpha=0.3)
 
     fig.tight_layout()
 
@@ -545,6 +561,7 @@ def plot_pitch_class_activity(
     plt.close(fig)
 
     print(f"\nSaved pitch-class plot: {output_path}")
+
 
 def main() -> None:
     for filename in RECORDINGS:

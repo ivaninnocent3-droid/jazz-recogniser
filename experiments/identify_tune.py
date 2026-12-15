@@ -1,6 +1,8 @@
 
 import argparse
 import json
+import math
+import re
 from pathlib import Path
 
 import numpy as np
@@ -12,15 +14,32 @@ from jazz_recogniser.harmony.chord import (
     parse_chord_symbol,
     chord_to_pitch_classes,
 )
+from jazz_recogniser.harmony.pitch import (
+    note_to_pitch_class,
+    pitch_class_to_note,
+)
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 TUNE_DIRECTORY = PROJECT_ROOT / "data" / "tunes"
 
-PITCH_NAMES = (
-    "C", "C#", "D", "D#", "E", "F",
-    "F#", "G", "G#", "A", "A#", "B",
+# The audio sampler produces a sample at every beat and half-beat.
+SAMPLES_PER_BEAT = 2
+
+# Permitted DTW transitions:
+# (1, 1): normal progression
+# (1, 2): chart advances twice as quickly as the audio
+# (2, 1): audio advances twice as quickly as the chart
+#
+# These transitions allow moderate timing variation without
+# permitting arbitrarily long stretches on one chord.
+DTW_TRANSITIONS = (
+    (1, 1),
+    (1, 2),
+    (2, 1),
 )
+
+WARP_PENALTY = 0.04
 
 
 def load_audio_profiles(audio_path: Path) -> dict:
@@ -41,7 +60,8 @@ def load_audio_profiles(audio_path: Path) -> dict:
     magnitudes = []
 
     for sample in samples:
-        # Retain the relative pitch-class distribution.
+        # Keep all octave-specific CQT evidence in the original
+        # features, but use pitch classes for tune matching.
         pitch_class_magnitudes = (
             sample.cqt.reshape(7, 12).sum(axis=0)
         )
@@ -51,37 +71,81 @@ def load_audio_profiles(audio_path: Path) -> dict:
         if total <= 0:
             continue
 
-        profile = pitch_class_magnitudes / total
-
-        profiles.append(profile)
+        profiles.append(pitch_class_magnitudes / total)
         times.append(sample.time_seconds)
         magnitudes.append(total)
 
     if not profiles:
         raise ValueError("No usable harmonic samples were extracted.")
 
+    profiles = np.asarray(profiles, dtype=np.float64)
+    times = np.asarray(times, dtype=np.float64)
+    magnitudes = np.asarray(magnitudes, dtype=np.float64)
+
+    # Quiet windows should contribute less to the alignment.
+    # The square root reduces their influence without allowing
+    # loud windows to dominate the score completely.
+    reference_level = float(np.percentile(magnitudes, 90))
+
+    if reference_level <= 0:
+        raise ValueError("Audio contains no usable harmonic activity.")
+
+    activity_weights = np.sqrt(
+        np.clip(magnitudes / reference_level, 0.0, 1.0)
+    )
+
+    # Do not let quiet samples disappear entirely.
+    activity_weights = np.maximum(activity_weights, 0.20)
+
     return {
-        "profiles": np.asarray(profiles, dtype=np.float64),
-        "times": np.asarray(times, dtype=np.float64),
-        "magnitudes": np.asarray(magnitudes, dtype=np.float64),
+        "profiles": profiles,
+        "times": times,
+        "magnitudes": magnitudes,
+        "activity_weights": activity_weights,
         "tempo": tempo,
     }
 
 
 def load_chart_templates(chart: dict) -> tuple[np.ndarray, list[dict]]:
     """
-    Convert a chord chart into a half-beat sequence of pitch-class
-    templates.
+    Convert a chart into a half-beat sequence of chord templates.
 
-    Each chord is represented for its notated duration. The result
-    is a sequence of twelve-dimensional chord-tone profiles.
+    Chord events are placed at their actual notated beat positions
+    within each bar. This also supports bars containing multiple
+    chords, such as two chords lasting two beats each.
     """
 
     templates = []
     metadata = []
 
+    time_signature = chart.get("time_signature", [4, 4])
+
+    if (
+        not isinstance(time_signature, list)
+        or len(time_signature) != 2
+        or time_signature[0] <= 0
+        or time_signature[1] <= 0
+    ):
+        raise ValueError(
+            f"Invalid time signature in chart {chart.get('chart_id')}"
+        )
+
+    numerator, denominator = time_signature
+
+    # This experiment currently assumes quarter-note beats.
+    if denominator != 4:
+        raise ValueError(
+            "Only charts with a quarter-note denominator are supported."
+        )
+
+    slots_per_bar = numerator * SAMPLES_PER_BEAT
+
     for section in chart["sections"]:
         for bar in section["bars"]:
+
+            bar_templates = [None] * slots_per_bar
+            bar_metadata = [None] * slots_per_bar
+
             for event in bar["chords"]:
                 chord = parse_chord_symbol(event["symbol"])
 
@@ -90,21 +154,51 @@ def load_chart_templates(chart: dict) -> tuple[np.ndarray, list[dict]]:
                 template = np.zeros(12, dtype=np.float64)
                 template[list(pitch_classes)] = 1.0
 
-                # Audio samples occur every half-beat.
-                number_of_samples = max(
-                    1,
-                    round(float(event["duration"]) * 2),
+                start_slot = round(
+                    (float(event["beat"]) - 1.0)
+                    * SAMPLES_PER_BEAT
                 )
 
-                for _ in range(number_of_samples):
-                    templates.append(template.copy())
+                duration_slots = round(
+                    float(event["duration"])
+                    * SAMPLES_PER_BEAT
+                )
 
-                    metadata.append({
+                end_slot = start_slot + duration_slots
+
+                if (
+                    start_slot < 0
+                    or duration_slots <= 0
+                    or end_slot > slots_per_bar
+                ):
+                    raise ValueError(
+                        f"Invalid chord timing in bar "
+                        f"{bar['bar_number']}: {event}"
+                    )
+
+                for slot in range(start_slot, end_slot):
+                    if bar_templates[slot] is not None:
+                        raise ValueError(
+                            f"Overlapping chord events in "
+                            f"bar {bar['bar_number']}."
+                        )
+
+                    bar_templates[slot] = template.copy()
+
+                    bar_metadata[slot] = {
                         "section": section["section_id"],
                         "bar": bar["bar_number"],
-                        "beat": event["beat"],
+                        "beat": 1 + slot / SAMPLES_PER_BEAT,
                         "symbol": event["symbol"],
-                    })
+                    }
+
+            if any(item is None for item in bar_templates):
+                raise ValueError(
+                    f"Uncovered time in bar {bar['bar_number']}."
+                )
+
+            templates.extend(bar_templates)
+            metadata.extend(bar_metadata)
 
     if not templates:
         raise ValueError(
@@ -114,171 +208,263 @@ def load_chart_templates(chart: dict) -> tuple[np.ndarray, list[dict]]:
     return np.asarray(templates), metadata
 
 
-def transpose_profiles(
-    profiles: np.ndarray,
-    semitones: int,
-) -> np.ndarray:
-    """Transpose pitch-class profiles."""
+def get_transposed_key(reference_key: str, semitones: int) -> str:
+    """Transpose the actual chart tonic, preserving major/minor mode."""
 
-    return np.roll(profiles, semitones, axis=1)
-
-
-def cosine_distance(
-    audio_profile: np.ndarray,
-    chord_profile: np.ndarray,
-) -> float:
-    """Calculate cosine distance between two pitch-class profiles."""
-
-    denominator = (
-        np.linalg.norm(audio_profile)
-        * np.linalg.norm(chord_profile)
+    match = re.fullmatch(
+        r"\s*([A-Ga-g][#b]?)\s+(major|minor)\s*",
+        reference_key,
+        flags=re.IGNORECASE,
     )
 
-    if denominator <= 0:
-        return 1.0
+    if not match:
+        raise ValueError(
+            f"Unsupported chart key format: {reference_key}"
+        )
 
-    similarity = float(
-        np.dot(audio_profile, chord_profile) / denominator
+    tonic, mode = match.groups()
+
+    tonic_pitch_class = note_to_pitch_class(tonic)
+
+    transposed_pitch_class = (
+        tonic_pitch_class + semitones
+    ) % 12
+
+    return (
+        f"{pitch_class_to_note(transposed_pitch_class)} "
+        f"{mode.lower()}"
     )
 
-    return 1.0 - np.clip(similarity, 0.0, 1.0)
 
-
-def subsequence_dtw(
+def build_local_costs(
     audio_profiles: np.ndarray,
     chart_profiles: np.ndarray,
-    step_penalty: float = 0.05,
+    activity_weights: np.ndarray,
+) -> np.ndarray:
+    """
+    Calculate weighted cosine distances between every audio
+    sample and every chart position.
+    """
+
+    audio_norms = np.linalg.norm(
+        audio_profiles,
+        axis=1,
+        keepdims=True,
+    )
+
+    chart_norms = np.linalg.norm(
+        chart_profiles,
+        axis=1,
+        keepdims=True,
+    )
+
+    denominators = audio_norms @ chart_norms.T
+
+    similarities = np.divide(
+        audio_profiles @ chart_profiles.T,
+        denominators,
+        out=np.zeros(
+            (len(audio_profiles), len(chart_profiles)),
+            dtype=np.float64,
+        ),
+        where=denominators > 0,
+    )
+
+    distances = 1.0 - np.clip(similarities, 0.0, 1.0)
+
+    # Apply confidence weights to the audio samples.
+    return distances * activity_weights[:, np.newaxis]
+
+
+def constrained_dtw(
+    local_costs: np.ndarray,
+    activity_weights: np.ndarray,
 ) -> dict:
     """
-    Align the complete audio sequence against any contiguous
-    subsequence of a chart.
+    Globally align the complete audio against a repeated chart.
 
-    The chart may start before the recording begins and continue
-    after it ends.
-
-    Dynamic time warping allows the performance to use different
-    chord durations and timing from the reference chart.
+    The first and last samples must be aligned. Only the three
+    permitted transitions are used, preventing unlimited
+    horizontal or vertical stretching.
     """
 
-    audio_count = len(audio_profiles)
-    chart_count = len(chart_profiles)
+    audio_count, chart_count = local_costs.shape
 
     if audio_count == 0 or chart_count == 0:
         raise ValueError("Cannot align empty sequences.")
 
-    # Local distances: audio samples x chart samples.
-    local_costs = np.empty(
-        (audio_count, chart_count),
-        dtype=np.float64,
-    )
-
-    for audio_index in range(audio_count):
-        for chart_index in range(chart_count):
-            local_costs[audio_index, chart_index] = cosine_distance(
-                audio_profiles[audio_index],
-                chart_profiles[chart_index],
-            )
-
-    # Dynamic programming matrix.
-    # Free starting position anywhere in the chart.
     costs = np.full(
         (audio_count + 1, chart_count + 1),
         np.inf,
         dtype=np.float64,
     )
 
-    costs[0, :] = 0.0
-
-    # Store predecessor direction:
-    # 0 = diagonal, 1 = audio advances, 2 = chart advances.
     predecessors = np.full(
         (audio_count + 1, chart_count + 1),
         -1,
         dtype=np.int8,
     )
 
+    costs[0, 0] = 0.0
+
     for audio_index in range(1, audio_count + 1):
         for chart_index in range(1, chart_count + 1):
 
-            previous = (
-                costs[audio_index - 1, chart_index - 1],
-                costs[audio_index - 1, chart_index] + step_penalty,
-                costs[audio_index, chart_index - 1] + step_penalty,
-            )
+            best_cost = np.inf
+            best_direction = -1
 
-            direction = int(np.argmin(previous))
+            for direction, (audio_step, chart_step) in enumerate(
+                DTW_TRANSITIONS
+            ):
+                previous_audio = audio_index - audio_step
+                previous_chart = chart_index - chart_step
 
-            costs[audio_index, chart_index] = (
-                local_costs[audio_index - 1, chart_index - 1]
-                + previous[direction]
-            )
+                if previous_audio < 0 or previous_chart < 0:
+                    continue
 
-            predecessors[audio_index, chart_index] = direction
+                previous_cost = costs[
+                    previous_audio,
+                    previous_chart,
+                ]
 
-    # The complete audio must be aligned, but the chart can end
-    # anywhere after the alignment.
-    final_chart_index = int(
-        np.argmin(costs[audio_count, 1:])
-    ) + 1
+                if not np.isfinite(previous_cost):
+                    continue
 
-    final_cost = float(
-        costs[audio_count, final_chart_index]
-    )
+                # Include all newly consumed audio positions.
+                if audio_step == 1:
+                    edge_cost = local_costs[
+                        audio_index - 1,
+                        chart_index - 1,
+                    ]
 
-    # Reconstruct the alignment.
+                else:
+                    edge_cost = np.mean(
+                        local_costs[
+                            audio_index - 2:audio_index,
+                            chart_index - 1,
+                        ]
+                    )
+
+                transition_penalty = (
+                    0.0 if direction == 0 else WARP_PENALTY
+                )
+
+                candidate_cost = (
+                    previous_cost
+                    + edge_cost
+                    + transition_penalty
+                )
+
+                if candidate_cost < best_cost:
+                    best_cost = candidate_cost
+                    best_direction = direction
+
+            costs[audio_index, chart_index] = best_cost
+            predecessors[audio_index, chart_index] = best_direction
+
+    final_cost = float(costs[audio_count, chart_count])
+
+    if not np.isfinite(final_cost):
+        raise ValueError(
+            "No valid DTW alignment found. "
+            "The audio and chart lengths may be too different."
+        )
+
+    # Reconstruct the path.
     audio_index = audio_count
-    chart_index = final_chart_index
+    chart_index = chart_count
 
     alignment = []
 
     while audio_index > 0 and chart_index > 0:
-        direction = predecessors[audio_index, chart_index]
+        direction = int(
+            predecessors[audio_index, chart_index]
+        )
 
-        alignment.append({
-            "audio_index": audio_index - 1,
-            "chart_index": chart_index - 1,
-            "local_cost": float(
-                local_costs[audio_index - 1, chart_index - 1]
-            ),
-        })
+        if direction < 0:
+            raise RuntimeError("DTW path reconstruction failed.")
 
-        if direction == 0:
-            audio_index -= 1
-            chart_index -= 1
+        audio_step, chart_step = DTW_TRANSITIONS[direction]
 
-        elif direction == 1:
-            audio_index -= 1
-
-        elif direction == 2:
-            chart_index -= 1
-
+        if audio_step == 1:
+            matched_audio_indices = [audio_index - 1]
         else:
-            break
+            matched_audio_indices = [
+                audio_index - 2,
+                audio_index - 1,
+            ]
+
+        for matched_audio_index in matched_audio_indices:
+            alignment.append({
+                "audio_index": matched_audio_index,
+                "chart_index": chart_index - 1,
+                "local_cost": float(
+                    local_costs[
+                        matched_audio_index,
+                        chart_index - 1,
+                    ]
+                    / activity_weights[matched_audio_index]
+                ),
+            })
+
+        audio_index -= audio_step
+        chart_index -= chart_step
+
+    if audio_index != 0 or chart_index != 0:
+        raise RuntimeError("DTW alignment did not reach its start.")
 
     alignment.reverse()
 
-    start_chart_index = (
-        alignment[0]["chart_index"]
-        if alignment else None
+    # The final score is the weighted average local distance.
+    # It is a comparison score, not a probability.
+    total_weight = sum(
+        activity_weights[step["audio_index"]]
+        for step in alignment
     )
 
-    # Average local cost gives a more interpretable score.
+    weighted_distance = sum(
+        step["local_cost"]
+        * activity_weights[step["audio_index"]]
+        for step in alignment
+    )
+
     mean_distance = (
-        float(np.mean([
-            step["local_cost"]
-            for step in alignment
-        ]))
-        if alignment else 1.0
+        weighted_distance / total_weight
+        if total_weight > 0 else 1.0
     )
 
     return {
-        "mean_distance": mean_distance,
-        "similarity": 1.0 - mean_distance,
+        "mean_distance": float(mean_distance),
+        "similarity": float(1.0 - mean_distance),
         "total_cost": final_cost,
         "alignment": alignment,
-        "start_chart_index": start_chart_index,
-        "end_chart_index": final_chart_index - 1,
     }
+
+
+def choose_repeat_counts(
+    audio_count: int,
+    chart_count: int,
+) -> list[int]:
+    """Choose plausible integer numbers of chart repetitions."""
+
+    ratio = audio_count / chart_count
+
+    nearest = round(ratio)
+
+    candidates = {
+        max(1, nearest - 1),
+        max(1, nearest),
+        max(1, nearest + 1),
+    }
+
+    # Reject candidates with an extreme length mismatch.
+    # The constrained DTW can handle moderate differences,
+    # but should not be asked to stretch a chart arbitrarily.
+    return sorted(
+        count
+        for count in candidates
+        if 0.65 <= audio_count / (chart_count * count) <= 1.50
+    )
 
 
 def load_tune_charts() -> list[dict]:
@@ -308,14 +494,14 @@ def identify_tune(audio_path: Path) -> list[dict]:
     audio = load_audio_profiles(audio_path)
 
     audio_profiles = audio["profiles"]
+    activity_weights = audio["activity_weights"]
+
     results = []
 
     print(
         f"Estimated tempo: {audio['tempo'].estimated_bpm:.1f} BPM"
     )
-    print(
-        f"Audio samples: {len(audio_profiles)}"
-    )
+    print(f"Audio samples: {len(audio_profiles)}")
     print(
         f"Audio duration covered: "
         f"{audio['times'][0]:.2f}s–{audio['times'][-1]:.2f}s"
@@ -336,40 +522,68 @@ def identify_tune(audio_path: Path) -> list[dict]:
             f"{candidate['title']} ({chart['chart_id']})..."
         )
 
-        base_templates, metadata = load_chart_templates(chart)
+        base_templates, base_metadata = load_chart_templates(chart)
+
+        repeat_counts = choose_repeat_counts(
+            len(audio_profiles),
+            len(base_templates),
+        )
+
+        if not repeat_counts:
+            print("  No plausible chart repetition count.")
+            continue
+
+        print(
+            f"  Testing chart repetitions: "
+            f"{', '.join(map(str, repeat_counts))}"
+        )
 
         for transposition in range(12):
-            transposed_templates = transpose_profiles(
+            transposed_templates = np.roll(
                 base_templates,
                 transposition,
+                axis=1,
             )
 
-            alignment_result = subsequence_dtw(
-                audio_profiles,
-                transposed_templates,
-            )
+            for repeat_count in repeat_counts:
+                repeated_templates = np.tile(
+                    transposed_templates,
+                    (repeat_count, 1),
+                )
 
-            results.append({
-                "title": candidate["title"],
-                "composer": candidate["composer"],
-                "tune_id": candidate["tune_id"],
-                "chart_id": chart["chart_id"],
-                "reference_key": chart["key"],
-                "transposition": transposition,
-                "transposed_key": PITCH_NAMES[
-                    (
-                        parse_chord_symbol(
-                            chart["sections"][0]["bars"][0]["chords"][0]["symbol"]
-                        ).root_pitch_class
-                        + transposition
-                    ) % 12
-                ],
-                "similarity": alignment_result["similarity"],
-                "mean_distance": alignment_result["mean_distance"],
-                "alignment": alignment_result["alignment"],
-                "metadata": metadata,
-                "audio_times": audio["times"],
-            })
+                repeated_metadata = (
+                    base_metadata * repeat_count
+                )
+
+                local_costs = build_local_costs(
+                    audio_profiles,
+                    repeated_templates,
+                    activity_weights,
+                )
+
+                alignment_result = constrained_dtw(
+                    local_costs,
+                    activity_weights,
+                )
+
+                results.append({
+                    "title": candidate["title"],
+                    "composer": candidate["composer"],
+                    "tune_id": candidate["tune_id"],
+                    "chart_id": chart["chart_id"],
+                    "reference_key": chart["key"],
+                    "transposition": transposition,
+                    "transposed_key": get_transposed_key(
+                        chart["key"],
+                        transposition,
+                    ),
+                    "repeat_count": repeat_count,
+                    "similarity": alignment_result["similarity"],
+                    "mean_distance": alignment_result["mean_distance"],
+                    "alignment": alignment_result["alignment"],
+                    "metadata": repeated_metadata,
+                    "audio_times": audio["times"],
+                })
 
     results.sort(
         key=lambda result: result["mean_distance"]
@@ -378,19 +592,23 @@ def identify_tune(audio_path: Path) -> list[dict]:
     return results
 
 
-def print_results(results: list[dict], number: int = 10) -> None:
+def print_results(
+    results: list[dict],
+    number: int = 10,
+) -> None:
     """Print the strongest candidate matches."""
 
-    print("\n" + "=" * 90)
+    print("\n" + "=" * 105)
     print("TUNE IDENTIFICATION RESULTS")
-    print("=" * 90)
+    print("=" * 105)
 
     print(
         f"{'Rank':<6}"
         f"{'Tune':<27}"
         f"{'Reference key':<17}"
-        f"{'Transposition':<16}"
-        f"{'Similarity':>12}"
+        f"{'Transpose':<12}"
+        f"{'Cycles':<9}"
+        f"{'Distance':>11}"
     )
 
     for rank, result in enumerate(results[:number], start=1):
@@ -398,11 +616,13 @@ def print_results(results: list[dict], number: int = 10) -> None:
             f"{rank:<6}"
             f"{result['title']:<27}"
             f"{result['reference_key']:<17}"
-            f"{result['transposition']:<16}"
-            f"{result['similarity'] * 100:>10.2f}%"
+            f"{result['transposition']:<12}"
+            f"{result['repeat_count']:<9}"
+            f"{result['mean_distance']:>11.4f}"
         )
 
     if not results:
+        print("\nNo candidate matches were found.")
         return
 
     best = results[0]
@@ -413,8 +633,15 @@ def print_results(results: list[dict], number: int = 10) -> None:
     print(f"  Reference chart: {best['chart_id']}")
     print(f"  Reference key: {best['reference_key']}")
     print(f"  Transposition: {best['transposition']} semitones")
-    print(f"  Estimated tonic: {best['transposed_key']}")
-    print(f"  Similarity: {best['similarity'] * 100:.2f}%")
+    print(f"  Estimated key: {best['transposed_key']}")
+    print(f"  Chart repetitions: {best['repeat_count']}")
+    print(f"  Mean distance: {best['mean_distance']:.4f}")
+
+    print(
+        "  Similarity score: "
+        f"{best['similarity'] * 100:.2f}% "
+        "(comparison score, not probability)"
+    )
 
     alignment = best["alignment"]
     metadata = best["metadata"]
@@ -438,7 +665,6 @@ def print_results(results: list[dict], number: int = 10) -> None:
 
     print("\nAligned chord examples:")
 
-    # Print approximately 20 representative alignment points.
     indices = np.linspace(
         0,
         len(alignment) - 1,
@@ -453,6 +679,7 @@ def print_results(results: list[dict], number: int = 10) -> None:
         print(
             f"  {audio_times[step['audio_index']]:7.2f}s"
             f"  ->  bar {chart_event['bar']:>2}"
+            f"  beat {chart_event['beat']:>4.1f}"
             f"  {chart_event['symbol']:<10}"
             f"  distance {step['local_cost']:.3f}"
         )
@@ -460,14 +687,22 @@ def print_results(results: list[dict], number: int = 10) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Identify a jazz tune using harmonic sequence matching."
+        description=(
+            "Identify a jazz tune using repeated, "
+            "constrained harmonic sequence matching."
+        )
     )
 
     parser.add_argument(
         "audio",
         nargs="?",
         type=Path,
-        default=PROJECT_ROOT / "data" / "audio" / "autumn_leaves_1.wav",
+        default=(
+            PROJECT_ROOT
+            / "data"
+            / "audio"
+            / "autumn_leaves_1.wav"
+        ),
         help="Path to the recording to identify.",
     )
 
@@ -482,6 +717,9 @@ def main() -> None:
 
     if not args.audio.exists():
         raise SystemExit(f"Audio file not found: {args.audio}")
+
+    if args.top <= 0:
+        raise SystemExit("--top must be greater than zero.")
 
     results = identify_tune(args.audio)
     print_results(results, args.top)
