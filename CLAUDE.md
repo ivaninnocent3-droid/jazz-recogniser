@@ -20,6 +20,17 @@ Keep this file up to date when you learn something useful about the project.
   (options: `--database`, `--output`, `--candidate-pool`, `--threshold`,
   `--neighbours`; writes `reports/tune_similarity_report.json` by default;
   takes ~3 minutes).
+- Evaluate tune identification on the labelled recordings:
+  `python -m jazz_recogniser.evaluation.harness --method chance`, or
+  `--method path/to/file.py:function` for any `rank_tunes(audio_path, tunes)`
+  that returns `(tune_id, score)` pairs, best first. Labels are in
+  `data/evaluation/recordings.json`; reports go to `reports/evaluation/`.
+  Results only compare at equal candidate counts: `--distractors N` uses the
+  labelled tunes plus N random others instead of the whole database.
+  "family" metrics also accept contrafacts (chart similarity >= 0.9).
+  Baseline: `experiments/identify_tune_method.py:rank_tunes` (DTW alignment).
+  It is far too slow for the full database (~25 s per candidate for a
+  36-second clip, growing roughly with the square of recording length).
 - Audio pipeline modules also have CLIs (`python -m jazz_recogniser.audio.<module>`):
   `bar_segmentation`, `chord_evidence`, `downbeat`, `downbeat_listening`,
   `symbolic_dataset`, `voice_leading`.
@@ -66,10 +77,13 @@ Keep this file up to date when you learn something useful about the project.
   modulations relative to the home key, bass-root movement, harmonic rhythm,
   chord-quality classes), use them to shortlist candidate tunes, then rerank
   the shortlist by aligning audio evidence against each chart in all 12 keys.
-- Working on: audio-to-chord recognition and formal labelled evaluation. There
-  is no evaluation code yet. Known gap: `experiments/identify_tune.py` only
-  searches `data/tunes/` (Autumn Leaves, Fly Me to the Moon), so 4 of the 7
-  recordings (April in Paris, Blue Bossa) can't be identified.
+- Built (evaluation): the harness above, with 7 labelled recordings of
+  3 tunes. Too few to measure progress reliably; more labelled phone-at-gig
+  recordings are needed. Their `source` is still `unknown` in the manifest.
+- Next: the "abstract first" stages (form/chorus detection, key regions,
+  bass roots), each measured with the harness.
+- Known importer gaps: 55 of 70,085 chords fail to parse (e.g. leftover
+  `N2` ending markers, `W` tokens), and Sidewinder has no parseable chords.
 
 ## Working rules
 - Run `pytest` after every change; do not leave tests failing.
