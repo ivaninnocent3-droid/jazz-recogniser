@@ -108,6 +108,15 @@ Keep this file up to date when you learn something useful about the project.
   3 tunes. Too few to measure progress reliably; more labelled phone-at-gig
   recordings are needed. Their `source` is still `unknown` in the manifest.
 - Built (abstract first): form-consistency shortlist filter (see above).
+- Tried (December 2026), weak: `matching/key_regions.py` renders charts as
+  chord-tone timelines and runs the same key estimator on charts and audio.
+  Rank percentile: global pitch profile 35.6%, order-free key-region
+  histogram 38.8%, chance 43.8%. The cause is the representation, not
+  tuning: random chart pairs already overlap 0.52 (median) on key
+  histograms, since most tunes sit mostly in the home key. Audio key
+  patterns are roughly right, with spurious extra keys. Key templates also
+  mislabel jazz minor and relative keys (Blue Bossa comes out F minor;
+  April in Paris A minor).
 - Next: further "abstract first" features to separate tunes within a chorus
   length (key regions/modulations, bass roots), each measured with the
   harness, then combined with form.
