@@ -1,0 +1,13 @@
+{
+  "description": "Labelled recordings for evaluating tune identification. Audio files live in audio_directory and are not tracked in git. tune_id must match a tune in the database. source records how the audio was captured: phone_gig, studio or unknown.",
+  "audio_directory": "data/audio",
+  "recordings": [
+    {"recording_id": "april_in_paris_1", "file": "april_in_paris_1.wav", "tune_id": "april_in_paris", "source": "unknown"},
+    {"recording_id": "april_in_paris_2", "file": "april_in_paris_2.wav", "tune_id": "april_in_paris", "source": "unknown"},
+    {"recording_id": "autumn_leaves_1", "file": "autumn_leaves_1.wav", "tune_id": "autumn_leaves", "source": "unknown"},
+    {"recording_id": "autumn_leaves_2", "file": "autumn_leaves_2.wav", "tune_id": "autumn_leaves", "source": "unknown"},
+    {"recording_id": "autumn_leaves_3", "file": "autumn_leaves_3.wav", "tune_id": "autumn_leaves", "source": "unknown"},
+    {"recording_id": "blue_bossa_1", "file": "blue_bossa_1.wav", "tune_id": "blue_bossa", "source": "unknown"},
+    {"recording_id": "blue_bossa_2", "file": "blue_bossa_2.wav", "tune_id": "blue_bossa", "source": "unknown"}
+  ]
+}
