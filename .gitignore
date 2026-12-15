@@ -44,3 +44,7 @@ stems/
 
 # Generated tune databases (rebuild with: python scripts/rebuild_database.py)
 data/jazz_database/
+
+# Generated experiment output (experiments/reports/ is covered by reports/ above)
+experiments/plots/
+experiments/results/
