@@ -12,8 +12,9 @@ Keep this file up to date when you learn something useful about the project.
   `scripts/` and `experiments/` are ad-hoc scripts, not tests). Tests marked
   `slow` are skipped by default: run `pytest -m slow` (~30-45 s) after any
   change to the iReal importer.
-- Rebuild the tune database from the iReal export: `python scripts/rebuild_database.py`
-  (regenerates `data/jazz_database/jazz_full_1460/`; commit the result).
+- Build the tune database from the iReal export: `python scripts/rebuild_database.py`
+  (writes `data/jazz_database/jazz_full_1460/`, ~20 s). It is not tracked in
+  git, so run this once after cloning, before the similarity analysis or scripts.
 - Main entry point, the tune-similarity analysis over the whole database:
   `python -m jazz_recogniser.matching.tune_similarity`
   (options: `--database`, `--output`, `--candidate-pool`, `--threshold`,
@@ -66,13 +67,18 @@ Keep this file up to date when you learn something useful about the project.
   default is `data/jazz_database/jazz_full_1460/` (1,460 tunes plus
   `import_report.json`, which must be skipped when loading tunes). It is
   generated from `data/ireal_exports/Jazz_full_1460.html` by
-  `scripts/rebuild_database.py`, and everything (code, tests, scripts) reads it.
-  Trap: the committed files go stale whenever the importer changes. This once
-  left 662 tunes out of date. After importer changes, run `pytest -m slow`
-  and, if it fails, rebuild and commit the database.
-  The only other version is `data/jazz_database/tunes/` (the default output
-  of `experiments/import_ireal_playlist.py`). Separately, `data/tunes/` holds
-  two small fixture tunes used by tests.
+  `scripts/rebuild_database.py`, is gitignored (the iReal export is the
+  tracked source), and the code and scripts read it. The only other version is
+  `data/jazz_database/tunes/` (generated from `Up.html` by
+  `experiments/import_ireal_playlist.py`).
+  Trap: a local copy goes stale whenever the importer changes. This once
+  left 662 tunes out of date. After importer changes, run `pytest -m slow`:
+  if it fails, rebuild the database, and refresh any stale test fixtures.
+- Test fixtures: `tests/fixtures/imported_tunes/` holds copies of two imported
+  tunes (`autumn_leaves.json`, `blue_bossa.json`) in the database format, so
+  the default tests don't need the database. `data/tunes/` holds two
+  hand-written tunes in an older format (`charts` rather than `sections`),
+  used by other tests and `experiments/identify_tune.py`.
   Never list, cat or read the database directories wholesale; inspect them
   with small Python scripts (counts, keys, one or two sample tunes).
   Each tune has: `tune_id`, `title`, `composer`, `style`, `key`,

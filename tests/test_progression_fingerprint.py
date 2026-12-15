@@ -9,12 +9,9 @@ from jazz_recogniser.harmony.progression_fingerprint import (
 )
 
 
-DATA_DIR = (
-    Path(__file__).parent.parent
-    / "data"
-    / "jazz_database"
-    / "jazz_full_1460"
-)
+# Copies of two tunes from the generated database (data/jazz_database/
+# jazz_full_1460), which is not tracked in git.
+DATA_DIR = Path(__file__).parent / "fixtures" / "imported_tunes"
 
 
 def load_chart(filename):

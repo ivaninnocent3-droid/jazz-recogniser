@@ -41,3 +41,6 @@ stems/
 
 # Secrets
 .env
+
+# Generated tune databases (rebuild with: python scripts/rebuild_database.py)
+data/jazz_database/
