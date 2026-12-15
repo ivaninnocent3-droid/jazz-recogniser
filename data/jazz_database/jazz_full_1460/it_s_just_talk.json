@@ -159,9 +159,15 @@
         },
         {
           "bar_number": 17,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "C#-9",
+              "normalised_symbol": "C#m9",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "lC#-9"
+          "raw_content": "C#-9"
         },
         {
           "bar_number": 18,
@@ -498,9 +504,19 @@
       "after_bar": 15
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 16
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 16
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "l",
+      "before_bar": 17
     },
     {
       "type": "bar_delimiter",
@@ -669,7 +685,9 @@
     [
       "C9#11"
     ],
-    [],
+    [
+      "C#-9"
+    ],
     [
       "C#-9"
     ],

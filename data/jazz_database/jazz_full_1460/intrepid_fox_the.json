@@ -15,9 +15,15 @@
       "bars": [
         {
           "bar_number": 1,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "C-7",
+              "normalised_symbol": "Cm7",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "sC-7 ln"
+          "raw_content": "C-7 ln"
         },
         {
           "bar_number": 2,
@@ -532,6 +538,21 @@
       "after_bar": 0
     },
     {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "s",
+      "before_bar": 1
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: l",
+      "bar_number": 1
+    },
+    {
+      "type": "no_chord",
+      "symbol": "n",
+      "bar_number": 1
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 1
@@ -650,6 +671,11 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 21
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: Q",
+      "bar_number": 22
     },
     {
       "type": "bar_delimiter",
@@ -910,7 +936,9 @@
       "A7sus",
       "F#7sus"
     ],
-    [],
+    [
+      "F7sus"
+    ],
     [
       "F7sus"
     ],
@@ -1073,7 +1101,9 @@
       "A7sus",
       "F#7sus"
     ],
-    [],
+    [
+      "F7sus"
+    ],
     [
       "F7sus"
     ],

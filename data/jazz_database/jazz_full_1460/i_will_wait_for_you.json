@@ -27,9 +27,15 @@
         },
         {
           "bar_number": 2,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "D7b9",
+              "normalised_symbol": "D7b9",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "ppD7b9"
+          "raw_content": "D7b9"
         },
         {
           "bar_number": 3,
@@ -45,9 +51,15 @@
         },
         {
           "bar_number": 4,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "Db7",
+              "normalised_symbol": "Db7",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "ppDb7"
+          "raw_content": "Db7"
         },
         {
           "bar_number": 5,
@@ -121,9 +133,15 @@
         },
         {
           "bar_number": 10,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "D7b9",
+              "normalised_symbol": "D7b9",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "ppD7b9"
+          "raw_content": "D7b9"
         },
         {
           "bar_number": 11,
@@ -263,6 +281,16 @@
       "after_bar": 1
     },
     {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "p",
+      "before_bar": 2
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "p",
+      "before_bar": 2
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 2
@@ -271,6 +299,16 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 3
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "p",
+      "before_bar": 4
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "p",
+      "before_bar": 4
     },
     {
       "type": "bar_delimiter",
@@ -301,6 +339,16 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 9
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "p",
+      "before_bar": 10
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "p",
+      "before_bar": 10
     },
     {
       "type": "bar_delimiter",
@@ -423,7 +471,9 @@
       "Eh7",
       "A7b9"
     ],
-    [],
+    [
+      "D-"
+    ],
     [
       "D-"
     ]

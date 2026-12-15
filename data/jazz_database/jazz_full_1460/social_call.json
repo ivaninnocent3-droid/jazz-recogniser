@@ -361,6 +361,11 @@
           "bar_number": 25,
           "chords": [
             {
+              "symbol": "F-7",
+              "normalised_symbol": "Fm7",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "Bb7",
               "normalised_symbol": "Bb7",
               "parse_status": "supported"
@@ -377,13 +382,19 @@
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "sF-7 Bb7 Eb-7 Ab7"
+          "raw_content": "F-7 Bb7 Eb-7 Ab7"
         },
         {
           "bar_number": 26,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "Db6",
+              "normalised_symbol": "Db6",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "lDb6"
+          "raw_content": "Db6"
         }
       ]
     }
@@ -545,9 +556,19 @@
       "after_bar": 24
     },
     {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "s",
+      "before_bar": 25
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 25
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "l",
+      "before_bar": 26
     }
   ],
   "expanded_measures": [
@@ -560,7 +581,7 @@
     ],
     [
       "Eb-7",
-      "Ab7at"
+      "Ab7alt"
     ],
     [
       "Db^7"
@@ -588,7 +609,7 @@
     ],
     [
       "Eb-7",
-      "Ab7at"
+      "Ab7alt"
     ],
     [
       "Db^7"
@@ -641,7 +662,7 @@
     ],
     [
       "Eb-7",
-      "Ab7at"
+      "Ab7alt"
     ],
     [
       "Db^7"

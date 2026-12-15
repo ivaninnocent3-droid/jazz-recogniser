@@ -106,13 +106,23 @@
           "bar_number": 8,
           "chords": [
             {
+              "symbol": "Db6",
+              "normalised_symbol": "Db6",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "D6",
               "normalised_symbol": "D6",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Eb6",
+              "normalised_symbol": "Eb6",
               "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "sDb6 D6 lEb6"
+          "raw_content": "Db6 D6 lEb6"
         }
       ]
     },
@@ -313,13 +323,23 @@
           "bar_number": 24,
           "chords": [
             {
+              "symbol": "Db6",
+              "normalised_symbol": "Db6",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "D6",
               "normalised_symbol": "D6",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Eb6",
+              "normalised_symbol": "Eb6",
               "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "sDb6 D6 lEb6"
+          "raw_content": "Db6 D6 lEb6"
         }
       ]
     }
@@ -372,6 +392,16 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 7
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "s",
+      "before_bar": 8
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: l",
+      "bar_number": 8
     },
     {
       "type": "bar_delimiter",
@@ -474,6 +504,16 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 23
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "s",
+      "before_bar": 24
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: l",
+      "bar_number": 24
     }
   ],
   "expanded_measures": [

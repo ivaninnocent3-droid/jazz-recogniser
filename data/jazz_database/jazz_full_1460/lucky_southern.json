@@ -140,9 +140,15 @@
         },
         {
           "bar_number": 12,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "Eb^7#11",
+              "normalised_symbol": "Ebmaj7#11",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "pEb^7#11"
+          "raw_content": "Eb^7#11"
         }
       ]
     },
@@ -416,7 +422,7 @@
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "p Eb^7#11"
+          "raw_content": "Eb^7#11"
         }
       ]
     }
@@ -494,6 +500,11 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 11
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "p",
+      "before_bar": 12
     },
     {
       "type": "bar_delimiter",
@@ -647,6 +658,11 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 35
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "p",
+      "before_bar": 36
     }
   ],
   "expanded_measures": [

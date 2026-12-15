@@ -673,6 +673,11 @@
       "after_bar": 29
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: Q",
+      "bar_number": 30
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 30
@@ -849,7 +854,7 @@
       "C^7"
     ],
     [
-      "A7at"
+      "A7alt"
     ],
     [
       "D-7",
@@ -995,7 +1000,7 @@
       "C^7"
     ],
     [
-      "A7at"
+      "A7alt"
     ],
     [
       "D-7",

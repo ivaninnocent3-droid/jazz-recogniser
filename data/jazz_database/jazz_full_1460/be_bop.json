@@ -126,13 +126,23 @@
           "bar_number": 8,
           "chords": [
             {
+              "symbol": "Gh",
+              "normalised_symbol": "Gm7b5",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "C7",
               "normalised_symbol": "C7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "F-",
+              "normalised_symbol": "Fm",
               "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "sGh C7 lF-"
+          "raw_content": "Gh C7 lF-"
         }
       ]
     },
@@ -354,13 +364,23 @@
           "bar_number": 24,
           "chords": [
             {
+              "symbol": "Gh",
+              "normalised_symbol": "Gm7b5",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "C7",
               "normalised_symbol": "C7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "F-",
+              "normalised_symbol": "Fm",
               "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "sGh C7 lF-"
+          "raw_content": "Gh C7 lF-"
         }
       ]
     }
@@ -413,6 +433,16 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 7
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "s",
+      "before_bar": 8
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: l",
+      "bar_number": 8
     },
     {
       "type": "bar_delimiter",
@@ -515,6 +545,16 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 23
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "s",
+      "before_bar": 24
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: l",
+      "bar_number": 24
     }
   ],
   "expanded_measures": [

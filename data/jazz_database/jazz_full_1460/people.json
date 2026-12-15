@@ -71,6 +71,11 @@
               "symbol": "C-7",
               "normalised_symbol": "Cm7",
               "parse_status": "supported"
+            },
+            {
+              "symbol": "F7b9",
+              "normalised_symbol": "F7b9",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -407,9 +412,15 @@
         },
         {
           "bar_number": 30,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "Eb-7",
+              "normalised_symbol": "Ebm7",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "ppEb-7"
+          "raw_content": "Eb-7"
         },
         {
           "bar_number": 31,
@@ -454,9 +465,15 @@
         },
         {
           "bar_number": 34,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "F7/Eb",
+              "normalised_symbol": "F7/Eb",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "ppF7/Eb"
+          "raw_content": "F7/Eb"
         },
         {
           "bar_number": 35,
@@ -526,19 +543,30 @@
           "bar_number": 40,
           "chords": [
             {
+              "symbol": "F-7",
+              "normalised_symbol": "Fm7",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "Bb7",
               "normalised_symbol": "Bb7",
               "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "ppsF-7 Bb7"
+          "raw_content": "F-7 Bb7"
         },
         {
           "bar_number": 41,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "Eb^7",
+              "normalised_symbol": "Ebmaj7",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "lEb^7"
+          "raw_content": "Eb^7"
         },
         {
           "bar_number": 42,
@@ -637,6 +665,11 @@
       "after_bar": 3
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: l",
+      "bar_number": 4
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 4
@@ -723,6 +756,16 @@
       "after_bar": 18
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: p",
+      "bar_number": 19
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: p",
+      "bar_number": 19
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 19
@@ -800,6 +843,16 @@
       "after_bar": 29
     },
     {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "p",
+      "before_bar": 30
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "p",
+      "before_bar": 30
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 30
@@ -818,6 +871,16 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 33
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "p",
+      "before_bar": 34
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "p",
+      "before_bar": 34
     },
     {
       "type": "bar_delimiter",
@@ -850,9 +913,29 @@
       "after_bar": 39
     },
     {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "p",
+      "before_bar": 40
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "p",
+      "before_bar": 40
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "s",
+      "before_bar": 40
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 40
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "l",
+      "before_bar": 41
     },
     {
       "type": "bar_delimiter",

@@ -183,13 +183,18 @@
           "bar_number": 11,
           "chords": [
             {
+              "symbol": "G-7",
+              "normalised_symbol": "Gm7",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "C7",
               "normalised_symbol": "C7",
               "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "lG-7 C7"
+          "raw_content": "G-7 C7"
         },
         {
           "bar_number": 12,
@@ -422,6 +427,11 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 10
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "l",
+      "before_bar": 11
     },
     {
       "type": "bar_delimiter",

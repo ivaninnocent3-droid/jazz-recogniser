@@ -236,9 +236,15 @@
         },
         {
           "bar_number": 21,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "D7",
+              "normalised_symbol": "D7",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "ppD7"
+          "raw_content": "D7"
         },
         {
           "bar_number": 22,
@@ -299,6 +305,11 @@
             {
               "symbol": "C-7",
               "normalised_symbol": "Cm7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "A-7",
+              "normalised_symbol": "Am7",
               "parse_status": "supported"
             }
           ],
@@ -392,6 +403,11 @@
       "after_bar": 15
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: Q",
+      "bar_number": 16
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 16
@@ -422,6 +438,16 @@
       "after_bar": 20
     },
     {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "p",
+      "before_bar": 21
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "p",
+      "before_bar": 21
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 21
@@ -445,6 +471,11 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 25
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: f",
+      "bar_number": 26
     }
   ],
   "expanded_measures": [
@@ -461,7 +492,7 @@
       "F^7"
     ],
     [
-      "A7at"
+      "A7alt"
     ],
     [
       "Bb^7"
@@ -515,7 +546,7 @@
       "F^7"
     ],
     [
-      "A7at"
+      "A7alt"
     ],
     [
       "Bb^7"

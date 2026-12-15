@@ -20,6 +20,11 @@
               "symbol": "Gsus",
               "normalised_symbol": "Gsus4",
               "parse_status": "supported"
+            },
+            {
+              "symbol": "G^",
+              "normalised_symbol": "Gmaj",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -27,9 +32,15 @@
         },
         {
           "bar_number": 2,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "G^7",
+              "normalised_symbol": "Gmaj7",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "lG^7"
+          "raw_content": "G^7"
         },
         {
           "bar_number": 3,
@@ -227,6 +238,11 @@
               "symbol": "Gsus",
               "normalised_symbol": "Gsus4",
               "parse_status": "supported"
+            },
+            {
+              "symbol": "G^",
+              "normalised_symbol": "Gmaj",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -234,9 +250,15 @@
         },
         {
           "bar_number": 18,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "G^7",
+              "normalised_symbol": "Gmaj7",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "lG^7"
+          "raw_content": "G^7"
         },
         {
           "bar_number": 19,
@@ -481,9 +503,19 @@
       "after_bar": 0
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 1
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 1
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "l",
+      "before_bar": 2
     },
     {
       "type": "bar_delimiter",
@@ -583,9 +615,19 @@
       "after_bar": 16
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 17
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 17
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "l",
+      "before_bar": 18
     },
     {
       "type": "bar_delimiter",

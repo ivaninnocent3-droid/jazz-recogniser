@@ -56,9 +56,15 @@
         },
         {
           "bar_number": 4,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "A7b9",
+              "normalised_symbol": "A7b9",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "ppA7b9"
+          "raw_content": "A7b9"
         },
         {
           "bar_number": 5,
@@ -254,6 +260,16 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 3
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "p",
+      "before_bar": 4
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "p",
+      "before_bar": 4
     },
     {
       "type": "bar_delimiter",

@@ -182,9 +182,20 @@
         },
         {
           "bar_number": 15,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "A7",
+              "normalised_symbol": "A7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "D^7",
+              "normalised_symbol": "Dmaj7",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "sA7 lD^7"
+          "raw_content": "A7 lD^7"
         }
       ]
     }
@@ -299,6 +310,16 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 14
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "s",
+      "before_bar": 15
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: l",
+      "bar_number": 15
     }
   ],
   "expanded_measures": [

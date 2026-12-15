@@ -778,6 +778,16 @@
       "after_bar": 31
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: Q",
+      "bar_number": 32
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: Q",
+      "bar_number": 32
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 32

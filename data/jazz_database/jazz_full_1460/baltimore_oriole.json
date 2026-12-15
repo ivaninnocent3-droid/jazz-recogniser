@@ -470,13 +470,18 @@
           "bar_number": 32,
           "chords": [
             {
+              "symbol": "Eh7",
+              "normalised_symbol": "Em7b5",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "Eb7",
               "normalised_symbol": "Eb7",
               "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "lEh7(Eb7) Eb7(D7b13)"
+          "raw_content": "Eh7(Eb7) Eb7(D7b13)"
         },
         {
           "bar_number": 33,
@@ -723,6 +728,11 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 31
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "l",
+      "before_bar": 32
     },
     {
       "type": "bar_delimiter",

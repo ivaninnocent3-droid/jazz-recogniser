@@ -29,7 +29,7 @@
           "bar_number": 2,
           "chords": [],
           "repeat_symbol": null,
-          "raw_content": "l n"
+          "raw_content": "n"
         },
         {
           "bar_number": 3,
@@ -50,16 +50,21 @@
               "symbol": "Bbsus",
               "normalised_symbol": "Bbsus4",
               "parse_status": "supported"
+            },
+            {
+              "symbol": "Bbsus",
+              "normalised_symbol": "Bbsus4",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "sBbsus C*-^* Bbsus C*-^*"
+          "raw_content": "Bbsus C*-^* Bbsus C*-^*"
         },
         {
           "bar_number": 6,
           "chords": [],
           "repeat_symbol": null,
-          "raw_content": "l n"
+          "raw_content": "n"
         },
         {
           "bar_number": 7,
@@ -474,6 +479,11 @@
       "after_bar": 1
     },
     {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "l",
+      "before_bar": 2
+    },
+    {
       "type": "no_chord",
       "symbol": "n",
       "bar_number": 2
@@ -504,9 +514,19 @@
       "after_bar": 4
     },
     {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "s",
+      "before_bar": 5
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 5
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "l",
+      "before_bar": 6
     },
     {
       "type": "no_chord",

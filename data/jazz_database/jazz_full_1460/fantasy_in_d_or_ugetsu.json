@@ -226,17 +226,32 @@
           "bar_number": 21,
           "chords": [
             {
+              "symbol": "B-7",
+              "normalised_symbol": "Bm7",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "E7",
               "normalised_symbol": "E7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "G^7",
+              "normalised_symbol": "Gmaj7",
               "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "sB-7 E7 lG^7"
+          "raw_content": "B-7 E7 lG^7"
         },
         {
           "bar_number": 22,
           "chords": [
+            {
+              "symbol": "Gb7",
+              "normalised_symbol": "Gb7",
+              "parse_status": "supported"
+            },
             {
               "symbol": "F^",
               "normalised_symbol": "Fmaj",
@@ -254,7 +269,7 @@
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "sGb7 F^ E7 Eb7"
+          "raw_content": "Gb7 F^ E7 Eb7"
         }
       ]
     },
@@ -264,9 +279,15 @@
       "bars": [
         {
           "bar_number": 23,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "D^9/A",
+              "normalised_symbol": "Dmaj9/A",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "lD^9/A"
+          "raw_content": "D^9/A"
         },
         {
           "bar_number": 24,
@@ -681,9 +702,24 @@
       "after_bar": 20
     },
     {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "s",
+      "before_bar": 21
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: l",
+      "bar_number": 21
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 21
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "s",
+      "before_bar": 22
     },
     {
       "type": "bar_delimiter",
@@ -700,6 +736,11 @@
       "symbol": "*B",
       "section_id": "B-1",
       "after_bar": 22
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "l",
+      "before_bar": 23
     },
     {
       "type": "bar_delimiter",

@@ -39,6 +39,11 @@
               "parse_status": "supported"
             },
             {
+              "symbol": "G-7",
+              "normalised_symbol": "Gm7",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "C7",
               "normalised_symbol": "C7",
               "parse_status": "supported"
@@ -51,13 +56,18 @@
           "bar_number": 3,
           "chords": [
             {
+              "symbol": "F^7",
+              "normalised_symbol": "Fmaj7",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "G-7",
               "normalised_symbol": "Gm7",
               "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "lF^7 G-7"
+          "raw_content": "F^7 G-7"
         },
         {
           "bar_number": 4,
@@ -297,6 +307,11 @@
           "bar_number": 18,
           "chords": [
             {
+              "symbol": "A-7",
+              "normalised_symbol": "Am7",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "D7",
               "normalised_symbol": "D7",
               "parse_status": "supported"
@@ -313,7 +328,7 @@
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "sA-7 D7 G-7 C7"
+          "raw_content": "A-7 D7 G-7 C7"
         }
       ]
     },
@@ -325,13 +340,18 @@
           "bar_number": 19,
           "chords": [
             {
+              "symbol": "F^7",
+              "normalised_symbol": "Fmaj7",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "A-7",
               "normalised_symbol": "Am7",
               "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "lF^7 A-7"
+          "raw_content": "F^7 A-7"
         },
         {
           "bar_number": 20,
@@ -339,6 +359,11 @@
             {
               "symbol": "D-7",
               "normalised_symbol": "Dm7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "G-7",
+              "normalised_symbol": "Gm7",
               "parse_status": "supported"
             },
             {
@@ -354,13 +379,18 @@
           "bar_number": 21,
           "chords": [
             {
+              "symbol": "F^7",
+              "normalised_symbol": "Fmaj7",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "G-7",
               "normalised_symbol": "Gm7",
               "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "lF^7 G-7"
+          "raw_content": "F^7 G-7"
         },
         {
           "bar_number": 22,
@@ -465,9 +495,19 @@
       "after_bar": 1
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 2
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 2
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "l",
+      "before_bar": 3
     },
     {
       "type": "bar_delimiter",
@@ -571,6 +611,11 @@
       "after_bar": 17
     },
     {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "s",
+      "before_bar": 18
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "]",
       "after_bar": 18
@@ -587,14 +632,29 @@
       "after_bar": 18
     },
     {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "l",
+      "before_bar": 19
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 19
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 20
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 20
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "l",
+      "before_bar": 21
     },
     {
       "type": "bar_delimiter",

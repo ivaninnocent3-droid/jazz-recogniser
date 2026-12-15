@@ -195,9 +195,15 @@
         },
         {
           "bar_number": 16,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "G7b9b5",
+              "normalised_symbol": "G7b9b5",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "pG7b9b5 p"
+          "raw_content": "G7b9b5 p"
         },
         {
           "bar_number": 17,
@@ -382,6 +388,16 @@
       "after_bar": 15
     },
     {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "p",
+      "before_bar": 16
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: p",
+      "bar_number": 16
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 16
@@ -496,7 +512,9 @@
     [
       "Ab7"
     ],
-    [],
+    [
+      "Db^7"
+    ],
     [
       "Ebh7/Db"
     ]

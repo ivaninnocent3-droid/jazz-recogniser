@@ -242,6 +242,11 @@
               "symbol": "C7#9",
               "normalised_symbol": "C7#9",
               "parse_status": "supported"
+            },
+            {
+              "symbol": "F-",
+              "normalised_symbol": "Fm",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -249,9 +254,15 @@
         },
         {
           "bar_number": 18,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "C7#9",
+              "normalised_symbol": "C7#9",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "pplC7#9 Q"
+          "raw_content": "C7#9 Q"
         }
       ]
     },
@@ -627,9 +638,34 @@
       "after_bar": 16
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 17
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 17
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "p",
+      "before_bar": 18
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "p",
+      "before_bar": 18
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "l",
+      "before_bar": 18
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: Q",
+      "bar_number": 18
     },
     {
       "type": "bar_delimiter",

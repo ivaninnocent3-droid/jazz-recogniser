@@ -409,7 +409,13 @@
         },
         {
           "bar_number": 44,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "A+",
+              "normalised_symbol": "Aaug",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
           "raw_content": "Eb/G sA+"
         },
@@ -632,6 +638,11 @@
       "after_bar": 31
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: Q",
+      "bar_number": 32
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 32
@@ -697,6 +708,11 @@
       "after_bar": 43
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 44
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 44
@@ -704,6 +720,16 @@
     {
       "type": "text_annotation",
       "text": "Solo Break",
+      "bar_number": 45
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: l",
+      "bar_number": 45
+    },
+    {
+      "type": "no_chord",
+      "symbol": "n",
       "bar_number": 45
     },
     {
@@ -774,52 +800,52 @@
       "D-"
     ],
     [
-      "E7at"
+      "E7alt"
     ],
     [
-      "E7at"
+      "E7alt"
     ],
     [
-      "E7at"
+      "E7alt"
     ],
     [
-      "E7at"
+      "E7alt"
     ],
     [
-      "E7at"
+      "E7alt"
     ],
     [
-      "E7at"
+      "E7alt"
     ],
     [
-      "E7at"
+      "E7alt"
     ],
     [
-      "E7at"
+      "E7alt"
     ],
     [
-      "E7at"
+      "E7alt"
     ],
     [
-      "E7at"
+      "E7alt"
     ],
     [
-      "E7at"
+      "E7alt"
     ],
     [
-      "E7at"
+      "E7alt"
     ],
     [
-      "E7at"
+      "E7alt"
     ],
     [
-      "E7at"
+      "E7alt"
     ],
     [
-      "E7at"
+      "E7alt"
     ],
     [
-      "E7at"
+      "E7alt"
     ],
     [
       "A7#9"
@@ -897,52 +923,52 @@
       "D-"
     ],
     [
-      "E7at"
+      "E7alt"
     ],
     [
-      "E7at"
+      "E7alt"
     ],
     [
-      "E7at"
+      "E7alt"
     ],
     [
-      "E7at"
+      "E7alt"
     ],
     [
-      "E7at"
+      "E7alt"
     ],
     [
-      "E7at"
+      "E7alt"
     ],
     [
-      "E7at"
+      "E7alt"
     ],
     [
-      "E7at"
+      "E7alt"
     ],
     [
-      "E7at"
+      "E7alt"
     ],
     [
-      "E7at"
+      "E7alt"
     ],
     [
-      "E7at"
+      "E7alt"
     ],
     [
-      "E7at"
+      "E7alt"
     ],
     [
-      "E7at"
+      "E7alt"
     ],
     [
-      "E7at"
+      "E7alt"
     ],
     [
-      "E7at"
+      "E7alt"
     ],
     [
-      "E7at"
+      "E7alt"
     ],
     [
       "A7#9"

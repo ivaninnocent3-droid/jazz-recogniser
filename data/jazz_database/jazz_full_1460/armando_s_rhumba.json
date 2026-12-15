@@ -15,9 +15,15 @@
       "bars": [
         {
           "bar_number": 1,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "C-7",
+              "normalised_symbol": "Cm7",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "lC-7"
+          "raw_content": "C-7"
         },
         {
           "bar_number": 2,
@@ -257,6 +263,11 @@
       "symbol": "*A",
       "section_id": "A-1",
       "after_bar": 0
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "l",
+      "before_bar": 1
     },
     {
       "type": "bar_delimiter",

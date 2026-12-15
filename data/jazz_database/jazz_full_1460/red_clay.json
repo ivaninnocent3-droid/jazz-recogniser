@@ -146,6 +146,11 @@
       "after_bar": 1
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: f",
+      "bar_number": 2
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 2

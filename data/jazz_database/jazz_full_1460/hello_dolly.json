@@ -451,6 +451,11 @@
           "bar_number": 37,
           "chords": [
             {
+              "symbol": "C",
+              "normalised_symbol": "C",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "F",
               "normalised_symbol": "F",
               "parse_status": "supported"
@@ -462,7 +467,7 @@
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "sC C/E F F#o"
+          "raw_content": "C C/E F F#o"
         },
         {
           "bar_number": 38,
@@ -470,6 +475,11 @@
             {
               "symbol": "G7",
               "normalised_symbol": "G7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "C6",
+              "normalised_symbol": "C6",
               "parse_status": "supported"
             }
           ],
@@ -650,6 +660,11 @@
       "after_bar": 29
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: Q",
+      "bar_number": 30
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 30
@@ -690,9 +705,19 @@
       "after_bar": 36
     },
     {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "s",
+      "before_bar": 37
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 37
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: l",
+      "bar_number": 38
     }
   ],
   "expanded_measures": [

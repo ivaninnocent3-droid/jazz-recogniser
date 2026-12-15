@@ -292,6 +292,11 @@
           "bar_number": 18,
           "chords": [
             {
+              "symbol": "G-7",
+              "normalised_symbol": "Gm7",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "F#o",
               "normalised_symbol": "F#dim",
               "parse_status": "supported"
@@ -446,6 +451,11 @@
     {
       "type": "text_annotation",
       "text": "D.C. al Fine",
+      "bar_number": 18
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: s",
       "bar_number": 18
     },
     {

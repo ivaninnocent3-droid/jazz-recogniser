@@ -236,6 +236,16 @@
               "symbol": "G",
               "normalised_symbol": "G",
               "parse_status": "supported"
+            },
+            {
+              "symbol": "B7",
+              "normalised_symbol": "B7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "E7",
+              "normalised_symbol": "E7",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -375,6 +385,16 @@
       "type": "unresolved_or_structural_marker",
       "symbol": "N2",
       "before_bar": 17
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 17
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: l",
+      "bar_number": 17
     },
     {
       "type": "bar_delimiter",
