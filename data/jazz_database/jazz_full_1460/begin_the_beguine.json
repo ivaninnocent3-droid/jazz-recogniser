@@ -77,13 +77,18 @@
           "bar_number": 6,
           "chords": [
             {
+              "symbol": "C6",
+              "normalised_symbol": "C6",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "C#o",
               "normalised_symbol": "C#dim",
               "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "sC6 C#o l"
+          "raw_content": "C6 C#o l"
         },
         {
           "bar_number": 7,
@@ -864,6 +869,16 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 5
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "s",
+      "before_bar": 6
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: l",
+      "bar_number": 6
     },
     {
       "type": "bar_delimiter",

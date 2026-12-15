@@ -79,6 +79,11 @@
               "parse_status": "supported"
             },
             {
+              "symbol": "F-/Ab",
+              "normalised_symbol": "Fm/Ab",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "C7/G",
               "normalised_symbol": "C7/G",
               "parse_status": "supported"
@@ -207,6 +212,11 @@
             {
               "symbol": "F7",
               "normalised_symbol": "F7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "C-/Eb",
+              "normalised_symbol": "Cm/Eb",
               "parse_status": "supported"
             },
             {
@@ -582,6 +592,16 @@
       "after_bar": 4
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 5
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: l",
+      "bar_number": 5
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 5
@@ -620,6 +640,16 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 12
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 13
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: l",
+      "bar_number": 13
     },
     {
       "type": "bar_delimiter",

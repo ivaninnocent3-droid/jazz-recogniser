@@ -89,6 +89,11 @@
           "bar_number": 7,
           "chords": [
             {
+              "symbol": "Gb-7",
+              "normalised_symbol": "Gbm7",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "Ab-7",
               "normalised_symbol": "Abm7",
               "parse_status": "supported"
@@ -100,13 +105,19 @@
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "sGb-7 Ab-7 D7#9"
+          "raw_content": "Gb-7 Ab-7 D7#9"
         },
         {
           "bar_number": 8,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "D7#9",
+              "normalised_symbol": "D7#9",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "lD7#9"
+          "raw_content": "D7#9"
         },
         {
           "bar_number": 9,
@@ -522,9 +533,19 @@
       "before_bar": 7
     },
     {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "s",
+      "before_bar": 7
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 7
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "l",
+      "before_bar": 8
     },
     {
       "type": "bar_delimiter",

@@ -424,6 +424,11 @@
               "parse_status": "supported"
             },
             {
+              "symbol": "Gh",
+              "normalised_symbol": "Gm7b5",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "C7",
               "normalised_symbol": "C7",
               "parse_status": "supported"
@@ -615,6 +620,11 @@
       "type": "chart_end",
       "symbol": "U",
       "before_bar": 26
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 26
     }
   ],
   "expanded_measures": [
@@ -734,7 +744,11 @@
       "Ab^7",
       "Eb7"
     ],
-    []
+    [
+      "Ab6",
+      "Gh",
+      "C7"
+    ]
   ],
   "warnings": []
 }

@@ -387,6 +387,11 @@
               "parse_status": "supported"
             },
             {
+              "symbol": "C-7",
+              "normalised_symbol": "Cm7",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "F7",
               "normalised_symbol": "F7",
               "parse_status": "supported"
@@ -573,6 +578,11 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 25
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 26
     }
   ],
   "expanded_measures": [

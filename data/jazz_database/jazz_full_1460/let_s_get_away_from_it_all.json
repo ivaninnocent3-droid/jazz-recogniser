@@ -193,6 +193,11 @@
               "parse_status": "supported"
             },
             {
+              "symbol": "Ah",
+              "normalised_symbol": "Am7b5",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "D7",
               "normalised_symbol": "D7",
               "parse_status": "supported"
@@ -205,13 +210,18 @@
           "bar_number": 12,
           "chords": [
             {
+              "symbol": "G-7",
+              "normalised_symbol": "Gm7",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "C7",
               "normalised_symbol": "C7",
               "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "lG-7 C7"
+          "raw_content": "G-7 C7"
         },
         {
           "bar_number": 13,
@@ -536,9 +546,19 @@
       "after_bar": 10
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 11
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 11
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "l",
+      "before_bar": 12
     },
     {
       "type": "bar_delimiter",

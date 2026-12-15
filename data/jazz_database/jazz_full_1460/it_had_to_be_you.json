@@ -395,6 +395,11 @@
               "parse_status": "supported"
             },
             {
+              "symbol": "D-7",
+              "normalised_symbol": "Dm7",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "G7",
               "normalised_symbol": "G7",
               "parse_status": "supported"
@@ -688,6 +693,16 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 23
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 24
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: l",
+      "bar_number": 24
     },
     {
       "type": "bar_delimiter",

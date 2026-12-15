@@ -248,6 +248,11 @@
       "after_bar": 9
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: Q",
+      "bar_number": 10
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 10

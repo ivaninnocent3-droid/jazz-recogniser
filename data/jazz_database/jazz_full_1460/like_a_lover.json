@@ -426,6 +426,11 @@
       "bar_number": 14
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: U",
+      "bar_number": 14
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "}",
       "after_bar": 14

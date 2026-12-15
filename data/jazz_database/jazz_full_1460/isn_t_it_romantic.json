@@ -239,6 +239,11 @@
               "parse_status": "supported"
             },
             {
+              "symbol": "Dh",
+              "normalised_symbol": "Dm7b5",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "G7",
               "normalised_symbol": "G7",
               "parse_status": "supported"
@@ -649,6 +654,16 @@
       "after_bar": 13
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 14
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: l",
+      "bar_number": 14
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 14
@@ -822,7 +837,7 @@
       "F7"
     ],
     [
-      "Bb7at",
+      "Bb7alt",
       "Bb7"
     ],
     [

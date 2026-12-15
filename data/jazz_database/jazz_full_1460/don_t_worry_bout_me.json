@@ -153,6 +153,11 @@
               "parse_status": "supported"
             },
             {
+              "symbol": "Gh",
+              "normalised_symbol": "Gm7b5",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "C7",
               "normalised_symbol": "C7",
               "parse_status": "supported"
@@ -478,6 +483,16 @@
       "after_bar": 11
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 12
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: l",
+      "bar_number": 12
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 12
@@ -689,7 +704,9 @@
     [
       "Eb7"
     ],
-    [],
+    [
+      "Ab6"
+    ],
     [
       "C-7",
       "F7b9"

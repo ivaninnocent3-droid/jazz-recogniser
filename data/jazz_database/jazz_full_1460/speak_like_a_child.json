@@ -260,13 +260,18 @@
           "bar_number": 22,
           "chords": [
             {
+              "symbol": "F^7",
+              "normalised_symbol": "Fmaj7",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "Bb-9",
               "normalised_symbol": "Bbm9",
               "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "lF^7 Bb-9"
+          "raw_content": "F^7 Bb-9"
         },
         {
           "bar_number": 23,
@@ -472,6 +477,11 @@
               "symbol": "Gbo7",
               "normalised_symbol": "Gbdim7",
               "parse_status": "supported"
+            },
+            {
+              "symbol": "F-",
+              "normalised_symbol": "Fm",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -479,9 +489,15 @@
         },
         {
           "bar_number": 41,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "Db^7#5/F",
+              "normalised_symbol": "Dbmaj7#5/F",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "lDb^7#5/F"
+          "raw_content": "Db^7#5/F"
         },
         {
           "bar_number": 42,
@@ -672,6 +688,11 @@
       "after_bar": 21
     },
     {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "l",
+      "before_bar": 22
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "{",
       "after_bar": 22
@@ -778,9 +799,19 @@
       "after_bar": 39
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 40
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 40
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "l",
+      "before_bar": 41
     },
     {
       "type": "bar_delimiter",
@@ -835,13 +866,13 @@
   ],
   "expanded_measures": [
     [
-      "C#7at"
+      "C#7alt"
     ],
     [
-      "C#7at"
+      "C#7alt"
     ],
     [
-      "G#7at"
+      "G#7alt"
     ],
     [
       "E9sus",
@@ -867,10 +898,10 @@
       "Ab13b9"
     ],
     [
-      "G7at"
+      "G7alt"
     ],
     [
-      "G7at"
+      "G7alt"
     ],
     [
       "Gb^7#11"
@@ -897,7 +928,7 @@
       "D7#9"
     ],
     [
-      "Db7at",
+      "Db7alt",
       "C7"
     ],
     [
@@ -917,13 +948,13 @@
       "E9sus"
     ],
     [
-      "C#7at"
+      "C#7alt"
     ],
     [
-      "C#7at"
+      "C#7alt"
     ],
     [
-      "G#7at"
+      "G#7alt"
     ],
     [
       "E9sus",
@@ -948,10 +979,10 @@
       "Ab13b9"
     ],
     [
-      "G7at"
+      "G7alt"
     ],
     [
-      "G7at"
+      "G7alt"
     ],
     [
       "Gb^7#11"

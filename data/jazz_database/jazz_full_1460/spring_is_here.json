@@ -529,6 +529,11 @@
               "parse_status": "supported"
             },
             {
+              "symbol": "Bb-7",
+              "normalised_symbol": "Bbm7",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "Eb7",
               "normalised_symbol": "Eb7",
               "parse_status": "supported"
@@ -761,6 +766,11 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 35
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 36
     }
   ],
   "expanded_measures": [

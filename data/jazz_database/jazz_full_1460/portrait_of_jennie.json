@@ -402,6 +402,16 @@
               "symbol": "Eb6",
               "normalised_symbol": "Eb6",
               "parse_status": "supported"
+            },
+            {
+              "symbol": "F-7",
+              "normalised_symbol": "Fm7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Bb7",
+              "normalised_symbol": "Bb7",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -585,6 +595,16 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 25
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 26
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 26
     }
   ],
   "expanded_measures": [

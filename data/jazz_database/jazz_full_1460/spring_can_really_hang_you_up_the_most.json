@@ -51,6 +51,11 @@
           "bar_number": 3,
           "chords": [
             {
+              "symbol": "E-7",
+              "normalised_symbol": "Em7",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "A-7",
               "normalised_symbol": "Am7",
               "parse_status": "supported"
@@ -67,11 +72,16 @@
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "sE-7 A-7 D-7 G7"
+          "raw_content": "E-7 A-7 D-7 G7"
         },
         {
           "bar_number": 4,
           "chords": [
+            {
+              "symbol": "E-7",
+              "normalised_symbol": "Em7",
+              "parse_status": "supported"
+            },
             {
               "symbol": "A7b13",
               "normalised_symbol": "A7b13",
@@ -79,7 +89,7 @@
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "lE-7 A7b13"
+          "raw_content": "E-7 A7b13"
         },
         {
           "bar_number": 5,
@@ -102,13 +112,23 @@
           "bar_number": 6,
           "chords": [
             {
+              "symbol": "E-7",
+              "normalised_symbol": "Em7",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "A7",
               "normalised_symbol": "A7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "D7",
+              "normalised_symbol": "D7",
               "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "sE-7 A7 lD7"
+          "raw_content": "E-7 A7 lD7"
         },
         {
           "bar_number": 7,
@@ -268,13 +288,23 @@
           "bar_number": 16,
           "chords": [
             {
+              "symbol": "F#-7",
+              "normalised_symbol": "F#m7",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "B7",
               "normalised_symbol": "B7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "E^7",
+              "normalised_symbol": "Emaj7",
               "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "sF#-7 B7 lE^7"
+          "raw_content": "F#-7 B7 lE^7"
         },
         {
           "bar_number": 17,
@@ -337,6 +367,11 @@
           "bar_number": 20,
           "chords": [
             {
+              "symbol": "E-7",
+              "normalised_symbol": "Em7",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "A-7",
               "normalised_symbol": "Am7",
               "parse_status": "supported"
@@ -353,11 +388,16 @@
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "sE-7 A-7 D-7 G7"
+          "raw_content": "E-7 A-7 D-7 G7"
         },
         {
           "bar_number": 21,
           "chords": [
+            {
+              "symbol": "E-7",
+              "normalised_symbol": "Em7",
+              "parse_status": "supported"
+            },
             {
               "symbol": "A7b13",
               "normalised_symbol": "A7b13",
@@ -365,7 +405,7 @@
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "lE-7 A7b13"
+          "raw_content": "E-7 A7b13"
         },
         {
           "bar_number": 22,
@@ -388,13 +428,23 @@
           "bar_number": 23,
           "chords": [
             {
+              "symbol": "E-7",
+              "normalised_symbol": "Em7",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "A7",
               "normalised_symbol": "A7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "D7",
+              "normalised_symbol": "D7",
               "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "sE-7 A7 lD7"
+          "raw_content": "E-7 A7 lD7"
         },
         {
           "bar_number": 24,
@@ -536,13 +586,23 @@
           "bar_number": 32,
           "chords": [
             {
+              "symbol": "Bh",
+              "normalised_symbol": "Bm7b5",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "E7",
               "normalised_symbol": "E7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "A-7",
+              "normalised_symbol": "Am7",
               "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "sBh E7 lA-7"
+          "raw_content": "Bh E7 lA-7"
         },
         {
           "bar_number": 33,
@@ -647,9 +707,19 @@
       "after_bar": 2
     },
     {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "s",
+      "before_bar": 3
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 3
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "l",
+      "before_bar": 4
     },
     {
       "type": "bar_delimiter",
@@ -660,6 +730,16 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 5
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "s",
+      "before_bar": 6
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: l",
+      "bar_number": 6
     },
     {
       "type": "bar_delimiter",
@@ -738,6 +818,16 @@
       "after_bar": 15
     },
     {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "s",
+      "before_bar": 16
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: l",
+      "bar_number": 16
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 16
@@ -769,9 +859,19 @@
       "after_bar": 19
     },
     {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "s",
+      "before_bar": 20
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 20
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "l",
+      "before_bar": 21
     },
     {
       "type": "bar_delimiter",
@@ -779,9 +879,24 @@
       "after_bar": 21
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: Q",
+      "bar_number": 22
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 22
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "s",
+      "before_bar": 23
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: l",
+      "bar_number": 23
     },
     {
       "type": "bar_delimiter",
@@ -797,6 +912,11 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 25
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: Q",
+      "bar_number": 26
     },
     {
       "type": "bar_delimiter",
@@ -827,6 +947,16 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 31
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "s",
+      "before_bar": 32
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: l",
+      "bar_number": 32
     },
     {
       "type": "bar_delimiter",

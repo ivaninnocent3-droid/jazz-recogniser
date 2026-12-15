@@ -313,9 +313,20 @@
         },
         {
           "bar_number": 24,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "Bb^",
+              "normalised_symbol": "Bbmaj",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "C^7#11",
+              "normalised_symbol": "Cmaj7#11",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "sBb^ lC^7#11"
+          "raw_content": "Bb^ lC^7#11"
         }
       ]
     }
@@ -470,6 +481,16 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 23
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "s",
+      "before_bar": 24
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: l",
+      "bar_number": 24
     }
   ],
   "expanded_measures": [

@@ -429,6 +429,11 @@
               "parse_status": "supported"
             },
             {
+              "symbol": "Ab7",
+              "normalised_symbol": "Ab7",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "Ab7/Gb",
               "normalised_symbol": "Ab7/Gb",
               "parse_status": "supported"
@@ -439,9 +444,15 @@
         },
         {
           "bar_number": 29,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "F13",
+              "normalised_symbol": "F13",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "lF13"
+          "raw_content": "F13"
         },
         {
           "bar_number": 30,
@@ -675,9 +686,19 @@
       "after_bar": 27
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 28
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 28
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "l",
+      "before_bar": 29
     },
     {
       "type": "bar_delimiter",

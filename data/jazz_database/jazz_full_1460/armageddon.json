@@ -560,6 +560,11 @@
       "after_bar": 25
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: Q",
+      "bar_number": 26
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 26
@@ -829,7 +834,9 @@
       "Gb13",
       "Bb-7"
     ],
-    []
+    [
+      "B7"
+    ]
   ],
   "warnings": []
 }

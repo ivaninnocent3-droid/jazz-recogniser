@@ -341,13 +341,23 @@
           "bar_number": 22,
           "chords": [
             {
+              "symbol": "F#-7",
+              "normalised_symbol": "F#m7",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "E-7",
               "normalised_symbol": "Em7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "D6",
+              "normalised_symbol": "D6",
               "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "sF#-7 E-7 lD6"
+          "raw_content": "F#-7 E-7 lD6"
         },
         {
           "bar_number": 23,
@@ -526,6 +536,11 @@
             {
               "symbol": "E-7",
               "normalised_symbol": "Em7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "A7#9#5",
+              "normalised_symbol": "A7#9#5",
               "parse_status": "supported"
             }
           ],
@@ -721,6 +736,16 @@
       "after_bar": 21
     },
     {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "s",
+      "before_bar": 22
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: l",
+      "bar_number": 22
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 22
@@ -807,6 +832,11 @@
       "after_bar": 36
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: f",
+      "bar_number": 37
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 37
@@ -831,7 +861,10 @@
       "D6",
       "B7#9#5"
     ],
-    [],
+    [
+      "E-7",
+      "D/F#"
+    ],
     [
       "G^7",
       "A7sus"

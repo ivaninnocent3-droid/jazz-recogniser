@@ -264,6 +264,11 @@
               "parse_status": "supported"
             },
             {
+              "symbol": "C-7",
+              "normalised_symbol": "Cm7",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "C#-7",
               "normalised_symbol": "C#m7",
               "parse_status": "supported"
@@ -283,6 +288,11 @@
             {
               "symbol": "C-7",
               "normalised_symbol": "Cm7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Bb^7",
+              "normalised_symbol": "Bbmaj7",
               "parse_status": "supported"
             }
           ],
@@ -620,9 +630,19 @@
       "after_bar": 18
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 19
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 19
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: l",
+      "bar_number": 20
     },
     {
       "type": "bar_delimiter",

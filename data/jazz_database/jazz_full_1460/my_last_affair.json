@@ -232,6 +232,11 @@
               "parse_status": "supported"
             },
             {
+              "symbol": "Fo",
+              "normalised_symbol": "Fdim",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "G-/F",
               "normalised_symbol": "Gm/F",
               "parse_status": "supported"
@@ -242,9 +247,15 @@
         },
         {
           "bar_number": 14,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "F^7",
+              "normalised_symbol": "Fmaj7",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "lF^7"
+          "raw_content": "F^7"
         },
         {
           "bar_number": 15,
@@ -550,9 +561,19 @@
       "after_bar": 12
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 13
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 13
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "l",
+      "before_bar": 14
     },
     {
       "type": "bar_delimiter",

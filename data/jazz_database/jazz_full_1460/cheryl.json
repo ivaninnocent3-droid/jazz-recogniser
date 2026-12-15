@@ -151,6 +151,11 @@
               "parse_status": "supported"
             },
             {
+              "symbol": "F6",
+              "normalised_symbol": "F6",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "F#o",
               "normalised_symbol": "F#dim",
               "parse_status": "supported"
@@ -163,13 +168,23 @@
           "bar_number": 12,
           "chords": [
             {
+              "symbol": "C7/G",
+              "normalised_symbol": "C7/G",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "G7",
+              "normalised_symbol": "G7",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "C7",
               "normalised_symbol": "C7",
               "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "lC7/G sG7 C7<Blues in C>"
+          "raw_content": "C7/G sG7 C7<Blues in C>"
         }
       ]
     }
@@ -233,13 +248,28 @@
       "after_bar": 10
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 11
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 11
     },
     {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "l",
+      "before_bar": 12
+    },
+    {
       "type": "text_annotation",
       "text": "Blues in C",
+      "bar_number": 12
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: s",
       "bar_number": 12
     }
   ],

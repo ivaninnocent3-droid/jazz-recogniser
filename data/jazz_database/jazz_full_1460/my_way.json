@@ -285,9 +285,15 @@
         },
         {
           "bar_number": 21,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "F^7/E",
+              "normalised_symbol": "Fmaj7/E",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "ppF^7/E"
+          "raw_content": "F^7/E"
         },
         {
           "bar_number": 22,
@@ -521,6 +527,16 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 20
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "p",
+      "before_bar": 21
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "p",
+      "before_bar": 21
     },
     {
       "type": "bar_delimiter",

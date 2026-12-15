@@ -680,6 +680,11 @@
       "after_bar": 33
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: Q",
+      "bar_number": 34
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 34
@@ -798,7 +803,7 @@
     ],
     [],
     [
-      "C7at"
+      "C7alt"
     ],
     [
       "F-9"
@@ -897,7 +902,7 @@
     ],
     [],
     [
-      "C7at"
+      "C7alt"
     ],
     [
       "F-9"

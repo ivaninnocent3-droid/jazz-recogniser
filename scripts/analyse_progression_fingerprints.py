@@ -14,7 +14,7 @@ DATABASE_DIR = (
     Path(__file__).parent.parent
     / "data"
     / "jazz_database"
-    / "jazz_full_1460_rebuild_test"
+    / "jazz_full_1460"
 )
 
 

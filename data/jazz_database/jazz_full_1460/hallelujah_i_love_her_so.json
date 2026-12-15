@@ -34,6 +34,11 @@
               "parse_status": "supported"
             },
             {
+              "symbol": "Eo",
+              "normalised_symbol": "Edim",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "F7",
               "normalised_symbol": "F7",
               "parse_status": "supported"
@@ -44,9 +49,15 @@
         },
         {
           "bar_number": 3,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "Bb",
+              "normalised_symbol": "Bb",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "lBb Bb/D"
+          "raw_content": "Bb Bb/D"
         },
         {
           "bar_number": 4,
@@ -54,6 +65,11 @@
             {
               "symbol": "Eb",
               "normalised_symbol": "Eb",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Eo",
+              "normalised_symbol": "Edim",
               "parse_status": "supported"
             },
             {
@@ -67,9 +83,15 @@
         },
         {
           "bar_number": 5,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "Bb",
+              "normalised_symbol": "Bb",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "lBb"
+          "raw_content": "Bb"
         },
         {
           "bar_number": 6,
@@ -293,6 +315,11 @@
               "parse_status": "supported"
             },
             {
+              "symbol": "Eo",
+              "normalised_symbol": "Edim",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "F7",
               "normalised_symbol": "F7",
               "parse_status": "supported"
@@ -303,9 +330,15 @@
         },
         {
           "bar_number": 23,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "Bb",
+              "normalised_symbol": "Bb",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "lBb Bb/D"
+          "raw_content": "Bb Bb/D"
         },
         {
           "bar_number": 24,
@@ -313,6 +346,11 @@
             {
               "symbol": "Eb",
               "normalised_symbol": "Eb",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Eo",
+              "normalised_symbol": "Edim",
               "parse_status": "supported"
             },
             {
@@ -326,9 +364,15 @@
         },
         {
           "bar_number": 25,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "Bb",
+              "normalised_symbol": "Bb",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "lBb"
+          "raw_content": "Bb"
         },
         {
           "bar_number": 26,
@@ -452,9 +496,19 @@
       "after_bar": 1
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 2
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 2
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "l",
+      "before_bar": 3
     },
     {
       "type": "bar_delimiter",
@@ -462,9 +516,19 @@
       "after_bar": 3
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 4
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 4
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "l",
+      "before_bar": 5
     },
     {
       "type": "bar_delimiter",
@@ -574,9 +638,19 @@
       "after_bar": 21
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 22
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 22
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "l",
+      "before_bar": 23
     },
     {
       "type": "bar_delimiter",
@@ -584,9 +658,19 @@
       "after_bar": 23
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 24
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 24
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "l",
+      "before_bar": 25
     },
     {
       "type": "bar_delimiter",

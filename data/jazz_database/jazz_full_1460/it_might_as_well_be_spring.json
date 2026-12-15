@@ -347,13 +347,18 @@
           "bar_number": 26,
           "chords": [
             {
+              "symbol": "Bh",
+              "normalised_symbol": "Bm7b5",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "E7",
               "normalised_symbol": "E7",
               "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "sBh E7 l"
+          "raw_content": "Bh E7 l"
         },
         {
           "bar_number": 27,
@@ -834,6 +839,16 @@
       "after_bar": 25
     },
     {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "s",
+      "before_bar": 26
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: l",
+      "bar_number": 26
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 26
@@ -1025,12 +1040,17 @@
     [
       "D7"
     ],
-    [],
+    [
+      "B-7",
+      "E-7"
+    ],
     [
       "A-7",
       "D7"
     ],
-    [],
+    [
+      "G^7"
+    ],
     [
       "D-7",
       "G7"
@@ -1084,7 +1104,9 @@
     [
       "D7"
     ],
-    [],
+    [
+      "B-7"
+    ],
     [
       "E7"
     ],

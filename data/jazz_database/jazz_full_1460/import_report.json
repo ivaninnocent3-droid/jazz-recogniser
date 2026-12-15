@@ -1,5 +1,5 @@
 {
-  "source": "data\\ireal_exports\\Jazz_1460.html",
+  "source": "data\\ireal_exports\\Jazz_full_1460.html",
   "records_found": 1460,
   "tunes_imported": 1460,
   "decode_failures": [],
@@ -10,8 +10,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\9_20_special.json",
       "sections": 3,
       "bars": 26,
-      "chords": 26,
-      "explicit_chords": 26,
+      "chords": 32,
+      "explicit_chords": 32,
       "expanded_chord_events": 45,
       "warnings": []
     },
@@ -60,8 +60,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\a_ballad.json",
       "sections": 3,
       "bars": 41,
-      "chords": 75,
-      "explicit_chords": 75,
+      "chords": 78,
+      "explicit_chords": 78,
       "expanded_chord_events": 148,
       "warnings": []
     },
@@ -80,8 +80,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\a_blossom_fell.json",
       "sections": 2,
       "bars": 20,
-      "chords": 27,
-      "explicit_chords": 27,
+      "chords": 37,
+      "explicit_chords": 37,
       "expanded_chord_events": 37,
       "warnings": []
     },
@@ -110,8 +110,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\a_felicidade.json",
       "sections": 4,
       "bars": 48,
-      "chords": 44,
-      "explicit_chords": 44,
+      "chords": 46,
+      "explicit_chords": 46,
       "expanded_chord_events": 64,
       "warnings": []
     },
@@ -130,8 +130,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\a_flower_is_a_lovesome_thing.json",
       "sections": 3,
       "bars": 24,
-      "chords": 27,
-      "explicit_chords": 27,
+      "chords": 31,
+      "explicit_chords": 31,
       "expanded_chord_events": 49,
       "warnings": []
     },
@@ -180,8 +180,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\a_lovely_way_to_spend_an_evening.json",
       "sections": 3,
       "bars": 26,
-      "chords": 35,
-      "explicit_chords": 35,
+      "chords": 37,
+      "explicit_chords": 37,
       "expanded_chord_events": 44,
       "warnings": []
     },
@@ -200,8 +200,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\a_nightingale_sang_in_berkeley_square.json",
       "sections": 3,
       "bars": 30,
-      "chords": 53,
-      "explicit_chords": 53,
+      "chords": 65,
+      "explicit_chords": 65,
       "expanded_chord_events": 65,
       "warnings": []
     },
@@ -210,8 +210,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\a_pretty_girl_is_like_a_melody.json",
       "sections": 2,
       "bars": 32,
-      "chords": 38,
-      "explicit_chords": 38,
+      "chords": 40,
+      "explicit_chords": 40,
       "expanded_chord_events": 41,
       "warnings": []
     },
@@ -230,9 +230,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\a_sleepin_bee.json",
       "sections": 4,
       "bars": 36,
-      "chords": 70,
-      "explicit_chords": 70,
-      "expanded_chord_events": 70,
+      "chords": 72,
+      "explicit_chords": 72,
+      "expanded_chord_events": 72,
       "warnings": []
     },
     {
@@ -260,8 +260,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\a_sunday_kind_of_love.json",
       "sections": 3,
       "bars": 26,
-      "chords": 41,
-      "explicit_chords": 41,
+      "chords": 49,
+      "explicit_chords": 49,
       "expanded_chord_events": 63,
       "warnings": []
     },
@@ -330,8 +330,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\ac_cent_tchu_ate_the_positive.json",
       "sections": 3,
       "bars": 24,
-      "chords": 37,
-      "explicit_chords": 37,
+      "chords": 39,
+      "explicit_chords": 39,
       "expanded_chord_events": 41,
       "warnings": []
     },
@@ -422,7 +422,7 @@
       "bars": 40,
       "chords": 35,
       "explicit_chords": 35,
-      "expanded_chord_events": 42,
+      "expanded_chord_events": 43,
       "warnings": []
     },
     {
@@ -460,8 +460,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\ahmid_6.json",
       "sections": 2,
       "bars": 56,
-      "chords": 66,
-      "explicit_chords": 66,
+      "chords": 71,
+      "explicit_chords": 71,
       "expanded_chord_events": 80,
       "warnings": []
     },
@@ -492,7 +492,7 @@
       "bars": 36,
       "chords": 39,
       "explicit_chords": 39,
-      "expanded_chord_events": 41,
+      "expanded_chord_events": 42,
       "warnings": []
     },
     {
@@ -510,8 +510,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\aisha.json",
       "sections": 3,
       "bars": 27,
-      "chords": 44,
-      "explicit_chords": 44,
+      "chords": 50,
+      "explicit_chords": 50,
       "expanded_chord_events": 121,
       "warnings": []
     },
@@ -540,8 +540,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\alfie_s_theme.json",
       "sections": 3,
       "bars": 24,
-      "chords": 46,
-      "explicit_chords": 46,
+      "chords": 50,
+      "explicit_chords": 50,
       "expanded_chord_events": 67,
       "warnings": []
     },
@@ -580,8 +580,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\all_at_once_you_love_her.json",
       "sections": 3,
       "bars": 34,
-      "chords": 33,
-      "explicit_chords": 33,
+      "chords": 35,
+      "explicit_chords": 35,
       "expanded_chord_events": 49,
       "warnings": []
     },
@@ -620,9 +620,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\all_my_tomorrows.json",
       "sections": 4,
       "bars": 36,
-      "chords": 55,
-      "explicit_chords": 55,
-      "expanded_chord_events": 56,
+      "chords": 57,
+      "explicit_chords": 57,
+      "expanded_chord_events": 57,
       "warnings": []
     },
     {
@@ -672,7 +672,7 @@
       "bars": 36,
       "chords": 36,
       "explicit_chords": 36,
-      "expanded_chord_events": 38,
+      "expanded_chord_events": 39,
       "warnings": []
     },
     {
@@ -722,7 +722,7 @@
       "bars": 30,
       "chords": 32,
       "explicit_chords": 32,
-      "expanded_chord_events": 40,
+      "expanded_chord_events": 41,
       "warnings": []
     },
     {
@@ -730,8 +730,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\alone_together.json",
       "sections": 3,
       "bars": 32,
-      "chords": 39,
-      "explicit_chords": 39,
+      "chords": 40,
+      "explicit_chords": 40,
       "expanded_chord_events": 41,
       "warnings": []
     },
@@ -740,8 +740,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\alone_too_long.json",
       "sections": 3,
       "bars": 26,
-      "chords": 30,
-      "explicit_chords": 30,
+      "chords": 34,
+      "explicit_chords": 34,
       "expanded_chord_events": 54,
       "warnings": []
     },
@@ -752,7 +752,7 @@
       "bars": 34,
       "chords": 43,
       "explicit_chords": 43,
-      "expanded_chord_events": 42,
+      "expanded_chord_events": 43,
       "warnings": []
     },
     {
@@ -760,8 +760,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\always.json",
       "sections": 4,
       "bars": 32,
-      "chords": 30,
-      "explicit_chords": 30,
+      "chords": 32,
+      "explicit_chords": 32,
       "expanded_chord_events": 34,
       "warnings": []
     },
@@ -770,8 +770,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\always_and_forever.json",
       "sections": 4,
       "bars": 35,
-      "chords": 44,
-      "explicit_chords": 44,
+      "chords": 58,
+      "explicit_chords": 58,
       "expanded_chord_events": 94,
       "warnings": []
     },
@@ -780,8 +780,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\am_i_blue.json",
       "sections": 3,
       "bars": 26,
-      "chords": 35,
-      "explicit_chords": 35,
+      "chords": 36,
+      "explicit_chords": 36,
       "expanded_chord_events": 48,
       "warnings": []
     },
@@ -820,8 +820,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\and_the_angels_sing.json",
       "sections": 2,
       "bars": 36,
-      "chords": 55,
-      "explicit_chords": 55,
+      "chords": 59,
+      "explicit_chords": 59,
       "expanded_chord_events": 79,
       "warnings": []
     },
@@ -840,8 +840,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\angel_eyes.json",
       "sections": 3,
       "bars": 24,
-      "chords": 40,
-      "explicit_chords": 40,
+      "chords": 48,
+      "explicit_chords": 48,
       "expanded_chord_events": 65,
       "warnings": []
     },
@@ -870,8 +870,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\april.json",
       "sections": 3,
       "bars": 48,
-      "chords": 33,
-      "explicit_chords": 33,
+      "chords": 35,
+      "explicit_chords": 35,
       "expanded_chord_events": 53,
       "warnings": []
     },
@@ -880,8 +880,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\april_in_paris.json",
       "sections": 4,
       "bars": 32,
-      "chords": 39,
-      "explicit_chords": 39,
+      "chords": 41,
+      "explicit_chords": 41,
       "expanded_chord_events": 43,
       "warnings": []
     },
@@ -890,8 +890,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\april_joy.json",
       "sections": 2,
       "bars": 28,
-      "chords": 20,
-      "explicit_chords": 20,
+      "chords": 21,
+      "explicit_chords": 21,
       "expanded_chord_events": 27,
       "warnings": []
     },
@@ -922,7 +922,7 @@
       "bars": 32,
       "chords": 34,
       "explicit_chords": 34,
-      "expanded_chord_events": 76,
+      "expanded_chord_events": 77,
       "warnings": []
     },
     {
@@ -930,8 +930,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\armando_s_rhumba.json",
       "sections": 2,
       "bars": 20,
-      "chords": 17,
-      "explicit_chords": 17,
+      "chords": 18,
+      "explicit_chords": 18,
       "expanded_chord_events": 20,
       "warnings": []
     },
@@ -950,8 +950,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\as_time_goes_by.json",
       "sections": 3,
       "bars": 26,
-      "chords": 42,
-      "explicit_chords": 42,
+      "chords": 44,
+      "explicit_chords": 44,
       "expanded_chord_events": 55,
       "warnings": []
     },
@@ -960,8 +960,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\ask_me_now.json",
       "sections": 3,
       "bars": 25,
-      "chords": 46,
-      "explicit_chords": 46,
+      "chords": 52,
+      "explicit_chords": 52,
       "expanded_chord_events": 71,
       "warnings": []
     },
@@ -980,8 +980,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\at_long_last_love.json",
       "sections": 2,
       "bars": 32,
-      "chords": 42,
-      "explicit_chords": 42,
+      "chords": 44,
+      "explicit_chords": 44,
       "expanded_chord_events": 49,
       "warnings": []
     },
@@ -1000,9 +1000,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\autumn_in_new_york.json",
       "sections": 4,
       "bars": 32,
-      "chords": 55,
-      "explicit_chords": 55,
-      "expanded_chord_events": 61,
+      "chords": 60,
+      "explicit_chords": 60,
+      "expanded_chord_events": 62,
       "warnings": []
     },
     {
@@ -1020,8 +1020,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\autumn_nocturne.json",
       "sections": 3,
       "bars": 31,
-      "chords": 50,
-      "explicit_chords": 50,
+      "chords": 56,
+      "explicit_chords": 56,
       "expanded_chord_events": 73,
       "warnings": []
     },
@@ -1050,8 +1050,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\baby_won_t_you_please_come_home.json",
       "sections": 1,
       "bars": 19,
-      "chords": 25,
-      "explicit_chords": 25,
+      "chords": 27,
+      "explicit_chords": 27,
       "expanded_chord_events": 29,
       "warnings": []
     },
@@ -1070,8 +1070,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\backstage_sally.json",
       "sections": 1,
       "bars": 16,
-      "chords": 28,
-      "explicit_chords": 28,
+      "chords": 32,
+      "explicit_chords": 32,
       "expanded_chord_events": 32,
       "warnings": []
     },
@@ -1110,8 +1110,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\balance_the.json",
       "sections": 1,
       "bars": 8,
-      "chords": 13,
-      "explicit_chords": 13,
+      "chords": 15,
+      "explicit_chords": 15,
       "expanded_chord_events": 15,
       "warnings": []
     },
@@ -1122,7 +1122,7 @@
       "bars": 26,
       "chords": 48,
       "explicit_chords": 48,
-      "expanded_chord_events": 53,
+      "expanded_chord_events": 55,
       "warnings": []
     },
     {
@@ -1130,8 +1130,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\ballade.json",
       "sections": 4,
       "bars": 32,
-      "chords": 40,
-      "explicit_chords": 40,
+      "chords": 42,
+      "explicit_chords": 42,
       "expanded_chord_events": 47,
       "warnings": []
     },
@@ -1140,8 +1140,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\baltimore_oriole.json",
       "sections": 2,
       "bars": 36,
-      "chords": 54,
-      "explicit_chords": 54,
+      "chords": 55,
+      "explicit_chords": 55,
       "expanded_chord_events": 55,
       "warnings": []
     },
@@ -1170,8 +1170,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\bark_for_barksdale.json",
       "sections": 3,
       "bars": 30,
-      "chords": 30,
-      "explicit_chords": 30,
+      "chords": 32,
+      "explicit_chords": 32,
       "expanded_chord_events": 79,
       "warnings": []
     },
@@ -1180,8 +1180,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\basin_street_blues.json",
       "sections": 2,
       "bars": 25,
-      "chords": 32,
-      "explicit_chords": 32,
+      "chords": 34,
+      "explicit_chords": 34,
       "expanded_chord_events": 24,
       "warnings": []
     },
@@ -1190,9 +1190,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\bat_the.json",
       "sections": 3,
       "bars": 20,
-      "chords": 25,
-      "explicit_chords": 25,
-      "expanded_chord_events": 48,
+      "chords": 29,
+      "explicit_chords": 29,
+      "expanded_chord_events": 49,
       "warnings": []
     },
     {
@@ -1220,8 +1220,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\be_my_love.json",
       "sections": 4,
       "bars": 36,
-      "chords": 37,
-      "explicit_chords": 37,
+      "chords": 41,
+      "explicit_chords": 41,
       "expanded_chord_events": 38,
       "warnings": []
     },
@@ -1230,8 +1230,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\be_bop.json",
       "sections": 3,
       "bars": 24,
-      "chords": 34,
-      "explicit_chords": 34,
+      "chords": 38,
+      "explicit_chords": 38,
       "expanded_chord_events": 54,
       "warnings": []
     },
@@ -1240,8 +1240,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\bean_and_the_boys.json",
       "sections": 3,
       "bars": 51,
-      "chords": 47,
-      "explicit_chords": 47,
+      "chords": 52,
+      "explicit_chords": 52,
       "expanded_chord_events": 76,
       "warnings": []
     },
@@ -1280,8 +1280,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\begin_the_beguine.json",
       "sections": 4,
       "bars": 72,
-      "chords": 60,
-      "explicit_chords": 60,
+      "chords": 61,
+      "explicit_chords": 61,
       "expanded_chord_events": 102,
       "warnings": []
     },
@@ -1290,8 +1290,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\bein_green.json",
       "sections": 3,
       "bars": 25,
-      "chords": 29,
-      "explicit_chords": 29,
+      "chords": 32,
+      "explicit_chords": 32,
       "expanded_chord_events": 44,
       "warnings": []
     },
@@ -1300,8 +1300,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\bellarosa.json",
       "sections": 4,
       "bars": 30,
-      "chords": 49,
-      "explicit_chords": 49,
+      "chords": 61,
+      "explicit_chords": 61,
       "expanded_chord_events": 65,
       "warnings": []
     },
@@ -1350,9 +1350,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\bess_you_is_my_woman.json",
       "sections": 3,
       "bars": 42,
-      "chords": 78,
-      "explicit_chords": 78,
-      "expanded_chord_events": 106,
+      "chords": 82,
+      "explicit_chords": 82,
+      "expanded_chord_events": 107,
       "warnings": []
     },
     {
@@ -1370,8 +1370,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\best_is_yet_to_come_page_1_the.json",
       "sections": 3,
       "bars": 35,
-      "chords": 41,
-      "explicit_chords": 41,
+      "chords": 49,
+      "explicit_chords": 49,
       "expanded_chord_events": 58,
       "warnings": []
     },
@@ -1380,8 +1380,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\best_is_yet_to_come_page_2_the.json",
       "sections": 4,
       "bars": 32,
-      "chords": 44,
-      "explicit_chords": 44,
+      "chords": 46,
+      "explicit_chords": 46,
       "expanded_chord_events": 46,
       "warnings": []
     },
@@ -1410,8 +1410,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\better_days_ahead.json",
       "sections": 4,
       "bars": 35,
-      "chords": 55,
-      "explicit_chords": 55,
+      "chords": 58,
+      "explicit_chords": 58,
       "expanded_chord_events": 82,
       "warnings": []
     },
@@ -1450,8 +1450,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\bewitched.json",
       "sections": 3,
       "bars": 27,
-      "chords": 43,
-      "explicit_chords": 43,
+      "chords": 47,
+      "explicit_chords": 47,
       "expanded_chord_events": 59,
       "warnings": []
     },
@@ -1480,8 +1480,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\bidin_my_time.json",
       "sections": 3,
       "bars": 22,
-      "chords": 36,
-      "explicit_chords": 36,
+      "chords": 38,
+      "explicit_chords": 38,
       "expanded_chord_events": 42,
       "warnings": []
     },
@@ -1510,8 +1510,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\bill_bailey_won_t_you_please_come_home.json",
       "sections": 4,
       "bars": 32,
-      "chords": 21,
-      "explicit_chords": 21,
+      "chords": 22,
+      "explicit_chords": 22,
       "expanded_chord_events": 32,
       "warnings": []
     },
@@ -1580,8 +1580,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\black_and_tan_fantasy.json",
       "sections": 2,
       "bars": 22,
-      "chords": 24,
-      "explicit_chords": 24,
+      "chords": 26,
+      "explicit_chords": 26,
       "expanded_chord_events": 37,
       "warnings": []
     },
@@ -1590,8 +1590,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\black_butterfly.json",
       "sections": 3,
       "bars": 24,
-      "chords": 36,
-      "explicit_chords": 36,
+      "chords": 49,
+      "explicit_chords": 49,
       "expanded_chord_events": 70,
       "warnings": []
     },
@@ -1610,8 +1610,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\black_narcissus.json",
       "sections": 3,
       "bars": 24,
-      "chords": 25,
-      "explicit_chords": 25,
+      "chords": 27,
+      "explicit_chords": 27,
       "expanded_chord_events": 27,
       "warnings": []
     },
@@ -1630,8 +1630,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\blackberry_winter.json",
       "sections": 3,
       "bars": 26,
-      "chords": 47,
-      "explicit_chords": 47,
+      "chords": 53,
+      "explicit_chords": 53,
       "expanded_chord_events": 66,
       "warnings": []
     },
@@ -1640,8 +1640,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\blame_it_on_my_youth.json",
       "sections": 4,
       "bars": 32,
-      "chords": 58,
-      "explicit_chords": 58,
+      "chords": 62,
+      "explicit_chords": 62,
       "expanded_chord_events": 62,
       "warnings": []
     },
@@ -1680,8 +1680,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\blue_and_sentimental.json",
       "sections": 3,
       "bars": 18,
-      "chords": 37,
-      "explicit_chords": 37,
+      "chords": 51,
+      "explicit_chords": 51,
       "expanded_chord_events": 51,
       "warnings": []
     },
@@ -1700,8 +1700,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\blue_champagne.json",
       "sections": 3,
       "bars": 26,
-      "chords": 46,
-      "explicit_chords": 46,
+      "chords": 51,
+      "explicit_chords": 51,
       "expanded_chord_events": 63,
       "warnings": []
     },
@@ -1760,8 +1760,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\blue_room_the.json",
       "sections": 3,
       "bars": 26,
-      "chords": 49,
-      "explicit_chords": 49,
+      "chords": 53,
+      "explicit_chords": 53,
       "expanded_chord_events": 65,
       "warnings": []
     },
@@ -1770,8 +1770,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\blue_silver.json",
       "sections": 3,
       "bars": 32,
-      "chords": 37,
-      "explicit_chords": 37,
+      "chords": 41,
+      "explicit_chords": 41,
       "expanded_chord_events": 47,
       "warnings": []
     },
@@ -1782,7 +1782,7 @@
       "bars": 28,
       "chords": 41,
       "explicit_chords": 41,
-      "expanded_chord_events": 45,
+      "expanded_chord_events": 46,
       "warnings": []
     },
     {
@@ -1910,9 +1910,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\body_and_soul.json",
       "sections": 3,
       "bars": 25,
-      "chords": 50,
-      "explicit_chords": 50,
-      "expanded_chord_events": 71,
+      "chords": 60,
+      "explicit_chords": 60,
+      "expanded_chord_events": 75,
       "warnings": []
     },
     {
@@ -1970,9 +1970,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\born_to_be_blue.json",
       "sections": 3,
       "bars": 26,
-      "chords": 47,
-      "explicit_chords": 47,
-      "expanded_chord_events": 63,
+      "chords": 53,
+      "explicit_chords": 53,
+      "expanded_chord_events": 65,
       "warnings": []
     },
     {
@@ -2080,8 +2080,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\breeze_and_i_the.json",
       "sections": 3,
       "bars": 27,
-      "chords": 20,
-      "explicit_chords": 20,
+      "chords": 23,
+      "explicit_chords": 23,
       "expanded_chord_events": 40,
       "warnings": []
     },
@@ -2120,8 +2120,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\brilliant_corners.json",
       "sections": 4,
       "bars": 26,
-      "chords": 38,
-      "explicit_chords": 38,
+      "chords": 50,
+      "explicit_chords": 50,
       "expanded_chord_events": 36,
       "warnings": []
     },
@@ -2140,8 +2140,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\brother_can_you_spare_a_dime.json",
       "sections": 4,
       "bars": 36,
-      "chords": 52,
-      "explicit_chords": 52,
+      "chords": 58,
+      "explicit_chords": 58,
       "expanded_chord_events": 78,
       "warnings": []
     },
@@ -2152,7 +2152,7 @@
       "bars": 16,
       "chords": 16,
       "explicit_chords": 16,
-      "expanded_chord_events": 17,
+      "expanded_chord_events": 19,
       "warnings": []
     },
     {
@@ -2160,8 +2160,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\bud_powell.json",
       "sections": 4,
       "bars": 43,
-      "chords": 61,
-      "explicit_chords": 61,
+      "chords": 70,
+      "explicit_chords": 70,
       "expanded_chord_events": 185,
       "warnings": []
     },
@@ -2170,8 +2170,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\budo.json",
       "sections": 3,
       "bars": 26,
-      "chords": 45,
-      "explicit_chords": 45,
+      "chords": 47,
+      "explicit_chords": 47,
       "expanded_chord_events": 58,
       "warnings": []
     },
@@ -2180,8 +2180,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\bunko.json",
       "sections": 3,
       "bars": 24,
-      "chords": 37,
-      "explicit_chords": 37,
+      "chords": 41,
+      "explicit_chords": 41,
       "expanded_chord_events": 57,
       "warnings": []
     },
@@ -2190,8 +2190,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\but_beautiful.json",
       "sections": 4,
       "bars": 32,
-      "chords": 46,
-      "explicit_chords": 46,
+      "chords": 48,
+      "explicit_chords": 48,
       "expanded_chord_events": 50,
       "warnings": []
     },
@@ -2220,8 +2220,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\butterfly.json",
       "sections": 3,
       "bars": 35,
-      "chords": 17,
-      "explicit_chords": 17,
+      "chords": 23,
+      "explicit_chords": 23,
       "expanded_chord_events": 82,
       "warnings": []
     },
@@ -2232,7 +2232,7 @@
       "bars": 31,
       "chords": 16,
       "explicit_chords": 16,
-      "expanded_chord_events": 45,
+      "expanded_chord_events": 46,
       "warnings": []
     },
     {
@@ -2280,8 +2280,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\bye_ya.json",
       "sections": 3,
       "bars": 24,
-      "chords": 26,
-      "explicit_chords": 26,
+      "chords": 30,
+      "explicit_chords": 30,
       "expanded_chord_events": 43,
       "warnings": []
     },
@@ -2310,8 +2310,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\c_est_si_bon.json",
       "sections": 3,
       "bars": 34,
-      "chords": 43,
-      "explicit_chords": 43,
+      "chords": 45,
+      "explicit_chords": 45,
       "expanded_chord_events": 54,
       "warnings": []
     },
@@ -2332,7 +2332,7 @@
       "bars": 26,
       "chords": 44,
       "explicit_chords": 44,
-      "expanded_chord_events": 41,
+      "expanded_chord_events": 45,
       "warnings": []
     },
     {
@@ -2360,8 +2360,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\can_t_help_lovin_dat_man.json",
       "sections": 3,
       "bars": 25,
-      "chords": 39,
-      "explicit_chords": 39,
+      "chords": 43,
+      "explicit_chords": 43,
       "expanded_chord_events": 58,
       "warnings": []
     },
@@ -2370,9 +2370,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\can_t_we_be_friends.json",
       "sections": 3,
       "bars": 25,
-      "chords": 29,
-      "explicit_chords": 29,
-      "expanded_chord_events": 43,
+      "chords": 33,
+      "explicit_chords": 33,
+      "expanded_chord_events": 44,
       "warnings": []
     },
     {
@@ -2400,8 +2400,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\captain_marvel.json",
       "sections": 2,
       "bars": 55,
-      "chords": 42,
-      "explicit_chords": 42,
+      "chords": 50,
+      "explicit_chords": 50,
       "expanded_chord_events": 98,
       "warnings": []
     },
@@ -2480,9 +2480,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\chan_s_song_never_said.json",
       "sections": 2,
       "bars": 25,
-      "chords": 25,
-      "explicit_chords": 25,
-      "expanded_chord_events": 56,
+      "chords": 29,
+      "explicit_chords": 29,
+      "expanded_chord_events": 57,
       "warnings": []
     },
     {
@@ -2580,8 +2580,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\cheetah.json",
       "sections": 3,
       "bars": 26,
-      "chords": 35,
-      "explicit_chords": 35,
+      "chords": 39,
+      "explicit_chords": 39,
       "expanded_chord_events": 79,
       "warnings": []
     },
@@ -2590,8 +2590,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\chega_de_saudade_no_more_blues.json",
       "sections": 5,
       "bars": 76,
-      "chords": 61,
-      "explicit_chords": 61,
+      "chords": 72,
+      "explicit_chords": 72,
       "expanded_chord_events": 81,
       "warnings": []
     },
@@ -2600,9 +2600,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\chelsea_bridge.json",
       "sections": 3,
       "bars": 24,
-      "chords": 32,
-      "explicit_chords": 32,
-      "expanded_chord_events": 49,
+      "chords": 39,
+      "explicit_chords": 39,
+      "expanded_chord_events": 50,
       "warnings": []
     },
     {
@@ -2620,8 +2620,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\cheryl.json",
       "sections": 1,
       "bars": 12,
-      "chords": 15,
-      "explicit_chords": 15,
+      "chords": 18,
+      "explicit_chords": 18,
       "expanded_chord_events": 19,
       "warnings": []
     },
@@ -2630,8 +2630,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\chicago.json",
       "sections": 4,
       "bars": 32,
-      "chords": 51,
-      "explicit_chords": 51,
+      "chords": 52,
+      "explicit_chords": 52,
       "expanded_chord_events": 54,
       "warnings": []
     },
@@ -2660,8 +2660,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\chucho.json",
       "sections": 2,
       "bars": 16,
-      "chords": 22,
-      "explicit_chords": 22,
+      "chords": 23,
+      "explicit_chords": 23,
       "expanded_chord_events": 30,
       "warnings": []
     },
@@ -2690,8 +2690,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\cold_duck_time.json",
       "sections": 1,
       "bars": 10,
-      "chords": 5,
-      "explicit_chords": 5,
+      "chords": 6,
+      "explicit_chords": 6,
       "expanded_chord_events": 14,
       "warnings": []
     },
@@ -2710,8 +2710,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\come_fly_with_me.json",
       "sections": 2,
       "bars": 38,
-      "chords": 53,
-      "explicit_chords": 53,
+      "chords": 54,
+      "explicit_chords": 54,
       "expanded_chord_events": 82,
       "warnings": []
     },
@@ -2730,8 +2730,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\come_sunday.json",
       "sections": 3,
       "bars": 24,
-      "chords": 28,
-      "explicit_chords": 28,
+      "chords": 34,
+      "explicit_chords": 34,
       "expanded_chord_events": 33,
       "warnings": []
     },
@@ -2760,8 +2760,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\con_alma.json",
       "sections": 3,
       "bars": 24,
-      "chords": 31,
-      "explicit_chords": 31,
+      "chords": 35,
+      "explicit_chords": 35,
       "expanded_chord_events": 50,
       "warnings": []
     },
@@ -2780,8 +2780,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\conference_of_the_birds.json",
       "sections": 2,
       "bars": 11,
-      "chords": 8,
-      "explicit_chords": 8,
+      "chords": 17,
+      "explicit_chords": 17,
       "expanded_chord_events": 47,
       "warnings": []
     },
@@ -2830,9 +2830,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\copenhagen.json",
       "sections": 3,
       "bars": 33,
-      "chords": 32,
-      "explicit_chords": 32,
-      "expanded_chord_events": 36,
+      "chords": 36,
+      "explicit_chords": 36,
+      "expanded_chord_events": 37,
       "warnings": []
     },
     {
@@ -2840,8 +2840,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\coral.json",
       "sections": 1,
       "bars": 8,
-      "chords": 14,
-      "explicit_chords": 14,
+      "chords": 16,
+      "explicit_chords": 16,
       "expanded_chord_events": 15,
       "warnings": []
     },
@@ -2852,7 +2852,7 @@
       "bars": 35,
       "chords": 32,
       "explicit_chords": 32,
-      "expanded_chord_events": 65,
+      "expanded_chord_events": 66,
       "warnings": []
     },
     {
@@ -2890,8 +2890,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\could_it_be_you.json",
       "sections": 1,
       "bars": 24,
-      "chords": 34,
-      "explicit_chords": 34,
+      "chords": 36,
+      "explicit_chords": 36,
       "expanded_chord_events": 50,
       "warnings": []
     },
@@ -2910,8 +2910,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\country.json",
       "sections": 2,
       "bars": 32,
-      "chords": 29,
-      "explicit_chords": 29,
+      "chords": 36,
+      "explicit_chords": 36,
       "expanded_chord_events": 68,
       "warnings": []
     },
@@ -2930,8 +2930,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\crazy_he_calls_me.json",
       "sections": 3,
       "bars": 26,
-      "chords": 51,
-      "explicit_chords": 51,
+      "chords": 53,
+      "explicit_chords": 53,
       "expanded_chord_events": 65,
       "warnings": []
     },
@@ -2960,8 +2960,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\crepuscule_with_nellie.json",
       "sections": 3,
       "bars": 27,
-      "chords": 44,
-      "explicit_chords": 44,
+      "chords": 54,
+      "explicit_chords": 54,
       "expanded_chord_events": 110,
       "warnings": []
     },
@@ -2972,7 +2972,7 @@
       "bars": 31,
       "chords": 27,
       "explicit_chords": 27,
-      "expanded_chord_events": 54,
+      "expanded_chord_events": 55,
       "warnings": []
     },
     {
@@ -3000,9 +3000,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\cry_me_a_river.json",
       "sections": 3,
       "bars": 25,
-      "chords": 45,
-      "explicit_chords": 45,
-      "expanded_chord_events": 58,
+      "chords": 47,
+      "explicit_chords": 47,
+      "expanded_chord_events": 60,
       "warnings": []
     },
     {
@@ -3010,8 +3010,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\crystal_silence.json",
       "sections": 3,
       "bars": 34,
-      "chords": 36,
-      "explicit_chords": 36,
+      "chords": 40,
+      "explicit_chords": 40,
       "expanded_chord_events": 47,
       "warnings": []
     },
@@ -3020,9 +3020,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\cute.json",
       "sections": 2,
       "bars": 41,
-      "chords": 41,
-      "explicit_chords": 41,
-      "expanded_chord_events": 114,
+      "chords": 56,
+      "explicit_chords": 56,
+      "expanded_chord_events": 116,
       "warnings": []
     },
     {
@@ -3030,8 +3030,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\cyclic_episode.json",
       "sections": 1,
       "bars": 16,
-      "chords": 13,
-      "explicit_chords": 13,
+      "chords": 15,
+      "explicit_chords": 15,
       "expanded_chord_events": 15,
       "warnings": []
     },
@@ -3110,8 +3110,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\darn_that_dream.json",
       "sections": 3,
       "bars": 25,
-      "chords": 45,
-      "explicit_chords": 45,
+      "chords": 62,
+      "explicit_chords": 62,
       "expanded_chord_events": 79,
       "warnings": []
     },
@@ -3120,8 +3120,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\dat_dere.json",
       "sections": 3,
       "bars": 26,
-      "chords": 53,
-      "explicit_chords": 53,
+      "chords": 57,
+      "explicit_chords": 57,
       "expanded_chord_events": 69,
       "warnings": []
     },
@@ -3132,7 +3132,7 @@
       "bars": 32,
       "chords": 32,
       "explicit_chords": 32,
-      "expanded_chord_events": 35,
+      "expanded_chord_events": 36,
       "warnings": []
     },
     {
@@ -3140,8 +3140,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\day_dream.json",
       "sections": 3,
       "bars": 26,
-      "chords": 39,
-      "explicit_chords": 39,
+      "chords": 47,
+      "explicit_chords": 47,
       "expanded_chord_events": 59,
       "warnings": []
     },
@@ -3150,8 +3150,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\day_dreaming.json",
       "sections": 3,
       "bars": 24,
-      "chords": 42,
-      "explicit_chords": 42,
+      "chords": 44,
+      "explicit_chords": 44,
       "expanded_chord_events": 59,
       "warnings": []
     },
@@ -3242,7 +3242,7 @@
       "bars": 32,
       "chords": 34,
       "explicit_chords": 34,
-      "expanded_chord_events": 34,
+      "expanded_chord_events": 35,
       "warnings": []
     },
     {
@@ -3260,8 +3260,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\dedicated_to_you.json",
       "sections": 3,
       "bars": 26,
-      "chords": 41,
-      "explicit_chords": 41,
+      "chords": 52,
+      "explicit_chords": 52,
       "expanded_chord_events": 62,
       "warnings": []
     },
@@ -3310,8 +3310,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\desafinado.json",
       "sections": 4,
       "bars": 68,
-      "chords": 57,
-      "explicit_chords": 57,
+      "chords": 59,
+      "explicit_chords": 59,
       "expanded_chord_events": 69,
       "warnings": []
     },
@@ -3320,8 +3320,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\desafinado_original.json",
       "sections": 4,
       "bars": 68,
-      "chords": 57,
-      "explicit_chords": 57,
+      "chords": 59,
+      "explicit_chords": 59,
       "expanded_chord_events": 69,
       "warnings": []
     },
@@ -3340,8 +3340,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\detour_ahead.json",
       "sections": 3,
       "bars": 27,
-      "chords": 41,
-      "explicit_chords": 41,
+      "chords": 49,
+      "explicit_chords": 49,
       "expanded_chord_events": 64,
       "warnings": []
     },
@@ -3350,8 +3350,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\devil_may_care.json",
       "sections": 3,
       "bars": 44,
-      "chords": 55,
-      "explicit_chords": 55,
+      "chords": 56,
+      "explicit_chords": 56,
       "expanded_chord_events": 60,
       "warnings": []
     },
@@ -3450,8 +3450,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\do_it_again.json",
       "sections": 3,
       "bars": 24,
-      "chords": 25,
-      "explicit_chords": 25,
+      "chords": 27,
+      "explicit_chords": 27,
       "expanded_chord_events": 37,
       "warnings": []
     },
@@ -3470,8 +3470,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\do_you_know_what_it_means.json",
       "sections": 3,
       "bars": 26,
-      "chords": 45,
-      "explicit_chords": 45,
+      "chords": 46,
+      "explicit_chords": 46,
       "expanded_chord_events": 57,
       "warnings": []
     },
@@ -3480,8 +3480,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\dolores.json",
       "sections": 3,
       "bars": 22,
-      "chords": 24,
-      "explicit_chords": 24,
+      "chords": 26,
+      "explicit_chords": 26,
       "expanded_chord_events": 54,
       "warnings": []
     },
@@ -3490,8 +3490,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\dolphin_dance.json",
       "sections": 5,
       "bars": 38,
-      "chords": 39,
-      "explicit_chords": 39,
+      "chords": 40,
+      "explicit_chords": 40,
       "expanded_chord_events": 44,
       "warnings": []
     },
@@ -3540,8 +3540,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\don_t_explain.json",
       "sections": 3,
       "bars": 24,
-      "chords": 38,
-      "explicit_chords": 38,
+      "chords": 42,
+      "explicit_chords": 42,
       "expanded_chord_events": 55,
       "warnings": []
     },
@@ -3550,8 +3550,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\don_t_fence_me_in.json",
       "sections": 4,
       "bars": 32,
-      "chords": 46,
-      "explicit_chords": 46,
+      "chords": 47,
+      "explicit_chords": 47,
       "expanded_chord_events": 47,
       "warnings": []
     },
@@ -3580,8 +3580,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\don_t_know_why.json",
       "sections": 5,
       "bars": 41,
-      "chords": 71,
-      "explicit_chords": 71,
+      "chords": 73,
+      "explicit_chords": 73,
       "expanded_chord_events": 117,
       "warnings": []
     },
@@ -3590,8 +3590,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\don_t_misunderstand.json",
       "sections": 3,
       "bars": 26,
-      "chords": 36,
-      "explicit_chords": 36,
+      "chords": 38,
+      "explicit_chords": 38,
       "expanded_chord_events": 47,
       "warnings": []
     },
@@ -3600,8 +3600,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\don_t_take_your_love_from_me.json",
       "sections": 4,
       "bars": 32,
-      "chords": 46,
-      "explicit_chords": 46,
+      "chords": 48,
+      "explicit_chords": 48,
       "expanded_chord_events": 46,
       "warnings": []
     },
@@ -3610,9 +3610,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\don_t_worry_bout_me.json",
       "sections": 2,
       "bars": 32,
-      "chords": 33,
-      "explicit_chords": 33,
-      "expanded_chord_events": 36,
+      "chords": 34,
+      "explicit_chords": 34,
+      "expanded_chord_events": 37,
       "warnings": []
     },
     {
@@ -3680,8 +3680,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\dream_a_little_dream_of_me.json",
       "sections": 3,
       "bars": 26,
-      "chords": 41,
-      "explicit_chords": 41,
+      "chords": 47,
+      "explicit_chords": 47,
       "expanded_chord_events": 55,
       "warnings": []
     },
@@ -3700,8 +3700,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\dreamsville.json",
       "sections": 3,
       "bars": 26,
-      "chords": 40,
-      "explicit_chords": 40,
+      "chords": 44,
+      "explicit_chords": 44,
       "expanded_chord_events": 53,
       "warnings": []
     },
@@ -3710,8 +3710,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\driftin.json",
       "sections": 3,
       "bars": 29,
-      "chords": 43,
-      "explicit_chords": 43,
+      "chords": 44,
+      "explicit_chords": 44,
       "expanded_chord_events": 94,
       "warnings": []
     },
@@ -3720,9 +3720,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\duke_ellington_s_sound_of_love.json",
       "sections": 3,
       "bars": 32,
-      "chords": 45,
-      "explicit_chords": 45,
-      "expanded_chord_events": 40,
+      "chords": 49,
+      "explicit_chords": 49,
+      "expanded_chord_events": 41,
       "warnings": []
     },
     {
@@ -3730,8 +3730,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\duke_the.json",
       "sections": 3,
       "bars": 24,
-      "chords": 39,
-      "explicit_chords": 39,
+      "chords": 60,
+      "explicit_chords": 60,
       "expanded_chord_events": 77,
       "warnings": []
     },
@@ -3750,8 +3750,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\early_autumn.json",
       "sections": 3,
       "bars": 26,
-      "chords": 38,
-      "explicit_chords": 38,
+      "chords": 40,
+      "explicit_chords": 40,
       "expanded_chord_events": 47,
       "warnings": []
     },
@@ -3770,8 +3770,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\east_st_louis_toodle_oo.json",
       "sections": 4,
       "bars": 32,
-      "chords": 56,
-      "explicit_chords": 56,
+      "chords": 58,
+      "explicit_chords": 58,
       "expanded_chord_events": 58,
       "warnings": []
     },
@@ -3780,8 +3780,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\easter_parade.json",
       "sections": 3,
       "bars": 26,
-      "chords": 38,
-      "explicit_chords": 38,
+      "chords": 39,
+      "explicit_chords": 39,
       "expanded_chord_events": 51,
       "warnings": []
     },
@@ -3800,8 +3800,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\easy_living.json",
       "sections": 3,
       "bars": 27,
-      "chords": 51,
-      "explicit_chords": 51,
+      "chords": 55,
+      "explicit_chords": 55,
       "expanded_chord_events": 66,
       "warnings": []
     },
@@ -3810,8 +3810,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\easy_street.json",
       "sections": 3,
       "bars": 26,
-      "chords": 46,
-      "explicit_chords": 46,
+      "chords": 51,
+      "explicit_chords": 51,
       "expanded_chord_events": 64,
       "warnings": []
     },
@@ -3822,7 +3822,7 @@
       "bars": 32,
       "chords": 42,
       "explicit_chords": 42,
-      "expanded_chord_events": 41,
+      "expanded_chord_events": 42,
       "warnings": []
     },
     {
@@ -3830,9 +3830,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\ecaroh.json",
       "sections": 3,
       "bars": 44,
-      "chords": 51,
-      "explicit_chords": 51,
-      "expanded_chord_events": 119,
+      "chords": 57,
+      "explicit_chords": 57,
+      "expanded_chord_events": 120,
       "warnings": []
     },
     {
@@ -3912,7 +3912,7 @@
       "bars": 26,
       "chords": 38,
       "explicit_chords": 38,
-      "expanded_chord_events": 47,
+      "expanded_chord_events": 48,
       "warnings": []
     },
     {
@@ -3940,8 +3940,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\end_of_a_love_affair_the.json",
       "sections": 4,
       "bars": 32,
-      "chords": 52,
-      "explicit_chords": 52,
+      "chords": 54,
+      "explicit_chords": 54,
       "expanded_chord_events": 69,
       "warnings": []
     },
@@ -3950,8 +3950,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\epilogue.json",
       "sections": 1,
       "bars": 16,
-      "chords": 12,
-      "explicit_chords": 12,
+      "chords": 13,
+      "explicit_chords": 13,
       "expanded_chord_events": 15,
       "warnings": []
     },
@@ -3980,8 +3980,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\eronel.json",
       "sections": 3,
       "bars": 26,
-      "chords": 38,
-      "explicit_chords": 38,
+      "chords": 40,
+      "explicit_chords": 40,
       "expanded_chord_events": 55,
       "warnings": []
     },
@@ -4000,8 +4000,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\eternal_triangle.json",
       "sections": 3,
       "bars": 26,
-      "chords": 45,
-      "explicit_chords": 45,
+      "chords": 50,
+      "explicit_chords": 50,
       "expanded_chord_events": 62,
       "warnings": []
     },
@@ -4012,7 +4012,7 @@
       "bars": 32,
       "chords": 62,
       "explicit_chords": 62,
-      "expanded_chord_events": 60,
+      "expanded_chord_events": 62,
       "warnings": []
     },
     {
@@ -4022,7 +4022,7 @@
       "bars": 41,
       "chords": 46,
       "explicit_chords": 46,
-      "expanded_chord_events": 48,
+      "expanded_chord_events": 51,
       "warnings": []
     },
     {
@@ -4030,8 +4030,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\everything_happens_to_me.json",
       "sections": 3,
       "bars": 25,
-      "chords": 46,
-      "explicit_chords": 46,
+      "chords": 50,
+      "explicit_chords": 50,
       "expanded_chord_events": 54,
       "warnings": []
     },
@@ -4040,8 +4040,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\everything_i_have_is_yours.json",
       "sections": 4,
       "bars": 32,
-      "chords": 49,
-      "explicit_chords": 49,
+      "chords": 50,
+      "explicit_chords": 50,
       "expanded_chord_events": 50,
       "warnings": []
     },
@@ -4090,8 +4090,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\eye_of_the_hurricane.json",
       "sections": 2,
       "bars": 27,
-      "chords": 19,
-      "explicit_chords": 19,
+      "chords": 23,
+      "explicit_chords": 23,
       "expanded_chord_events": 28,
       "warnings": []
     },
@@ -4140,8 +4140,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\fantasy_in_d_or_ugetsu.json",
       "sections": 5,
       "bars": 49,
-      "chords": 38,
-      "explicit_chords": 38,
+      "chords": 42,
+      "explicit_chords": 42,
       "expanded_chord_events": 95,
       "warnings": []
     },
@@ -4150,8 +4150,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\farmer_s_trust.json",
       "sections": 2,
       "bars": 28,
-      "chords": 38,
-      "explicit_chords": 38,
+      "chords": 40,
+      "explicit_chords": 40,
       "expanded_chord_events": 93,
       "warnings": []
     },
@@ -4160,8 +4160,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\fascinating_rhythm.json",
       "sections": 4,
       "bars": 41,
-      "chords": 49,
-      "explicit_chords": 49,
+      "chords": 51,
+      "explicit_chords": 51,
       "expanded_chord_events": 66,
       "warnings": []
     },
@@ -4200,8 +4200,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\feel_like_makin_love.json",
       "sections": 2,
       "bars": 17,
-      "chords": 18,
-      "explicit_chords": 18,
+      "chords": 20,
+      "explicit_chords": 20,
       "expanded_chord_events": 20,
       "warnings": []
     },
@@ -4210,8 +4210,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\feels_so_good.json",
       "sections": 1,
       "bars": 27,
-      "chords": 27,
-      "explicit_chords": 27,
+      "chords": 33,
+      "explicit_chords": 33,
       "expanded_chord_events": 33,
       "warnings": []
     },
@@ -4260,9 +4260,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\first_song.json",
       "sections": 1,
       "bars": 24,
-      "chords": 24,
-      "explicit_chords": 24,
-      "expanded_chord_events": 45,
+      "chords": 28,
+      "explicit_chords": 28,
+      "expanded_chord_events": 46,
       "warnings": []
     },
     {
@@ -4272,7 +4272,7 @@
       "bars": 26,
       "chords": 47,
       "explicit_chords": 47,
-      "expanded_chord_events": 43,
+      "expanded_chord_events": 47,
       "warnings": []
     },
     {
@@ -4312,7 +4312,7 @@
       "bars": 24,
       "chords": 25,
       "explicit_chords": 25,
-      "expanded_chord_events": 45,
+      "expanded_chord_events": 46,
       "warnings": []
     },
     {
@@ -4322,7 +4322,7 @@
       "bars": 32,
       "chords": 38,
       "explicit_chords": 38,
-      "expanded_chord_events": 37,
+      "expanded_chord_events": 38,
       "warnings": []
     },
     {
@@ -4330,8 +4330,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\flying_home.json",
       "sections": 3,
       "bars": 25,
-      "chords": 21,
-      "explicit_chords": 21,
+      "chords": 33,
+      "explicit_chords": 33,
       "expanded_chord_events": 41,
       "warnings": []
     },
@@ -4340,8 +4340,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\folks_who_live_on_the_hill_the.json",
       "sections": 3,
       "bars": 34,
-      "chords": 65,
-      "explicit_chords": 65,
+      "chords": 69,
+      "explicit_chords": 69,
       "expanded_chord_events": 89,
       "warnings": []
     },
@@ -4380,8 +4380,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\for_heaven_s_sake.json",
       "sections": 3,
       "bars": 24,
-      "chords": 44,
-      "explicit_chords": 44,
+      "chords": 46,
+      "explicit_chords": 46,
       "expanded_chord_events": 61,
       "warnings": []
     },
@@ -4420,8 +4420,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\for_sentimental_reasons.json",
       "sections": 3,
       "bars": 26,
-      "chords": 48,
-      "explicit_chords": 48,
+      "chords": 50,
+      "explicit_chords": 50,
       "expanded_chord_events": 62,
       "warnings": []
     },
@@ -4430,8 +4430,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\for_you_for_me_for_evermore.json",
       "sections": 2,
       "bars": 32,
-      "chords": 38,
-      "explicit_chords": 38,
+      "chords": 40,
+      "explicit_chords": 40,
       "expanded_chord_events": 46,
       "warnings": []
     },
@@ -4452,7 +4452,7 @@
       "bars": 26,
       "chords": 37,
       "explicit_chords": 37,
-      "expanded_chord_events": 48,
+      "expanded_chord_events": 50,
       "warnings": []
     },
     {
@@ -4512,7 +4512,7 @@
       "bars": 36,
       "chords": 41,
       "explicit_chords": 41,
-      "expanded_chord_events": 43,
+      "expanded_chord_events": 45,
       "warnings": []
     },
     {
@@ -4522,7 +4522,7 @@
       "bars": 14,
       "chords": 7,
       "explicit_chords": 7,
-      "expanded_chord_events": 12,
+      "expanded_chord_events": 14,
       "warnings": []
     },
     {
@@ -4602,7 +4602,7 @@
       "bars": 26,
       "chords": 35,
       "explicit_chords": 35,
-      "expanded_chord_events": 33,
+      "expanded_chord_events": 36,
       "warnings": []
     },
     {
@@ -4620,8 +4620,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\gallop_s_gallop.json",
       "sections": 3,
       "bars": 24,
-      "chords": 36,
-      "explicit_chords": 36,
+      "chords": 38,
+      "explicit_chords": 38,
       "expanded_chord_events": 58,
       "warnings": []
     },
@@ -4632,7 +4632,7 @@
       "bars": 28,
       "chords": 25,
       "explicit_chords": 25,
-      "expanded_chord_events": 31,
+      "expanded_chord_events": 32,
       "warnings": []
     },
     {
@@ -4640,9 +4640,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\gee_baby_ain_t_i_good_to_you.json",
       "sections": 3,
       "bars": 16,
-      "chords": 32,
-      "explicit_chords": 32,
-      "expanded_chord_events": 30,
+      "chords": 33,
+      "explicit_chords": 33,
+      "expanded_chord_events": 33,
       "warnings": []
     },
     {
@@ -4660,8 +4660,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\gentle_wind_and_falling_tear.json",
       "sections": 1,
       "bars": 24,
-      "chords": 44,
-      "explicit_chords": 44,
+      "chords": 50,
+      "explicit_chords": 50,
       "expanded_chord_events": 68,
       "warnings": []
     },
@@ -4670,8 +4670,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\georgia_on_my_mind.json",
       "sections": 3,
       "bars": 26,
-      "chords": 43,
-      "explicit_chords": 43,
+      "chords": 49,
+      "explicit_chords": 49,
       "expanded_chord_events": 54,
       "warnings": []
     },
@@ -4702,7 +4702,7 @@
       "bars": 32,
       "chords": 32,
       "explicit_chords": 32,
-      "expanded_chord_events": 37,
+      "expanded_chord_events": 38,
       "warnings": []
     },
     {
@@ -4712,7 +4712,7 @@
       "bars": 16,
       "chords": 26,
       "explicit_chords": 26,
-      "expanded_chord_events": 25,
+      "expanded_chord_events": 26,
       "warnings": []
     },
     {
@@ -4730,8 +4730,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\girl_talk.json",
       "sections": 1,
       "bars": 12,
-      "chords": 24,
-      "explicit_chords": 24,
+      "chords": 28,
+      "explicit_chords": 28,
       "expanded_chord_events": 28,
       "warnings": []
     },
@@ -4742,7 +4742,7 @@
       "bars": 26,
       "chords": 48,
       "explicit_chords": 48,
-      "expanded_chord_events": 58,
+      "expanded_chord_events": 60,
       "warnings": []
     },
     {
@@ -4750,8 +4750,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\glad_to_be_unhappy.json",
       "sections": 3,
       "bars": 24,
-      "chords": 29,
-      "explicit_chords": 29,
+      "chords": 31,
+      "explicit_chords": 31,
       "expanded_chord_events": 34,
       "warnings": []
     },
@@ -4780,8 +4780,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\god_bless_the_child.json",
       "sections": 3,
       "bars": 30,
-      "chords": 48,
-      "explicit_chords": 48,
+      "chords": 56,
+      "explicit_chords": 56,
       "expanded_chord_events": 56,
       "warnings": []
     },
@@ -4800,8 +4800,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\golden_earring.json",
       "sections": 3,
       "bars": 24,
-      "chords": 35,
-      "explicit_chords": 35,
+      "chords": 36,
+      "explicit_chords": 36,
       "expanded_chord_events": 51,
       "warnings": []
     },
@@ -4812,7 +4812,7 @@
       "bars": 32,
       "chords": 49,
       "explicit_chords": 49,
-      "expanded_chord_events": 48,
+      "expanded_chord_events": 49,
       "warnings": []
     },
     {
@@ -4820,8 +4820,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\good_bait.json",
       "sections": 3,
       "bars": 25,
-      "chords": 50,
-      "explicit_chords": 50,
+      "chords": 56,
+      "explicit_chords": 56,
       "expanded_chord_events": 72,
       "warnings": []
     },
@@ -4852,7 +4852,7 @@
       "bars": 23,
       "chords": 32,
       "explicit_chords": 32,
-      "expanded_chord_events": 48,
+      "expanded_chord_events": 49,
       "warnings": []
     },
     {
@@ -4860,8 +4860,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\goodbye_pork_pie_hat.json",
       "sections": 2,
       "bars": 27,
-      "chords": 40,
-      "explicit_chords": 40,
+      "chords": 45,
+      "explicit_chords": 45,
       "expanded_chord_events": 125,
       "warnings": []
     },
@@ -4930,8 +4930,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\h_h.json",
       "sections": 2,
       "bars": 29,
-      "chords": 43,
-      "explicit_chords": 43,
+      "chords": 49,
+      "explicit_chords": 49,
       "expanded_chord_events": 39,
       "warnings": []
     },
@@ -4952,7 +4952,7 @@
       "bars": 16,
       "chords": 17,
       "explicit_chords": 17,
-      "expanded_chord_events": 18,
+      "expanded_chord_events": 20,
       "warnings": []
     },
     {
@@ -4960,8 +4960,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\hallelujah_i_love_her_so.json",
       "sections": 3,
       "bars": 32,
-      "chords": 37,
-      "explicit_chords": 37,
+      "chords": 45,
+      "explicit_chords": 45,
       "expanded_chord_events": 34,
       "warnings": []
     },
@@ -4982,7 +4982,7 @@
       "bars": 36,
       "chords": 48,
       "explicit_chords": 48,
-      "expanded_chord_events": 52,
+      "expanded_chord_events": 53,
       "warnings": []
     },
     {
@@ -4990,8 +4990,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\happy_little_sunbeam.json",
       "sections": 4,
       "bars": 32,
-      "chords": 37,
-      "explicit_chords": 37,
+      "chords": 39,
+      "explicit_chords": 39,
       "expanded_chord_events": 44,
       "warnings": []
     },
@@ -5010,8 +5010,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\harlem_nocturne.json",
       "sections": 3,
       "bars": 29,
-      "chords": 29,
-      "explicit_chords": 29,
+      "chords": 36,
+      "explicit_chords": 36,
       "expanded_chord_events": 71,
       "warnings": []
     },
@@ -5020,8 +5020,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\harlequin.json",
       "sections": 2,
       "bars": 42,
-      "chords": 32,
-      "explicit_chords": 32,
+      "chords": 39,
+      "explicit_chords": 39,
       "expanded_chord_events": 57,
       "warnings": []
     },
@@ -5030,8 +5030,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\haunted_heart.json",
       "sections": 4,
       "bars": 36,
-      "chords": 50,
-      "explicit_chords": 50,
+      "chords": 52,
+      "explicit_chords": 52,
       "expanded_chord_events": 52,
       "warnings": []
     },
@@ -5060,8 +5060,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\heart_and_soul.json",
       "sections": 3,
       "bars": 28,
-      "chords": 54,
-      "explicit_chords": 54,
+      "chords": 58,
+      "explicit_chords": 58,
       "expanded_chord_events": 70,
       "warnings": []
     },
@@ -5070,8 +5070,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\heat_wave.json",
       "sections": 3,
       "bars": 22,
-      "chords": 35,
-      "explicit_chords": 35,
+      "chords": 38,
+      "explicit_chords": 38,
       "expanded_chord_events": 62,
       "warnings": []
     },
@@ -5080,8 +5080,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\heaven.json",
       "sections": 3,
       "bars": 24,
-      "chords": 16,
-      "explicit_chords": 16,
+      "chords": 17,
+      "explicit_chords": 17,
       "expanded_chord_events": 35,
       "warnings": []
     },
@@ -5090,9 +5090,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\hello.json",
       "sections": 3,
       "bars": 27,
-      "chords": 44,
-      "explicit_chords": 44,
-      "expanded_chord_events": 57,
+      "chords": 54,
+      "explicit_chords": 54,
+      "expanded_chord_events": 59,
       "warnings": []
     },
     {
@@ -5100,8 +5100,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\hello_dolly.json",
       "sections": 2,
       "bars": 38,
-      "chords": 39,
-      "explicit_chords": 39,
+      "chords": 41,
+      "explicit_chords": 41,
       "expanded_chord_events": 72,
       "warnings": []
     },
@@ -5110,8 +5110,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\hello_young_lovers.json",
       "sections": 3,
       "bars": 58,
-      "chords": 55,
-      "explicit_chords": 55,
+      "chords": 57,
+      "explicit_chords": 57,
       "expanded_chord_events": 73,
       "warnings": []
     },
@@ -5130,8 +5130,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\here_s_that_sunny_day.json",
       "sections": 4,
       "bars": 64,
-      "chords": 49,
-      "explicit_chords": 49,
+      "chords": 51,
+      "explicit_chords": 51,
       "expanded_chord_events": 89,
       "warnings": []
     },
@@ -5160,8 +5160,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\herzog.json",
       "sections": 2,
       "bars": 46,
-      "chords": 24,
-      "explicit_chords": 24,
+      "chords": 28,
+      "explicit_chords": 28,
       "expanded_chord_events": 80,
       "warnings": []
     },
@@ -5190,8 +5190,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\hideaway.json",
       "sections": 1,
       "bars": 41,
-      "chords": 45,
-      "explicit_chords": 45,
+      "chords": 58,
+      "explicit_chords": 58,
       "expanded_chord_events": 79,
       "warnings": []
     },
@@ -5210,8 +5210,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\high_hopes.json",
       "sections": 3,
       "bars": 34,
-      "chords": 41,
-      "explicit_chords": 41,
+      "chords": 43,
+      "explicit_chords": 43,
       "expanded_chord_events": 40,
       "warnings": []
     },
@@ -5220,8 +5220,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\hindsight.json",
       "sections": 4,
       "bars": 29,
-      "chords": 21,
-      "explicit_chords": 21,
+      "chords": 26,
+      "explicit_chords": 26,
       "expanded_chord_events": 40,
       "warnings": []
     },
@@ -5282,7 +5282,7 @@
       "bars": 26,
       "chords": 37,
       "explicit_chords": 37,
-      "expanded_chord_events": 52,
+      "expanded_chord_events": 54,
       "warnings": []
     },
     {
@@ -5290,8 +5290,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\horace_scope.json",
       "sections": 1,
       "bars": 39,
-      "chords": 42,
-      "explicit_chords": 42,
+      "chords": 43,
+      "explicit_chords": 43,
       "expanded_chord_events": 83,
       "warnings": []
     },
@@ -5330,8 +5330,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\how_are_things_in_glocca_morra.json",
       "sections": 3,
       "bars": 30,
-      "chords": 30,
-      "explicit_chords": 30,
+      "chords": 41,
+      "explicit_chords": 41,
       "expanded_chord_events": 51,
       "warnings": []
     },
@@ -5342,7 +5342,7 @@
       "bars": 32,
       "chords": 46,
       "explicit_chords": 46,
-      "expanded_chord_events": 47,
+      "expanded_chord_events": 49,
       "warnings": []
     },
     {
@@ -5360,8 +5360,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\how_insensitive.json",
       "sections": 2,
       "bars": 32,
-      "chords": 22,
-      "explicit_chords": 22,
+      "chords": 24,
+      "explicit_chords": 24,
       "expanded_chord_events": 37,
       "warnings": []
     },
@@ -5380,8 +5380,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\how_long_has_this_been_going_on.json",
       "sections": 3,
       "bars": 25,
-      "chords": 40,
-      "explicit_chords": 40,
+      "chords": 48,
+      "explicit_chords": 48,
       "expanded_chord_events": 61,
       "warnings": []
     },
@@ -5400,8 +5400,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\humpty_dumpty.json",
       "sections": 1,
       "bars": 26,
-      "chords": 23,
-      "explicit_chords": 23,
+      "chords": 25,
+      "explicit_chords": 25,
       "expanded_chord_events": 47,
       "warnings": []
     },
@@ -5420,8 +5420,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\i_ain_t_got_nobody.json",
       "sections": 4,
       "bars": 32,
-      "chords": 29,
-      "explicit_chords": 29,
+      "chords": 35,
+      "explicit_chords": 35,
       "expanded_chord_events": 44,
       "warnings": []
     },
@@ -5440,8 +5440,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\i_can_t_believe_that_you_re_in_love_with_me.json",
       "sections": 4,
       "bars": 32,
-      "chords": 28,
-      "explicit_chords": 28,
+      "chords": 29,
+      "explicit_chords": 29,
       "expanded_chord_events": 37,
       "warnings": []
     },
@@ -5450,8 +5450,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\i_can_t_get_started.json",
       "sections": 3,
       "bars": 26,
-      "chords": 53,
-      "explicit_chords": 53,
+      "chords": 59,
+      "explicit_chords": 59,
       "expanded_chord_events": 75,
       "warnings": []
     },
@@ -5470,8 +5470,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\i_concentrate_on_you.json",
       "sections": 4,
       "bars": 64,
-      "chords": 47,
-      "explicit_chords": 47,
+      "chords": 58,
+      "explicit_chords": 58,
       "expanded_chord_events": 70,
       "warnings": []
     },
@@ -5502,7 +5502,7 @@
       "bars": 24,
       "chords": 43,
       "explicit_chords": 43,
-      "expanded_chord_events": 56,
+      "expanded_chord_events": 57,
       "warnings": []
     },
     {
@@ -5522,7 +5522,7 @@
       "bars": 26,
       "chords": 43,
       "explicit_chords": 43,
-      "expanded_chord_events": 53,
+      "expanded_chord_events": 55,
       "warnings": []
     },
     {
@@ -5530,8 +5530,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\i_didn_t_know_what_time_it_was.json",
       "sections": 3,
       "bars": 29,
-      "chords": 52,
-      "explicit_chords": 52,
+      "chords": 54,
+      "explicit_chords": 54,
       "expanded_chord_events": 69,
       "warnings": []
     },
@@ -5560,9 +5560,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\i_fall_in_love_too_easily.json",
       "sections": 1,
       "bars": 16,
-      "chords": 31,
-      "explicit_chords": 31,
-      "expanded_chord_events": 30,
+      "chords": 32,
+      "explicit_chords": 32,
+      "expanded_chord_events": 32,
       "warnings": []
     },
     {
@@ -5570,8 +5570,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\i_feel_pretty.json",
       "sections": 2,
       "bars": 45,
-      "chords": 39,
-      "explicit_chords": 39,
+      "chords": 50,
+      "explicit_chords": 50,
       "expanded_chord_events": 53,
       "warnings": []
     },
@@ -5592,7 +5592,7 @@
       "bars": 34,
       "chords": 33,
       "explicit_chords": 33,
-      "expanded_chord_events": 52,
+      "expanded_chord_events": 53,
       "warnings": []
     },
     {
@@ -5610,8 +5610,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\i_got_it_bad.json",
       "sections": 3,
       "bars": 26,
-      "chords": 35,
-      "explicit_chords": 35,
+      "chords": 43,
+      "explicit_chords": 43,
       "expanded_chord_events": 51,
       "warnings": []
     },
@@ -5630,8 +5630,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\i_got_the_sun_in_the_morning.json",
       "sections": 3,
       "bars": 28,
-      "chords": 40,
-      "explicit_chords": 40,
+      "chords": 41,
+      "explicit_chords": 41,
       "expanded_chord_events": 63,
       "warnings": []
     },
@@ -5642,7 +5642,7 @@
       "bars": 32,
       "chords": 54,
       "explicit_chords": 54,
-      "expanded_chord_events": 52,
+      "expanded_chord_events": 53,
       "warnings": []
     },
     {
@@ -5650,8 +5650,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\i_guess_i_ll_hang_my_tears_out_to_dry.json",
       "sections": 3,
       "bars": 32,
-      "chords": 55,
-      "explicit_chords": 55,
+      "chords": 64,
+      "explicit_chords": 64,
       "expanded_chord_events": 140,
       "warnings": []
     },
@@ -5660,8 +5660,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\i_guess_i_ll_have_to_change_my_plan.json",
       "sections": 3,
       "bars": 20,
-      "chords": 36,
-      "explicit_chords": 36,
+      "chords": 37,
+      "explicit_chords": 37,
       "expanded_chord_events": 37,
       "warnings": []
     },
@@ -5670,8 +5670,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\i_hadn_t_anyone_till_you.json",
       "sections": 4,
       "bars": 32,
-      "chords": 49,
-      "explicit_chords": 49,
+      "chords": 53,
+      "explicit_chords": 53,
       "expanded_chord_events": 56,
       "warnings": []
     },
@@ -5692,7 +5692,7 @@
       "bars": 26,
       "chords": 42,
       "explicit_chords": 42,
-      "expanded_chord_events": 52,
+      "expanded_chord_events": 53,
       "warnings": []
     },
     {
@@ -5710,8 +5710,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\i_left_my_heart_in_san_francisco.json",
       "sections": 3,
       "bars": 32,
-      "chords": 42,
-      "explicit_chords": 42,
+      "chords": 44,
+      "explicit_chords": 44,
       "expanded_chord_events": 46,
       "warnings": []
     },
@@ -5720,8 +5720,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\i_let_a_song_go_out_of_my_heart.json",
       "sections": 3,
       "bars": 26,
-      "chords": 44,
-      "explicit_chords": 44,
+      "chords": 49,
+      "explicit_chords": 49,
       "expanded_chord_events": 65,
       "warnings": []
     },
@@ -5750,8 +5750,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\i_love_paris.json",
       "sections": 2,
       "bars": 32,
-      "chords": 25,
-      "explicit_chords": 25,
+      "chords": 26,
+      "explicit_chords": 26,
       "expanded_chord_events": 36,
       "warnings": []
     },
@@ -5770,8 +5770,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\i_loves_you_porgy.json",
       "sections": 3,
       "bars": 27,
-      "chords": 47,
-      "explicit_chords": 47,
+      "chords": 53,
+      "explicit_chords": 53,
       "expanded_chord_events": 66,
       "warnings": []
     },
@@ -5802,7 +5802,7 @@
       "bars": 31,
       "chords": 36,
       "explicit_chords": 36,
-      "expanded_chord_events": 41,
+      "expanded_chord_events": 42,
       "warnings": []
     },
     {
@@ -5810,8 +5810,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\i_remember_clifford.json",
       "sections": 4,
       "bars": 34,
-      "chords": 62,
-      "explicit_chords": 62,
+      "chords": 67,
+      "explicit_chords": 67,
       "expanded_chord_events": 76,
       "warnings": []
     },
@@ -5830,8 +5830,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\i_see_your_face_before_me.json",
       "sections": 4,
       "bars": 32,
-      "chords": 58,
-      "explicit_chords": 58,
+      "chords": 60,
+      "explicit_chords": 60,
       "expanded_chord_events": 60,
       "warnings": []
     },
@@ -5842,7 +5842,7 @@
       "bars": 32,
       "chords": 48,
       "explicit_chords": 48,
-      "expanded_chord_events": 46,
+      "expanded_chord_events": 48,
       "warnings": []
     },
     {
@@ -5852,7 +5852,7 @@
       "bars": 25,
       "chords": 39,
       "explicit_chords": 39,
-      "expanded_chord_events": 49,
+      "expanded_chord_events": 51,
       "warnings": []
     },
     {
@@ -5880,8 +5880,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\i_used_to_be_color_blind.json",
       "sections": 4,
       "bars": 32,
-      "chords": 47,
-      "explicit_chords": 47,
+      "chords": 49,
+      "explicit_chords": 49,
       "expanded_chord_events": 49,
       "warnings": []
     },
@@ -5900,8 +5900,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\i_want_to_talk_about_you.json",
       "sections": 4,
       "bars": 32,
-      "chords": 52,
-      "explicit_chords": 52,
+      "chords": 54,
+      "explicit_chords": 54,
       "expanded_chord_events": 52,
       "warnings": []
     },
@@ -5910,8 +5910,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\i_was_doing_all_right.json",
       "sections": 3,
       "bars": 27,
-      "chords": 44,
-      "explicit_chords": 44,
+      "chords": 46,
+      "explicit_chords": 46,
       "expanded_chord_events": 61,
       "warnings": []
     },
@@ -5920,9 +5920,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\i_will_wait_for_you.json",
       "sections": 1,
       "bars": 18,
-      "chords": 21,
-      "explicit_chords": 21,
-      "expanded_chord_events": 29,
+      "chords": 24,
+      "explicit_chords": 24,
+      "expanded_chord_events": 30,
       "warnings": []
     },
     {
@@ -5930,8 +5930,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\i_wish_i_knew.json",
       "sections": 4,
       "bars": 32,
-      "chords": 36,
-      "explicit_chords": 36,
+      "chords": 37,
+      "explicit_chords": 37,
       "expanded_chord_events": 39,
       "warnings": []
     },
@@ -5962,7 +5962,7 @@
       "bars": 38,
       "chords": 55,
       "explicit_chords": 55,
-      "expanded_chord_events": 72,
+      "expanded_chord_events": 74,
       "warnings": []
     },
     {
@@ -5980,8 +5980,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\i_ll_be_around.json",
       "sections": 3,
       "bars": 26,
-      "chords": 46,
-      "explicit_chords": 46,
+      "chords": 51,
+      "explicit_chords": 51,
       "expanded_chord_events": 59,
       "warnings": []
     },
@@ -6010,8 +6010,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\i_ll_get_by_as_long_as_i_have_you.json",
       "sections": 2,
       "bars": 28,
-      "chords": 36,
-      "explicit_chords": 36,
+      "chords": 41,
+      "explicit_chords": 41,
       "expanded_chord_events": 51,
       "warnings": []
     },
@@ -6030,9 +6030,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\i_ll_never_smile_again.json",
       "sections": 4,
       "bars": 32,
-      "chords": 46,
-      "explicit_chords": 46,
-      "expanded_chord_events": 52,
+      "chords": 51,
+      "explicit_chords": 51,
+      "expanded_chord_events": 53,
       "warnings": []
     },
     {
@@ -6090,8 +6090,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\i_m_all_smiles.json",
       "sections": 3,
       "bars": 62,
-      "chords": 54,
-      "explicit_chords": 54,
+      "chords": 63,
+      "explicit_chords": 63,
       "expanded_chord_events": 82,
       "warnings": []
     },
@@ -6100,8 +6100,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\i_m_always_chasing_rainbows.json",
       "sections": 2,
       "bars": 32,
-      "chords": 31,
-      "explicit_chords": 31,
+      "chords": 35,
+      "explicit_chords": 35,
       "expanded_chord_events": 42,
       "warnings": []
     },
@@ -6120,8 +6120,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\i_m_beginning_to_see_the_light.json",
       "sections": 3,
       "bars": 24,
-      "chords": 32,
-      "explicit_chords": 32,
+      "chords": 37,
+      "explicit_chords": 37,
       "expanded_chord_events": 56,
       "warnings": []
     },
@@ -6150,8 +6150,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\i_m_glad_there_is_you.json",
       "sections": 4,
       "bars": 36,
-      "chords": 40,
-      "explicit_chords": 40,
+      "chords": 42,
+      "explicit_chords": 42,
       "expanded_chord_events": 46,
       "warnings": []
     },
@@ -6170,8 +6170,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\i_m_gonna_sit_right_down_and_write_myself_a_letter.json",
       "sections": 4,
       "bars": 28,
-      "chords": 25,
-      "explicit_chords": 25,
+      "chords": 26,
+      "explicit_chords": 26,
       "expanded_chord_events": 40,
       "warnings": []
     },
@@ -6220,8 +6220,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\i_m_sitting_on_top_of_the_world.json",
       "sections": 3,
       "bars": 26,
-      "chords": 39,
-      "explicit_chords": 39,
+      "chords": 40,
+      "explicit_chords": 40,
       "expanded_chord_events": 52,
       "warnings": []
     },
@@ -6230,8 +6230,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\i_m_through_with_love.json",
       "sections": 3,
       "bars": 25,
-      "chords": 49,
-      "explicit_chords": 49,
+      "chords": 51,
+      "explicit_chords": 51,
       "expanded_chord_events": 65,
       "warnings": []
     },
@@ -6242,7 +6242,7 @@
       "bars": 26,
       "chords": 26,
       "explicit_chords": 26,
-      "expanded_chord_events": 36,
+      "expanded_chord_events": 37,
       "warnings": []
     },
     {
@@ -6250,8 +6250,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\i_ve_got_a_crush_on_you.json",
       "sections": 2,
       "bars": 18,
-      "chords": 29,
-      "explicit_chords": 29,
+      "chords": 31,
+      "explicit_chords": 31,
       "expanded_chord_events": 31,
       "warnings": []
     },
@@ -6270,8 +6270,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\i_ve_got_the_world_on_a_string.json",
       "sections": 3,
       "bars": 26,
-      "chords": 34,
-      "explicit_chords": 34,
+      "chords": 42,
+      "explicit_chords": 42,
       "expanded_chord_events": 58,
       "warnings": []
     },
@@ -6280,8 +6280,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\i_ve_got_you_under_my_skin.json",
       "sections": 4,
       "bars": 56,
-      "chords": 49,
-      "explicit_chords": 49,
+      "chords": 55,
+      "explicit_chords": 55,
       "expanded_chord_events": 59,
       "warnings": []
     },
@@ -6350,8 +6350,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\if_i_could_be_with_you.json",
       "sections": 3,
       "bars": 29,
-      "chords": 42,
-      "explicit_chords": 42,
+      "chords": 44,
+      "explicit_chords": 44,
       "expanded_chord_events": 46,
       "warnings": []
     },
@@ -6382,7 +6382,7 @@
       "bars": 32,
       "chords": 33,
       "explicit_chords": 33,
-      "expanded_chord_events": 33,
+      "expanded_chord_events": 34,
       "warnings": []
     },
     {
@@ -6412,7 +6412,7 @@
       "bars": 32,
       "chords": 39,
       "explicit_chords": 39,
-      "expanded_chord_events": 40,
+      "expanded_chord_events": 41,
       "warnings": []
     },
     {
@@ -6422,7 +6422,7 @@
       "bars": 32,
       "chords": 41,
       "explicit_chords": 41,
-      "expanded_chord_events": 42,
+      "expanded_chord_events": 43,
       "warnings": []
     },
     {
@@ -6440,8 +6440,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\if_you_could_see_me_now.json",
       "sections": 3,
       "bars": 26,
-      "chords": 37,
-      "explicit_chords": 37,
+      "chords": 47,
+      "explicit_chords": 47,
       "expanded_chord_events": 57,
       "warnings": []
     },
@@ -6472,7 +6472,7 @@
       "bars": 32,
       "chords": 57,
       "explicit_chords": 57,
-      "expanded_chord_events": 47,
+      "expanded_chord_events": 51,
       "warnings": []
     },
     {
@@ -6512,7 +6512,7 @@
       "bars": 32,
       "chords": 27,
       "explicit_chords": 27,
-      "expanded_chord_events": 31,
+      "expanded_chord_events": 32,
       "warnings": []
     },
     {
@@ -6520,8 +6520,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\in_a_sentimental_mood.json",
       "sections": 3,
       "bars": 25,
-      "chords": 40,
-      "explicit_chords": 40,
+      "chords": 49,
+      "explicit_chords": 49,
       "expanded_chord_events": 62,
       "warnings": []
     },
@@ -6540,8 +6540,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\in_a_silent_way.json",
       "sections": 1,
       "bars": 32,
-      "chords": 24,
-      "explicit_chords": 24,
+      "chords": 31,
+      "explicit_chords": 31,
       "expanded_chord_events": 31,
       "warnings": []
     },
@@ -6592,7 +6592,7 @@
       "bars": 32,
       "chords": 56,
       "explicit_chords": 56,
-      "expanded_chord_events": 55,
+      "expanded_chord_events": 56,
       "warnings": []
     },
     {
@@ -6610,8 +6610,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\in_the_wee_small_hours_of_the_morning.json",
       "sections": 2,
       "bars": 18,
-      "chords": 34,
-      "explicit_chords": 34,
+      "chords": 35,
+      "explicit_chords": 35,
       "expanded_chord_events": 35,
       "warnings": []
     },
@@ -6622,7 +6622,7 @@
       "bars": 25,
       "chords": 29,
       "explicit_chords": 29,
-      "expanded_chord_events": 42,
+      "expanded_chord_events": 43,
       "warnings": []
     },
     {
@@ -6650,9 +6650,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\inch_worm_the.json",
       "sections": 2,
       "bars": 18,
-      "chords": 10,
-      "explicit_chords": 10,
-      "expanded_chord_events": 31,
+      "chords": 22,
+      "explicit_chords": 22,
+      "expanded_chord_events": 32,
       "warnings": []
     },
     {
@@ -6700,8 +6700,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\interplay.json",
       "sections": 1,
       "bars": 12,
-      "chords": 8,
-      "explicit_chords": 8,
+      "chords": 9,
+      "explicit_chords": 9,
       "expanded_chord_events": 15,
       "warnings": []
     },
@@ -6710,9 +6710,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\intrepid_fox_the.json",
       "sections": 2,
       "bars": 54,
-      "chords": 30,
-      "explicit_chords": 30,
-      "expanded_chord_events": 134,
+      "chords": 31,
+      "explicit_chords": 31,
+      "expanded_chord_events": 136,
       "warnings": []
     },
     {
@@ -6722,7 +6722,7 @@
       "bars": 38,
       "chords": 27,
       "explicit_chords": 27,
-      "expanded_chord_events": 50,
+      "expanded_chord_events": 51,
       "warnings": []
     },
     {
@@ -6750,8 +6750,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\is_that_so.json",
       "sections": 2,
       "bars": 32,
-      "chords": 45,
-      "explicit_chords": 45,
+      "chords": 46,
+      "explicit_chords": 46,
       "expanded_chord_events": 57,
       "warnings": []
     },
@@ -6760,8 +6760,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\is_you_is_or_is_you_ain_t_ma_baby.json",
       "sections": 4,
       "bars": 44,
-      "chords": 60,
-      "explicit_chords": 60,
+      "chords": 62,
+      "explicit_chords": 62,
       "expanded_chord_events": 76,
       "warnings": []
     },
@@ -6780,8 +6780,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\island_birdie.json",
       "sections": 2,
       "bars": 18,
-      "chords": 27,
-      "explicit_chords": 27,
+      "chords": 28,
+      "explicit_chords": 28,
       "expanded_chord_events": 57,
       "warnings": []
     },
@@ -6790,8 +6790,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\isn_t_it_a_pity.json",
       "sections": 3,
       "bars": 26,
-      "chords": 50,
-      "explicit_chords": 50,
+      "chords": 54,
+      "explicit_chords": 54,
       "expanded_chord_events": 69,
       "warnings": []
     },
@@ -6800,8 +6800,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\isn_t_it_romantic.json",
       "sections": 4,
       "bars": 32,
-      "chords": 60,
-      "explicit_chords": 60,
+      "chords": 61,
+      "explicit_chords": 61,
       "expanded_chord_events": 61,
       "warnings": []
     },
@@ -6870,8 +6870,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\it_had_to_be_you.json",
       "sections": 4,
       "bars": 32,
-      "chords": 56,
-      "explicit_chords": 56,
+      "chords": 57,
+      "explicit_chords": 57,
       "expanded_chord_events": 57,
       "warnings": []
     },
@@ -6880,9 +6880,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\it_might_as_well_be_spring.json",
       "sections": 2,
       "bars": 52,
-      "chords": 57,
-      "explicit_chords": 57,
-      "expanded_chord_events": 57,
+      "chords": 58,
+      "explicit_chords": 58,
+      "expanded_chord_events": 61,
       "warnings": []
     },
     {
@@ -6890,8 +6890,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\it_never_entered_my_mind.json",
       "sections": 3,
       "bars": 28,
-      "chords": 52,
-      "explicit_chords": 52,
+      "chords": 56,
+      "explicit_chords": 56,
       "expanded_chord_events": 64,
       "warnings": []
     },
@@ -6922,7 +6922,7 @@
       "bars": 48,
       "chords": 28,
       "explicit_chords": 28,
-      "expanded_chord_events": 63,
+      "expanded_chord_events": 64,
       "warnings": []
     },
     {
@@ -6930,9 +6930,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\it_s_a_blue_world.json",
       "sections": 4,
       "bars": 32,
-      "chords": 31,
-      "explicit_chords": 31,
-      "expanded_chord_events": 46,
+      "chords": 35,
+      "explicit_chords": 35,
+      "expanded_chord_events": 47,
       "warnings": []
     },
     {
@@ -6940,8 +6940,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\it_s_a_dance.json",
       "sections": 3,
       "bars": 50,
-      "chords": 43,
-      "explicit_chords": 43,
+      "chords": 53,
+      "explicit_chords": 53,
       "expanded_chord_events": 102,
       "warnings": []
     },
@@ -6960,8 +6960,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\it_s_a_lovely_day_today.json",
       "sections": 2,
       "bars": 21,
-      "chords": 32,
-      "explicit_chords": 32,
+      "chords": 33,
+      "explicit_chords": 33,
       "expanded_chord_events": 59,
       "warnings": []
     },
@@ -6970,8 +6970,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\it_s_a_raggy_waltz.json",
       "sections": 3,
       "bars": 32,
-      "chords": 31,
-      "explicit_chords": 31,
+      "chords": 43,
+      "explicit_chords": 43,
       "expanded_chord_events": 41,
       "warnings": []
     },
@@ -6990,8 +6990,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\it_s_been_a_long_long_time.json",
       "sections": 3,
       "bars": 16,
-      "chords": 28,
-      "explicit_chords": 28,
+      "chords": 29,
+      "explicit_chords": 29,
       "expanded_chord_events": 25,
       "warnings": []
     },
@@ -7000,8 +7000,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\it_s_de_lovely.json",
       "sections": 3,
       "bars": 36,
-      "chords": 45,
-      "explicit_chords": 45,
+      "chords": 47,
+      "explicit_chords": 47,
       "expanded_chord_events": 48,
       "warnings": []
     },
@@ -7010,8 +7010,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\it_s_easy_to_remember.json",
       "sections": 3,
       "bars": 25,
-      "chords": 43,
-      "explicit_chords": 43,
+      "chords": 45,
+      "explicit_chords": 45,
       "expanded_chord_events": 59,
       "warnings": []
     },
@@ -7030,9 +7030,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\it_s_just_talk.json",
       "sections": 3,
       "bars": 38,
-      "chords": 24,
-      "explicit_chords": 24,
-      "expanded_chord_events": 50,
+      "chords": 25,
+      "explicit_chords": 25,
+      "expanded_chord_events": 51,
       "warnings": []
     },
     {
@@ -7049,9 +7049,9 @@
       "title": "It's Only a Paper Moon",
       "path": "data\\jazz_database\\jazz_full_1460\\it_s_only_a_paper_moon.json",
       "sections": 3,
-      "bars": 26,
-      "chords": 45,
-      "explicit_chords": 45,
+      "bars": 25,
+      "chords": 51,
+      "explicit_chords": 51,
       "expanded_chord_events": 65,
       "warnings": []
     },
@@ -7072,7 +7072,7 @@
       "bars": 32,
       "chords": 40,
       "explicit_chords": 40,
-      "expanded_chord_events": 41,
+      "expanded_chord_events": 42,
       "warnings": []
     },
     {
@@ -7090,8 +7090,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\jaco.json",
       "sections": 3,
       "bars": 23,
-      "chords": 25,
-      "explicit_chords": 25,
+      "chords": 26,
+      "explicit_chords": 26,
       "expanded_chord_events": 60,
       "warnings": []
     },
@@ -7100,8 +7100,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\james.json",
       "sections": 4,
       "bars": 45,
-      "chords": 63,
-      "explicit_chords": 63,
+      "chords": 68,
+      "explicit_chords": 68,
       "expanded_chord_events": 105,
       "warnings": []
     },
@@ -7120,8 +7120,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\je_ne_sais_pas.json",
       "sections": 3,
       "bars": 24,
-      "chords": 38,
-      "explicit_chords": 38,
+      "chords": 42,
+      "explicit_chords": 42,
       "expanded_chord_events": 58,
       "warnings": []
     },
@@ -7202,7 +7202,7 @@
       "bars": 24,
       "chords": 34,
       "explicit_chords": 34,
-      "expanded_chord_events": 37,
+      "expanded_chord_events": 39,
       "warnings": []
     },
     {
@@ -7280,8 +7280,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\just_a_sittin_and_a_rockin.json",
       "sections": 3,
       "bars": 24,
-      "chords": 42,
-      "explicit_chords": 42,
+      "chords": 50,
+      "explicit_chords": 50,
       "expanded_chord_events": 32,
       "warnings": []
     },
@@ -7292,7 +7292,7 @@
       "bars": 32,
       "chords": 32,
       "explicit_chords": 32,
-      "expanded_chord_events": 36,
+      "expanded_chord_events": 37,
       "warnings": []
     },
     {
@@ -7320,8 +7320,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\just_one_more_chance.json",
       "sections": 3,
       "bars": 26,
-      "chords": 31,
-      "explicit_chords": 31,
+      "chords": 35,
+      "explicit_chords": 35,
       "expanded_chord_events": 55,
       "warnings": []
     },
@@ -7332,7 +7332,7 @@
       "bars": 40,
       "chords": 39,
       "explicit_chords": 39,
-      "expanded_chord_events": 67,
+      "expanded_chord_events": 68,
       "warnings": []
     },
     {
@@ -7370,8 +7370,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\katrina_ballerina.json",
       "sections": 3,
       "bars": 39,
-      "chords": 36,
-      "explicit_chords": 36,
+      "chords": 38,
+      "explicit_chords": 38,
       "expanded_chord_events": 51,
       "warnings": []
     },
@@ -7380,8 +7380,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\keepin_myself_for_you.json",
       "sections": 3,
       "bars": 26,
-      "chords": 49,
-      "explicit_chords": 49,
+      "chords": 53,
+      "explicit_chords": 53,
       "expanded_chord_events": 65,
       "warnings": []
     },
@@ -7400,9 +7400,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\kids_are_pretty_people.json",
       "sections": 4,
       "bars": 32,
-      "chords": 52,
-      "explicit_chords": 52,
-      "expanded_chord_events": 55,
+      "chords": 59,
+      "explicit_chords": 59,
+      "expanded_chord_events": 58,
       "warnings": []
     },
     {
@@ -7460,8 +7460,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\la_vie_en_rose.json",
       "sections": 3,
       "bars": 20,
-      "chords": 28,
-      "explicit_chords": 28,
+      "chords": 32,
+      "explicit_chords": 32,
       "expanded_chord_events": 24,
       "warnings": []
     },
@@ -7482,7 +7482,7 @@
       "bars": 16,
       "chords": 15,
       "explicit_chords": 15,
-      "expanded_chord_events": 16,
+      "expanded_chord_events": 18,
       "warnings": []
     },
     {
@@ -7500,9 +7500,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\lady_sings_the_blues.json",
       "sections": 3,
       "bars": 24,
-      "chords": 23,
-      "explicit_chords": 23,
-      "expanded_chord_events": 41,
+      "chords": 27,
+      "explicit_chords": 27,
+      "expanded_chord_events": 42,
       "warnings": []
     },
     {
@@ -7510,8 +7510,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\lady_s_in_love_with_you_the.json",
       "sections": 3,
       "bars": 24,
-      "chords": 18,
-      "explicit_chords": 18,
+      "chords": 19,
+      "explicit_chords": 19,
       "expanded_chord_events": 38,
       "warnings": []
     },
@@ -7520,8 +7520,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\lakes.json",
       "sections": 4,
       "bars": 40,
-      "chords": 43,
-      "explicit_chords": 43,
+      "chords": 49,
+      "explicit_chords": 49,
       "expanded_chord_events": 71,
       "warnings": []
     },
@@ -7530,8 +7530,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\lament.json",
       "sections": 4,
       "bars": 32,
-      "chords": 47,
-      "explicit_chords": 47,
+      "chords": 51,
+      "explicit_chords": 51,
       "expanded_chord_events": 51,
       "warnings": []
     },
@@ -7542,7 +7542,7 @@
       "bars": 34,
       "chords": 32,
       "explicit_chords": 32,
-      "expanded_chord_events": 34,
+      "expanded_chord_events": 35,
       "warnings": []
     },
     {
@@ -7550,8 +7550,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\last_night_when_we_were_young.json",
       "sections": 3,
       "bars": 24,
-      "chords": 38,
-      "explicit_chords": 38,
+      "chords": 40,
+      "explicit_chords": 40,
       "expanded_chord_events": 57,
       "warnings": []
     },
@@ -7580,9 +7580,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\laura.json",
       "sections": 4,
       "bars": 32,
-      "chords": 34,
-      "explicit_chords": 34,
-      "expanded_chord_events": 40,
+      "chords": 35,
+      "explicit_chords": 35,
+      "expanded_chord_events": 41,
       "warnings": []
     },
     {
@@ -7590,8 +7590,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\laurie.json",
       "sections": 1,
       "bars": 26,
-      "chords": 29,
-      "explicit_chords": 29,
+      "chords": 31,
+      "explicit_chords": 31,
       "expanded_chord_events": 52,
       "warnings": []
     },
@@ -7620,9 +7620,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\lazy_river.json",
       "sections": 2,
       "bars": 18,
-      "chords": 25,
-      "explicit_chords": 25,
-      "expanded_chord_events": 35,
+      "chords": 37,
+      "explicit_chords": 37,
+      "expanded_chord_events": 37,
       "warnings": []
     },
     {
@@ -7630,8 +7630,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\lazybones.json",
       "sections": 3,
       "bars": 25,
-      "chords": 35,
-      "explicit_chords": 35,
+      "chords": 40,
+      "explicit_chords": 40,
       "expanded_chord_events": 58,
       "warnings": []
     },
@@ -7690,8 +7690,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\let_there_be_you.json",
       "sections": 3,
       "bars": 26,
-      "chords": 38,
-      "explicit_chords": 38,
+      "chords": 48,
+      "explicit_chords": 48,
       "expanded_chord_events": 47,
       "warnings": []
     },
@@ -7710,8 +7710,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\let_s_call_this.json",
       "sections": 3,
       "bars": 24,
-      "chords": 18,
-      "explicit_chords": 18,
+      "chords": 20,
+      "explicit_chords": 20,
       "expanded_chord_events": 45,
       "warnings": []
     },
@@ -7720,8 +7720,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\let_s_cool_one.json",
       "sections": 3,
       "bars": 24,
-      "chords": 23,
-      "explicit_chords": 23,
+      "chords": 27,
+      "explicit_chords": 27,
       "expanded_chord_events": 44,
       "warnings": []
     },
@@ -7760,8 +7760,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\let_s_get_away_from_it_all.json",
       "sections": 3,
       "bars": 26,
-      "chords": 47,
-      "explicit_chords": 47,
+      "chords": 49,
+      "explicit_chords": 49,
       "expanded_chord_events": 61,
       "warnings": []
     },
@@ -7782,7 +7782,7 @@
       "bars": 32,
       "chords": 49,
       "explicit_chords": 49,
-      "expanded_chord_events": 48,
+      "expanded_chord_events": 49,
       "warnings": []
     },
     {
@@ -7790,8 +7790,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\liberia.json",
       "sections": 3,
       "bars": 48,
-      "chords": 21,
-      "explicit_chords": 21,
+      "chords": 22,
+      "explicit_chords": 22,
       "expanded_chord_events": 96,
       "warnings": []
     },
@@ -7890,8 +7890,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\linger_awhile.json",
       "sections": 3,
       "bars": 32,
-      "chords": 21,
-      "explicit_chords": 21,
+      "chords": 28,
+      "explicit_chords": 28,
       "expanded_chord_events": 49,
       "warnings": []
     },
@@ -7910,8 +7910,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\little_b_s_poem.json",
       "sections": 1,
       "bars": 16,
-      "chords": 21,
-      "explicit_chords": 21,
+      "chords": 22,
+      "explicit_chords": 22,
       "expanded_chord_events": 22,
       "warnings": []
     },
@@ -7930,8 +7930,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\little_chicago_fire.json",
       "sections": 3,
       "bars": 25,
-      "chords": 44,
-      "explicit_chords": 44,
+      "chords": 52,
+      "explicit_chords": 52,
       "expanded_chord_events": 66,
       "warnings": []
     },
@@ -7960,8 +7960,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\little_niles.json",
       "sections": 3,
       "bars": 40,
-      "chords": 24,
-      "explicit_chords": 24,
+      "chords": 32,
+      "explicit_chords": 32,
       "expanded_chord_events": 48,
       "warnings": []
     },
@@ -7980,8 +7980,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\little_rootie_tootie.json",
       "sections": 3,
       "bars": 26,
-      "chords": 46,
-      "explicit_chords": 46,
+      "chords": 48,
+      "explicit_chords": 48,
       "expanded_chord_events": 59,
       "warnings": []
     },
@@ -8060,8 +8060,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\lonely_dreams.json",
       "sections": 3,
       "bars": 25,
-      "chords": 35,
-      "explicit_chords": 35,
+      "chords": 39,
+      "explicit_chords": 39,
       "expanded_chord_events": 53,
       "warnings": []
     },
@@ -8070,8 +8070,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\lonely_woman.json",
       "sections": 3,
       "bars": 19,
-      "chords": 31,
-      "explicit_chords": 31,
+      "chords": 37,
+      "explicit_chords": 37,
       "expanded_chord_events": 55,
       "warnings": []
     },
@@ -8102,7 +8102,7 @@
       "bars": 16,
       "chords": 32,
       "explicit_chords": 32,
-      "expanded_chord_events": 30,
+      "expanded_chord_events": 32,
       "warnings": []
     },
     {
@@ -8112,7 +8112,7 @@
       "bars": 32,
       "chords": 36,
       "explicit_chords": 36,
-      "expanded_chord_events": 37,
+      "expanded_chord_events": 38,
       "warnings": []
     },
     {
@@ -8180,8 +8180,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\lotus_blossom.json",
       "sections": 2,
       "bars": 40,
-      "chords": 35,
-      "explicit_chords": 35,
+      "chords": 38,
+      "explicit_chords": 38,
       "expanded_chord_events": 71,
       "warnings": []
     },
@@ -8210,8 +8210,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\love_is_the_sweetest_thing.json",
       "sections": 3,
       "bars": 26,
-      "chords": 46,
-      "explicit_chords": 46,
+      "chords": 48,
+      "explicit_chords": 48,
       "expanded_chord_events": 60,
       "warnings": []
     },
@@ -8232,7 +8232,7 @@
       "bars": 26,
       "chords": 40,
       "explicit_chords": 40,
-      "expanded_chord_events": 49,
+      "expanded_chord_events": 50,
       "warnings": []
     },
     {
@@ -8280,9 +8280,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\lover_man.json",
       "sections": 3,
       "bars": 25,
-      "chords": 46,
-      "explicit_chords": 46,
-      "expanded_chord_events": 45,
+      "chords": 50,
+      "explicit_chords": 50,
+      "expanded_chord_events": 50,
       "warnings": []
     },
     {
@@ -8300,8 +8300,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\lucky_southern.json",
       "sections": 5,
       "bars": 36,
-      "chords": 28,
-      "explicit_chords": 28,
+      "chords": 29,
+      "explicit_chords": 29,
       "expanded_chord_events": 44,
       "warnings": []
     },
@@ -8320,9 +8320,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\lullaby_of_birdland.json",
       "sections": 3,
       "bars": 26,
-      "chords": 45,
-      "explicit_chords": 45,
-      "expanded_chord_events": 54,
+      "chords": 46,
+      "explicit_chords": 46,
+      "expanded_chord_events": 57,
       "warnings": []
     },
     {
@@ -8350,9 +8350,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\lush_life.json",
       "sections": 3,
       "bars": 48,
-      "chords": 66,
-      "explicit_chords": 66,
-      "expanded_chord_events": 93,
+      "chords": 84,
+      "explicit_chords": 84,
+      "expanded_chord_events": 95,
       "warnings": []
     },
     {
@@ -8420,8 +8420,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\making_whoopee.json",
       "sections": 3,
       "bars": 26,
-      "chords": 47,
-      "explicit_chords": 47,
+      "chords": 49,
+      "explicit_chords": 49,
       "expanded_chord_events": 61,
       "warnings": []
     },
@@ -8430,8 +8430,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\mambo_inn.json",
       "sections": 3,
       "bars": 25,
-      "chords": 39,
-      "explicit_chords": 39,
+      "chords": 43,
+      "explicit_chords": 43,
       "expanded_chord_events": 58,
       "warnings": []
     },
@@ -8440,8 +8440,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\man_i_love_the.json",
       "sections": 3,
       "bars": 26,
-      "chords": 37,
-      "explicit_chords": 37,
+      "chords": 40,
+      "explicit_chords": 40,
       "expanded_chord_events": 46,
       "warnings": []
     },
@@ -8450,8 +8450,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\man_that_got_away_the.json",
       "sections": 3,
       "bars": 48,
-      "chords": 43,
-      "explicit_chords": 43,
+      "chords": 48,
+      "explicit_chords": 48,
       "expanded_chord_events": 68,
       "warnings": []
     },
@@ -8480,8 +8480,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\manoir_de_mes_r_ves_django_s_castle.json",
       "sections": 1,
       "bars": 23,
-      "chords": 14,
-      "explicit_chords": 14,
+      "chords": 21,
+      "explicit_chords": 21,
       "expanded_chord_events": 54,
       "warnings": []
     },
@@ -8490,9 +8490,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\manteca.json",
       "sections": 4,
       "bars": 36,
-      "chords": 27,
-      "explicit_chords": 27,
-      "expanded_chord_events": 56,
+      "chords": 30,
+      "explicit_chords": 30,
+      "expanded_chord_events": 58,
       "warnings": []
     },
     {
@@ -8500,8 +8500,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\martha_s_prize.json",
       "sections": 4,
       "bars": 32,
-      "chords": 42,
-      "explicit_chords": 42,
+      "chords": 43,
+      "explicit_chords": 43,
       "expanded_chord_events": 69,
       "warnings": []
     },
@@ -8510,9 +8510,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\mas_que_nada.json",
       "sections": 4,
       "bars": 38,
-      "chords": 37,
-      "explicit_chords": 37,
-      "expanded_chord_events": 48,
+      "chords": 39,
+      "explicit_chords": 39,
+      "expanded_chord_events": 50,
       "warnings": []
     },
     {
@@ -8530,8 +8530,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\maybe_i_should_change_my_ways.json",
       "sections": 1,
       "bars": 19,
-      "chords": 21,
-      "explicit_chords": 21,
+      "chords": 25,
+      "explicit_chords": 25,
       "expanded_chord_events": 46,
       "warnings": []
     },
@@ -8540,8 +8540,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\maybe_september.json",
       "sections": 3,
       "bars": 24,
-      "chords": 21,
-      "explicit_chords": 21,
+      "chords": 25,
+      "explicit_chords": 25,
       "expanded_chord_events": 39,
       "warnings": []
     },
@@ -8560,8 +8560,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\mc_jolt.json",
       "sections": 1,
       "bars": 21,
-      "chords": 10,
-      "explicit_chords": 10,
+      "chords": 18,
+      "explicit_chords": 18,
       "expanded_chord_events": 56,
       "warnings": []
     },
@@ -8570,8 +8570,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\mean_to_me.json",
       "sections": 4,
       "bars": 32,
-      "chords": 56,
-      "explicit_chords": 56,
+      "chords": 64,
+      "explicit_chords": 64,
       "expanded_chord_events": 64,
       "warnings": []
     },
@@ -8580,8 +8580,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\meaning_of_the_blues_the.json",
       "sections": 4,
       "bars": 32,
-      "chords": 56,
-      "explicit_chords": 56,
+      "chords": 58,
+      "explicit_chords": 58,
       "expanded_chord_events": 58,
       "warnings": []
     },
@@ -8600,8 +8600,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\memories_of_tomorrow.json",
       "sections": 2,
       "bars": 24,
-      "chords": 26,
-      "explicit_chords": 26,
+      "chords": 28,
+      "explicit_chords": 28,
       "expanded_chord_events": 29,
       "warnings": []
     },
@@ -8610,8 +8610,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\memories_of_you.json",
       "sections": 3,
       "bars": 25,
-      "chords": 42,
-      "explicit_chords": 42,
+      "chords": 47,
+      "explicit_chords": 47,
       "expanded_chord_events": 61,
       "warnings": []
     },
@@ -8620,8 +8620,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\mercy_mercy_mercy.json",
       "sections": 2,
       "bars": 20,
-      "chords": 21,
-      "explicit_chords": 21,
+      "chords": 25,
+      "explicit_chords": 25,
       "expanded_chord_events": 21,
       "warnings": []
     },
@@ -8630,8 +8630,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\midnight_blue.json",
       "sections": 5,
       "bars": 37,
-      "chords": 42,
-      "explicit_chords": 42,
+      "chords": 44,
+      "explicit_chords": 44,
       "expanded_chord_events": 136,
       "warnings": []
     },
@@ -8640,9 +8640,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\midnight_mood.json",
       "sections": 1,
       "bars": 24,
-      "chords": 23,
-      "explicit_chords": 23,
-      "expanded_chord_events": 25,
+      "chords": 24,
+      "explicit_chords": 24,
+      "expanded_chord_events": 26,
       "warnings": []
     },
     {
@@ -8670,8 +8670,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\milano.json",
       "sections": 3,
       "bars": 28,
-      "chords": 52,
-      "explicit_chords": 52,
+      "chords": 58,
+      "explicit_chords": 58,
       "expanded_chord_events": 139,
       "warnings": []
     },
@@ -8680,8 +8680,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\miles_ahead.json",
       "sections": 2,
       "bars": 40,
-      "chords": 32,
-      "explicit_chords": 32,
+      "chords": 33,
+      "explicit_chords": 33,
       "expanded_chord_events": 77,
       "warnings": []
     },
@@ -8770,8 +8770,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\minor_strain.json",
       "sections": 2,
       "bars": 16,
-      "chords": 8,
-      "explicit_chords": 8,
+      "chords": 9,
+      "explicit_chords": 9,
       "expanded_chord_events": 24,
       "warnings": []
     },
@@ -8842,7 +8842,7 @@
       "bars": 28,
       "chords": 30,
       "explicit_chords": 30,
-      "expanded_chord_events": 40,
+      "expanded_chord_events": 42,
       "warnings": []
     },
     {
@@ -8870,8 +8870,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\mona_lisa.json",
       "sections": 2,
       "bars": 24,
-      "chords": 34,
-      "explicit_chords": 34,
+      "chords": 36,
+      "explicit_chords": 36,
       "expanded_chord_events": 70,
       "warnings": []
     },
@@ -8890,8 +8890,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\monk_s_mood.json",
       "sections": 3,
       "bars": 26,
-      "chords": 43,
-      "explicit_chords": 43,
+      "chords": 49,
+      "explicit_chords": 49,
       "expanded_chord_events": 60,
       "warnings": []
     },
@@ -8932,7 +8932,7 @@
       "bars": 29,
       "chords": 52,
       "explicit_chords": 52,
-      "expanded_chord_events": 128,
+      "expanded_chord_events": 129,
       "warnings": []
     },
     {
@@ -8960,8 +8960,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\moonchild.json",
       "sections": 1,
       "bars": 8,
-      "chords": 10,
-      "explicit_chords": 10,
+      "chords": 15,
+      "explicit_chords": 15,
       "expanded_chord_events": 15,
       "warnings": []
     },
@@ -8980,8 +8980,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\moonglow.json",
       "sections": 3,
       "bars": 24,
-      "chords": 25,
-      "explicit_chords": 25,
+      "chords": 31,
+      "explicit_chords": 31,
       "expanded_chord_events": 46,
       "warnings": []
     },
@@ -9000,8 +9000,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\moonlight_in_vermont.json",
       "sections": 3,
       "bars": 22,
-      "chords": 37,
-      "explicit_chords": 37,
+      "chords": 39,
+      "explicit_chords": 39,
       "expanded_chord_events": 49,
       "warnings": []
     },
@@ -9010,8 +9010,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\moonlight_saving_time.json",
       "sections": 3,
       "bars": 26,
-      "chords": 45,
-      "explicit_chords": 45,
+      "chords": 48,
+      "explicit_chords": 48,
       "expanded_chord_events": 62,
       "warnings": []
     },
@@ -9020,8 +9020,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\moonlight_serenade.json",
       "sections": 3,
       "bars": 33,
-      "chords": 50,
-      "explicit_chords": 50,
+      "chords": 52,
+      "explicit_chords": 52,
       "expanded_chord_events": 75,
       "warnings": []
     },
@@ -9060,8 +9060,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\more_than_you_know.json",
       "sections": 4,
       "bars": 32,
-      "chords": 57,
-      "explicit_chords": 57,
+      "chords": 63,
+      "explicit_chords": 63,
       "expanded_chord_events": 63,
       "warnings": []
     },
@@ -9080,8 +9080,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\morning.json",
       "sections": 3,
       "bars": 25,
-      "chords": 35,
-      "explicit_chords": 35,
+      "chords": 37,
+      "explicit_chords": 37,
       "expanded_chord_events": 54,
       "warnings": []
     },
@@ -9160,8 +9160,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\my_buddy.json",
       "sections": 1,
       "bars": 19,
-      "chords": 16,
-      "explicit_chords": 16,
+      "chords": 18,
+      "explicit_chords": 18,
       "expanded_chord_events": 34,
       "warnings": []
     },
@@ -9190,9 +9190,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\my_funny_valentine.json",
       "sections": 4,
       "bars": 36,
-      "chords": 52,
-      "explicit_chords": 52,
-      "expanded_chord_events": 52,
+      "chords": 53,
+      "explicit_chords": 53,
+      "expanded_chord_events": 53,
       "warnings": []
     },
     {
@@ -9200,8 +9200,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\my_heart_belongs_to_daddy.json",
       "sections": 3,
       "bars": 24,
-      "chords": 19,
-      "explicit_chords": 19,
+      "chords": 20,
+      "explicit_chords": 20,
       "expanded_chord_events": 39,
       "warnings": []
     },
@@ -9220,8 +9220,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\my_ideal.json",
       "sections": 2,
       "bars": 16,
-      "chords": 27,
-      "explicit_chords": 27,
+      "chords": 29,
+      "explicit_chords": 29,
       "expanded_chord_events": 29,
       "warnings": []
     },
@@ -9230,8 +9230,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\my_last_affair.json",
       "sections": 3,
       "bars": 26,
-      "chords": 48,
-      "explicit_chords": 48,
+      "chords": 50,
+      "explicit_chords": 50,
       "expanded_chord_events": 60,
       "warnings": []
     },
@@ -9240,8 +9240,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\my_little_brown_book.json",
       "sections": 3,
       "bars": 28,
-      "chords": 49,
-      "explicit_chords": 49,
+      "chords": 51,
+      "explicit_chords": 51,
       "expanded_chord_events": 55,
       "warnings": []
     },
@@ -9290,8 +9290,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\my_old_flame.json",
       "sections": 3,
       "bars": 26,
-      "chords": 40,
-      "explicit_chords": 40,
+      "chords": 48,
+      "explicit_chords": 48,
       "expanded_chord_events": 59,
       "warnings": []
     },
@@ -9300,8 +9300,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\my_one_and_only_love.json",
       "sections": 3,
       "bars": 25,
-      "chords": 49,
-      "explicit_chords": 49,
+      "chords": 55,
+      "explicit_chords": 55,
       "expanded_chord_events": 71,
       "warnings": []
     },
@@ -9340,8 +9340,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\my_ship.json",
       "sections": 3,
       "bars": 32,
-      "chords": 62,
-      "explicit_chords": 62,
+      "chords": 66,
+      "explicit_chords": 66,
       "expanded_chord_events": 78,
       "warnings": []
     },
@@ -9350,8 +9350,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\my_song.json",
       "sections": 3,
       "bars": 41,
-      "chords": 36,
-      "explicit_chords": 36,
+      "chords": 45,
+      "explicit_chords": 45,
       "expanded_chord_events": 68,
       "warnings": []
     },
@@ -9360,8 +9360,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\my_way.json",
       "sections": 2,
       "bars": 29,
-      "chords": 32,
-      "explicit_chords": 32,
+      "chords": 33,
+      "explicit_chords": 33,
       "expanded_chord_events": 44,
       "warnings": []
     },
@@ -9390,9 +9390,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\nancy_with_the_laughing_face.json",
       "sections": 3,
       "bars": 26,
-      "chords": 50,
-      "explicit_chords": 50,
-      "expanded_chord_events": 64,
+      "chords": 55,
+      "explicit_chords": 55,
+      "expanded_chord_events": 67,
       "warnings": []
     },
     {
@@ -9452,7 +9452,7 @@
       "bars": 28,
       "chords": 43,
       "explicit_chords": 43,
-      "expanded_chord_events": 42,
+      "expanded_chord_events": 43,
       "warnings": []
     },
     {
@@ -9470,8 +9470,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\nevertheless.json",
       "sections": 4,
       "bars": 32,
-      "chords": 45,
-      "explicit_chords": 45,
+      "chords": 47,
+      "explicit_chords": 47,
       "expanded_chord_events": 54,
       "warnings": []
     },
@@ -9502,7 +9502,7 @@
       "bars": 40,
       "chords": 33,
       "explicit_chords": 33,
-      "expanded_chord_events": 72,
+      "expanded_chord_events": 73,
       "warnings": []
     },
     {
@@ -9522,7 +9522,7 @@
       "bars": 27,
       "chords": 45,
       "explicit_chords": 45,
-      "expanded_chord_events": 58,
+      "expanded_chord_events": 59,
       "warnings": []
     },
     {
@@ -9560,8 +9560,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\night_has_a_thousand_eyes_coltrane_changes_the.json",
       "sections": 2,
       "bars": 37,
-      "chords": 31,
-      "explicit_chords": 31,
+      "chords": 32,
+      "explicit_chords": 32,
       "expanded_chord_events": 52,
       "warnings": []
     },
@@ -9580,8 +9580,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\night_we_called_it_a_day_the.json",
       "sections": 3,
       "bars": 24,
-      "chords": 39,
-      "explicit_chords": 39,
+      "chords": 41,
+      "explicit_chords": 41,
       "expanded_chord_events": 55,
       "warnings": []
     },
@@ -9600,8 +9600,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\no_moon_at_all.json",
       "sections": 3,
       "bars": 24,
-      "chords": 24,
-      "explicit_chords": 24,
+      "chords": 28,
+      "explicit_chords": 28,
       "expanded_chord_events": 42,
       "warnings": []
     },
@@ -9630,8 +9630,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\nobody_knows_you_when_you_re_down_and_out.json",
       "sections": 1,
       "bars": 16,
-      "chords": 25,
-      "explicit_chords": 25,
+      "chords": 34,
+      "explicit_chords": 34,
       "expanded_chord_events": 34,
       "warnings": []
     },
@@ -9700,8 +9700,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\nutty.json",
       "sections": 3,
       "bars": 25,
-      "chords": 39,
-      "explicit_chords": 39,
+      "chords": 47,
+      "explicit_chords": 47,
       "expanded_chord_events": 60,
       "warnings": []
     },
@@ -9710,8 +9710,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\nutville.json",
       "sections": 2,
       "bars": 29,
-      "chords": 16,
-      "explicit_chords": 16,
+      "chords": 18,
+      "explicit_chords": 18,
       "expanded_chord_events": 49,
       "warnings": []
     },
@@ -9780,8 +9780,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\oh_look_at_me_now.json",
       "sections": 3,
       "bars": 26,
-      "chords": 38,
-      "explicit_chords": 38,
+      "chords": 46,
+      "explicit_chords": 46,
       "expanded_chord_events": 61,
       "warnings": []
     },
@@ -9790,9 +9790,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\ol_man_river.json",
       "sections": 3,
       "bars": 26,
-      "chords": 38,
-      "explicit_chords": 38,
-      "expanded_chord_events": 51,
+      "chords": 43,
+      "explicit_chords": 43,
+      "expanded_chord_events": 55,
       "warnings": []
     },
     {
@@ -9800,8 +9800,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\old_cape_cod.json",
       "sections": 3,
       "bars": 27,
-      "chords": 42,
-      "explicit_chords": 42,
+      "chords": 44,
+      "explicit_chords": 44,
       "expanded_chord_events": 51,
       "warnings": []
     },
@@ -9822,7 +9822,7 @@
       "bars": 32,
       "chords": 34,
       "explicit_chords": 34,
-      "expanded_chord_events": 53,
+      "expanded_chord_events": 54,
       "warnings": []
     },
     {
@@ -9830,8 +9830,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\old_folks.json",
       "sections": 3,
       "bars": 26,
-      "chords": 44,
-      "explicit_chords": 44,
+      "chords": 54,
+      "explicit_chords": 54,
       "expanded_chord_events": 68,
       "warnings": []
     },
@@ -9870,8 +9870,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\on_a_misty_night.json",
       "sections": 4,
       "bars": 30,
-      "chords": 43,
-      "explicit_chords": 43,
+      "chords": 47,
+      "explicit_chords": 47,
       "expanded_chord_events": 60,
       "warnings": []
     },
@@ -9910,8 +9910,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\on_the_street_where_you_live.json",
       "sections": 3,
       "bars": 48,
-      "chords": 39,
-      "explicit_chords": 39,
+      "chords": 47,
+      "explicit_chords": 47,
       "expanded_chord_events": 71,
       "warnings": []
     },
@@ -9920,8 +9920,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\on_the_sunny_side_of_the_street.json",
       "sections": 3,
       "bars": 26,
-      "chords": 33,
-      "explicit_chords": 33,
+      "chords": 34,
+      "explicit_chords": 34,
       "expanded_chord_events": 42,
       "warnings": []
     },
@@ -9950,8 +9950,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\once_in_a_while.json",
       "sections": 4,
       "bars": 32,
-      "chords": 60,
-      "explicit_chords": 60,
+      "chords": 62,
+      "explicit_chords": 62,
       "expanded_chord_events": 62,
       "warnings": []
     },
@@ -9982,7 +9982,7 @@
       "bars": 20,
       "chords": 10,
       "explicit_chords": 10,
-      "expanded_chord_events": 19,
+      "expanded_chord_events": 20,
       "warnings": []
     },
     {
@@ -10000,8 +10000,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\one_for_my_baby.json",
       "sections": 3,
       "bars": 47,
-      "chords": 62,
-      "explicit_chords": 62,
+      "chords": 69,
+      "explicit_chords": 69,
       "expanded_chord_events": 121,
       "warnings": []
     },
@@ -10042,7 +10042,7 @@
       "bars": 34,
       "chords": 41,
       "explicit_chords": 41,
-      "expanded_chord_events": 46,
+      "expanded_chord_events": 47,
       "warnings": []
     },
     {
@@ -10080,8 +10080,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\orange_colored_sky.json",
       "sections": 3,
       "bars": 25,
-      "chords": 39,
-      "explicit_chords": 39,
+      "chords": 41,
+      "explicit_chords": 41,
       "expanded_chord_events": 46,
       "warnings": []
     },
@@ -10112,7 +10112,7 @@
       "bars": 26,
       "chords": 34,
       "explicit_chords": 34,
-      "expanded_chord_events": 33,
+      "expanded_chord_events": 35,
       "warnings": []
     },
     {
@@ -10160,9 +10160,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\p_s_i_love_you.json",
       "sections": 3,
       "bars": 26,
-      "chords": 38,
-      "explicit_chords": 38,
-      "expanded_chord_events": 36,
+      "chords": 39,
+      "explicit_chords": 39,
+      "expanded_chord_events": 40,
       "warnings": []
     },
     {
@@ -10180,8 +10180,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\pannonica.json",
       "sections": 3,
       "bars": 25,
-      "chords": 39,
-      "explicit_chords": 39,
+      "chords": 49,
+      "explicit_chords": 49,
       "expanded_chord_events": 64,
       "warnings": []
     },
@@ -10190,8 +10190,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\paper_doll.json",
       "sections": 1,
       "bars": 16,
-      "chords": 21,
-      "explicit_chords": 21,
+      "chords": 23,
+      "explicit_chords": 23,
       "expanded_chord_events": 16,
       "warnings": []
     },
@@ -10232,7 +10232,7 @@
       "bars": 24,
       "chords": 8,
       "explicit_chords": 8,
-      "expanded_chord_events": 30,
+      "expanded_chord_events": 31,
       "warnings": []
     },
     {
@@ -10240,8 +10240,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\passion_flower.json",
       "sections": 3,
       "bars": 24,
-      "chords": 27,
-      "explicit_chords": 27,
+      "chords": 29,
+      "explicit_chords": 29,
       "expanded_chord_events": 41,
       "warnings": []
     },
@@ -10260,8 +10260,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\peace.json",
       "sections": 1,
       "bars": 10,
-      "chords": 17,
-      "explicit_chords": 17,
+      "chords": 18,
+      "explicit_chords": 18,
       "expanded_chord_events": 18,
       "warnings": []
     },
@@ -10270,8 +10270,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\peacocks_the.json",
       "sections": 3,
       "bars": 25,
-      "chords": 38,
-      "explicit_chords": 38,
+      "chords": 40,
+      "explicit_chords": 40,
       "expanded_chord_events": 54,
       "warnings": []
     },
@@ -10290,8 +10290,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\peel_me_a_grape.json",
       "sections": 2,
       "bars": 24,
-      "chords": 33,
-      "explicit_chords": 33,
+      "chords": 37,
+      "explicit_chords": 37,
       "expanded_chord_events": 73,
       "warnings": []
     },
@@ -10302,7 +10302,7 @@
       "bars": 32,
       "chords": 31,
       "explicit_chords": 31,
-      "expanded_chord_events": 49,
+      "expanded_chord_events": 50,
       "warnings": []
     },
     {
@@ -10322,7 +10322,7 @@
       "bars": 35,
       "chords": 39,
       "explicit_chords": 39,
-      "expanded_chord_events": 54,
+      "expanded_chord_events": 55,
       "warnings": []
     },
     {
@@ -10350,8 +10350,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\people.json",
       "sections": 4,
       "bars": 46,
-      "chords": 52,
-      "explicit_chords": 52,
+      "chords": 57,
+      "explicit_chords": 57,
       "expanded_chord_events": 61,
       "warnings": []
     },
@@ -10372,7 +10372,7 @@
       "bars": 26,
       "chords": 25,
       "explicit_chords": 25,
-      "expanded_chord_events": 36,
+      "expanded_chord_events": 37,
       "warnings": []
     },
     {
@@ -10402,7 +10402,7 @@
       "bars": 24,
       "chords": 37,
       "explicit_chords": 37,
-      "expanded_chord_events": 36,
+      "expanded_chord_events": 38,
       "warnings": []
     },
     {
@@ -10470,8 +10470,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\pinocchio.json",
       "sections": 1,
       "bars": 18,
-      "chords": 14,
-      "explicit_chords": 14,
+      "chords": 16,
+      "explicit_chords": 16,
       "expanded_chord_events": 23,
       "warnings": []
     },
@@ -10480,8 +10480,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\played_twice.json",
       "sections": 3,
       "bars": 15,
-      "chords": 12,
-      "explicit_chords": 12,
+      "chords": 14,
+      "explicit_chords": 14,
       "expanded_chord_events": 17,
       "warnings": []
     },
@@ -10500,8 +10500,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\polkadots_and_moonbeams.json",
       "sections": 3,
       "bars": 25,
-      "chords": 49,
-      "explicit_chords": 49,
+      "chords": 56,
+      "explicit_chords": 56,
       "expanded_chord_events": 65,
       "warnings": []
     },
@@ -10512,7 +10512,7 @@
       "bars": 32,
       "chords": 40,
       "explicit_chords": 40,
-      "expanded_chord_events": 41,
+      "expanded_chord_events": 43,
       "warnings": []
     },
     {
@@ -10530,8 +10530,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\portrait_of_jennie.json",
       "sections": 3,
       "bars": 26,
-      "chords": 40,
-      "explicit_chords": 40,
+      "chords": 42,
+      "explicit_chords": 42,
       "expanded_chord_events": 52,
       "warnings": []
     },
@@ -10550,9 +10550,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\prelude_to_a_kiss.json",
       "sections": 3,
       "bars": 25,
-      "chords": 51,
-      "explicit_chords": 51,
-      "expanded_chord_events": 69,
+      "chords": 57,
+      "explicit_chords": 57,
+      "expanded_chord_events": 72,
       "warnings": []
     },
     {
@@ -10580,8 +10580,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\prism.json",
       "sections": 2,
       "bars": 32,
-      "chords": 42,
-      "explicit_chords": 42,
+      "chords": 43,
+      "explicit_chords": 43,
       "expanded_chord_events": 47,
       "warnings": []
     },
@@ -10600,8 +10600,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\punjab.json",
       "sections": 3,
       "bars": 22,
-      "chords": 22,
-      "explicit_chords": 22,
+      "chords": 27,
+      "explicit_chords": 27,
       "expanded_chord_events": 43,
       "warnings": []
     },
@@ -10610,8 +10610,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\pure_imagination.json",
       "sections": 3,
       "bars": 29,
-      "chords": 36,
-      "explicit_chords": 36,
+      "chords": 40,
+      "explicit_chords": 40,
       "expanded_chord_events": 49,
       "warnings": []
     },
@@ -10650,8 +10650,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\quasimodo.json",
       "sections": 2,
       "bars": 32,
-      "chords": 45,
-      "explicit_chords": 45,
+      "chords": 46,
+      "explicit_chords": 46,
       "expanded_chord_events": 48,
       "warnings": []
     },
@@ -10680,8 +10680,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\quiet_now.json",
       "sections": 4,
       "bars": 34,
-      "chords": 57,
-      "explicit_chords": 57,
+      "chords": 78,
+      "explicit_chords": 78,
       "expanded_chord_events": 78,
       "warnings": []
     },
@@ -10770,8 +10770,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\reflections.json",
       "sections": 3,
       "bars": 25,
-      "chords": 42,
-      "explicit_chords": 42,
+      "chords": 52,
+      "explicit_chords": 52,
       "expanded_chord_events": 68,
       "warnings": []
     },
@@ -10780,8 +10780,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\reincarnation_of_a_lovebird.json",
       "sections": 5,
       "bars": 66,
-      "chords": 68,
-      "explicit_chords": 68,
+      "chords": 74,
+      "explicit_chords": 74,
       "expanded_chord_events": 75,
       "warnings": []
     },
@@ -10802,7 +10802,7 @@
       "bars": 24,
       "chords": 28,
       "explicit_chords": 28,
-      "expanded_chord_events": 36,
+      "expanded_chord_events": 37,
       "warnings": []
     },
     {
@@ -10820,8 +10820,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\resolution.json",
       "sections": 3,
       "bars": 30,
-      "chords": 16,
-      "explicit_chords": 16,
+      "chords": 19,
+      "explicit_chords": 19,
       "expanded_chord_events": 65,
       "warnings": []
     },
@@ -10870,8 +10870,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\room_608.json",
       "sections": 4,
       "bars": 33,
-      "chords": 48,
-      "explicit_chords": 48,
+      "chords": 50,
+      "explicit_chords": 50,
       "expanded_chord_events": 66,
       "warnings": []
     },
@@ -10900,9 +10900,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\round_midnight.json",
       "sections": 3,
       "bars": 35,
-      "chords": 53,
-      "explicit_chords": 53,
-      "expanded_chord_events": 76,
+      "chords": 69,
+      "explicit_chords": 69,
+      "expanded_chord_events": 78,
       "warnings": []
     },
     {
@@ -10920,8 +10920,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\ruby_my_dear.json",
       "sections": 3,
       "bars": 29,
-      "chords": 48,
-      "explicit_chords": 48,
+      "chords": 50,
+      "explicit_chords": 50,
       "expanded_chord_events": 96,
       "warnings": []
     },
@@ -10930,8 +10930,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\s_o_s.json",
       "sections": 5,
       "bars": 40,
-      "chords": 49,
-      "explicit_chords": 49,
+      "chords": 51,
+      "explicit_chords": 51,
       "expanded_chord_events": 54,
       "warnings": []
     },
@@ -10960,8 +10960,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\saga_of_harrison_crabfeathers_the.json",
       "sections": 4,
       "bars": 56,
-      "chords": 10,
-      "explicit_chords": 10,
+      "chords": 13,
+      "explicit_chords": 13,
       "expanded_chord_events": 56,
       "warnings": []
     },
@@ -10970,9 +10970,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\sail_away.json",
       "sections": 3,
       "bars": 65,
-      "chords": 50,
-      "explicit_chords": 50,
-      "expanded_chord_events": 111,
+      "chords": 63,
+      "explicit_chords": 63,
+      "expanded_chord_events": 112,
       "warnings": []
     },
     {
@@ -11000,8 +11000,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\san_francisco_holiday.json",
       "sections": 3,
       "bars": 25,
-      "chords": 38,
-      "explicit_chords": 38,
+      "chords": 40,
+      "explicit_chords": 40,
       "expanded_chord_events": 56,
       "warnings": []
     },
@@ -11032,7 +11032,7 @@
       "bars": 26,
       "chords": 43,
       "explicit_chords": 43,
-      "expanded_chord_events": 56,
+      "expanded_chord_events": 58,
       "warnings": []
     },
     {
@@ -11040,9 +11040,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\save_your_love_for_me.json",
       "sections": 5,
       "bars": 39,
-      "chords": 52,
-      "explicit_chords": 52,
-      "expanded_chord_events": 57,
+      "chords": 55,
+      "explicit_chords": 55,
+      "expanded_chord_events": 59,
       "warnings": []
     },
     {
@@ -11050,8 +11050,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\say_it_over_and_over_again.json",
       "sections": 3,
       "bars": 26,
-      "chords": 46,
-      "explicit_chords": 46,
+      "chords": 50,
+      "explicit_chords": 50,
       "expanded_chord_events": 63,
       "warnings": []
     },
@@ -11092,7 +11092,7 @@
       "bars": 26,
       "chords": 31,
       "explicit_chords": 31,
-      "expanded_chord_events": 41,
+      "expanded_chord_events": 43,
       "warnings": []
     },
     {
@@ -11112,7 +11112,7 @@
       "bars": 23,
       "chords": 31,
       "explicit_chords": 31,
-      "expanded_chord_events": 52,
+      "expanded_chord_events": 53,
       "warnings": []
     },
     {
@@ -11140,8 +11140,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\secret_love.json",
       "sections": 3,
       "bars": 17,
-      "chords": 34,
-      "explicit_chords": 34,
+      "chords": 36,
+      "explicit_chords": 36,
       "expanded_chord_events": 52,
       "warnings": []
     },
@@ -11170,8 +11170,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\sentimental_journey.json",
       "sections": 3,
       "bars": 24,
-      "chords": 23,
-      "explicit_chords": 23,
+      "chords": 28,
+      "explicit_chords": 28,
       "expanded_chord_events": 50,
       "warnings": []
     },
@@ -11220,8 +11220,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\serene.json",
       "sections": 1,
       "bars": 15,
-      "chords": 17,
-      "explicit_chords": 17,
+      "chords": 19,
+      "explicit_chords": 19,
       "expanded_chord_events": 34,
       "warnings": []
     },
@@ -11230,9 +11230,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\serenity.json",
       "sections": 1,
       "bars": 14,
-      "chords": 21,
-      "explicit_chords": 21,
-      "expanded_chord_events": 22,
+      "chords": 23,
+      "explicit_chords": 23,
+      "expanded_chord_events": 23,
       "warnings": []
     },
     {
@@ -11300,8 +11300,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\shine.json",
       "sections": 4,
       "bars": 32,
-      "chords": 23,
-      "explicit_chords": 23,
+      "chords": 24,
+      "explicit_chords": 24,
       "expanded_chord_events": 35,
       "warnings": []
     },
@@ -11350,8 +11350,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\sidewinder.json",
       "sections": 1,
       "bars": 20,
-      "chords": 1,
-      "explicit_chords": 1,
+      "chords": 8,
+      "explicit_chords": 8,
       "expanded_chord_events": 1,
       "warnings": []
     },
@@ -11360,8 +11360,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\silver_s_serenade.json",
       "sections": 2,
       "bars": 19,
-      "chords": 15,
-      "explicit_chords": 15,
+      "chords": 16,
+      "explicit_chords": 16,
       "expanded_chord_events": 42,
       "warnings": []
     },
@@ -11372,7 +11372,7 @@
       "bars": 24,
       "chords": 24,
       "explicit_chords": 24,
-      "expanded_chord_events": 23,
+      "expanded_chord_events": 24,
       "warnings": []
     },
     {
@@ -11410,8 +11410,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\skating_in_central_park.json",
       "sections": 3,
       "bars": 71,
-      "chords": 60,
-      "explicit_chords": 60,
+      "chords": 64,
+      "explicit_chords": 64,
       "expanded_chord_events": 108,
       "warnings": []
     },
@@ -11420,8 +11420,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\skippy.json",
       "sections": 4,
       "bars": 32,
-      "chords": 65,
-      "explicit_chords": 65,
+      "chords": 67,
+      "explicit_chords": 67,
       "expanded_chord_events": 67,
       "warnings": []
     },
@@ -11430,8 +11430,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\skylark.json",
       "sections": 3,
       "bars": 26,
-      "chords": 45,
-      "explicit_chords": 45,
+      "chords": 53,
+      "explicit_chords": 53,
       "expanded_chord_events": 65,
       "warnings": []
     },
@@ -11460,8 +11460,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\slow_hot_wind.json",
       "sections": 3,
       "bars": 24,
-      "chords": 14,
-      "explicit_chords": 14,
+      "chords": 15,
+      "explicit_chords": 15,
       "expanded_chord_events": 36,
       "warnings": []
     },
@@ -11490,8 +11490,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\smoke_rings.json",
       "sections": 1,
       "bars": 16,
-      "chords": 23,
-      "explicit_chords": 23,
+      "chords": 25,
+      "explicit_chords": 25,
       "expanded_chord_events": 25,
       "warnings": []
     },
@@ -11512,7 +11512,7 @@
       "bars": 26,
       "chords": 21,
       "explicit_chords": 21,
-      "expanded_chord_events": 31,
+      "expanded_chord_events": 32,
       "warnings": []
     },
     {
@@ -11580,8 +11580,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\social_call.json",
       "sections": 3,
       "bars": 26,
-      "chords": 36,
-      "explicit_chords": 36,
+      "chords": 38,
+      "explicit_chords": 38,
       "expanded_chord_events": 51,
       "warnings": []
     },
@@ -11610,8 +11610,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\solitude.json",
       "sections": 3,
       "bars": 26,
-      "chords": 30,
-      "explicit_chords": 30,
+      "chords": 32,
+      "explicit_chords": 32,
       "expanded_chord_events": 44,
       "warnings": []
     },
@@ -11620,8 +11620,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\some_enchanted_evening.json",
       "sections": 4,
       "bars": 46,
-      "chords": 59,
-      "explicit_chords": 59,
+      "chords": 61,
+      "explicit_chords": 61,
       "expanded_chord_events": 90,
       "warnings": []
     },
@@ -11640,8 +11640,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\some_other_spring.json",
       "sections": 3,
       "bars": 27,
-      "chords": 45,
-      "explicit_chords": 45,
+      "chords": 61,
+      "explicit_chords": 61,
       "expanded_chord_events": 77,
       "warnings": []
     },
@@ -11650,8 +11650,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\some_other_time.json",
       "sections": 3,
       "bars": 26,
-      "chords": 33,
-      "explicit_chords": 33,
+      "chords": 39,
+      "explicit_chords": 39,
       "expanded_chord_events": 71,
       "warnings": []
     },
@@ -11690,8 +11690,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\someone_to_watch_over_me.json",
       "sections": 3,
       "bars": 26,
-      "chords": 40,
-      "explicit_chords": 40,
+      "chords": 44,
+      "explicit_chords": 44,
       "expanded_chord_events": 58,
       "warnings": []
     },
@@ -11800,9 +11800,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\sophisticated_lady.json",
       "sections": 3,
       "bars": 26,
-      "chords": 47,
-      "explicit_chords": 47,
-      "expanded_chord_events": 64,
+      "chords": 52,
+      "explicit_chords": 52,
+      "expanded_chord_events": 65,
       "warnings": []
     },
     {
@@ -11822,7 +11822,7 @@
       "bars": 32,
       "chords": 38,
       "explicit_chords": 38,
-      "expanded_chord_events": 37,
+      "expanded_chord_events": 38,
       "warnings": []
     },
     {
@@ -11830,9 +11830,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\soultrane.json",
       "sections": 3,
       "bars": 25,
-      "chords": 35,
-      "explicit_chords": 35,
-      "expanded_chord_events": 61,
+      "chords": 50,
+      "explicit_chords": 50,
+      "expanded_chord_events": 63,
       "warnings": []
     },
     {
@@ -11860,8 +11860,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\speak_like_a_child.json",
       "sections": 2,
       "bars": 48,
-      "chords": 41,
-      "explicit_chords": 41,
+      "chords": 44,
+      "explicit_chords": 44,
       "expanded_chord_events": 54,
       "warnings": []
     },
@@ -11872,7 +11872,7 @@
       "bars": 32,
       "chords": 34,
       "explicit_chords": 34,
-      "expanded_chord_events": 67,
+      "expanded_chord_events": 68,
       "warnings": []
     },
     {
@@ -11900,8 +11900,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\spring_can_really_hang_you_up_the_most.json",
       "sections": 3,
       "bars": 37,
-      "chords": 67,
-      "explicit_chords": 67,
+      "chords": 79,
+      "explicit_chords": 79,
       "expanded_chord_events": 162,
       "warnings": []
     },
@@ -11910,8 +11910,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\spring_is_here.json",
       "sections": 4,
       "bars": 36,
-      "chords": 51,
-      "explicit_chords": 51,
+      "chords": 52,
+      "explicit_chords": 52,
       "expanded_chord_events": 53,
       "warnings": []
     },
@@ -11952,7 +11952,7 @@
       "bars": 30,
       "chords": 39,
       "explicit_chords": 39,
-      "expanded_chord_events": 96,
+      "expanded_chord_events": 97,
       "warnings": []
     },
     {
@@ -11980,9 +11980,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\star_dust.json",
       "sections": 2,
       "bars": 41,
-      "chords": 59,
-      "explicit_chords": 59,
-      "expanded_chord_events": 71,
+      "chords": 60,
+      "explicit_chords": 60,
+      "expanded_chord_events": 72,
       "warnings": []
     },
     {
@@ -11990,8 +11990,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\star_eyes.json",
       "sections": 3,
       "bars": 28,
-      "chords": 39,
-      "explicit_chords": 39,
+      "chords": 40,
+      "explicit_chords": 40,
       "expanded_chord_events": 54,
       "warnings": []
     },
@@ -12000,8 +12000,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\star_crossed_lovers_the.json",
       "sections": 3,
       "bars": 22,
-      "chords": 40,
-      "explicit_chords": 40,
+      "chords": 41,
+      "explicit_chords": 41,
       "expanded_chord_events": 42,
       "warnings": []
     },
@@ -12010,8 +12010,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\stars_fell_on_alabama.json",
       "sections": 3,
       "bars": 26,
-      "chords": 49,
-      "explicit_chords": 49,
+      "chords": 51,
+      "explicit_chords": 51,
       "expanded_chord_events": 61,
       "warnings": []
     },
@@ -12040,8 +12040,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\stompin_at_the_savoy.json",
       "sections": 3,
       "bars": 26,
-      "chords": 28,
-      "explicit_chords": 28,
+      "chords": 32,
+      "explicit_chords": 32,
       "expanded_chord_events": 50,
       "warnings": []
     },
@@ -12090,8 +12090,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\straighten_up_and_fly_right.json",
       "sections": 3,
       "bars": 25,
-      "chords": 20,
-      "explicit_chords": 20,
+      "chords": 24,
+      "explicit_chords": 24,
       "expanded_chord_events": 22,
       "warnings": []
     },
@@ -12110,8 +12110,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\strangers_in_the_night.json",
       "sections": 4,
       "bars": 32,
-      "chords": 19,
-      "explicit_chords": 19,
+      "chords": 20,
+      "explicit_chords": 20,
       "expanded_chord_events": 34,
       "warnings": []
     },
@@ -12170,8 +12170,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\struttin_with_some_barbecue.json",
       "sections": 2,
       "bars": 32,
-      "chords": 22,
-      "explicit_chords": 22,
+      "chords": 24,
+      "explicit_chords": 24,
       "expanded_chord_events": 34,
       "warnings": []
     },
@@ -12192,7 +12192,7 @@
       "bars": 32,
       "chords": 40,
       "explicit_chords": 40,
-      "expanded_chord_events": 39,
+      "expanded_chord_events": 40,
       "warnings": []
     },
     {
@@ -12222,7 +12222,7 @@
       "bars": 32,
       "chords": 29,
       "explicit_chords": 29,
-      "expanded_chord_events": 36,
+      "expanded_chord_events": 37,
       "warnings": []
     },
     {
@@ -12242,7 +12242,7 @@
       "bars": 30,
       "chords": 33,
       "explicit_chords": 33,
-      "expanded_chord_events": 82,
+      "expanded_chord_events": 83,
       "warnings": []
     },
     {
@@ -12270,8 +12270,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\summertime.json",
       "sections": 1,
       "bars": 16,
-      "chords": 21,
-      "explicit_chords": 21,
+      "chords": 22,
+      "explicit_chords": 22,
       "expanded_chord_events": 24,
       "warnings": []
     },
@@ -12370,8 +12370,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\sweet_lorraine.json",
       "sections": 3,
       "bars": 26,
-      "chords": 47,
-      "explicit_chords": 47,
+      "chords": 67,
+      "explicit_chords": 67,
       "expanded_chord_events": 83,
       "warnings": []
     },
@@ -12410,8 +12410,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\swinging_shepherd_blues_the.json",
       "sections": 1,
       "bars": 12,
-      "chords": 10,
-      "explicit_chords": 10,
+      "chords": 13,
+      "explicit_chords": 13,
       "expanded_chord_events": 16,
       "warnings": []
     },
@@ -12422,7 +12422,7 @@
       "bars": 32,
       "chords": 43,
       "explicit_chords": 43,
-      "expanded_chord_events": 43,
+      "expanded_chord_events": 44,
       "warnings": []
     },
     {
@@ -12450,8 +12450,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\taking_a_chance_on_love.json",
       "sections": 3,
       "bars": 26,
-      "chords": 43,
-      "explicit_chords": 43,
+      "chords": 46,
+      "explicit_chords": 46,
       "expanded_chord_events": 56,
       "warnings": []
     },
@@ -12462,7 +12462,7 @@
       "bars": 32,
       "chords": 40,
       "explicit_chords": 40,
-      "expanded_chord_events": 43,
+      "expanded_chord_events": 44,
       "warnings": []
     },
     {
@@ -12482,7 +12482,7 @@
       "bars": 32,
       "chords": 43,
       "explicit_chords": 43,
-      "expanded_chord_events": 55,
+      "expanded_chord_events": 56,
       "warnings": []
     },
     {
@@ -12490,8 +12490,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\teach_me_tonight.json",
       "sections": 3,
       "bars": 26,
-      "chords": 46,
-      "explicit_chords": 46,
+      "chords": 48,
+      "explicit_chords": 48,
       "expanded_chord_events": 58,
       "warnings": []
     },
@@ -12500,8 +12500,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\tell_me_a_bedtime_story.json",
       "sections": 6,
       "bars": 55,
-      "chords": 59,
-      "explicit_chords": 59,
+      "chords": 61,
+      "explicit_chords": 61,
       "expanded_chord_events": 114,
       "warnings": []
     },
@@ -12550,8 +12550,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\thanks_for_the_memory.json",
       "sections": 3,
       "bars": 25,
-      "chords": 35,
-      "explicit_chords": 35,
+      "chords": 41,
+      "explicit_chords": 41,
       "expanded_chord_events": 47,
       "warnings": []
     },
@@ -12560,8 +12560,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\that_old_black_magic.json",
       "sections": 4,
       "bars": 69,
-      "chords": 41,
-      "explicit_chords": 41,
+      "chords": 50,
+      "explicit_chords": 50,
       "expanded_chord_events": 75,
       "warnings": []
     },
@@ -12580,8 +12580,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\that_ole_devil_called_love.json",
       "sections": 3,
       "bars": 26,
-      "chords": 41,
-      "explicit_chords": 41,
+      "chords": 43,
+      "explicit_chords": 43,
       "expanded_chord_events": 51,
       "warnings": []
     },
@@ -12590,8 +12590,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\that_s_all.json",
       "sections": 3,
       "bars": 25,
-      "chords": 49,
-      "explicit_chords": 49,
+      "chords": 52,
+      "explicit_chords": 52,
       "expanded_chord_events": 67,
       "warnings": []
     },
@@ -12610,8 +12610,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\that_s_life.json",
       "sections": 4,
       "bars": 32,
-      "chords": 35,
-      "explicit_chords": 35,
+      "chords": 39,
+      "explicit_chords": 39,
       "expanded_chord_events": 43,
       "warnings": []
     },
@@ -12640,9 +12640,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\theme_for_ernie.json",
       "sections": 3,
       "bars": 30,
-      "chords": 52,
-      "explicit_chords": 52,
-      "expanded_chord_events": 104,
+      "chords": 61,
+      "explicit_chords": 61,
+      "expanded_chord_events": 117,
       "warnings": []
     },
     {
@@ -12650,8 +12650,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\theme_from_family_guy.json",
       "sections": 1,
       "bars": 18,
-      "chords": 28,
-      "explicit_chords": 28,
+      "chords": 29,
+      "explicit_chords": 29,
       "expanded_chord_events": 16,
       "warnings": []
     },
@@ -12690,9 +12690,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\there_ll_be_some_changes_made.json",
       "sections": 2,
       "bars": 18,
-      "chords": 17,
-      "explicit_chords": 17,
-      "expanded_chord_events": 22,
+      "chords": 19,
+      "explicit_chords": 19,
+      "expanded_chord_events": 25,
       "warnings": []
     },
     {
@@ -12700,8 +12700,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\there_s_a_lull_in_my_life.json",
       "sections": 3,
       "bars": 32,
-      "chords": 46,
-      "explicit_chords": 46,
+      "chords": 62,
+      "explicit_chords": 62,
       "expanded_chord_events": 79,
       "warnings": []
     },
@@ -12740,8 +12740,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\these_foolish_things.json",
       "sections": 3,
       "bars": 26,
-      "chords": 50,
-      "explicit_chords": 50,
+      "chords": 54,
+      "explicit_chords": 54,
       "expanded_chord_events": 67,
       "warnings": []
     },
@@ -12760,8 +12760,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\they_can_t_take_that_away_from_me.json",
       "sections": 3,
       "bars": 30,
-      "chords": 48,
-      "explicit_chords": 48,
+      "chords": 50,
+      "explicit_chords": 50,
       "expanded_chord_events": 58,
       "warnings": []
     },
@@ -12782,7 +12782,7 @@
       "bars": 26,
       "chords": 36,
       "explicit_chords": 36,
-      "expanded_chord_events": 43,
+      "expanded_chord_events": 44,
       "warnings": []
     },
     {
@@ -12800,8 +12800,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\things_we_did_last_summer_the.json",
       "sections": 3,
       "bars": 25,
-      "chords": 44,
-      "explicit_chords": 44,
+      "chords": 46,
+      "explicit_chords": 46,
       "expanded_chord_events": 64,
       "warnings": []
     },
@@ -12812,7 +12812,7 @@
       "bars": 24,
       "chords": 36,
       "explicit_chords": 36,
-      "expanded_chord_events": 36,
+      "expanded_chord_events": 38,
       "warnings": []
     },
     {
@@ -12890,8 +12890,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\this_masquerade.json",
       "sections": 3,
       "bars": 40,
-      "chords": 40,
-      "explicit_chords": 40,
+      "chords": 42,
+      "explicit_chords": 42,
       "expanded_chord_events": 68,
       "warnings": []
     },
@@ -12910,8 +12910,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\this_year_s_kisses.json",
       "sections": 3,
       "bars": 24,
-      "chords": 27,
-      "explicit_chords": 27,
+      "chords": 29,
+      "explicit_chords": 29,
       "expanded_chord_events": 39,
       "warnings": []
     },
@@ -12932,7 +12932,7 @@
       "bars": 27,
       "chords": 25,
       "explicit_chords": 25,
-      "expanded_chord_events": 32,
+      "expanded_chord_events": 33,
       "warnings": []
     },
     {
@@ -12950,8 +12950,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\thrill_is_gone_the.json",
       "sections": 2,
       "bars": 24,
-      "chords": 29,
-      "explicit_chords": 29,
+      "chords": 31,
+      "explicit_chords": 31,
       "expanded_chord_events": 51,
       "warnings": []
     },
@@ -13040,8 +13040,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\tippin.json",
       "sections": 3,
       "bars": 27,
-      "chords": 38,
-      "explicit_chords": 38,
+      "chords": 41,
+      "explicit_chords": 41,
       "expanded_chord_events": 43,
       "warnings": []
     },
@@ -13052,7 +13052,7 @@
       "bars": 25,
       "chords": 40,
       "explicit_chords": 40,
-      "expanded_chord_events": 54,
+      "expanded_chord_events": 56,
       "warnings": []
     },
     {
@@ -13070,8 +13070,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\tones_for_joan_s_bones.json",
       "sections": 4,
       "bars": 52,
-      "chords": 43,
-      "explicit_chords": 43,
+      "chords": 48,
+      "explicit_chords": 48,
       "expanded_chord_events": 68,
       "warnings": []
     },
@@ -13090,8 +13090,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\tonight_i_shall_sleep.json",
       "sections": 4,
       "bars": 32,
-      "chords": 55,
-      "explicit_chords": 55,
+      "chords": 57,
+      "explicit_chords": 57,
       "expanded_chord_events": 58,
       "warnings": []
     },
@@ -13140,8 +13140,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\too_young_to_go_steady.json",
       "sections": 3,
       "bars": 27,
-      "chords": 49,
-      "explicit_chords": 49,
+      "chords": 51,
+      "explicit_chords": 51,
       "expanded_chord_events": 61,
       "warnings": []
     },
@@ -13170,8 +13170,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\tour_de_force.json",
       "sections": 3,
       "bars": 25,
-      "chords": 45,
-      "explicit_chords": 45,
+      "chords": 47,
+      "explicit_chords": 47,
       "expanded_chord_events": 62,
       "warnings": []
     },
@@ -13180,8 +13180,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\toy_tune.json",
       "sections": 3,
       "bars": 21,
-      "chords": 26,
-      "explicit_chords": 26,
+      "chords": 30,
+      "explicit_chords": 30,
       "expanded_chord_events": 41,
       "warnings": []
     },
@@ -13200,8 +13200,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\training.json",
       "sections": 4,
       "bars": 32,
-      "chords": 0,
-      "explicit_chords": 0,
+      "chords": 47,
+      "explicit_chords": 47,
       "expanded_chord_events": 47,
       "warnings": []
     },
@@ -13220,9 +13220,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\travels.json",
       "sections": 3,
       "bars": 32,
-      "chords": 35,
-      "explicit_chords": 35,
-      "expanded_chord_events": 97,
+      "chords": 47,
+      "explicit_chords": 47,
+      "expanded_chord_events": 98,
       "warnings": []
     },
     {
@@ -13252,7 +13252,7 @@
       "bars": 34,
       "chords": 38,
       "explicit_chords": 38,
-      "expanded_chord_events": 41,
+      "expanded_chord_events": 43,
       "warnings": []
     },
     {
@@ -13262,7 +13262,7 @@
       "bars": 25,
       "chords": 31,
       "explicit_chords": 31,
-      "expanded_chord_events": 39,
+      "expanded_chord_events": 40,
       "warnings": []
     },
     {
@@ -13292,7 +13292,7 @@
       "bars": 40,
       "chords": 69,
       "explicit_chords": 69,
-      "expanded_chord_events": 67,
+      "expanded_chord_events": 69,
       "warnings": []
     },
     {
@@ -13332,7 +13332,7 @@
       "bars": 32,
       "chords": 53,
       "explicit_chords": 53,
-      "expanded_chord_events": 50,
+      "expanded_chord_events": 51,
       "warnings": []
     },
     {
@@ -13342,7 +13342,7 @@
       "bars": 24,
       "chords": 20,
       "explicit_chords": 20,
-      "expanded_chord_events": 31,
+      "expanded_chord_events": 32,
       "warnings": []
     },
     {
@@ -13350,8 +13350,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\two_sleepy_people.json",
       "sections": 3,
       "bars": 26,
-      "chords": 49,
-      "explicit_chords": 49,
+      "chords": 59,
+      "explicit_chords": 59,
       "expanded_chord_events": 71,
       "warnings": []
     },
@@ -13370,8 +13370,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\un_poco_loco.json",
       "sections": 3,
       "bars": 47,
-      "chords": 39,
-      "explicit_chords": 39,
+      "chords": 41,
+      "explicit_chords": 41,
       "expanded_chord_events": 96,
       "warnings": []
     },
@@ -13412,7 +13412,7 @@
       "bars": 32,
       "chords": 31,
       "explicit_chords": 31,
-      "expanded_chord_events": 38,
+      "expanded_chord_events": 39,
       "warnings": []
     },
     {
@@ -13452,7 +13452,7 @@
       "bars": 39,
       "chords": 41,
       "explicit_chords": 41,
-      "expanded_chord_events": 40,
+      "expanded_chord_events": 41,
       "warnings": []
     },
     {
@@ -13490,8 +13490,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\valse_hot.json",
       "sections": 2,
       "bars": 24,
-      "chords": 20,
-      "explicit_chords": 20,
+      "chords": 23,
+      "explicit_chords": 23,
       "expanded_chord_events": 36,
       "warnings": []
     },
@@ -13522,7 +13522,7 @@
       "bars": 32,
       "chords": 55,
       "explicit_chords": 55,
-      "expanded_chord_events": 53,
+      "expanded_chord_events": 55,
       "warnings": []
     },
     {
@@ -13532,7 +13532,7 @@
       "bars": 29,
       "chords": 46,
       "explicit_chords": 46,
-      "expanded_chord_events": 45,
+      "expanded_chord_events": 46,
       "warnings": []
     },
     {
@@ -13542,7 +13542,7 @@
       "bars": 33,
       "chords": 50,
       "explicit_chords": 50,
-      "expanded_chord_events": 115,
+      "expanded_chord_events": 116,
       "warnings": []
     },
     {
@@ -13580,8 +13580,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\walk_tall.json",
       "sections": 1,
       "bars": 20,
-      "chords": 18,
-      "explicit_chords": 18,
+      "chords": 20,
+      "explicit_chords": 20,
       "expanded_chord_events": 64,
       "warnings": []
     },
@@ -13610,8 +13610,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\walkin_shoes.json",
       "sections": 3,
       "bars": 25,
-      "chords": 30,
-      "explicit_chords": 30,
+      "chords": 34,
+      "explicit_chords": 34,
       "expanded_chord_events": 48,
       "warnings": []
     },
@@ -13650,8 +13650,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\warm_valley.json",
       "sections": 3,
       "bars": 26,
-      "chords": 41,
-      "explicit_chords": 41,
+      "chords": 45,
+      "explicit_chords": 45,
       "expanded_chord_events": 54,
       "warnings": []
     },
@@ -13682,7 +13682,7 @@
       "bars": 32,
       "chords": 41,
       "explicit_chords": 41,
-      "expanded_chord_events": 57,
+      "expanded_chord_events": 59,
       "warnings": []
     },
     {
@@ -13730,8 +13730,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\we_ll_be_together_again.json",
       "sections": 3,
       "bars": 26,
-      "chords": 43,
-      "explicit_chords": 43,
+      "chords": 48,
+      "explicit_chords": 48,
       "expanded_chord_events": 62,
       "warnings": []
     },
@@ -13782,7 +13782,7 @@
       "bars": 32,
       "chords": 40,
       "explicit_chords": 40,
-      "expanded_chord_events": 40,
+      "expanded_chord_events": 41,
       "warnings": []
     },
     {
@@ -13790,8 +13790,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\what_a_little_moonlight_can_do.json",
       "sections": 4,
       "bars": 61,
-      "chords": 47,
-      "explicit_chords": 47,
+      "chords": 49,
+      "explicit_chords": 49,
       "expanded_chord_events": 61,
       "warnings": []
     },
@@ -13800,8 +13800,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\what_a_wonderful_world.json",
       "sections": 2,
       "bars": 18,
-      "chords": 33,
-      "explicit_chords": 33,
+      "chords": 34,
+      "explicit_chords": 34,
       "expanded_chord_events": 45,
       "warnings": []
     },
@@ -13810,8 +13810,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\what_are_you_doing_new_year_s_eve.json",
       "sections": 3,
       "bars": 26,
-      "chords": 40,
-      "explicit_chords": 40,
+      "chords": 42,
+      "explicit_chords": 42,
       "expanded_chord_events": 51,
       "warnings": []
     },
@@ -13900,8 +13900,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\when_sunny_gets_blue.json",
       "sections": 3,
       "bars": 25,
-      "chords": 42,
-      "explicit_chords": 42,
+      "chords": 54,
+      "explicit_chords": 54,
       "expanded_chord_events": 71,
       "warnings": []
     },
@@ -13920,8 +13920,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\when_the_sun_comes_out.json",
       "sections": 4,
       "bars": 30,
-      "chords": 54,
-      "explicit_chords": 54,
+      "chords": 56,
+      "explicit_chords": 56,
       "expanded_chord_events": 73,
       "warnings": []
     },
@@ -13930,8 +13930,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\when_you_wish_upon_a_star.json",
       "sections": 3,
       "bars": 25,
-      "chords": 38,
-      "explicit_chords": 38,
+      "chords": 41,
+      "explicit_chords": 41,
       "expanded_chord_events": 51,
       "warnings": []
     },
@@ -13960,8 +13960,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\where_are_you.json",
       "sections": 3,
       "bars": 25,
-      "chords": 47,
-      "explicit_chords": 47,
+      "chords": 56,
+      "explicit_chords": 56,
       "expanded_chord_events": 70,
       "warnings": []
     },
@@ -14020,8 +14020,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\who_s_sorry_now.json",
       "sections": 2,
       "bars": 32,
-      "chords": 27,
-      "explicit_chords": 27,
+      "chords": 29,
+      "explicit_chords": 29,
       "expanded_chord_events": 37,
       "warnings": []
     },
@@ -14070,8 +14070,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\willow_weep_for_me.json",
       "sections": 3,
       "bars": 26,
-      "chords": 48,
-      "explicit_chords": 48,
+      "chords": 58,
+      "explicit_chords": 58,
       "expanded_chord_events": 74,
       "warnings": []
     },
@@ -14190,8 +14190,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\wouldn_t_it_be_loverly.json",
       "sections": 3,
       "bars": 31,
-      "chords": 54,
-      "explicit_chords": 54,
+      "chords": 57,
+      "explicit_chords": 57,
       "expanded_chord_events": 135,
       "warnings": []
     },
@@ -14202,7 +14202,7 @@
       "bars": 32,
       "chords": 33,
       "explicit_chords": 33,
-      "expanded_chord_events": 36,
+      "expanded_chord_events": 37,
       "warnings": []
     },
     {
@@ -14270,9 +14270,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\you_are_too_beautiful.json",
       "sections": 3,
       "bars": 26,
-      "chords": 51,
-      "explicit_chords": 51,
-      "expanded_chord_events": 66,
+      "chords": 56,
+      "explicit_chords": 56,
+      "expanded_chord_events": 69,
       "warnings": []
     },
     {
@@ -14280,8 +14280,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\you_better_go_now.json",
       "sections": 3,
       "bars": 24,
-      "chords": 41,
-      "explicit_chords": 41,
+      "chords": 43,
+      "explicit_chords": 43,
       "expanded_chord_events": 45,
       "warnings": []
     },
@@ -14312,7 +14312,7 @@
       "bars": 26,
       "chords": 27,
       "explicit_chords": 27,
-      "expanded_chord_events": 36,
+      "expanded_chord_events": 37,
       "warnings": []
     },
     {
@@ -14330,8 +14330,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\you_don_t_know_what_love_is.json",
       "sections": 3,
       "bars": 26,
-      "chords": 42,
-      "explicit_chords": 42,
+      "chords": 44,
+      "explicit_chords": 44,
       "expanded_chord_events": 56,
       "warnings": []
     },
@@ -14340,8 +14340,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\you_go_to_my_head.json",
       "sections": 4,
       "bars": 34,
-      "chords": 56,
-      "explicit_chords": 56,
+      "chords": 58,
+      "explicit_chords": 58,
       "expanded_chord_events": 69,
       "warnings": []
     },
@@ -14360,8 +14360,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\you_know_i_care.json",
       "sections": 3,
       "bars": 31,
-      "chords": 50,
-      "explicit_chords": 50,
+      "chords": 60,
+      "explicit_chords": 60,
       "expanded_chord_events": 54,
       "warnings": []
     },
@@ -14410,8 +14410,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\you_taught_my_heart_to_sing.json",
       "sections": 3,
       "bars": 23,
-      "chords": 30,
-      "explicit_chords": 30,
+      "chords": 39,
+      "explicit_chords": 39,
       "expanded_chord_events": 44,
       "warnings": []
     },
@@ -14420,8 +14420,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\you_took_advantage_of_me.json",
       "sections": 3,
       "bars": 25,
-      "chords": 52,
-      "explicit_chords": 52,
+      "chords": 57,
+      "explicit_chords": 57,
       "expanded_chord_events": 73,
       "warnings": []
     },
@@ -14460,8 +14460,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\you_re_blas.json",
       "sections": 3,
       "bars": 22,
-      "chords": 28,
-      "explicit_chords": 28,
+      "chords": 30,
+      "explicit_chords": 30,
       "expanded_chord_events": 46,
       "warnings": []
     },
@@ -14520,8 +14520,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\you_re_the_top.json",
       "sections": 4,
       "bars": 42,
-      "chords": 62,
-      "explicit_chords": 62,
+      "chords": 63,
+      "explicit_chords": 63,
       "expanded_chord_events": 76,
       "warnings": []
     },
@@ -14550,8 +14550,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\young_at_heart.json",
       "sections": 3,
       "bars": 24,
-      "chords": 32,
-      "explicit_chords": 32,
+      "chords": 35,
+      "explicit_chords": 35,
       "expanded_chord_events": 51,
       "warnings": []
     },
@@ -14562,7 +14562,7 @@
       "bars": 28,
       "chords": 26,
       "explicit_chords": 26,
-      "expanded_chord_events": 27,
+      "expanded_chord_events": 29,
       "warnings": []
     },
     {
@@ -14580,8 +14580,8 @@
       "path": "data\\jazz_database\\jazz_full_1460\\zing_went_the_strings_of_my_heart.json",
       "sections": 3,
       "bars": 44,
-      "chords": 34,
-      "explicit_chords": 34,
+      "chords": 39,
+      "explicit_chords": 39,
       "expanded_chord_events": 64,
       "warnings": []
     },
@@ -14590,9 +14590,9 @@
       "path": "data\\jazz_database\\jazz_full_1460\\zingaro_retrato_em_branco_e_preto.json",
       "sections": 2,
       "bars": 32,
-      "chords": 23,
-      "explicit_chords": 23,
-      "expanded_chord_events": 36,
+      "chords": 25,
+      "explicit_chords": 25,
+      "expanded_chord_events": 37,
       "warnings": []
     },
     {

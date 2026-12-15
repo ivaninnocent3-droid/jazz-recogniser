@@ -463,6 +463,11 @@
               "symbol": "D^7",
               "normalised_symbol": "Dmaj7",
               "parse_status": "supported"
+            },
+            {
+              "symbol": "F^7#11",
+              "normalised_symbol": "Fmaj7#11",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -519,6 +524,11 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 6
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: Q",
+      "bar_number": 7
     },
     {
       "type": "bar_delimiter",
@@ -654,6 +664,16 @@
       "type": "dynamic_marking",
       "symbol": "f",
       "before_bar": 32
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: U",
+      "bar_number": 32
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: f",
+      "bar_number": 32
     }
   ],
   "expanded_measures": [

@@ -274,7 +274,13 @@
         },
         {
           "bar_number": 18,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "Bb7",
+              "normalised_symbol": "Bb7",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
           "raw_content": "<Break>sBb7 ln"
         }
@@ -399,6 +405,21 @@
     {
       "type": "text_annotation",
       "text": "Break",
+      "bar_number": 18
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 18
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: l",
+      "bar_number": 18
+    },
+    {
+      "type": "no_chord",
+      "symbol": "n",
       "bar_number": 18
     }
   ],

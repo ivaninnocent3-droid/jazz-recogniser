@@ -471,6 +471,11 @@
       "after_bar": 17
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: Q",
+      "bar_number": 18
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 18

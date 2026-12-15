@@ -421,7 +421,13 @@
         },
         {
           "bar_number": 37,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "G^7",
+              "normalised_symbol": "Gmaj7",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
           "raw_content": "<Break>sG^7 ln"
         }
@@ -651,6 +657,21 @@
     {
       "type": "text_annotation",
       "text": "Break",
+      "bar_number": 37
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 37
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: l",
+      "bar_number": 37
+    },
+    {
+      "type": "no_chord",
+      "symbol": "n",
       "bar_number": 37
     }
   ],

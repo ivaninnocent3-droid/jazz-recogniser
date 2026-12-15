@@ -67,6 +67,11 @@
               "symbol": "C^7",
               "normalised_symbol": "Cmaj7",
               "parse_status": "supported"
+            },
+            {
+              "symbol": "Ebsus",
+              "normalised_symbol": "Ebsus4",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -74,9 +79,15 @@
         },
         {
           "bar_number": 6,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "Ab^7",
+              "normalised_symbol": "Abmaj7",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "lAb^7"
+          "raw_content": "Ab^7"
         },
         {
           "bar_number": 7,
@@ -164,6 +175,11 @@
               "parse_status": "supported"
             },
             {
+              "symbol": "Bb-7",
+              "normalised_symbol": "Bbm7",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "Eb7",
               "normalised_symbol": "Eb7",
               "parse_status": "supported"
@@ -174,9 +190,15 @@
         },
         {
           "bar_number": 14,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "Ab^7",
+              "normalised_symbol": "Abmaj7",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "lAb^7"
+          "raw_content": "Ab^7"
         },
         {
           "bar_number": 15,
@@ -354,9 +376,19 @@
       "after_bar": 4
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 5
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 5
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "l",
+      "before_bar": 6
     },
     {
       "type": "bar_delimiter",
@@ -394,9 +426,19 @@
       "after_bar": 12
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 13
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 13
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "l",
+      "before_bar": 14
     },
     {
       "type": "bar_delimiter",
@@ -458,6 +500,11 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 23
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: Q",
+      "bar_number": 24
     },
     {
       "type": "bar_delimiter",
@@ -556,7 +603,9 @@
     [
       "Db13b9"
     ],
-    [],
+    [
+      "Gb^7"
+    ],
     [],
     [
       "Bb^7/F"

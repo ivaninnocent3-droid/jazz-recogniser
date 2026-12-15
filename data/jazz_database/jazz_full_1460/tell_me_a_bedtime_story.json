@@ -63,15 +63,27 @@
         },
         {
           "bar_number": 7,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "F#-7",
+              "normalised_symbol": "F#m7",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "sF#-7"
+          "raw_content": "F#-7"
         },
         {
           "bar_number": 8,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "F#-7",
+              "normalised_symbol": "F#m7",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "lF#-7"
+          "raw_content": "F#-7"
         }
       ]
     },
@@ -753,9 +765,19 @@
       "after_bar": 6
     },
     {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "s",
+      "before_bar": 7
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 7
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "l",
+      "before_bar": 8
     },
     {
       "type": "bar_delimiter",
@@ -1035,6 +1057,11 @@
     {
       "type": "text_annotation",
       "text": "D.S. al Coda",
+      "bar_number": 51
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: Q",
       "bar_number": 51
     },
     {

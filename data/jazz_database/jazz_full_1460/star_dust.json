@@ -400,6 +400,11 @@
               "parse_status": "supported"
             },
             {
+              "symbol": "Eb-7",
+              "normalised_symbol": "Ebm7",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "Eo",
               "normalised_symbol": "Edim",
               "parse_status": "supported"
@@ -757,6 +762,16 @@
       "after_bar": 27
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 28
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: l",
+      "bar_number": 28
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 28
@@ -999,7 +1014,9 @@
     [
       "Ab7"
     ],
-    [],
+    [
+      "Db^7"
+    ],
     [
       "Ab-7",
       "Db7"

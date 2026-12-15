@@ -177,6 +177,11 @@
               "parse_status": "supported"
             },
             {
+              "symbol": "D-7",
+              "normalised_symbol": "Dm7",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "G7",
               "normalised_symbol": "G7",
               "parse_status": "supported"
@@ -193,9 +198,15 @@
       "bars": [
         {
           "bar_number": 17,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "C^7",
+              "normalised_symbol": "Cmaj7",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "lC^7"
+          "raw_content": "C^7"
         },
         {
           "bar_number": 18,
@@ -462,6 +473,11 @@
       "after_bar": 15
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 16
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "]",
       "after_bar": 16
@@ -476,6 +492,11 @@
       "symbol": "*B",
       "section_id": "B-1",
       "after_bar": 16
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "l",
+      "before_bar": 17
     },
     {
       "type": "bar_delimiter",

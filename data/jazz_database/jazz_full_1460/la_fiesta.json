@@ -797,6 +797,11 @@
       "before_bar": 30
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: Q",
+      "bar_number": 30
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "]",
       "after_bar": 30

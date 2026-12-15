@@ -804,6 +804,11 @@
       "after_bar": 47
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: Q",
+      "bar_number": 48
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "{",
       "after_bar": 48

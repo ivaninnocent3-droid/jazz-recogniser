@@ -123,13 +123,23 @@
           "bar_number": 12,
           "chords": [
             {
+              "symbol": "A-7",
+              "normalised_symbol": "Am7",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "B-7",
               "normalised_symbol": "Bm7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "C^7",
+              "normalised_symbol": "Cmaj7",
               "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "sA-7 B-7 lC^7"
+          "raw_content": "A-7 B-7 lC^7"
         },
         {
           "bar_number": 13,
@@ -302,6 +312,16 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 11
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "s",
+      "before_bar": 12
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: l",
+      "bar_number": 12
     },
     {
       "type": "bar_delimiter",

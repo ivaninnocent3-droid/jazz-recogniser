@@ -82,13 +82,23 @@
           "bar_number": 6,
           "chords": [
             {
+              "symbol": "Ab7",
+              "normalised_symbol": "Ab7",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "Db7",
               "normalised_symbol": "Db7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Eb^7",
+              "normalised_symbol": "Ebmaj7",
               "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "sAb7 Db7 lEb^7"
+          "raw_content": "Ab7 Db7 lEb^7"
         },
         {
           "bar_number": 7,
@@ -372,6 +382,16 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 5
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "s",
+      "before_bar": 6
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: l",
+      "bar_number": 6
     },
     {
       "type": "bar_delimiter",

@@ -254,13 +254,23 @@
           "bar_number": 17,
           "chords": [
             {
+              "symbol": "C-7",
+              "normalised_symbol": "Cm7",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "F7",
               "normalised_symbol": "F7",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "Bb6",
+              "normalised_symbol": "Bb6",
               "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
-          "raw_content": "sC-7 F7 lBb6"
+          "raw_content": "C-7 F7 lBb6"
         }
       ]
     },
@@ -616,6 +626,16 @@
       "type": "unresolved_or_structural_marker",
       "symbol": "N2",
       "before_bar": 17
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "s",
+      "before_bar": 17
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: l",
+      "bar_number": 17
     },
     {
       "type": "bar_delimiter",

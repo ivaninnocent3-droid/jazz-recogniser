@@ -647,6 +647,16 @@
       "after_bar": 33
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: Q",
+      "bar_number": 34
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: Q",
+      "bar_number": 34
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 34
@@ -853,7 +863,9 @@
     [
       "G7"
     ],
-    []
+    [
+      "C6"
+    ]
   ],
   "warnings": []
 }

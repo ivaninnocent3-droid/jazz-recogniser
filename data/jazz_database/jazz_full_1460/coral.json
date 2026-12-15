@@ -134,6 +134,16 @@
               "symbol": "F-11",
               "normalised_symbol": "Fm11",
               "parse_status": "supported"
+            },
+            {
+              "symbol": "Dh",
+              "normalised_symbol": "Dm7b5",
+              "parse_status": "supported"
+            },
+            {
+              "symbol": "G7b9",
+              "normalised_symbol": "G7b9",
+              "parse_status": "supported"
             }
           ],
           "repeat_symbol": null,
@@ -184,6 +194,16 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 7
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 8
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 8
     }
   ],
   "expanded_measures": [

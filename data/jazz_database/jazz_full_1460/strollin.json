@@ -564,6 +564,11 @@
       "after_bar": 21
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: Q",
+      "bar_number": 22
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 22
@@ -572,6 +577,11 @@
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 23
+    },
+    {
+      "type": "text_annotation",
+      "text": "structural marker: Q",
+      "bar_number": 24
     },
     {
       "type": "bar_delimiter",

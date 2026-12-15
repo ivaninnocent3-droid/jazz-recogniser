@@ -469,6 +469,11 @@
       "after_bar": 9
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: Q",
+      "bar_number": 10
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 10
@@ -694,7 +699,7 @@
     ],
     [
       "F#7",
-      "F#7at"
+      "F#7alt"
     ],
     [
       "B-7"
@@ -707,7 +712,7 @@
     ],
     [
       "E7",
-      "E7at"
+      "E7alt"
     ],
     [
       "A-7"
@@ -720,7 +725,7 @@
     ],
     [
       "D7",
-      "D7at"
+      "D7alt"
     ],
     [
       "G-7"
@@ -738,7 +743,7 @@
       "D7b9"
     ],
     [
-      "G7at"
+      "G7alt"
     ],
     [
       "C-7"
@@ -782,7 +787,9 @@
     [
       "Bb7#9"
     ],
-    [],
+    [
+      "Eb-^7"
+    ],
     [
       "Eb-^7"
     ]

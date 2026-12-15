@@ -520,6 +520,11 @@
               "parse_status": "supported"
             },
             {
+              "symbol": "Bb-7",
+              "normalised_symbol": "Bbm7",
+              "parse_status": "supported"
+            },
+            {
               "symbol": "Eb7",
               "normalised_symbol": "Eb7",
               "parse_status": "supported"
@@ -530,9 +535,15 @@
         },
         {
           "bar_number": 37,
-          "chords": [],
+          "chords": [
+            {
+              "symbol": "Ab^7",
+              "normalised_symbol": "Abmaj7",
+              "parse_status": "supported"
+            }
+          ],
           "repeat_symbol": null,
-          "raw_content": "lAb^7"
+          "raw_content": "Ab^7"
         },
         {
           "bar_number": 38,
@@ -795,9 +806,19 @@
       "after_bar": 35
     },
     {
+      "type": "text_annotation",
+      "text": "structural marker: s",
+      "bar_number": 36
+    },
+    {
       "type": "bar_delimiter",
       "symbol": "|",
       "after_bar": 36
+    },
+    {
+      "type": "unresolved_or_structural_marker",
+      "symbol": "l",
+      "before_bar": 37
     },
     {
       "type": "bar_delimiter",
