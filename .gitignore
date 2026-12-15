@@ -32,3 +32,12 @@ reports/
 
 # Generated training datasets
 data/processed/
+# Audio recordings and stems (large; never commit)
+data/audio/
+stems/
+*.wav
+*.mp3
+*.flac
+
+# Secrets
+.env
