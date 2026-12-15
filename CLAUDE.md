@@ -117,9 +117,23 @@ Keep this file up to date when you learn something useful about the project.
   patterns are roughly right, with spurious extra keys. Key templates also
   mislabel jazz minor and relative keys (Blue Bossa comes out F minor;
   April in Paris A minor).
-- Next: further "abstract first" features to separate tunes within a chorus
-  length (key regions/modulations, bass roots), each measured with the
-  harness, then combined with form.
+- Built (December 2026), best method so far: `matching/ordered_match.py`.
+  For each tune and plausible tempo (refined to the repetition peak), it
+  folds the recording into a mean chorus and circularly correlates it with
+  the chart's chord-tone timeline (12 transpositions x all offsets, FFT).
+  Score = (best mean cosine - ratio penalty) x sqrt(steps compared).
+  Results, 7 recordings vs all 1,460 tunes: top-1 1/7, top-5 3/7, top-100
+  6/7, median rank 8, mean rank percentile 2.5%. It works even on
+  autumn_leaves_3 (0.6 choruses, rank 8). Weakest: april_in_paris_2 (154)
+  and blue_bossa_2 (75). Runtime is ~10 s per recording.
+  Trap: don't score alignments by how far the best stands out from the
+  tune's other alignments (z-score). That penalises self-repeating (AABA)
+  forms and favours long, partly covered charts (34.6% vs 2.5%). The final
+  rule was picked on that diagnosis and these same 7 recordings, so the
+  numbers are somewhat optimistic; confirm on new recordings.
+- Next: more labelled recordings to confirm the ordered-match results;
+  then possibly combine with form consistency and refine the top of the
+  ranking (contrafact families, april_in_paris_2's tempo).
 - Known importer gaps: 55 of 70,085 chords fail to parse (e.g. leftover
   `N2` ending markers, `W` tokens), and Sidewinder has no parseable chords.
 
