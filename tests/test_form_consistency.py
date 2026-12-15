@@ -51,7 +51,9 @@ def test_tempo_candidates_apply_ratios_within_plausible_range():
 def test_strength_near_uses_tolerance_and_reports_untestable_periods():
     curve = curve_with_peaks([60.0], max_period=100.0)
 
-    assert curve.strength_near(62.0, tolerance=0.06) == 0.6  # 60 within 6%
+    # The peak (60.5 s at the nearest edge) is within 6% but costs its distance.
+    assert curve.strength_near(62.0, tolerance=0.06) == pytest.approx(0.6 - 1.5 / 62)
+    assert curve.strength_near(60.0) == pytest.approx(0.6)
     assert curve.strength_near(30.0) == 0.0
     assert curve.strength_near(200.0) is None
     assert curve.max_period == 100.0
@@ -66,14 +68,13 @@ def test_right_tempo_finds_the_chorus_period():
     assert result.bpm == 128.0
     assert result.period == 60.0
     assert result.score == pytest.approx(0.6)
-    assert result.multiples_tested == 2  # 180 s is beyond the curve
 
 
 def test_tempo_misread_by_four_thirds_is_recovered_with_penalty():
     # Played at 96 BPM -> 80 s period, but the beat tracker reads 128.
     curve = curve_with_peaks([80.0])
 
-    result = form_score(curve, 128, tempo_candidates(128.0), max_multiple=1)
+    result = form_score(curve, 128, tempo_candidates(128.0))
 
     assert result.bpm == pytest.approx(96.0)
     assert result.score == pytest.approx(0.6 - 0.06)
@@ -88,6 +89,18 @@ def test_shorter_form_is_penalised_when_its_own_period_is_absent():
     sixteen = form_score(curve, 64, tempos).score
 
     assert thirty_two > sixteen
+
+
+def test_neighbouring_chorus_length_scores_below_the_exact_one():
+    # 16 bars at 143.6 BPM repeat every ~26.7 s; a 17-bar tune predicts
+    # 28.4 s, within the 6% window, but must not tie with the exact length.
+    curve = curve_with_peaks([26.7])
+    tempos = [(143.6, 0.0)]
+
+    sixteen = form_score(curve, 64, tempos).score
+    seventeen = form_score(curve, 68, tempos).score
+
+    assert sixteen > seventeen + 0.03
 
 
 def test_untestable_period_gives_no_score():

@@ -9,13 +9,19 @@ The tempo comes from the recording, not the tune: each performance has
 its own. Beat tracking is often wrong by simple ratios (2, 1/2, 3/2, 2/3,
 4/3, 3/4), so each tune is tried at the detected tempo times each ratio,
 with a small penalty for the less likely ratios. At each tempo the tune
-scores the mean of R at its period and that period's multiples (as far as
-the recording can test them); its score is the best over tempos.
+scores R at its predicted period: the strongest repetition within
++-TOLERANCE of it, less DISTANCE_PENALTY per unit of relative distance
+(so a peak 6% away costs 0.06). Its score is the best over tempos.
+
+Two earlier choices were dropped after diagnosis on blue_bossa_1:
+averaging R over the period's multiples (far multiples rest on few bar
+pairs and are weak, which penalised tunes with short, correctly predicted
+periods), and taking the window maximum without a distance penalty
+(which gave e.g. 16- and 17-bar tunes identical scores).
 
 Only the ratio of chorus length to tempo is observable: 32 bars at 96 BPM
-repeats as often as 24 bars at 72 BPM. The ratio penalties and the
-multiples (a 16-bar tune must also repeat at half the period of a 32-bar
-tune) break some of these ties, not all.
+repeats as often as 24 bars at 72 BPM. The ratio penalties break some of
+these ties, not all.
 
 A tune whose period the recording is too short to test gets the curve's
 background level: no evidence either way, rather than a low score. With
@@ -34,7 +40,6 @@ As an evaluation-harness method:
 from dataclasses import dataclass
 from math import ceil
 from pathlib import Path
-from statistics import fmean
 
 import numpy as np
 
@@ -60,7 +65,7 @@ RATIO_PENALTIES = {
 MIN_BPM = 50.0
 MAX_BPM = 350.0
 TOLERANCE = 0.06
-MAX_MULTIPLE = 3
+DISTANCE_PENALTY = 1.0
 
 WINDOW_SECONDS = 0.5
 MIN_PERIOD_SECONDS = 5.0
@@ -82,9 +87,15 @@ class RepetitionCurve:
     def background(self) -> float:
         return float(np.mean(self.scores)) if len(self.scores) else 0.0
 
-    def strength_near(self, period: float, tolerance: float = TOLERANCE) -> float | None:
-        """Strongest repetition within +-tolerance of period, or None if
-        the recording can't test that period."""
+    def strength_near(
+        self,
+        period: float,
+        tolerance: float = TOLERANCE,
+        distance_penalty: float = DISTANCE_PENALTY,
+    ) -> float | None:
+        """Best repetition within +-tolerance of period, less a penalty
+        for relative distance from it; None if the recording can't test
+        that period."""
 
         low = period * (1 - tolerance)
         high = period * (1 + tolerance)
@@ -93,7 +104,9 @@ class RepetitionCurve:
         if not mask.any():
             return None
 
-        return float(self.scores[mask].max())
+        distance = np.abs(self.periods[mask] - period) / period
+
+        return float((self.scores[mask] - distance_penalty * distance).max())
 
 
 @dataclass(frozen=True)
@@ -101,7 +114,6 @@ class FormScore:
     score: float | None
     bpm: float | None = None
     period: float | None = None
-    multiples_tested: int = 0
 
 
 def repetition_curve(
@@ -163,7 +175,6 @@ def form_score(
     beats: float,
     tempos: list[tuple[float, float]],
     tolerance: float = TOLERANCE,
-    max_multiple: int = MAX_MULTIPLE,
 ) -> FormScore:
     """Best evidence over tempos for a chorus of `beats` beats."""
 
@@ -171,23 +182,15 @@ def form_score(
 
     for bpm, penalty in tempos:
         period = beats * 60 / bpm
-        values = []
+        value = curve.strength_near(period, tolerance)
 
-        for multiple in range(1, max_multiple + 1):
-            value = curve.strength_near(multiple * period, tolerance)
-
-            if value is None:
-                break
-
-            values.append(value)
-
-        if not values:
+        if value is None:
             continue
 
-        score = fmean(values) - penalty
+        score = value - penalty
 
         if best.score is None or score > best.score:
-            best = FormScore(score, bpm, period, len(values))
+            best = FormScore(score, bpm, period)
 
     return best
 
