@@ -33,7 +33,7 @@ from jazz_recogniser.evaluation.families import (
     harmonic_family,
 )
 from jazz_recogniser.evaluation.labels import LabelledRecording, load_labels
-from jazz_recogniser.evaluation.metrics import evaluate_ranking, summarise
+from jazz_recogniser.evaluation.metrics import TOP_K, evaluate_predictions, summarise
 
 
 Method = Callable[[Path, list[dict]], list[tuple[str, float]]]
@@ -96,23 +96,34 @@ def chance_method(seed: int = 0) -> Method:
     def rank_tunes(audio_path: Path, tunes: list[dict]) -> list[tuple[str, float]]:
         tune_ids = [tune["tune_id"] for tune in tunes]
         random.Random(f"{seed}:{Path(audio_path).name}").shuffle(tune_ids)
-        return [(tune_id, 0.0) for tune_id in tune_ids]
+        # Distinct scores: equal scores would count as one big tie.
+        return [(tune_id, -float(index)) for index, tune_id in enumerate(tune_ids)]
 
     return rank_tunes
 
 
 def load_method(spec: str, seed: int = 0) -> tuple[str, Method]:
-    """Resolve 'chance' or 'path/to/file.py:function' to a method."""
+    """Resolve a method spec.
+
+    'chance', 'package.module:function' (importable) or
+    'path/to/file.py:function'.
+    """
 
     if spec == "chance":
         return "chance", chance_method(seed)
 
     path_text, separator, function_name = spec.rpartition(":")
 
-    if not separator or not path_text.endswith(".py"):
+    if not separator or not path_text or not function_name:
         raise ValueError(
-            f"Method must be 'chance' or 'path/to/file.py:function', got {spec!r}"
+            "Method must be 'chance', 'package.module:function' or "
+            f"'path/to/file.py:function', got {spec!r}"
         )
+
+    if not path_text.endswith(".py"):
+        module = importlib.import_module(path_text)
+        short_name = path_text.rsplit(".", 1)[-1]
+        return f"{short_name}.{function_name}", getattr(module, function_name)
 
     path = Path(path_text)
     module_spec = importlib.util.spec_from_file_location(path.stem, path)
@@ -139,7 +150,10 @@ def run_evaluation(
         predictions = method(recording.audio_path, candidates)
         seconds = time.perf_counter() - started
 
-        ranking = list(dict.fromkeys(tune_id for tune_id, _ in predictions))
+        # Keep each tune's first (best-listed) prediction.
+        predictions = list({
+            tune_id: (tune_id, score) for tune_id, score in reversed(predictions)
+        }.values())[::-1]
         family = families.get(recording.tune_id, {recording.tune_id})
 
         result = {
@@ -147,7 +161,7 @@ def run_evaluation(
             "tune_id": recording.tune_id,
             "source": recording.source,
             "family": sorted(family),
-            **evaluate_ranking(ranking, recording.tune_id, family),
+            **evaluate_predictions(predictions, recording.tune_id, family),
             "predictions": [
                 {"tune_id": tune_id, "score": score}
                 for tune_id, score in predictions[:SHOWN_PREDICTIONS]
@@ -176,7 +190,7 @@ def format_summary(summary: dict) -> str:
         f"{'':16}{'exact':>8}{'family':>8}{'chance':>8}",
     ]
 
-    for k in (1, 5):
+    for k in TOP_K:
         lines.append(
             f"{f'top-{k} accuracy':16}"
             f"  {percent(summary[f'top{k}_accuracy'])}"
@@ -184,9 +198,12 @@ def format_summary(summary: dict) -> str:
             f"  {percent(summary[f'chance_top{k}'])}"
         )
 
+    median = summary["median_rank"]
+    median_text = "-" if median is None else f"{median:.1f}"
+
     lines.append(
         f"Mean reciprocal rank: {summary['mean_reciprocal_rank']:.3f}   "
-        f"Median rank: {summary['median_rank']}   "
+        f"Median rank: {median_text}   "
         f"Not ranked: {summary['not_ranked']}"
     )
 
@@ -272,10 +289,12 @@ def main(argv: list[str] | None = None) -> dict:
     )
 
     def show(result):
-        rank = result["rank"] or "-"
+        def rank_text(value):
+            return "-" if value is None else f"{value:g}"
+
         print(
-            f"  {result['recording_id']:<20} rank {rank!s:>5}   "
-            f"family rank {result['family_rank'] or '-'!s:>5}   "
+            f"  {result['recording_id']:<20} rank {rank_text(result['rank']):>7}   "
+            f"family rank {rank_text(result['family_rank']):>7}   "
             f"top: {result['predictions'][0]['tune_id'] if result['predictions'] else '-'}"
             f"   ({result['seconds']}s)"
         )

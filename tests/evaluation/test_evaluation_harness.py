@@ -116,6 +116,19 @@ def test_load_method_from_file(tmp_path):
     assert method(Path("x.wav"), TUNES)[0] == ("a", 1.0)
 
 
+def test_load_method_from_importable_module():
+    name, method = load_method("jazz_recogniser.evaluation.harness:chance_method")
+
+    assert name == "harness.chance_method"
+    assert callable(method)
+
+
+def test_chance_method_gives_distinct_scores():
+    scores = [score for _, score in chance_method()(Path("x.wav"), TUNES)]
+
+    assert len(set(scores)) == len(scores)
+
+
 def test_load_method_rejects_bad_spec():
     with pytest.raises(ValueError):
         load_method("not_a_method")
